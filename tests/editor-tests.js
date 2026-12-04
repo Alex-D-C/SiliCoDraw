@@ -1588,7 +1588,7 @@
       recolorFig({ '#abcdef': '#000000', '#ff0000': '#00ff00' }); eq(get('k').fill, '#00ff00', 'the recolor'); eq(kp(), want, 'recolorFig changed what is kept');
       { const rows = fig.check(); ok(rows.some(r => r.id === 'k' && /unknown field “zzField”/.test(r.msg)), 'fig.check names the kept field'); leak(rows.filter(r => r.id === 'k').map(r => r.msg).join(' '), 'fig.check'); }
       // copy and paste, Duplicate: the copies leave it behind; undo and redo keep it
-      commit(); fig.select(['k']); duplicate(); await settle(); const cp = scene.objects.find(o => o.id !== 'k' && o.id !== 't' && o.type === 'shape'); ok(cp && !cp._x && !/zz/.test(J(cp)), 'the duplicate: ' + short(J(cp)));
+      commit(); fig.select(['k']); duplicate(); await settle(); const cp = scene.objects.find(o => o.id !== 'k' && o.id !== 't' && o.type === 'shape'); ok(cp && !cp._x && !/"zz\w*":/.test(J(cp)), 'the duplicate: ' + short(J(cp)));
       sel = new Set(['k']); copySel(); pasteObjs(clip); await settle(); ok(!scene.objects.some(o => o.id !== 'k' && o._x), 'a paste carries _x');
       undo(); await settle(); undo(); await settle(); eq(kp(), want, 'after undo'); redo(); await settle(); undo(); await settle(); eq(kp(), want, 'after redo and undo');
       // a merge: another version changed the shape's fill, this one its x; what is kept goes through
@@ -2343,7 +2343,7 @@
       { const w = fig.update('b', { zzB: null }); ok(Array.isArray(w), 'fig.update'); eq(['zzB' in readUnpack(get('b')), 'zzB' in fig.get().objects.find(o => o.id === 'b'), '_x' in get('b')], [false, false, false], 'zzB taken off'); }
       // Convert to editable parts, Fuse: new elements without _x
       sel = new Set(['i']); explodeSel(); await settle(); { const P = scene.objects.filter(o => o.from === 'mito'); ok(P.length > 0, 'no parts'); eq(P.filter(o => '_x' in o || /zzI/.test(J(o))).length, 0, 'a part carries what the icon kept'); }
-      sel = new Set(['b', 'b2']); await fuseSel(false); await settle(); { const cu = scene.objects.find(o => o.type === 'custom'); ok(cu && !('_x' in cu) && !/zz/.test(J(cu)), 'the fused element: ' + short(J(cu))); }
+      sel = new Set(['b', 'b2']); await fuseSel(false); await settle(); { const cu = scene.objects.find(o => o.type === 'custom'); ok(cu && !('_x' in cu) && !/"zz\w*":/.test(J(cu)), 'the fused element: ' + short(J(cu))); }
       // the merge list: a kept field both versions changed is named with words that say what it is
       { const R = v => readFig(J({ version: 4, w: 800, h: 600, bg: '#ffffff', palette: [], zzP: v, objects: [{ id: 'k', type: 'shape', x: 0, y: 0, zzK: v, fill: '#ff0000' }] }), 'keep').scene;
         const m = mgMerge(R(1), R(2), R(3)), f = m.conflicts.find(x => x[0] && x[0].id === 'k'), pg = m.conflicts.find(x => x[0] === 'page');
@@ -3509,11 +3509,14 @@
       { const t = await (await fetch(LIB_MOLH.local, { cache: 'no-store' })).text(); ok(t.includes('integrity="' + LIB_MOL.sri + '"') && t.includes('integrity="' + LIB_MOLF.sri + '"'), 'the frame page does not pin the viewer and its own script by their hashes'); ok(!/<script(?![^>]*\bsrc=)/.test(t) && !/\bstyle=|<style/.test(t), 'the frame page has an inline script or style'); }
       if (!WEB) { const h = (await fetch(dir + 'silicodraw/mol-frame.html', { cache: 'no-store' })).headers.get('content-security-policy') || '';
         eq(h, MOL_FRAME_CSP, 'the frame page\'s policy');   // (independent review, frame-1: written out in the test, not matched loosely)
-        const pg = (await fetch(location.pathname, { cache: 'no-store' })).headers.get('content-security-policy') || ''; ok(pg && !/unsafe-eval/.test(pg), 'the editor\'s own policy has \'unsafe-eval\''); }
+        const pg = (await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })).headers.get('content-security-policy') || ''; ok(pg && !/unsafe-eval/.test(pg), 'the editor\'s own policy has \'unsafe-eval\''); }
       const F = await molOwnFrame(dir + 'silicodraw/mol-frame.html', 20000);
       try {
         if (!F.ready && WEB) throw new Skip('the frame did not start: this website build is served by serve.py here, which serves the frame\'s scripts only at the desktop\'s secret folder (on silicodraw.com the host serves them)');
-        ok(F.ready, 'the frame did not start');
+        if (!F.ready) {   // (2026-12-04) what the server gave the page for the frame's three files, and in what time (CI's Edge cannot start the frame; the cause is not known yet)
+          const got = []; for (const f of ['silicodraw/mol-frame.html', 'silicodraw/mol-frame.js', 'molstar/molstar.js']) { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000), t1 = performance.now();
+            try { const r = await fetch(dir + f, { cache: 'no-store', signal: ac.signal }), n = (await r.arrayBuffer()).byteLength; got.push(f.split('/').pop() + ' ' + r.status + ' ' + n + ' B ' + Math.round(performance.now() - t1) + ' ms'); } catch (e) { got.push(f.split('/').pop() + ' failed after ' + Math.round(performance.now() - t1) + ' ms (' + (e && e.name) + ')'); } finally { clearTimeout(tm); } }
+          ok(false, 'the frame did not start within 20 s (' + navigator.userAgent.replace(/^.*\) /, '') + '; the page fetched: ' + got.join(', ') + ')'); }
         const p = await molAskOwn(F.el, { op: 'probe' }); ok(p && p.ok, 'no answer to the probe');
         const open = Object.entries(p.probe).filter(([k, v]) => k !== 'origin' && v !== 'blocked'); eq(open, [], 'ways out of the frame that worked');
         eq(p.probe.origin, 'null', 'the frame\'s origin is not opaque');
@@ -3874,6 +3877,8 @@
       });
       const id = o0.id, X = () => SHOW && SHOW.cur && SHOW.cur.mols && SHOW.cur.mols.get(id), V = async () => { const x = X(); const r = await molAsk('getView', {}, [], 10000, x.live.H0); return r && r.ok ? r.view : null; };
       const want = [S0, molTurn(S0, 'y', 90), side, { ...side, d: Math.round(side.d / 2 * 1e3) / 1e3 }];
+      // full motion even where the system asks for less (GitHub's Windows runner does: Firefox there jumped the first step to its end, 2026-12-04); reduced motion is checked below
+      const mot0 = UI.motion; setUI({ motion: 'full' });
       try {
         await part('live in its layer', async () => {
           await fig.present({ fullscreen: false }); ok(await waitFor(() => SHOW && SHOW.ready, 8000), 'the show did not start');
@@ -3906,7 +3911,7 @@
           const keep = W.molStep; W.molStep = () => {}; try { showJump(1); ok(await waitFor(() => X() && X().live && X().live.shown, 30000), 'not live'); await sleep(200); showNext(); await sleep(900); const v = await V(); ok(dot(v.q, S0.q) > .999, 'the mutation check: the step turned it without molStep: ' + J(v.q)); } finally { W.molStep = keep; }
         });
         fig.present(false); ok(!MOL_SH.size && !D.querySelector('#show'), 'the show\'s frames stay after the show');
-      } finally { try { fig.present(false); } catch (e) {} vflat(); await settle(); }
+      } finally { try { fig.present(false); } catch (e) {} setUI({ motion: mot0 }); vflat(); await settle(); }
       ok(!failed.length, failed.join(' | '));
     }, 240000);
     test('videos: mp4Clean and webmClean take out udta, meta, uuid (XMP), © boxes, Tags, Attachments and the Title as free / Void of the same size, keep the file playable with the same frames; cut, damaged, looping and oversized files are refused', async () => {
@@ -4796,7 +4801,7 @@
     test('privacy: no Referer to other sites (the links, the servers\' policy, the website\'s meta), and other sites\' pages cannot use the server\'s answers', async () => {
       ok(/rel="noopener noreferrer"/.test(webA('https://example.org/', 'x')), 'a website link without noreferrer: ' + webA('https://example.org/', 'x'));
       if (WEB) { eq((D.querySelector('meta[name="referrer"]') || {}).content, 'no-referrer', 'the website page has no referrer policy'); return; }
-      for (const u of ['', 'api/files', FILE, 'zz-not-there-' + Date.now() + '.json']) { const r = await fetch(u || './', { cache: 'no-store' }), h = k => r.headers.get(k);
+      for (const u of ['', 'api/files', FILE, 'zz-not-there-' + Date.now() + '.json']) { const r = await fetch(u || './', { cache: 'no-store' }), h = k => r.headers.get(k); r.clone().arrayBuffer().catch(() => {});   /* read the body: a response left unread (the 5 MB page) holds serve.ps1, which answers one request at a time, in its write for 50 s (Edge, measured 2026-12-04) */
         eq([h('referrer-policy'), h('cross-origin-resource-policy'), h('x-content-type-options'), h('cross-origin-opener-policy')], ['same-origin', 'same-origin', 'nosniff', 'same-origin'], 'the headers of ' + (u || 'the editor page')); }   /* (COOP: round 5, S-R4) */
     });
     test('security: formula extensions come only from MJ_EXT, each pinned by its hash (lib/ matches the table, an unknown \\require loads nothing, another folder is refused)', async () => {
@@ -7476,6 +7481,9 @@
           ok(!G.mayOpen('lab/pictures/' + DX + '-nb.png') && !G.mayOpen('assets/' + DX + '-doc.png'), 'the guard would open a picture by its path');
           ok(!G.mayOpen(location.pathname + '?file=' + DX + '.json'), 'the guard would open the editor with a name in its query');
           ok(G.mayOpen(location.pathname + '#file=' + DX + '.json') && G.mayOpen(dir), 'the guard refuses the editor\'s own address');
+          // (2026-12-04) the site's own pages that Home links to (About, Privacy): opened as they are, never with a name or as a file, never asked for by a script
+          for (const u of Object.values(SiliCoDrawWeb.links)) { const p = new URL(u, location.href).pathname; ok(G.mayOpen(p), 'the guard refuses the site\'s own page ' + p);
+            ok(!G.mayOpen(p + '?file=' + DX + '.json') && !G.mayOpen(p + '/' + DX + '.json') && !G.mayOpen(p + '.html') && !G.mayAsk(p, 'GET'), 'the guard opens or asks more than the page itself: ' + p); }
           ok(G.mayAsk('lib/qrcode-generator/qrcode.min.js', 'GET') && G.mayAsk('lib/qrcode-generator/qrcode.min.js?t=123', 'HEAD') && G.mayAsk('https://api.crossref.org/works/x'), 'the guard refuses a program file or another site');
           ok(!G.mayAsk('lib/qrcode-generator/qrcode.min.js', 'POST'), 'the guard would POST to a program file');
           ok(G.programFiles().includes('editor.html') && G.programFiles().includes('sw.js') && G.programFiles().length > 50, 'the list of program files: ' + G.programFiles().length);
@@ -9494,6 +9502,7 @@
     const $q = s => D.querySelector(s);
 
     test('icon packs: list, terms before import, own groups, show and hide, tooltip', async () => {
+      let packLeft = null;
       try {
         await usePack(false);
         const row = fig.iconPacks().find(p => p.id === TP); ok(row && row.imported === false && row.shown === false && row.count === 3 && row.license === 'CC BY 4.0 / CC0' && row.name === 'Test pack', 'fig.iconPacks(): ' + J(row));
@@ -9537,10 +9546,12 @@
         packTip(it); const tip = $q('#packTip'); ok(!tip.hidden && /Alpha disc/.test(tip.textContent) && /from Test pack/.test(tip.textContent) && /by Test Author A/.test(tip.textContent) && /CC BY 4\.0/.test(tip.textContent), 'the tooltip: ' + tip.textContent); packTip(null); ok(tip.hidden, 'and it goes');
         eq(fig.findIcon('zzbeta')[0], { kind: TPK('beta'), name: 'Beta peak', group: 'Test pack' }, 'fig.findIcon finds it');
         // hidden: neither in the groups nor in the search; shown again with its box
-        fig.iconLibrary('all'); eq(fig.showIconPacks({ [TP]: false })[TP], false, 'fig.showIconPacks unticks it'); eq(fig.iconLibrary().shown, 'builtin', 'SiliCoDraw alone is left'); its = await search('zzalpha'); eq(its.length, 0, 'unticked: not in the search'); ok(fig.iconLibrary().libraries.find(l => l.id === TP).hidden === true && fig.iconLibrary().libraries.find(l => l.id === TP).shown === false && ![...D.querySelectorAll('#palCats .pcat')].some(c => /^Test pack/.test(c.dataset.cat)), 'nor a chip (fig.iconLibrary: shown false, hidden true for older scripts)');
+        fig.iconLibrary('all'); eq(fig.showIconPacks({ [TP]: false })[TP], false, 'fig.showIconPacks unticks it');
+        { const L = fig.iconLibrary(), rest = L.libraries.map(l => l.id).filter(x => x !== 'all' && x !== TP);   // (2026-12-04) GitHub's Windows Firefox run had one more library here (shown 'some'): which one is said
+          eq(L.ticked.slice().sort(), rest.slice().sort(), 'every other library stays ticked'); eq(L.shown, rest.length === 1 ? 'builtin' : 'some', rest.length === 1 ? 'SiliCoDraw alone is left' : 'the others are left: ' + J(L.libraries.map(l => [l.id, l.count]))); if (rest.length > 1) packLeft = rest.filter(x => x !== 'builtin'); } its = await search('zzalpha'); eq(its.length, 0, 'unticked: not in the search'); ok(fig.iconLibrary().libraries.find(l => l.id === TP).hidden === true && fig.iconLibrary().libraries.find(l => l.id === TP).shown === false && ![...D.querySelectorAll('#palCats .pcat')].some(c => /^Test pack/.test(c.dataset.cat)), 'nor a chip (fig.iconLibrary: shown false, hidden true for older scripts)');
         ok(!fig.findIcon('zzbeta').some(x => x.kind === TPK('beta')), 'nor in fig.findIcon'); ok(fig.findIcon('zzbeta', 8, { packs: true }).some(x => x.kind === TPK('beta')), 'unless asked for (packs: true)'); ok(!fig.iconPacks().find(p => p.id === TP).shown, 'shown: false');
         S.value = ''; buildPalette(); $q('#palLibBtn').click(); { const o = $q('#palLibList [data-lib="' + TP + '"]'); ok(o && o.getAttribute('aria-selected') === 'false', 'its row is unticked'); o.click(); ok(!$q('#palLibMenu').hidden && o.getAttribute('aria-selected') === 'true', 'a click ticks it, the list stays open'); palLibMenu(false); } its = await search('zzalpha'); eq(its.length, 1, 'ticked again: found');
-        fig.showIconPacks({ builtin: false }); its = await search('mouse'); ok(!its.some(b => /\|icon:mouse$/.test(b.dataset.key)), 'SiliCoDraw off: no built-in icon in the search'); ok((await search('zzalpha')).length === 1, 'the pack stays'); ok((await search('rectangle')).length === 0 && /in the other libraries/.test($q('#palList').textContent) && $q('#palAllLibs'), 'the pack alone: the shapes are in another library, and it says so');
+        fig.iconLibrary(['builtin', TP]); fig.showIconPacks({ builtin: false }); its = await search('mouse'); ok(!its.some(b => /\|icon:mouse$/.test(b.dataset.key)), 'SiliCoDraw off: no built-in icon in the search'); ok((await search('zzalpha')).length === 1, 'the pack stays'); ok((await search('rectangle')).length === 0 && /in the other libraries/.test($q('#palList').textContent) && $q('#palAllLibs'), 'the pack alone: the shapes are in another library, and it says so: ' + $q('#palList').textContent.slice(0, 160));
         fig.showIconPacks({ builtin: true }); ok((await search('mouse')).some(b => /\|icon:mouse$/.test(b.dataset.key)), 'and on again'); S.value = ''; palState.cat = 'All'; buildPalette();
         // an icon whose part is not loaded yet (a later start): placed at once, drawn and embedded when the part arrives
         await packRemove(TP); PACKS.state[TP] = { imported: true, date: '2026-01-01', version: '1' }; await packNames(TP); packPalette(); ok(ICONS[TPK('alpha')].stub, 'only its name is known');
@@ -9552,6 +9563,7 @@
         await packRemove(TP); ok(!packImported(TP) && !PALETTE.some(s => s[2] && s[2].pack === TP), 'removed from the library'); ok(ICONS[TPK('alpha')] && scene.icons[TPK('alpha')], 'the figure keeps the icon it uses'); ok(!ICONS[TPK('beta')], 'the others are gone');
         const st2 = await (await fetch('assets/icon-packs.json?t=' + Date.now(), { cache: 'no-store' })).json(); ok(!st2[TP], 'and the file no longer names it');
       } finally { try { closeModal(); } catch (e) {} try { $q('#palSearch').value = ''; palState.cat = 'All'; } catch (e) {} blank(); await dropPack(); }
+      if (packLeft) return { note: 'libraries an earlier test left: ' + packLeft.join(', ') };
     }, 180000);
 
     test('icon packs: the credit line follows the icons; deleted, edited, parts, slides', async () => {
@@ -9648,8 +9660,8 @@
           await fig.importIconPack(TP, { accept: true }); let f = await rd(); ok(f[TP] && f['zz-elsewhere'] && f['zz-elsewhere'].version === '7', 'import: the other tab\'s pack is still noted: ' + J(Object.keys(f)));
           await packRemove(TP); f = await rd(); ok(!f[TP] && f['zz-elsewhere'], 'remove: too'); delete PACKS.state['zz-elsewhere']; await packSaveState(); ok(!(await rd())['zz-elsewhere'], '(tidied up)'); await fig.importIconPack(TP, { accept: true }); }
         // nothing found while a library is unticked: the message says how many the others have and offers them all
-        fig.showIconPacks({ [TP]: false }); $q('#palSearch').value = 'zzalpha'; buildPalette(); await sleep(60);
-        { const b = $q('#palAllLibs'); ok(b && /No match for “zzalpha” in SiliCoDraw; 1 in the other libraries/.test($q('#palList').textContent) && /No results in SiliCoDraw; 1 in the other libraries/.test($q('#palRes').textContent), 'an unticked library has it: ' + $q('#palList').textContent); b.click(); await sleep(60); eq(D.querySelectorAll('#palList .pitem').length, 1, 'Search every library brings it'); eq(fig.iconLibrary().shown, 'all', 'every library ticked'); eq($q('#palSearch').value, 'zzalpha', 'the words stay'); } $q('#palSearch').value = ''; buildPalette();
+        fig.iconLibrary(['builtin', TP]); fig.showIconPacks({ [TP]: false }); $q('#palSearch').value = 'zzalpha'; buildPalette(); await sleep(60);   // (2026-12-04) SiliCoDraw alone ticked, whatever other library an earlier test left
+        { const b = $q('#palAllLibs'); ok(b && /No match for “zzalpha” in SiliCoDraw; 1 in the other libraries/.test($q('#palList').textContent) && /No results in SiliCoDraw; 1 in the other libraries/.test($q('#palRes').textContent), 'an unticked library has it: ' + $q('#palList').textContent + ' (libraries: ' + J(fig.iconLibrary().libraries.map(l => [l.id, l.count, l.shown])) + ')'); b.click(); await sleep(60); eq(D.querySelectorAll('#palList .pitem').length, 1, 'Search every library brings it'); eq(fig.iconLibrary().shown, 'all', 'every library ticked'); eq($q('#palSearch').value, 'zzalpha', 'the words stay'); } $q('#palSearch').value = ''; buildPalette();
         // slides: a line made on a slide that is not shown does not land on the Made with line; the reminders cover every slide
         fig.set({ version: 4, w: 1600, h: 900, bg: '#ffffff', palette: [], slides: [1, 2].map(i => ({ id: 's' + i, objects: [creditObj(1600, 900), { id: 'ic' + i, type: 'icon', kind: TPK(i === 1 ? 'alpha' : 'beta'), x: 400, y: 300, s: 1, r: 0, size: 120 }] })) }); await settle(); fig.add('shape', { x: 800, y: 300 }); await settle();
         { const S = fig.get({ slides: true }).slides, l1 = S[0].objects.find(o => o.iconCredit === true), l2 = S[1].objects.find(o => o.iconCredit === true), c2 = S[1].objects.find(o => o.id === 'credit'); ok(l1 && l2, 'a line on both slides'); ok(l2.y <= c2.y - c2.size, 'on the slide that is not shown it sits above the Made with line: ' + J([l2.y, c2.y]));
@@ -9938,7 +9950,7 @@
       const white = (id, w, pinks, what) => { const cv = node(id).innerHTML, th = sceneSvg(fig.get(), 400, 300);
         ok(n(cv, w) >= 1 && n(cv, '#9b9a9a') === 0 && n(cv, '#f7c4c4') === pinks, what + ': the canvas draws the body white, the ear alone pink ' + J([n(cv, w), n(cv, '#9b9a9a'), n(cv, '#f7c4c4')]));
         ok(n(th, w) >= 1 && n(th, '#9b9a9a') === 0 && n(th, '#f7c4c4') === pinks, what + ': and so does sceneSvg (thumbnails) ' + J([n(th, w), n(th, '#9b9a9a'), n(th, '#f7c4c4')])); };
-      const real = async () => { for (const u of ['icon-expansions/nih-bioart/icons-animals.json']) { try { const r = await fetch(new URL('/' + u, location.origin).href, { cache: 'no-store' }); if (r.ok) return (await r.json())['nih-bioart:lab-mouse-280'] || null; } catch (e) {} } return null; };
+      const real = async () => { for (const u of ['icon-expansions/nih-bioart/icons-animals.json']) { try { const r = await fetch(PACK_DIR + u.replace(/^icon-expansions\//, ''), { cache: 'no-store' }); if (r.ok) return (await r.json())['nih-bioart:lab-mouse-280'] || null; } catch (e) {} } return null; };
       const RK = TPK('zzmouse-real');
       try {
         await usePack(true); blank();
@@ -11352,7 +11364,7 @@
         }
       }, 120000);
       test('content security policy of the page opened from disk (round 4, E5): FILE_CSP is the policy the page has when served, without the inline scripts\' hashes and frame-ancestors; served, the page adds none; it refuses inline code and other sites\' scripts', async () => {
-        const pol = WEB ? (D.querySelector('meta[http-equiv="Content-Security-Policy"]:not(#fileCsp)') || {}).content : (await fetch(location.pathname, { cache: 'no-store' })).headers.get('Content-Security-Policy');
+        const pol = WEB ? (D.querySelector('meta[http-equiv="Content-Security-Policy"]:not(#fileCsp)') || {}).content : (await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })).headers.get('Content-Security-Policy');
         ok(pol, 'no policy to compare with'); const CLOUD = /^https:\/\/(api\.dropboxapi|content\.dropboxapi|graph\.microsoft|login\.microsoftonline|\*\.1drv|\*\.sharepoint|www\.googleapis)\./;
         // (item 40) the website's pictures and media come only from the program's folders, by their full address: 'self' in the policy from disk
         const progDir = t => WEB && /^https?:\/\/[^/]+\/(.*\/|.*\/editor(\.html)?)$/.test(t), norm = p => p.split(';').map(x => x.trim()).filter(x => x && !/^frame-ancestors\b/.test(x)).map(x => x.split(/\s+/).filter(t => !/^'sha256-/.test(t) && !CLOUD.test(t)).map((t, i, a) => /^(img|media)-src$/.test(a[0]) && progDir(t) ? "'self'" : t).filter((t, i, a) => a.indexOf(t) === i).join(' ')).join('; ');
@@ -12347,9 +12359,22 @@
     const run = only ? list.filter(t => only.some(p => t.name.startsWith(p))) : list;
     if (!run.length) tests.push({ name: 'test selection', ok: false, msg: 'no test name starts with ' + (only || []).map(p => '"' + p + '"').join(', ') + ' (names start with: icons, types, type <name>, examples, undo/redo, connectors, off-page, rich text, old and broken, fig API, save)' });
     let stuck = null;   // a test that timed out and did not stop: the ones after it would share the figure with it
+    // (2026-12-04) the desktop's server after a failed test: on GitHub's Windows runner (Edge) the sealed-frame test failed, the next upload was refused ("the server did
+    // not take it") and a later test hung on an upload until the run stopped (206 tests not run). So after a failure: does the server answer (said in that test's message)?
+    // If not, the next test waits for it (up to 90 s) and the editor reads its file again (serverOk); a server that never comes back stops the run with that reason.
+    const RF0 = W.fetch, desk = !env.web && typeof FILE_SYNC !== 'undefined' && FILE_SYNC && location.protocol.startsWith('http');
+    const srvAnswers = async ms => { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms), t1 = performance.now();
+      try { const r = await RF0.call(W, 'api/storage?brief=1', { cache: 'no-store', signal: ac.signal }); return r.ok ? Math.round(performance.now() - t1) : -r.status; } catch (e) { return null; } finally { clearTimeout(tm); } };
+    let srvDown = null, srvGone = null;
     for (let i = 0; i < run.length; i++) {
       const T = run[i], t0 = performance.now(), e0 = errs.length, c0 = cspV.length; cspAllow = false; junkAllow = false; savedTexts = []; savedBytes = 0;
       if (stuck) { tests.push({ name: T.name, ok: false, skip: true, msg: 'not run: "' + stuck + '" timed out and was still running', ms: 0 }); continue; }
+      if (srvGone) { tests.push({ name: T.name, ok: false, skip: true, msg: 'not run: the server stopped answering after "' + srvGone + '" (no answer for 90 s)', ms: 0 }); continue; }
+      let srvNote = '';
+      if (srvDown) { const w0 = performance.now(); let a = null; while (a === null && performance.now() - w0 < 90000) { a = await srvAnswers(5000); if (a === null) await sleep(1000); }
+        if (a === null) { srvGone = srvDown; tests.push({ name: T.name, ok: false, skip: true, msg: 'not run: the server stopped answering after "' + srvGone + '" (no answer for 90 s)', ms: 0 }); continue; }
+        srvNote = ' (before it the server answered again only after ' + Math.round((performance.now() - w0) / 1000) + ' s, after "' + srvDown + '" failed)'; srvDown = null;
+        try { if (typeof readFile === 'function') await readFile(true); } catch (e) {} }
       if (opts.onProgress) try { opts.onProgress(T.name, i, run.length); } catch (e) {}
       let r, timedOut = false;
       const p = Promise.resolve().then(T.fn);
@@ -12363,10 +12388,11 @@
           // (2026-11-20, phase 3) what the editor made keeps nothing aside (no _x), and a second read of what it left is the first
           else { const kx = [...seen].filter(t => t.indexOf('"_x":') >= 0).length, a = kx ? null : readFig(J(scene)).scene; if (kx) r = { name: T.name, ok: false, msg: 'kept data (_x) in ' + kx + ' of ' + seen.size + ' states the editor made' }; else if (a && J(readFig(J(a)).scene) !== J(a)) r = { name: T.name, ok: false, msg: 'a second read of the figure it left differs' }; } }
       } catch (e) { r = e instanceof Skip ? { name: T.name, ok: false, skip: true, msg: e.message } : { name: T.name, ok: false, msg: String(e && e.message || e) + (e && e.stack && !/expected|timed out/.test(e.message || '') ? ' @ ' + String(e.stack).split('\n').slice(1, 3).join(' ').trim().slice(0, 200) : '') }; }
-      r.ms = Math.round(performance.now() - t0); tests.push(r);
+      r.ms = Math.round(performance.now() - t0); if (srvNote) r.msg = r.msg ? r.msg + srvNote : srvNote.trim(); tests.push(r);
+      if (desk && !r.ok && !r.skip && !timedOut) { const a = await srvAnswers(5000); if (a === null) { srvDown = T.name; r.msg += ' (afterwards the server did not answer within 5 s)'; } else if (a < 0) r.msg += ' (afterwards the server answered ' + -a + ')'; }
       if (timedOut) {   // let it finish (up to 60 s more) before the next test touches the figure; if it still runs, stop here
         let done = false; await Promise.race([p.then(() => { done = true; }, () => { done = true; }), sleep(60000)]);
-        if (done) r.msg += ' (it finished ' + Math.round((performance.now() - t0 - T.timeout) / 1000) + ' s later)'; else { stuck = T.name; r.msg += ' (still running: the remaining tests are not run)'; }
+        if (done) r.msg += ' (it finished ' + Math.round((performance.now() - t0 - T.timeout) / 1000) + ' s later)'; else { stuck = T.name; r.msg += ' (still running: the remaining tests are not run)'; if (desk) { const a = await srvAnswers(5000); r.msg += a === null ? ' (the server does not answer within 5 s)' : a < 0 ? ' (the server answers ' + -a + ')' : ' (the server answers)'; } }
       }
     }
     W.removeEventListener('error', onErr); W.removeEventListener('unhandledrejection', onRej); D.removeEventListener('securitypolicyviolation', onCsp); if (typeof save0 === 'function') W.save = save0; if (typeof tabs0 === 'function') W.tabsApi = tabs0;

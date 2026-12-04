@@ -174,6 +174,7 @@
    "id": "n-analytical",
    "title": "Analytical chemistry icons",
    "text": "154 new icons: chromatography, mass spectrometry, spectroscopy, sample prep and chemometrics.",
+   "picture": "notices/analytical.svg",
    "action": "analytical",
    "since": "2026-12"
   },
@@ -181,12 +182,14 @@
    "id": "n-tabs",
    "title": "New tabs on Home",
    "text": "Posters, Presentations, Data, References, Icon studio. Very experimental: tell me what works.",
+   "picture": "notices/home-tabs.svg",
    "since": "2026-12"
   },
   {
    "id": "n-posters",
    "title": "Posters",
    "text": "A poster wizard, a smart layout that fits the boxes, and *My things* to drop in your plots.",
+   "picture": "notices/posters.svg",
    "action": "home:posters",
    "tab": "posters",
    "since": "2026-12"
@@ -195,6 +198,7 @@
    "id": "n-data",
    "title": "Data: plots and tests from your table",
    "text": "Experimental statistics: not peer-reviewed yet. Do not use them for publications.",
+   "picture": "notices/data.svg",
    "action": "home:data",
    "tab": "workspace",
    "since": "2026-12"
@@ -203,6 +207,7 @@
    "id": "n-presentations",
    "title": "Presentations have their own tab",
    "text": "All your slide decks on one page, each with a reference slide kept up to date for you.",
+   "picture": "notices/presentations.svg",
    "action": "home:presentations",
    "tab": "presentations",
    "since": "2026-12"
@@ -211,6 +216,7 @@
    "id": "n-references",
    "title": "A reference library",
    "text": "Keep your references in one library and cite from it in any figure, poster or slide.",
+   "picture": "notices/references.svg",
    "action": "home:references",
    "tab": "references",
    "since": "2026-12"
@@ -219,6 +225,7 @@
    "id": "n-iconstudio",
    "title": "Icon studio",
    "text": "Draw your own icons, start from any icon, and export them as SVG or PNG.",
+   "picture": "notices/icon-studio.svg",
    "action": "home:iconstudio",
    "tab": "iconstudio",
    "since": "2026-12"
@@ -227,6 +234,7 @@
    "id": "n-ian",
    "title": "IAN Symbol Library",
    "text": "2,729 ecology and environment symbols (IAN, CC BY-SA 4.0) under *Import more icons*.",
+   "picture": "notices/ian.svg",
    "action": "iconPacks",
    "since": "2026-12"
   },
@@ -234,6 +242,7 @@
    "id": "n-abouticon",
    "title": "About this icon",
    "text": "The small **i** on an icon of a library shows who drew it, its license and a link to its page.",
+   "picture": "notices/about-icon.svg",
    "action": "addPanel",
    "since": "2026-12"
   },

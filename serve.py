@@ -35,6 +35,7 @@ if sys.platform == 'win32' and sys.version_info < (3, 8):
     sys.exit('On Windows this server needs Python 3.8 or newer (this is %d.%d); Start SiliCoDraw.bat needs no Python at all.' % sys.version_info[:2])
 import argparse, errno, glob, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, socket, stat, subprocess, tempfile, threading, time, urllib.parse, urllib.request, webbrowser
 from datetime import datetime
+import socketserver
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.realpath(os.path.dirname(os.path.abspath(__file__)))   # realpath: a folder reached through a symlink still works
@@ -1546,6 +1547,12 @@ class Server(ThreadingHTTPServer):
     it "cannot necessarily be reused immediately after socket closure"), so File > Quit and Start again within seconds could fail. Elsewhere
     SO_REUSEADDR only lets a restart reuse the port at once, as before."""
     allow_reuse_address = os.name != 'nt'
+
+    def server_bind(self):
+        """As http.server's, without its socket.getfqdn(): a reverse lookup of 127.0.0.1 / ::1 that nobody reads (server_name is only for CGI). On
+        GitHub's macOS runner a start took about 70 s, the time such a lookup can wait (2026-12-04, likely; not measured on a Mac yet)."""
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = str(self.server_address[0]), self.server_address[1]
 
 
 class Server6(Server):

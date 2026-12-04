@@ -24,6 +24,7 @@ jobs:
         with:
           persist-credentials: false   # no token left in .git/config for the steps below (nothing here needs git credentials)
       - name: Smoke test (installer, first start, server, updater)
+        timeout-minutes: 20   # (2026-12-04) it takes about 2 minutes; on macOS it once ran for 90+ minutes, and a step that hangs would hold the job for 6 hours
         # (C16) the installer step installs the ZIP of the commit under test, not the current main (through env:, never inline in run:)
         env:
           SILICODRAW_TEST_ZIP: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.zip
@@ -56,6 +57,7 @@ jobs:
         with:
           persist-credentials: false   # no token left in .git/config for the steps below (nothing here needs git credentials)
       - name: Smoke test (built-in PowerShell server, updater)
+        timeout-minutes: 20
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\smoke.ps1
       - name: Browser tests (headless Edge)

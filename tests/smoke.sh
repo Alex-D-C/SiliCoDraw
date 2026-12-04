@@ -24,6 +24,16 @@ SRV=''
 ok()   { printf '  ok    %s\n' "$1"; }
 bad()  { printf '  FAIL  %s\n' "$1"; FAIL=1; }
 cleanup() { [ -n "$SRV" ] && kill "$SRV" 2>/dev/null; rm -rf "$TMP"; }
+# (2026-12-04) nothing here may wait for good: on GitHub's macOS runner this script ran for 90+ minutes (Linux: 80 s). Every curl gets a time limit
+# (one given on the line comes later and wins), and a server start that must END by itself (a refusal) runs through bounded (macOS has no timeout(1);
+# 150 s: a start there took about 70 s, so a refusal comes late but must still be told from a server that started)
+curl() { command curl --connect-timeout 10 --max-time 120 "$@"; }
+# bounded <seconds> <command...>: runs it, stops it after <seconds>; its exit code, or 124 when it was still running (a server that started)
+bounded() { _bs=$1; shift; "$@" & _bp=$!; _bi=0; while kill -0 $_bp 2>/dev/null && [ $_bi -lt $((_bs * 4)) ]; do sleep 0.25; _bi=$((_bi + 1)); done
+  if kill -0 $_bp 2>/dev/null; then kill $_bp 2>/dev/null; wait $_bp 2>/dev/null; return 124; fi; wait $_bp; }
+# listening <addr> <port>: waits (at most 15 s) until something listens there: a program started to hold a port must hold it before the server
+# under test starts (a fixed half second was not enough on GitHub's macOS runner, where a server start took about 70 s)
+listening() { _li=0; until "$PY" -c 'import socket, sys; socket.create_connection((sys.argv[1], int(sys.argv[2])), timeout=2).close()' "$1" "$2" 2>/dev/null; do _li=$((_li + 1)); [ $_li -gt 60 ] && return 1; sleep 0.25; done; }
 trap cleanup EXIT INT TERM
 
 echo "SiliCoDraw smoke test ($(uname -s) $(uname -r)), folder: $ROOT"
@@ -151,7 +161,7 @@ if [ -d "$ROOT/.git" ] && command -v git >/dev/null 2>&1; then IGN=$(git -C "$RO
 NB=$(curl -fs "http://localhost:$PORT/notices/notices.json" || true); NCT=$(curl -fs -o /dev/null -w '%{content_type}' "http://localhost:$PORT/notices/home.svg" || true)
 case "$NB" in *'"tips"'*'"news"'*) case "$NCT" in image/svg+xml*) ok "notice board served: notices/notices.json and its pictures";; *) bad "notices/home.svg missing or not image/svg+xml ($NCT)";; esac;; *) bad "notices/notices.json not served";; esac
 # a second start on the same port must not crash: it reports the running editor and exits 0
-if "$PY" "$ROOT/serve.py" --no-browser --port $PORT --data "$DATA" >"$TMP/second.log" 2>&1; then ok "second start reports the running editor"; else bad "second start failed: $(cat "$TMP/second.log")"; fi
+if bounded 150 "$PY" "$ROOT/serve.py" --no-browser --port $PORT --data "$DATA" >"$TMP/second.log" 2>&1; then ok "second start reports the running editor"; else bad "second start failed: $(cat "$TMP/second.log")"; fi
 kill "$SRV" 2>/dev/null; SRV=''
 
 # the figures folder: in a copy of the server of its own, so a folder you chose is left alone
@@ -297,7 +307,7 @@ $t = [IO.File]::ReadAllText($args[0]); $i = $t.IndexOf('$rangeMax = 4MB'); $j = 
 . ([ScriptBlock]::Create($t.Substring($i, $j - $i)))
 (@($args | Select-Object -Skip 1) | ForEach-Object { $x = Get-ByteRange $(if ($_ -eq 'none') { '' } else { $_ }) 10000000; if ($null -eq $x) { 'none' } elseif ($x -is [string]) { $x } else { "$($x[0])-$($x[1])" } }) -join ' '
 EOF
-  rs=$(pwsh -NoProfile -File "$TMP/rg.ps1" "$ROOT/serve.ps1" $RL 2>&1 | tr -d '\r')
+  rs=$(bounded 300 pwsh -NoProfile -File "$TMP/rg.ps1" "$ROOT/serve.ps1" $RL 2>&1 | tr -d '\r')
   [ -n "$rp" ] && [ "$rp" = "$rs" ] && ok "videos: serve.ps1's Range rules are serve.py's ($rp)" || bad "videos: Range rules differ: serve.py '$rp', serve.ps1 '$rs'"
 else echo "  skip  videos: serve.ps1's Range rules (no pwsh here)"; fi
 # item 14: the 3D viewer's sealed frame. Its page and two scripts are served to the opaque-origin frame (Sec-Fetch-Site: cross-site) only under the
@@ -363,9 +373,9 @@ function New-Hex($n) { $b = New-Object byte[] $n; (New-Object Security.Cryptogra
 $k = Get-MolKey $args[1]; $r = @($args | Select-Object -Skip 3 | ForEach-Object { $x = Get-MolRel $_ $k; if ($null -eq $x) { 'None' } else { $x } })
 "$(if ($k -eq $args[2]) { 'True' } else { 'False' }) $($r -join ' ') $((Get-MolKey '').Length)"
 EOF
-  rs=$(pwsh -NoProfile -File "$TMP/mk.ps1" "$ROOT/serve.ps1" "$SID" "$KEY" $ML 2>&1 | tr -d '\r')
+  rs=$(bounded 300 pwsh -NoProfile -File "$TMP/mk.ps1" "$ROOT/serve.ps1" "$SID" "$KEY" $ML 2>&1 | tr -d '\r')
   PC=$("$PY" -c 'import importlib.util, sys; sys.dont_write_bytecode = True; s = importlib.util.spec_from_file_location("srv", sys.argv[1]); m = importlib.util.module_from_spec(s); sys.argv = ["serve.py"]; s.loader.exec_module(m); print(m.FRAME_CSP)' "$ROOT/serve.py")
-  SC=$(grep '^\$frameCsp = ' "$ROOT/serve.ps1" | sed 's/^\$frameCsp = "//; s/"$//')
+  SC=$(grep '^\$frameCsp = ' "$ROOT/serve.ps1" | tr -d '\r' | sed 's/^\$frameCsp = "//; s/"$//')
   [ -n "$rp" ] && [ "$rp" = "$rs" ] && [ "$PC" = "$SC" ] && case "$rp" in 'True molstar/molstar.js silicodraw/mol-frame.js silicodraw/mol-frame.html None None None None None None 32') true;; *) false;; esac \
     && ok "3D frame: serve.ps1's secret folder (Get-MolKey, Get-MolRel) and frame policy are serve.py's" || bad "3D frame: serve.ps1 differs: serve.py '$rp', serve.ps1 '$rs'; policies $( [ "$PC" = "$SC" ] && echo same || echo differ)"
 else echo "  skip  3D frame: serve.ps1's secret folder (no pwsh here)"; fi
@@ -488,7 +498,7 @@ ln -s "$TMP/victim.txt" "$D4/history/s/$ST.json"; c2=$(post --data "$FIG" "$B4/s
 [ "$c1$c2" = 204204 ] && [ "$(cat "$TMP/victim.txt")" = mine ] && [ ! -L "$D4/t.json" ] && grep -q smoke "$D4/t.json" && [ ! -L "$D4/history/s/$ST.json" ] && grep -q smoke "$D4/history/s/$ST.json" && ok "attacks: a link at figure.json.tmp or at a snapshot's name is replaced, never written through" || bad "attacks: links at the temporary or snapshot name: $c1 $c2, victim: $(cat "$TMP/victim.txt")"
 # L1: a second start proves the running server is SiliCoDraw (the check above); another program on [::1] or 127.0.0.1 is not taken for it
 cat > "$TMP/standin.py" <<'EOF'
-import http.server, socket, sys
+import http.server, socket, socketserver, sys
 class H(http.server.BaseHTTPRequestHandler):   # answers everything with 200 and what api/storage says, as a program that took the port could
     def do_GET(self):
         b = b'{"dir": "/x", "isDefault": true, "missing": "", "proof": "00"}'
@@ -496,25 +506,27 @@ class H(http.server.BaseHTTPRequestHandler):   # answers everything with 200 and
     def log_message(self, *a): pass
 class S(http.server.HTTPServer):
     address_family = socket.AF_INET6 if ':' in sys.argv[1] else socket.AF_INET
+    def server_bind(self):   # (2026-12-04) without http.server's reverse lookup (socket.getfqdn), slow on GitHub's macOS runner: it listens at once, as serve.py
+        socketserver.TCPServer.server_bind(self)
 S((sys.argv[1], int(sys.argv[2])), H).serve_forever()
 EOF
-standin() { P6=$(free_port); "$PY" "$TMP/standin.py" "$1" $P6 & HOLD=$!; sleep 0.5
-  "$PY" "$ROOT/serve.py" --no-browser --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1; rc=$?; up=$(curl -s --max-time 3 "http://127.0.0.1:$P6/api/files" | head -c 1); kill $HOLD 2>/dev/null; wait $HOLD 2>/dev/null
+standin() { P6=$(free_port); "$PY" "$TMP/standin.py" "$1" $P6 & HOLD=$!; listening "$1" $P6
+  bounded 150 "$PY" "$ROOT/serve.py" --no-browser --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1; rc=$?; up=$(curl -s --max-time 3 "http://127.0.0.1:$P6/api/files" | head -c 1); kill $HOLD 2>/dev/null; wait $HOLD 2>/dev/null
   [ $rc = 1 ] && grep -q 'Another program uses this port' "$TMP/l1.log" && [ "$up" != '[' ]; }   # (no SiliCoDraw file list there: it did not start)
 if "$PY" -c 'import socket; socket.socket(socket.AF_INET6).bind(("::1", 0))' 2>/dev/null; then
   standin '::1' && ok "attacks: a stand-in server on [::1] at the port: not taken for SiliCoDraw, no start (1)" || bad "attacks: stand-in on [::1]: exit $rc, a file list on 127.0.0.1: $up: $(cat "$TMP/l1.log")"
-  P6=$(free_port); "$PY" -c 'import socket, sys, time; s = socket.socket(socket.AF_INET6); s.bind(("::1", int(sys.argv[1]))); s.listen(); time.sleep(20)' $P6 & HOLD=$!; sleep 0.5
-  "$PY" "$ROOT/serve.py" --no-browser --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1; rc=$?; kill $HOLD 2>/dev/null; wait $HOLD 2>/dev/null
+  P6=$(free_port); "$PY" -c 'import socket, sys, time; s = socket.socket(socket.AF_INET6); s.bind(("::1", int(sys.argv[1]))); s.listen(); time.sleep(600)' $P6 & HOLD=$!; listening ::1 $P6
+  bounded 150 "$PY" "$ROOT/serve.py" --no-browser --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1; rc=$?; kill $HOLD 2>/dev/null; wait $HOLD 2>/dev/null
   [ $rc = 1 ] && ok "attacks: the port taken on [::1] only: no start (1)" || bad "attacks: started beside a program on [::1]: exit $rc"
   [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://[::1]:$P4/api/files")" = 200 ] && ok "attacks: the server listens on [::1] too" || bad "attacks: nothing on [::1]"
   # round 5, S-R2: with --host 0.0.0.0 the server holds [::1] as well (where a browser asks localhost first), and does not start beside a program there
-  P6=$(free_port); "$PY" -c 'import socket, sys, time; s = socket.socket(socket.AF_INET6); s.bind(("::1", int(sys.argv[1]))); s.listen(); time.sleep(20)' $P6 & HOLD=$!; sleep 0.5
-  "$PY" "$ROOT/serve.py" --no-browser --host 0.0.0.0 --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1 & SH=$!; i=0; while kill -0 $SH 2>/dev/null && [ $i -lt 40 ]; do sleep 0.25; i=$((i+1)); done
+  P6=$(free_port); "$PY" -c 'import socket, sys, time; s = socket.socket(socket.AF_INET6); s.bind(("::1", int(sys.argv[1]))); s.listen(); time.sleep(600)' $P6 & HOLD=$!; listening ::1 $P6
+  "$PY" "$ROOT/serve.py" --no-browser --host 0.0.0.0 --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1 & SH=$!; i=0; while kill -0 $SH 2>/dev/null && [ $i -lt 600 ]; do sleep 0.25; i=$((i+1)); done
   if kill -0 $SH 2>/dev/null; then kill $SH 2>/dev/null; wait $SH 2>/dev/null; rc=started; else wait $SH; rc=$?; fi; kill $HOLD 2>/dev/null; wait $HOLD 2>/dev/null   # (a server that started beside it would run for good)
   [ $rc = 1 ] && grep -q 'Another program uses this port' "$TMP/l1.log" && ok "attacks: --host 0.0.0.0 with the port taken on [::1]: no start (1)" || bad "attacks: --host 0.0.0.0 started beside a program on [::1]: exit $rc: $(cat "$TMP/l1.log")"
   P6=$(free_port); "$PY" "$ROOT/serve.py" --no-browser --host 0.0.0.0 --port $P6 --data "$D4" >"$TMP/l11.log" 2>&1 & S11=$!
   if wait_up "http://127.0.0.1:$P6"; then c6=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://[::1]:$P6/api/files")
-    "$PY" "$ROOT/serve.py" --no-browser --host 0.0.0.0 --port $P6 --data "$D4" >"$TMP/l12.log" 2>&1; rc=$?
+    bounded 150 "$PY" "$ROOT/serve.py" --no-browser --host 0.0.0.0 --port $P6 --data "$D4" >"$TMP/l12.log" 2>&1; rc=$?
     [ "$c6" = 200 ] && [ $rc = 0 ] && grep -q 'already running' "$TMP/l12.log" && ok "attacks: --host 0.0.0.0 also listens on [::1]; a second start finds it at both addresses" || bad "attacks: --host 0.0.0.0: [::1] HTTP $c6, second start exit $rc: $(cat "$TMP/l12.log")"
   else bad "attacks: --host 0.0.0.0 did not start: $(cat "$TMP/l11.log")"; fi; kill $S11 2>/dev/null; wait $S11 2>/dev/null
 else echo "  skip  [::1] stand-ins (no IPv6 here)"; fi
@@ -540,8 +552,8 @@ while True:
     c, _ = L.accept(); u = socket.create_connection(('127.0.0.1', int(sys.argv[2])))
     threading.Thread(target=pipe, args=(c, u), daemon=True).start(); threading.Thread(target=pipe, args=(u, c), daemon=True).start()
 EOF
-P6=$(free_port); "$PY" "$TMP/relay.py" $P6 $P4 & HOLD=$!; sleep 0.5
-"$PY" "$ROOT/serve.py" --no-browser --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1; rc=$?; kill $HOLD 2>/dev/null; wait $HOLD 2>/dev/null
+P6=$(free_port); "$PY" "$TMP/relay.py" $P6 $P4 & HOLD=$!; listening 127.0.0.1 $P6
+bounded 150 "$PY" "$ROOT/serve.py" --no-browser --port $P6 --data "$D4" >"$TMP/l1.log" 2>&1; rc=$?; kill $HOLD 2>/dev/null; wait $HOLD 2>/dev/null
 [ $rc = 1 ] && grep -q 'Another program uses this port' "$TMP/l1.log" && ok "attacks: a program relaying to the real SiliCoDraw is not taken for it (1)" || bad "attacks: a relay to the real server: exit $rc: $(cat "$TMP/l1.log")"
 kill "$SRV" 2>/dev/null; wait "$SRV" 2>/dev/null; SRV=''
 # S3 and S1 with the figures folder = the program folder (the default), in a copy of the server; L6: SILICODRAW_NO_CONFIRM alone switches nothing off
@@ -563,7 +575,7 @@ if [ "$(uname -s)" != Darwin ]; then   # (macOS would show its dialog; here no d
   [ "$c1" = 400 ] && curl -fs "$B5/api/storage" | grep -q '"isDefault": true' && ok "attacks: SILICODRAW_NO_CONFIRM without --test: the folder is still confirmed (refused here)" || bad "attacks: SILICODRAW_NO_CONFIRM switched the confirmation off ($c1)"
 fi
 kill "$SRV" 2>/dev/null; wait "$SRV" 2>/dev/null; SRV=''
-"$PY" "$A3/serve.py" --no-browser --port $P5 --data "$A3/notices" >"$TMP/server5.log" 2>&1; rc=$?
+bounded 150 "$PY" "$A3/serve.py" --no-browser --port $P5 --data "$A3/notices" >"$TMP/server5.log" 2>&1; rc=$?
 [ $rc = 1 ] && grep -q 'inside the SiliCoDraw program' "$TMP/server5.log" && [ ! -d "$A3/notices" ] && ok "attacks: --data inside a program folder: refused at the start, with a word why" || bad "attacks: --data in the program folder: exit $rc: $(cat "$TMP/server5.log")"
 # R2 (red team): no file under the figures folder is served as a program file, whatever the address and wherever the folder is; R3: a first part
 # of the address outside ASCII is refused (a look-alike such as "a\305\277\305\277ets", long s, may open assets/ on macOS)
@@ -692,7 +704,7 @@ $code += @($ast.FindAll({ param($x) $x -is [Management.Automation.Language.Funct
 . ([ScriptBlock]::Create($code -join "`n"))
 (@($args | Select-Object -Skip 1) | ForEach-Object { $k = Test-TabFile $_; if ($k) { $k } else { '-' } }) -join ' '
 EOF
-  rs=$(pwsh -NoProfile -File "$TMP/tf.ps1" "$ROOT/serve.ps1" $TP 2>&1 | tr -d '\r')
+  rs=$(bounded 300 pwsh -NoProfile -File "$TMP/tf.ps1" "$ROOT/serve.ps1" $TP 2>&1 | tr -d '\r')
 else rs="$rp"; echo "  skip  the tab path rule in serve.ps1 (no pwsh here)"; fi
 rj=x; rq=x
 # 
@@ -741,7 +753,7 @@ $sl = 'no-symlink'; try { New-Item -ItemType SymbolicLink -Path (Join-Path $h 'c
 $res.Add("reparse:$(Test-Reparse (Get-Item -LiteralPath (Join-Path $h 'a.json') -Force)),$hl,$sl")
 $res -join ' '
 EOF
-  mkdir -p "$TMP/psu"; ru=$(pwsh -NoProfile -File "$TMP/units.ps1" "$ROOT/serve.ps1" "$TMP/psu" 2>&1 | tr -d '\r')
+  mkdir -p "$TMP/psu"; ru=$(bounded 300 pwsh -NoProfile -File "$TMP/units.ps1" "$ROOT/serve.ps1" "$TMP/psu" 2>&1 | tr -d '\r')
   [ "$ru" = 'len:411,411,411,400,400,400,413,0,0,0 semi:1,1,1,0,0,0 case:notes.json,-,NOTEBOOK,-,Lab,- write:True,error,True,ok,True,2 reparse:False,False/HardLink,True' ] && ok "Home's files: serve.ps1's decisions (length 411/400/413, ';', letter case, folders of a failed write, a pruned folder, hard links) as serve.py's" || bad "Home's files: serve.ps1's decisions: $ru"
 else echo "  skip  serve.ps1's decisions for Home's files (no pwsh here)"; fi
 # links: a write never goes through a symbolic link (a folder or the file itself), a delete neither; a read or the list never shows what it leads to

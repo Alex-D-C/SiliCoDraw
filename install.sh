@@ -46,8 +46,8 @@ main() {
     command -v curl >/dev/null 2>&1 || stop "curl is missing on this computer; it is needed to download SiliCoDraw."
     tmp=$(mktemp -d "${TMPDIR:-/tmp}/silicodraw-install.XXXXXX") || stop "Could not create a temporary folder."
     if [ -n "${SILICODRAW_ZIP_URL:-}" ]; then printf 'Downloading SiliCoDraw from %s (SILICODRAW_ZIP_URL)...\n' "$URL"; else printf 'Downloading SiliCoDraw...\n'; fi
-    # at most 512 MB: a release is about 50 MB
-    if ! curl -fsSL --proto "$PROTO" --proto-redir '=https' --max-filesize 536870912 --retry 2 -o "$tmp/silicodraw.zip" "$URL"; then
+    # at most 512 MB: a release is about 50 MB; a stalled download stops (under 1 KB/s for 60 s, as update.py), a slow line still gets it all
+    if ! curl -fsSL --proto "$PROTO" --proto-redir '=https' --max-filesize 536870912 --retry 2 --connect-timeout 30 --speed-limit 1024 --speed-time 60 -o "$tmp/silicodraw.zip" "$URL"; then
       rm -rf "$tmp"; stop "Could not download SiliCoDraw (see the message above)." "Check your internet connection and paste the line again."
     fi
     if command -v unzip >/dev/null 2>&1; then unzip -q "$tmp/silicodraw.zip" -d "$tmp/x"
