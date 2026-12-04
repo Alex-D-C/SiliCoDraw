@@ -25145,6 +25145,10 @@ const grpOn=o=>!!(o&&o.grp&&typeof o.grp==='object'&&!Array.isArray(o.grp));
 // the drawing, in two groups: then theirs (an outline larger than the accent took c2, so recoloring the accent alone rewrote c2 to the outline color)
 function grpRoles(d,by,groups){const k=d&&Array.isArray(d.k)&&d.k.length===2?d.k.map(x=>hex6(String(x))):null,a=k&&by.get(k[0]),b=k&&by.get(k[1]);return a!=null&&b!=null&&a!==b&&groups[a]&&groups[b]?[a,b]:[0,1]}
 const grpRole=(G,i)=>G.role?G.role[i]:i;
+// c1 (i 0) / c2 (i 1) set on its own (not a repeat of a group's color) → its color, else null. Not one: a color some grp entry gives, the library's own, and,
+// where c1 / c2 stand for other groups than the two largest, the color of the i-th largest group as made: a colorway applied before 2026-12-04 wrote
+// c1 / c2 as the two largest groups' colors, so the accent's as-made color (a pink ear) painted the body of a white Lab Mouse 2 pink
+const grpOwn=(o,G,i,vals)=>{const v=i?o.c2:o.c1,h=v==null?'':hex6(String(v)),gi=grpRole(G,i);return G.groups[gi]&&HEX6.test(h)&&!vals.has(h)&&h!==G.dc[i]&&!(gi!==i&&G.groups[i]&&h===G.groups[i].main)?h:null};
 // a grp key → [exact?, color]: "#color" = that color's group follows it; "=#color" = that one color of the drawing exactly (written when an element starts to be
 // colored by groups, so what it looked like with c1 / c2 stays; a change to its group drops it)
 const grpKey=k=>{const pin=typeof k==='string'&&k[0]==='=';return[pin,hex6(pin?k.slice(1):String(k))]};
@@ -25160,7 +25164,7 @@ function grpNow(o,ic,G){const M=new Map(),cols=[...G.by.keys()];
 // c1 / c2 repeat the colors of the two largest groups, and one set on its own (a file edited by hand, a field of a mixed selection) colors that group
 function grpTargets(o,G){const want=[],pins=[],vals=new Set();
   if(grpOn(o))for(const k0 of Object.keys(o.grp)){const[pin,k]=grpKey(k0),v=hex6(String(o.grp[k0]==null?'':o.grp[k0]));if(!HEX6.test(v)||!G.by.has(k))continue;if(pin)pins.push([k,v]);else{want[G.by.get(k)]=[k,v];vals.add(v)}}
-  [o.c1,o.c2].forEach((v,i)=>{const gi=grpRole(G,i);if(v==null||!G.groups[gi])return;const h=hex6(String(v));if(HEX6.test(h)&&!vals.has(h)&&h!==G.dc[i])want[gi]=[G.groups[gi].main,h]});
+  [0,1].forEach(i=>{const h=grpOwn(o,G,i,vals),gi=grpRole(G,i);if(h)want[gi]=[G.groups[gi].main,h]});
   const T=new Map();want.forEach((w,gi)=>{if(!w||w[1]===w[0])return;for(const m of G.groups[gi].members)T.set(m,grpShift(m,w[0],w[1]))});
   for(const[k,v]of pins){if(v===k)T.delete(k);else T.set(k,v)}return T}
 const GRP_SVG=new WeakMap();
@@ -25176,7 +25180,7 @@ function grpEnter(o,G){if(grpOn(o))return;const ic=ICONS[o.kind];if(!ic||!G)retu
   const T=grpTargets(o,G);for(const[c,v]of now)if((T.get(c)||c)!==v)o.grp['='+c]=v}
 function grpSet(o,gi,hex){const G=grpOf(o.kind);if(!G||!G.groups[gi])return false;hex=hex6(hex);if(!HEX6.test(hex))return false;grpEnter(o,G);const g=G.groups[gi];
   // a c1 / c2 set on its own first becomes its group's entry (so it is not lost when another group takes the same color)
-  const vals=new Set(Object.keys(o.grp).filter(k=>k[0]!=='=').map(k=>hex6(String(o.grp[k])))),own=[o.c1,o.c2].map((v,i)=>{const h=v==null?'':hex6(String(v));return G.groups[grpRole(G,i)]&&HEX6.test(h)&&!vals.has(h)&&h!==G.dc[i]?h:null});
+  const vals=new Set(Object.keys(o.grp).filter(k=>k[0]!=='=').map(k=>hex6(String(o.grp[k])))),own=[0,1].map(i=>grpOwn(o,G,i,vals));
   const drop=i=>{for(const k of Object.keys(o.grp))if(G.by.get(grpKey(k)[1])===i)delete o.grp[k]};   // one entry per group: its exact colors go too
   own.forEach((h,i)=>{if(h){const r=grpRole(G,i);drop(r);o.grp[G.groups[r].main]=h}});
   const r0=grpRole(G,0),r1=grpRole(G,1);drop(gi);if(gi===r0||gi===r1||hex!==g.main)o.grp[g.main]=hex;if(gi===r0)o.c1=hex;else if(gi===r1)o.c2=hex;return true}
@@ -25393,11 +25397,11 @@ const cwFind=(k,n)=>{n=String(n==null?'':n).trim().toLowerCase();return cwOf(k).
 // the colorway an icon shows now: its name, '' = as made, null = colors of its own
 function cwNow(o){const ic=ICONS[o.kind];if(!grpOn(o)){const c=ic&&ic.c||[];return(o.c1==null||hex6(String(o.c1))===hex6(String(c[0]||'')))&&(o.c2==null||hex6(String(o.c2))===hex6(String(c[1]||'')))?'':null}
   const G=grpOf(o.kind);if(G&&!grpTargets(o,G).size)return'';const s=cwSig(o.grp),c=cwOf(o.kind).find(c=>cwSig(c.grp)===s);return c?c.n:null}
-// a colorway (null: as made) on an icon element: grp = its preset, c1 / c2 the colors of the two largest groups
+// a colorway (null: as made) on an icon element: grp = its preset, c1 / c2 the colors of the groups they stand for (grpRole)
 function cwApply(o,c){const ic=ICONS[o.kind];if(!c){grpReset(o);return}o.grp=JSON.parse(JSON.stringify(c.grp));const G=grpOf(o.kind);
-  if(G&&G.groups.length){const T=grpTargets({grp:o.grp},G);o.c1=T.get(G.groups[0].main)||G.groups[0].main;if(G.groups[1])o.c2=T.get(G.groups[1].main)||G.groups[1].main}else if(ic&&ic.c){o.c1=ic.c[0];o.c2=ic.c[1]}}   // (its drawing not here yet: c1 / c2 are made right when it arrives, cwSync)
-// an icon showing a colorway: c1 / c2 = the colors of its two largest groups in it (a colorway applied before the drawing had come left the library's)
-function cwSync(o){const n=grpOn(o)?cwNow(o):'';if(!n)return false;const G=grpOf(o.kind);if(!G||!G.groups.length)return false;const T=grpTargets({grp:o.grp},G),c1=T.get(G.groups[0].main)||G.groups[0].main,c2=G.groups[1]?T.get(G.groups[1].main)||G.groups[1].main:o.c2;
+  if(G&&G.groups.length){const T=grpTargets({grp:o.grp},G),r0=G.groups[grpRole(G,0)],r1=G.groups[grpRole(G,1)];o.c1=T.get(r0.main)||r0.main;if(r1)o.c2=T.get(r1.main)||r1.main}else if(ic&&ic.c){o.c1=ic.c[0];o.c2=ic.c[1]}}   // (its drawing not here yet: c1 / c2 are made right when it arrives, cwSync)
+// an icon showing a colorway: c1 / c2 = the colors of the groups they stand for in it (a colorway applied before the drawing had come left the library's)
+function cwSync(o){const n=grpOn(o)?cwNow(o):'';if(!n)return false;const G=grpOf(o.kind);if(!G||!G.groups.length)return false;const T=grpTargets({grp:o.grp},G),r0=G.groups[grpRole(G,0)],r1=G.groups[grpRole(G,1)],c1=T.get(r0.main)||r0.main,c2=r1?T.get(r1.main)||r1.main:o.c2;
   if(o.c1===c1&&o.c2===c2)return false;o.c1=c1;if(c2!=null)o.c2=c2;return true}
 // an old key whose drawing is now a colorway of another icon (its pack imported here) → [kept key, colorway name]
 const packAlias=k=>{const a=PACKS.alias.get(String(k));return a&&packImported(packOfKey(a[0]))&&!PACKS.keys.has(String(k))?a:null};

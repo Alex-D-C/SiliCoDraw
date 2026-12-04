@@ -9927,6 +9927,48 @@
       } finally { blank(); PACKS.alias.delete(OLD); PACKS.alias.delete(OTHER); PACKS.keys.delete(K); delete ICONS[K]; delete ICONS[OLD]; await dropPack(); }
     }, 120000);
 
+    test('icon packs: colorways of an icon whose main and accent colors are not its two largest groups (Lab Mouse 2, White)', async () => {
+      // NIH BioArt's Lab Mouse 2 names its outline and body as its colors (k), so c1 / c2 stand for its 3rd and 1st groups (grpRole); the December
+      // release still wrote c1 / c2 of a colorway as the two largest groups' colors, so c2 (the pink ear, as made) painted the white body pink
+      // everywhere, also in figures saved by the build before it. Both kinds of object must draw the body white, on the canvas and in sceneSvg.
+      const K = TPK('zzmouse'), WHITE = { '#9b9a9a': '#f7f5f5', '=#606060': '#606060' };
+      const SVG = '<g fill="#f7c4c4"><rect x="-40" y="-25" width="80" height="50" fill="#9b9a9a"/><circle cx="-34" cy="-28" r="11"/><rect x="-10" y="-5" width="8" height="8" fill="#606060"/><rect x="-42" y="-27" width="84" height="3" fill="#191818"/><rect x="-42" y="24" width="84" height="3" fill="#191818"/></g>';
+      const n = (s, c) => (String(s).toLowerCase().match(new RegExp(c, 'g')) || []).length;
+      // the body drawn in the colorway (white), the pink only where the drawing has it (the ear, one fill), on the canvas and in a thumbnail
+      const white = (id, w, pinks, what) => { const cv = node(id).innerHTML, th = sceneSvg(fig.get(), 400, 300);
+        ok(n(cv, w) >= 1 && n(cv, '#9b9a9a') === 0 && n(cv, '#f7c4c4') === pinks, what + ': the canvas draws the body white, the ear alone pink ' + J([n(cv, w), n(cv, '#9b9a9a'), n(cv, '#f7c4c4')]));
+        ok(n(th, w) >= 1 && n(th, '#9b9a9a') === 0 && n(th, '#f7c4c4') === pinks, what + ': and so does sceneSvg (thumbnails) ' + J([n(th, w), n(th, '#9b9a9a'), n(th, '#f7c4c4')])); };
+      const real = async () => { for (const u of ['icon-expansions/nih-bioart/icons-animals.json']) { try { const r = await fetch(new URL('/' + u, location.origin).href, { cache: 'no-store' }); if (r.ok) return (await r.json())['nih-bioart:lab-mouse-280'] || null; } catch (e) {} } return null; };
+      const RK = TPK('zzmouse-real');
+      try {
+        await usePack(true); blank();
+        registerIcon(K, { n: 'Test mouse', t: 'test mouse zzmouse', pack: TP, svg: SVG, k: ['#191818', '#9b9a9a'], c: ['#191818', '#9b9a9a'], b: [90, 60], cwn: 'Gray', cw: [{ n: 'White', grp: WHITE }] }); ICONS[K].lib = true; PACKS.keys.add(K);
+        const G = grpOf(K); ok(G && G.role && G.role[0] !== 0 && G.role[1] !== 1, 'c1 / c2 stand for other groups than the two largest here ' + J(G && { role: G.role, groups: G.groups.map(g => g.main) }));
+        const big = G.groups[0].main, second = G.groups[1].main; eq([big, second], ['#9b9a9a', '#f7c4c4'], 'the body is the largest group, the ear the second');
+        // applied in this build
+        const id = fig.add('icon', { kind: K, x: 400, y: 300, size: 200 }); await settle(); const asMade = n(node(id).innerHTML, '#f7c4c4');
+        fig.iconColors(id, { colorway: 'White' }); await settle(); eq(fig.iconColors(id).colorway, 'White', 'the colorway is shown'); white(id, '#f7f5f5', asMade, 'applied');
+        eq(fig.iconColors(id).groups.find(g => g.main === '#9b9a9a').color, '#f7f5f5', 'the panel\'s group swatch shows the body white');
+        // a figure saved by the builds before: c1 / c2 the colors of the two largest groups (white body, pink ear as made)
+        blank(); fig.set({ version: 4, w: 800, h: 600, bg: '#ffffff', objects: [{ id: 'm1', type: 'icon', kind: K, x: 300, y: 300, s: 1, r: 0, size: 200, grp: JSON.parse(J(WHITE)), c1: '#f7f5f5', c2: '#f7c4c4' }] }); await settle();
+        eq(fig.iconColors('m1').colorway, 'White', 'an old figure: the colorway is shown'); white('m1', '#f7f5f5', asMade, 'an old figure');
+        // a group changed by hand afterwards keeps the rest as shown (the stale c2 does not become the body's color)
+        fig.iconColors('m1', { '#191818': '#333333' }); await settle(); white('m1', '#f7f5f5', asMade, 'an old figure, its outline changed by hand'); eq(fig.iconColors('m1').colorway, null, 'and no colorway is pressed');
+        // c1 / c2 set on their own still color the groups they stand for (the outline, the body)
+        blank(); fig.set({ version: 4, w: 800, h: 600, bg: '#ffffff', objects: [{ id: 'm2', type: 'icon', kind: K, x: 300, y: 300, s: 1, r: 0, size: 200, grp: {}, c2: '#2f6fd0' }] }); await settle();
+        { const cv = node('m2').innerHTML; ok(n(cv, '#2f6fd0') >= 1 && n(cv, '#9b9a9a') === 0 && n(cv, '#f7c4c4') === asMade, 'c2 on its own colors the body, not the ear ' + J([n(cv, '#2f6fd0'), n(cv, '#9b9a9a'), n(cv, '#f7c4c4')])); }
+        // the real drawing and its White colorway, where this copy has the NIH BioArt pack (a scratch tree whose packs are a link the server does not follow has not)
+        const R = await real();
+        if (R) {
+          registerIcon(RK, Object.assign({}, R, { pack: TP })); ICONS[RK].lib = true; PACKS.keys.add(RK); const RG = grpOf(RK); eq(RG.groups[0].main, '#9b9a9a', 'Lab Mouse 2: the gray body is the largest group');
+          blank(); const r1 = fig.add('icon', { kind: RK, x: 400, y: 300, size: 200 }); await settle(); const pk = n(node(r1).innerHTML, '#f7c4c4');
+          fig.iconColors(r1, { colorway: 'White' }); await settle(); white(r1, '#f7f5f5', pk, 'Lab Mouse 2, White');
+          blank(); fig.set({ version: 4, w: 800, h: 600, bg: '#ffffff', objects: [{ id: 'r2', type: 'icon', kind: RK, x: 300, y: 300, s: 1, r: 0, size: 100, grp: JSON.parse(J(R.cw[0].grp)), c1: '#f7f5f5', c2: '#f7c4c4' }] }); await settle();
+          eq(fig.iconColors('r2').colorway, 'White', 'Lab Mouse 2 saved by the build before: White'); white('r2', '#f7f5f5', pk, 'Lab Mouse 2 saved by the build before');
+        }
+      } finally { blank(); PACKS.keys.delete(K); PACKS.keys.delete(RK); delete ICONS[K]; delete ICONS[RK]; await dropPack(); }
+    }, 60000);
+
     test('icon packs: the shipped packs are complete and safe', async () => {
       await packInit(); const packs = PACKS.list.filter(p => p.id !== TP); if (!packs.length) throw new Skip('no icon packs in this copy (icon-expansions/index.json)');
       const host = D.createElementNS('http://www.w3.org/2000/svg', 'svg'); host.setAttribute('viewBox', '-50 -50 100 100'); host.style.cssText = 'position:absolute;left:-9999px;top:0;width:100px;height:100px'; D.body.appendChild(host);
