@@ -1,0 +1,331 @@
+{
+ "about": "Made-up cases for the poster field's strict reader (posterRead in figure-editor.html; the Posters tab, item 38). Each: in = the field as a file holds it, out = what the reader keeps (null: refused, the field goes), rows = how many lines the read report adds. Written by hand from the reader's rules.",
+ "cases": [
+  {
+   "name": "a clean poster field reads back as it is",
+   "in": {
+    "v": 1,
+    "cols": 3,
+    "style": "boxes",
+    "gapMm": 17.5,
+    "marginMm": 21,
+    "sections": [
+     {
+      "id": "intro",
+      "role": "intro",
+      "el": "o7",
+      "col": 0
+     },
+     {
+      "id": "results",
+      "role": "results",
+      "el": "o9",
+      "col": 1
+     }
+    ],
+    "checks": {
+     "off": [
+      "lines"
+     ]
+    },
+    "made": "2026-11-29"
+   },
+   "out": {
+    "v": 1,
+    "cols": 3,
+    "style": "boxes",
+    "gapMm": 17.5,
+    "marginMm": 21,
+    "sections": [
+     {
+      "id": "intro",
+      "role": "intro",
+      "el": "o7",
+      "col": 0
+     },
+     {
+      "id": "results",
+      "role": "results",
+      "el": "o9",
+      "col": 1
+     }
+    ],
+    "checks": {
+     "off": [
+      "lines"
+     ]
+    },
+    "made": "2026-11-29"
+   },
+   "rows": 0
+  },
+  {
+   "name": "a text is no poster field (refused)",
+   "in": "<img src=x onerror=alert(1)>",
+   "out": null,
+   "rows": 1
+  },
+  {
+   "name": "a list is no poster field (refused)",
+   "in": [
+    1,
+    2
+   ],
+   "out": null,
+   "rows": 1
+  },
+  {
+   "name": "another version (v 2) is refused",
+   "in": {
+    "v": 2,
+    "cols": 3
+   },
+   "out": null,
+   "rows": 1
+  },
+  {
+   "name": "no v is refused",
+   "in": {
+    "cols": 3
+   },
+   "out": null,
+   "rows": 1
+  },
+  {
+   "name": "a huge column count is repaired to 3",
+   "in": {
+    "v": 1,
+    "cols": 1000000000.0
+   },
+   "out": {
+    "v": 1,
+    "cols": 3
+   },
+   "rows": 1
+  },
+  {
+   "name": "a negative column count is repaired to 3",
+   "in": {
+    "v": 1,
+    "cols": -2
+   },
+   "out": {
+    "v": 1,
+    "cols": 3
+   },
+   "rows": 1
+  },
+  {
+   "name": "a column count that is no whole number is repaired",
+   "in": {
+    "v": 1,
+    "cols": 2.5
+   },
+   "out": {
+    "v": 1,
+    "cols": 3
+   },
+   "rows": 1
+  },
+  {
+   "name": "a column count that is an object is repaired",
+   "in": {
+    "v": 1,
+    "cols": {
+     "a": 1
+    }
+   },
+   "out": {
+    "v": 1,
+    "cols": 3
+   },
+   "rows": 1
+  },
+  {
+   "name": "markup as a style is repaired to boxes",
+   "in": {
+    "v": 1,
+    "style": "<img src=x onerror=alert(1)>"
+   },
+   "out": {
+    "v": 1,
+    "style": "boxes"
+   },
+   "rows": 1
+  },
+  {
+   "name": "an unknown style is repaired to boxes",
+   "in": {
+    "v": 1,
+    "style": "zigzag"
+   },
+   "out": {
+    "v": 1,
+    "style": "boxes"
+   },
+   "rows": 1
+  },
+  {
+   "name": "a negative gap and a huge margin are repaired",
+   "in": {
+    "v": 1,
+    "gapMm": -5,
+    "marginMm": 1000000000000.0
+   },
+   "out": {
+    "v": 1,
+    "gapMm": 15,
+    "marginMm": 20
+   },
+   "rows": 2
+  },
+  {
+   "name": "an unknown part (also __proto__) is removed",
+   "in": {
+    "v": 1,
+    "__proto__": {
+     "polluted": 1
+    },
+    "onload": "x"
+   },
+   "out": {
+    "v": 1
+   },
+   "rows": 2
+  },
+  {
+   "name": "sections: bad ids, roles, element ids and repeats are removed, good ones kept",
+   "in": {
+    "v": 1,
+    "sections": [
+     {
+      "id": "<b>x</b>",
+      "role": "intro"
+     },
+     {
+      "id": "intro",
+      "role": "zzz"
+     },
+     {
+      "id": "ok",
+      "role": "intro",
+      "el": "o1\"><img",
+      "col": 0
+     },
+     {
+      "id": "good",
+      "role": "results",
+      "el": "o5",
+      "col": 1
+     },
+     {
+      "id": "good",
+      "role": "results"
+     },
+     {
+      "id": "far",
+      "role": "refs",
+      "col": 99
+     },
+     {
+      "id": "more",
+      "role": "refs",
+      "x": 1
+     }
+    ]
+   },
+   "out": {
+    "v": 1,
+    "sections": [
+     {
+      "id": "good",
+      "role": "results",
+      "el": "o5",
+      "col": 1
+     }
+    ]
+   },
+   "rows": 1
+  },
+  {
+   "name": "sections that are no list are removed",
+   "in": {
+    "v": 1,
+    "sections": "intro"
+   },
+   "out": {
+    "v": 1
+   },
+   "rows": 1
+  },
+  {
+   "name": "checks with an unknown kind are removed",
+   "in": {
+    "v": 1,
+    "checks": {
+     "off": [
+      "text",
+      "nope"
+     ]
+    }
+   },
+   "out": {
+    "v": 1
+   },
+   "rows": 1
+  },
+  {
+   "name": "checks named twice are kept once",
+   "in": {
+    "v": 1,
+    "checks": {
+     "off": [
+      "text",
+      "text"
+     ]
+    }
+   },
+   "out": {
+    "v": 1,
+    "checks": {
+     "off": [
+      "text"
+     ]
+    }
+   },
+   "rows": 0
+  },
+  {
+   "name": "a made date that is no date is removed",
+   "in": {
+    "v": 1,
+    "made": "yesterday<script>"
+   },
+   "out": {
+    "v": 1
+   },
+   "rows": 1
+  }
+ ],
+ "crafted": {
+  "v": 1,
+  "cols": 1000000000.0,
+  "style": "<script>window.__pmark=1</script>",
+  "gapMm": -5,
+  "sections": [
+   {
+    "id": "s",
+    "role": "intro",
+    "el": "<img src=x onerror=1>"
+   }
+  ],
+  "extra": "<b>bold</b>"
+ },
+ "craftedOut": {
+  "v": 1,
+  "cols": 3,
+  "style": "boxes",
+  "gapMm": 15,
+  "sections": []
+ }
+}

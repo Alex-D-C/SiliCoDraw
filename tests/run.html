@@ -43,14 +43,18 @@
   const name = (fq && /^zz-test-[\w\-]+$/.test(fq) ? fq : 'zz-test-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)) + '.json';
   const edURL = new URL('/' + ed + '?file=' + name, location.origin).href;
   const frame = $('#ed'); let result = null;
+  // a script of this folder in the editor's window (allowed by the page's policy, 'self'; the policy has no 'unsafe-eval', so nothing is eval'ed)
+  const inject = (w, file) => new Promise((res, rej) => { const s = w.document.createElement('script'); s.src = new URL(file, location.href).href; s.onload = res; s.onerror = () => rej(new Error('could not load ' + file)); w.document.head.appendChild(s); });
+  // the editor's let / const bindings (fileReady, scene, ...) through peek.js, loaded once per page
+  const peek = (w, n) => { if (!w.__peek) { if (!w.__peekAsked) { w.__peekAsked = 1; inject(w, 'peek.js').catch(() => {}); } return undefined; } return w.__peek(n); };
   const stub = w => { try { w.alert = () => {}; w.confirm = () => true; w.prompt = () => null; w.download = () => {}; w.showSaveFilePicker = undefined; w.HTMLAnchorElement.prototype.click = function () {}; w.onbeforeunload = null; } catch (e) {} };
   async function open(timeout = 180000) {
     try { const o = frame.contentWindow; if (o && o.fig) o.__old = 1; } catch (e) {}   // a page still on its way: the old editor must not count as the new one (only a window that ran the editor: a first blank one may be reused for the page)
     frame.src = 'about:blank'; await sleep(50); frame.src = edURL; const t0 = Date.now();
     for (;;) {
       await sleep(100); const w = frame.contentWindow;
-      try { if (w && !w.__old && w.fig && w.eval('typeof fileReady!=="undefined"&&fileReady')) { stub(w); return w; } } catch (e) {}
-      if (Date.now() - t0 > timeout) { let how = 'no page'; try { how = 'page ' + w.document.readyState + (w.fig ? ', the script ran' : ', the script not done') + (w.fig ? ', status "' + w.document.querySelector('#status').textContent + '", server ' + w.eval('serverOk') : ''); } catch (e) {} throw new Error('the editor did not start within ' + timeout / 1000 + ' s (' + how + '; ' + edURL + ')'); }
+      try { if (w && !w.__old && w.fig && peek(w, 'fileReady')) { stub(w); return w; } } catch (e) {}
+      if (Date.now() - t0 > timeout) { let how = 'no page'; try { how = 'page ' + w.document.readyState + (w.fig ? ', the script ran' : ', the script not done') + (w.fig ? ', status "' + w.document.querySelector('#status').textContent + '", server ' + peek(w, 'serverOk') : ''); } catch (e) {} throw new Error('the editor did not start within ' + timeout / 1000 + ' s (' + how + '; ' + edURL + ')'); }
     }
   }
   const finish = async r => {
@@ -66,8 +70,7 @@
   try {
     state('opening the editor…');
     let w = await open();
-    const code = await lim(fetch(new URL('editor-tests.js', location.href), { cache: 'no-store' }).then(a => a.text()));
-    w.eval(code);
+    await lim(inject(w, 'editor-tests.js?t=' + Date.now()));   // (a new address each run: never a cached copy)
     r = await w.runEditorTests({ keep: true, only, base: new URL('.', location.href).href, onProgress: (n, i, N) => state(`running ${i + 1}/${N}: ${n}`) });
     // reload: the figure read back from its file must be the one that was saved
     if (!only.length || only.some(p => 'save → reload'.startsWith(p))) {
@@ -76,15 +79,20 @@
       try {
         if (!want) throw Object.assign(new Error('not run: the in-page save test ' + (inPage ? 'did not pass' : 'did not run')), { skip: !!inPage || r.tests.some(t => t.skip && /^not run/.test(t.msg || '')) });
         state('reloading the figure…'); w = await open();
-        await sleep(300); const got = w.eval('JSON.stringify(scene)'), saved = w.eval('lastSaved');
+        await sleep(300); const got = JSON.stringify(peek(w, 'scene')), saved = peek(w, 'lastSaved');
         if (got !== want || saved !== want) { let i = 0; while (i < got.length && got[i] === want[i]) i++; throw new Error('the reloaded figure differs at character ' + i + ': …' + got.slice(Math.max(0, i - 60), i + 60) + '… vs …' + want.slice(Math.max(0, i - 60), i + 60) + '…'); }
         tr = { name: 'save → reload: the figure reopens unchanged (new page load)', ok: true };
       } catch (e) { tr = { name: 'save → reload: the figure reopens unchanged (new page load)', ok: false, msg: e.message }; if (e.skip) tr.skip = true; }
       tr.ms = Math.round(performance.now() - t1); r.tests.push(tr); if (tr.skip) r.skipped++; else if (!tr.ok) { r.failed++; r.ok = false; } else r.passed++; r.total++;
     }
+    // (item 40) the website editor: no request of the whole run was refused by its guard (a refusal means the editor tried to name something to the
+    // host: a bug, even though it was stopped); counted per tab across reloads (SiliCoDrawWeb.guard), the tests' deliberate ones apart (guard.quiet)
+    try { const G = w.SiliCoDrawWeb && w.SiliCoDrawWeb.guard; if (G) { const rf = G.refused(), t = { name: 'privacy (item 40): the website editor sent no request that is not a program file during the whole run (its guard refused none)', ok: rf.count === 0, ms: 0 };
+      if (!t.ok) t.msg = rf.count + ' refused: ' + rf.list.map(e => e.by + ' ' + e.m + ' ' + e.p + (e.q ? '?…' : '')).join('; ').slice(0, 600);
+      r.tests.push(t); r.total++; if (t.ok) r.passed++; else { r.failed++; r.ok = false; } } } catch (e) {}
     // remove the scratch figure: trash, then delete from the trash (its history goes with it); the editor's own fetch, so the web version's storage is used there
     state('cleaning up…');
-    try { await lim(w.eval('flushSave()'), 90000); } catch (e) {}
+    try { await lim(w.flushSave(), 90000); } catch (e) {}
     const base = new URL(ed, location.origin + '/').href.replace(/[^/]*$/, '');   // while the editor is still open: it sees the file gone and stops saving, so nothing writes it back
     try { await lim(w.fetch(base + 'api/move?file=' + encodeURIComponent(name) + '&from=&to=trash', { method: 'POST' })); await lim(w.fetch(base + 'api/delete?file=' + encodeURIComponent(name), { method: 'POST' })); } catch (e) {}
     frame.src = 'about:blank'; await sleep(400);

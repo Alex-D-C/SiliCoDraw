@@ -1,0 +1,197 @@
+{
+ "format": 1,
+ "id": "4b013eed884be9bd53ce90a211917000",
+ "name": "old-xy-made-up.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old-xy-made-up.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "e43381a8f55a32a1e42dbc075a722e2f779bfb1eebf1cc9caab2b966f46047f7",
+    "bytes": 547,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "5562ff1b62b400b52354855921a7fdbbef07a4646a58754d4ca3db087592d8d6"
+   },
+   "rows": 30,
+   "cols": 3,
+   "kept": "data/old-xy-made-up.import-1.kept"
+  }
+ ],
+ "state": {
+  "group": "strain",
+  "value": "body_length_um",
+  "subject": "",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "test": "",
+   "compare": "all",
+   "correct": "holm"
+  },
+  "roles": {
+   "op": "roles",
+   "unit": "",
+   "group": "strain",
+   "time": "",
+   "value": "body_length_um",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "",
+   "by": "reading",
+   "asked": [],
+   "summary": null
+  },
+  "xy": {
+   "x": "body_length_um",
+   "y": "pumping_per_min",
+   "points": "",
+   "only": ""
+  }
+ },
+ "committed": {
+  "group": "strain",
+  "value": "body_length_um",
+  "subject": ""
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old-xy-made-up.csv (30 rows, 3 columns) opened in the workspace. Fingerprints, SHA-256: stored file e43381a8f55a32a1e42dbc075a722e2f779bfb1eebf1cc9caab2b966f46047f7; values 5562ff1b62b400b52354855921a7fdbbef07a4646a58754d4ca3db087592d8d6. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "5562ff1b62b400b52354855921a7fdbbef07a4646a58754d4ca3db087592d8d6"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "d6d4cfdc64bf57ed3310bab6120f08f4231031e54894fa597df672a6df0cb309"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “strain”, values from “body_length_um”",
+   "inputs": {
+    "values": "5562ff1b62b400b52354855921a7fdbbef07a4646a58754d4ca3db087592d8d6"
+   },
+   "setup": {
+    "group": "strain",
+    "value": "body_length_um",
+    "subject": ""
+   },
+   "prev": "d6d4cfdc64bf57ed3310bab6120f08f4231031e54894fa597df672a6df0cb309",
+   "hash": "356018b40b60f1ba25ff56ecf95460f85b6a131efbdf55b4550b120680b08623"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a dot plot of body_length_um by strain put into figure old-plots with 30 rows; it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "5562ff1b62b400b52354855921a7fdbbef07a4646a58754d4ca3db087592d8d6"
+   },
+   "element": "o2ab39uygpb",
+   "key": null,
+   "prev": "356018b40b60f1ba25ff56ecf95460f85b6a131efbdf55b4550b120680b08623",
+   "hash": "eb74c6e9be28ad0b2acb26bddd2de66fd3c14b7be28bb861bff8d3a339713790"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a scatter plot of pumping_per_min against body_length_um put into figure old-plots (pumping_per_min against body_length_um); it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "5562ff1b62b400b52354855921a7fdbbef07a4646a58754d4ca3db087592d8d6"
+   },
+   "element": "ow80ijuyxh8",
+   "key": null,
+   "prev": "eb74c6e9be28ad0b2acb26bddd2de66fd3c14b7be28bb861bff8d3a339713790",
+   "hash": "d442486ab629c209064ac09b31507c9482388d813c540099e3e5494651df4390"
+  }
+ ],
+ "head": "d442486ab629c209064ac09b31507c9482388d813c540099e3e5494651df4390",
+ "shown": {},
+ "used": [
+  {
+   "element": "o2ab39uygpb",
+   "figure": "old-plots.json",
+   "key": null
+  },
+  {
+   "element": "ow80ijuyxh8",
+   "figure": "old-plots.json",
+   "key": null
+  }
+ ],
+ "testCopies": [],
+ "rev": 4,
+ "undo": [],
+ "redo": [],
+ "plots": [
+  {
+   "id": "p1",
+   "kind": "dot",
+   "made": "2026-12-01T09:23Z"
+  },
+  {
+   "id": "p2",
+   "kind": "scatter",
+   "made": "2026-12-01T09:23Z"
+  }
+ ],
+ "placed": [
+  {
+   "plot": "p1",
+   "element": "o2ab39uygpb",
+   "figure": "old-plots.json",
+   "kind": "dot",
+   "test": false,
+   "at": "2026-12-01T09:23Z",
+   "held": null,
+   "mode": "rows",
+   "keep": false,
+   "nl": ""
+  },
+  {
+   "plot": "p2",
+   "element": "ow80ijuyxh8",
+   "figure": "old-plots.json",
+   "kind": "scatter",
+   "test": false,
+   "at": "2026-12-01T09:23Z",
+   "held": null,
+   "mode": "units",
+   "keep": false,
+   "nl": ""
+  }
+ ]
+}

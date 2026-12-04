@@ -1,0 +1,243 @@
+{
+ "trials": {
+  "set": "fixture-trials-made-up.csv",
+  "groups": [
+   "old",
+   "new"
+  ],
+  "table": [
+   [
+    1309,
+    19505
+   ],
+   [
+    1504,
+    19345
+   ]
+  ],
+  "n": 41663,
+  "chi2": 14.147148927169631,
+  "df": 1,
+  "chi2p": 0.00016905310366616453,
+  "fisher": 0.00017683128114326404,
+  "risk": [
+   0.06289036225617373,
+   0.07213775241018754
+  ],
+  "rd": 0.00924739015401381,
+  "rr": [
+   1.1470398614710797,
+   1.0678319881793736,
+   1.2321230852494218
+  ],
+  "or": [
+   1.158471650132362,
+   1.0729288621366568,
+   1.2508346186976396
+  ],
+  "paired_t": 3.3763045246294494,
+  "paired_p": 0.0016747845433708023,
+  "wilcoxon_p": 0.002060566714135348,
+  "pairs": 40
+ },
+ "cluster": {
+  "set": "fixture-cluster-made-up.csv",
+  "clinics": 10,
+  "perArm": 5,
+  "patients": 120,
+  "missing": {
+   "control": 5,
+   "intervention": 1
+  },
+  "changeMeans": {
+   "control": [
+    -1.0000000000000007,
+    -4.30909090909091,
+    -2.9000000000000004,
+    -3.3909090909090907,
+    -1.0
+   ],
+   "intervention": [
+    -3.0090909090909075,
+    -2.524999999999999,
+    -4.666666666666668,
+    -3.808333333333333,
+    -4.450000000000001
+   ]
+  },
+  "welchChange": {
+   "t": 1.507116140729091,
+   "df": 6.686770421787238,
+   "p": 0.1774839633000942
+  },
+  "followMeans": {
+   "control": [
+    55.19,
+    45.36363636363637,
+    48.29090909090908,
+    43.07272727272727,
+    49.791666666666664
+   ],
+   "intervention": [
+    48.95454545454545,
+    49.375,
+    48.73333333333334,
+    50.56666666666666,
+    47.70000000000001
+   ]
+  },
+  "welchFollow": {
+   "t": -0.3414077715863686,
+   "df": 4.40408038177031,
+   "p": 0.7484724266545242
+  }
+ },
+ "likert": {
+  "set": "fixture-likert-made-up.csv",
+  "items": [
+   "i1_clarity",
+   "i2_speed",
+   "i3_price",
+   "i4_trust"
+  ],
+  "alpha": 0.8132185740091387,
+  "rows": 150,
+  "kruskal_i1_area": {
+   "H": 9.274131914227352,
+   "p": 0.009686075336910568
+  }
+ },
+ "tte": {
+  "set": "fixture-tte-made-up.csv",
+  "logrank_p": 0.003592851296215669,
+  "deaths": 67,
+  "n": 120
+ },
+ "slips": {
+  "set": "fixture-slips-made-up.csv",
+  "planted": {
+   "dup-id": [
+    {
+     "row": 18,
+     "col": "sample_id",
+     "value": "S17"
+    }
+   ],
+   "spelling": [
+    {
+     "row": 5,
+     "col": "group",
+     "value": "Control "
+    },
+    {
+     "row": 9,
+     "col": "group",
+     "value": "contol"
+    }
+   ],
+   "tenfold": [
+    {
+     "row": 12,
+     "col": "dose_mg",
+     "value": "31.0"
+    }
+   ],
+   "range": [
+    {
+     "row": 21,
+     "col": "viability_pct",
+     "value": "104"
+    }
+   ],
+   "negative": [
+    {
+     "row": 25,
+     "col": "cells",
+     "value": "-3"
+    }
+   ],
+   "negative-time": [
+    {
+     "row": 27,
+     "col": "time_h",
+     "value": "-24"
+    }
+   ],
+   "event": [
+    {
+     "row": 30,
+     "col": "dead",
+     "value": "2"
+    }
+   ],
+   "scale": [
+    {
+     "row": 33,
+     "col": "score_1to5",
+     "value": "6"
+    }
+   ],
+   "sentinel": [
+    {
+     "row": 36,
+     "col": "weight_g",
+     "value": "-999"
+    }
+   ],
+   "standin": [
+    {
+     "row": 3,
+     "col": "weight_g",
+     "value": "NA"
+    }
+   ],
+   "empty": [
+    {
+     "row": 4,
+     "col": "weight_g",
+     "value": ""
+    }
+   ],
+   "comma": [
+    {
+     "row": 14,
+     "col": "length_mm",
+     "value": "12,4"
+    }
+   ],
+   "stray": [
+    {
+     "row": 15,
+     "col": "length_mm",
+     "value": "8.1a"
+    }
+   ],
+   "standin-text": [
+    {
+     "row": 16,
+     "col": "length_mm",
+     "value": "?"
+    }
+   ],
+   "derived": [
+    {
+     "row": 38,
+     "col": "live_fraction",
+     "value": "0.760"
+    }
+   ],
+   "dup-row": [
+    {
+     "row": 39
+    },
+    {
+     "row": 40
+    }
+   ]
+  }
+ },
+ "clean": {
+  "set": "fixture-clean-made-up.csv",
+  "rows": 24
+ }
+}

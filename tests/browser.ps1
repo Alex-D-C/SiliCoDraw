@@ -1,5 +1,6 @@
 # Browser test suite for Windows (PowerShell 5.1 or 7): runs tests/run.html (tests/editor-tests.js inside the editor) in a
-# headless Edge, Chrome or Firefox against a server of its own on a free port, prints the results, exit code 0 = all passed.
+# headless Edge, Chrome or Firefox against a server of its own on a free port, with an empty figures folder of its own in the
+# temporary folder (never this folder's figures), prints the results, exit code 0 = all passed.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\browser.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\browser.ps1 -Browser firefox
 # Options:
@@ -35,21 +36,72 @@ $isFirefox = [IO.Path]::GetFileName($exe) -match '^firefox'
 # a free port and a server of our own (never the one you work with)
 if ($Port -le 0) { $t = New-Object Net.Sockets.TcpListener ([Net.IPAddress]::Loopback), 0; $t.Start(); $Port = $t.LocalEndpoint.Port; $t.Stop() }
 $id = 'zz-tests-' + [DateTime]::Now.ToString('yyyyMMddHHmmss') + '-' + (Get-Random -Maximum 99999)
-$figName = $id -replace '^zz-tests-', 'zz-test-'   # the scratch figure: named here, so it is removed even when the page never reports
-$reportFile = Join-Path $Root "exports\$id.json"
-$progFile = Join-Path $Root "exports\$id-progress.json"   # how far the page is (run.html)
+$figName = $id -replace '^zz-tests-', 'zz-test-'   # the scratch figure's name (run.html)
+# (2026-11-20) a figures folder of the run's own, removed at the end: the tests never write into the folder's own figures, history,
+# trash, exports or assets\my-icons.json / icon-packs.json (they did with -data set to this folder). The program files still come from $Root
+$data = Join-Path ([IO.Path]::GetTempPath()) "silicodraw-data-$id"
+$reportFile = Join-Path $data "exports\$id.json"
+$progFile = Join-Path $data "exports\$id-progress.json"   # how far the page is (run.html)
+$reqLog = Join-Path $data "exports\$id-requests.log"   # (item 40) every request the server is sent (serve.ps1 -test -requestLog); checked below for a website build
+# (item 40) a website build (its folder has silicodraw-web.js with the build's list of program files): every request the server was sent must be for a
+# program file of the editor's folder (no query but t=<digits>; the editor's page itself may carry the old ?file= of the run's own links, the known
+# first-visit exception), or one of this runner's own (run.html and the suite's files, the report, the server check), and the marker the suite's test
+# "privacy: no file name reaches the host" puts in every kind of file name (zq40mk) must be in no path, query or Referer. browser.sh has the same check
+function Test-RequestLog([string]$log, [string]$webJs, [string]$folder, [string]$rid, [string]$rel) {
+  $m = [regex]::Match([IO.File]::ReadAllText($webJs), 'var PROGRAM_FILES = (\[.*?\]);')
+  $prog = @{}; foreach ($f in ($m.Groups[1].Value | ConvertFrom-Json)) { $prog[[string]$f] = $true }
+  if (-not (Test-Path -LiteralPath $log)) { Write-Host '  FAIL  privacy (item 40): the server wrote no request log'; return $false }
+  $lines = @([IO.File]::ReadAllLines($log, [Text.Encoding]::UTF8) | Where-Object { $_.Trim() } | ForEach-Object { $_ | ConvertFrom-Json })
+  $bad = @(); $own = 0; $pageQ = 0
+  foreach ($r in $lines) {
+    $raw = [string]$r.p; $ref = [string]$r.ref; $q = ''; $pathRaw = $raw
+    $qi = $raw.IndexOf('?'); if ($qi -ge 0) { $pathRaw = $raw.Substring(0, $qi); $q = $raw.Substring($qi + 1) }
+    $path = try { [Uri]::UnescapeDataString($pathRaw) } catch { $pathRaw }
+    $why = ''
+    $all = ($raw + ' ' + $ref); try { $all += ' ' + [Uri]::UnescapeDataString($raw) + ' ' + [Uri]::UnescapeDataString($ref) } catch {}
+    if ($all.ToLowerInvariant().Contains('zq40mk')) { $why = 'the marker of a file name' }
+    elseif ($path.StartsWith($folder, [StringComparison]::Ordinal)) {
+      $p = $path.Substring($folder.Length)
+      $nav = @('', 'editor.html') -ccontains $p -and $r.m -eq 'GET' -and $r.mode -eq 'navigate'
+      # a Referer only as a worker's own script address (a worker takes its policy from its script's headers: the test server sends same-origin, the
+      # site no-referrer), or run.html opening the editor; never a page's address
+      $refOk = $true
+      if ($ref) { $refOk = $false; try { $ru = [Uri]$ref; $rpath = [Uri]::UnescapeDataString($ru.AbsolutePath); $refOk = ($rpath.StartsWith($folder, [StringComparison]::Ordinal) -and $prog.ContainsKey($rpath.Substring($folder.Length)) -and $rpath.EndsWith('.js') -and -not $ru.Query) -or ($nav -and $rpath.StartsWith("/$rel/", [StringComparison]::Ordinal)) } catch {} }
+      if (-not $refOk) { $why = "a Referer from the editor ($($ref.Substring(0, [Math]::Min(80, $ref.Length))))" }
+      elseif ($nav) { if ($q) { $pageQ++ } }
+      elseif (@('', 'editor.html', 'editor') -ccontains $p -and $r.m -eq 'GET' -and -not $q) { }   # (review B1) the offline worker asks for the editor's own page by its bare address (no query) when a link with a name in its query opens it
+      elseif (-not $prog.ContainsKey($p)) { $why = 'not a program file' }
+      elseif (@('GET', 'HEAD') -cnotcontains $r.m) { $why = 'not GET or HEAD' }
+      elseif ($q -and $q -cnotmatch '^t=\d{1,20}$') { $why = 'a query on a program file' }
+    }
+    elseif ($r.m -eq 'GET' -and ($path.StartsWith("/$rel/", [StringComparison]::Ordinal) -or $path -cmatch '^/(brand|dev/icon-import)/' -or $path -eq '/favicon.ico' -or ($path -eq '/api/files' -and -not $r.dest))) { $own++ }   # (what the suite reads of the desktop layout too)
+    elseif (($r.m -eq 'POST' -and @("/exports/$rid.json", "/exports/$rid-progress.json") -ccontains $path) -or ($r.m -eq 'GET' -and $path -ceq "/exports/$rid-requests.log")) { $own++ }
+    else { $why = "outside the editor's folder" }
+    if ($why) { $d = if ($r.dest) { $r.dest } else { '-' }; $bad += "$($r.m) $($raw.Substring(0, [Math]::Min(160, $raw.Length))) ($d, $why)" }
+  }
+  if ($bad.Count) {
+    Write-Host "  FAIL  privacy (item 40): $($bad.Count) of $($lines.Count) requests the server was sent are not the editor's program files or carry a file name:"
+    $bad | Select-Object -First 25 | ForEach-Object { Write-Host "          $_" }
+    return $false
+  }
+  Write-Host "  ok    privacy (item 40): all $($lines.Count) requests the server was sent were program files of the editor ($pageQ of them its page with a query: run.html's old ?file= link, a test's own) or the runner's own ($own); no file name marker in any path, query or Referer"
+  return $true
+}
+$logFail = $false
 function Get-Progress { try { ([IO.File]::ReadAllText($progFile, [Text.Encoding]::UTF8) | ConvertFrom-Json).state } catch { '' } }
 $prof = Join-Path ([IO.Path]::GetTempPath()) "silicodraw-browser-$id"
 $url = "http://localhost:$Port/${runPath}?report=$id&figure=$figName"   # braces: ? is a valid character in a PowerShell variable name
 if ($Editor) { $url += '&editor=' + [Uri]::EscapeDataString($Editor) }
 if ($Only) { $url += '&only=' + [Uri]::EscapeDataString($Only) }
 Write-Host "SiliCoDraw browser tests, folder: $Root"
+Write-Host "  figures: $data (removed at the end)"
 Write-Host "  browser: $exe"
 Write-Host "  page:    $url"
 $fail = 1; $srv = $null; $br = $null; $res = $null
 try {
   $env:SILICODRAW_NO_CONFIRM = '1'   # a folder change from the test page needs no one to confirm it (serve.ps1, Confirm-Folder)
-  $srv = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$Root\serve.ps1`"", '-port', $Port, '-data', "`"$Root`"" -PassThru -WindowStyle Hidden
+  foreach ($d in @('assets', 'exports')) { New-Item -ItemType Directory -Force (Join-Path $data $d) | Out-Null }   # an empty figures folder, as a new installation has
+  $srv = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$Root\serve.ps1`"", '-port', $Port, '-data', "`"$data`"", '-test', '-requestLog', "`"$reqLog`"" -PassThru -WindowStyle Hidden   # -test: SILICODRAW_NO_CONFIRM counts only then
   $up = $false
   for ($i = 0; $i -lt 80 -and -not $up; $i++) { Start-Sleep -Milliseconds 250; try { $up = (Invoke-WebRequest "http://localhost:$Port/api/files" -UseBasicParsing -TimeoutSec 5).StatusCode -eq 200 } catch {} }
   if (-not $up) { throw "the server did not start on port $Port" }
@@ -85,20 +137,18 @@ try {
     if ($s -gt $Timeout) { throw "no results after $Timeout s" }
     if ($srv.HasExited) { throw 'the server stopped' }
   }
+  # (item 40) the request log of a website build, read before the run's folder goes
+  $webJs = if ($Editor) { Join-Path $Root ((Split-Path $Editor.Replace('/', '\') -Parent) + '\silicodraw-web.js') } else { '' }
+  if ($webJs -and (Test-Path -LiteralPath $webJs) -and [IO.File]::ReadAllText($webJs).Contains('var PROGRAM_FILES = [')) {
+    $logFail = -not (Test-RequestLog $reqLog $webJs ('/' + (Split-Path $Editor.Replace('\', '/') -Parent).Replace('\', '/') + '/') $id ($runPath -replace '/run\.html$', ''))
+  }
 } catch { Write-Host "  FAIL  $($_.Exception.Message)"; $where = Get-Progress; if ($where) { Write-Host "  the page was at: $where" } }
 finally {
   if ($br) { & taskkill /T /F /PID $br.Id 2>$null | Out-Null }
   try { Get-CimInstance Win32_Process -Filter "Name='msedge.exe' OR Name='chrome.exe' OR Name='firefox.exe'" | Where-Object { $_.CommandLine -like "*$id*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } } catch {}   # only ours: the profile path carries the run id
   if ($srv -and -not $srv.HasExited) { Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue }
-  Remove-Item -LiteralPath $reportFile, $progFile -Force -ErrorAction SilentlyContinue
-  # the scratch figure, if the page could not remove it (also after a timeout or a browser crash)
-  foreach ($f in @($figName, "$figName-phone")) {   # -phone: the phone layout test's own figure
-    foreach ($p in @((Join-Path $Root "$f.json"), (Join-Path $Root "trash\$f.json"))) { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
-    Remove-Item -LiteralPath (Join-Path $Root "history\$f") -Recurse -Force -ErrorAction SilentlyContinue }
-  # the folder tests' figures and pictures (named after the scratch figure)
-  foreach ($d in @($Root, (Join-Path $Root 'archive'), (Join-Path $Root 'trash'), (Join-Path $Root 'assets'))) { Get-ChildItem -LiteralPath $d -Filter "*$figName-ws*" -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue }
-  Get-ChildItem -LiteralPath (Join-Path $Root 'history') -Filter "$figName-ws*" -Directory -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-  for ($i = 0; $i -lt 10 -and (Test-Path -LiteralPath $prof); $i++) { Remove-Item -LiteralPath $prof -Recurse -Force -ErrorAction SilentlyContinue; if (Test-Path -LiteralPath $prof) { Start-Sleep -Milliseconds 500 } }
+  # the run's figures folder with everything the tests wrote (also after a timeout or a browser crash), and the browser profile
+  foreach ($dir in @($data, $prof)) { for ($i = 0; $i -lt 10 -and (Test-Path -LiteralPath $dir); $i++) { Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue; if (Test-Path -LiteralPath $dir) { Start-Sleep -Milliseconds 500 } } }
 }
 if ($res) {
   foreach ($t in $res.tests) {
@@ -109,5 +159,6 @@ if ($res) {
   Write-Host ("{0} passed, {1} failed, {2} skipped in {3:N1} s ({4}{5})" -f $res.passed, $res.failed, $res.skipped, ($res.ms / 1000), $res.env.ua, $(if ($res.env.web) { ', web version' } else { '' }))
   if ($res.ok -eq $true) { $fail = 0 }
 }
+if ($logFail) { Write-Host 'Browser tests FAILED (request log, item 40).'; $fail = 1 }
 if ($fail) { Write-Host 'Browser tests FAILED.' } else { Write-Host 'All browser tests passed.' }
 exit $fail

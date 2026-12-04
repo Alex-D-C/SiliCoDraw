@@ -5,13 +5,14 @@
 A small, local, open editor for scientific figures: poster figures, graphical abstracts, pathway
 diagrams, workflow figures, timelines, teaching material. One HTML file plus a tiny server. Your
 figures are plain JSON files in this folder, so an AI coding assistant can draw and revise them with
-you, and you can drag things around by hand. Nothing leaves your computer.
+you, and you can drag things around by hand. Your figures, and everything in them, stay on your computer; the few
+requests that are sent outside your computer are listed under [Privacy and network](#privacy-and-network).
 
-About 1,600 icons are built in, and about 10,700 more come from 15 open libraries (Servier Medical Art,
-PhyloPic, NIH BioArt Source, Reactome, Health Icons, Bioicons, SciDraw and others) that you import with
+About 1,750 icons are built in, and about 13,400 more come from 16 open libraries (Servier Medical Art,
+PhyloPic, the IAN Symbol Library, NIH BioArt Source, Reactome, Health Icons, Bioicons, SciDraw and others) that you import with
 one click; for those that ask to be credited, SiliCoDraw writes the credit line on the page.
 
-![SiliCoDraw: the Add panel on the left with the library switcher and the Cells category of all imported libraries, the signaling example in the middle with its membrane selected, the membrane's properties on the right](docs/editor.jpg)
+![SiliCoDraw: the Add panel on the left with the library list and the Cells category of all imported libraries, the signaling example in the middle with its membrane selected, the membrane's properties on the right](docs/editor.jpg)
 
 ## What you can make
 
@@ -38,7 +39,7 @@ one click; for those that ask to be credited, SiliCoDraw writes the credit line 
 </tr>
 </table>
 
-![72 of the ~1,600 built-in icons](docs/example-icons.png)
+![72 of the ~1,750 built-in icons](docs/example-icons.png)
 
 All of these are in `examples/` and open from **File ▾ → New figure → Example: …**, so you can take
 them apart.
@@ -59,7 +60,7 @@ executables by email or chat; do not run one that claims to be SiliCoDraw.** See
 2. Copy this line, paste it into the Terminal window (**⌘ V**) and press **Return**:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/Alex-D-C/SiliCoDraw/main/install.sh | sh
+   curl --proto '=https' --proto-redir '=https' -fsSL https://raw.githubusercontent.com/Alex-D-C/SiliCoDraw/main/install.sh | sh
    ```
 
 3. SiliCoDraw is downloaded into a folder called **SiliCoDraw** in your home folder, and the editor
@@ -178,8 +179,9 @@ say what you did and what you saw.
 update, save your work, close SiliCoDraw, and copy your figures (the `.json` files in the SiliCoDraw
 folder, and the `assets` folder) to a separate place, such as another folder or a USB stick. After
 updating, please report how it went on the [issues page](https://github.com/Alex-D-C/SiliCoDraw/issues),
-whether it worked or not. The updater prints a link that fills in the report for you; it contains no
-personal information, and you need a free GitHub account to send it.
+whether it worked or not. The updater prints a link that fills in the report for you; it leaves out file paths,
+your user name and your home folder, so it should hold no personal information (look at it before you send it),
+and you need a free GitHub account to send it.
 
 To update, open the SiliCoDraw folder and:
 
@@ -187,17 +189,34 @@ To update, open the SiliCoDraw folder and:
 - **Windows**: double-click **Update SiliCoDraw.bat**.
 - **Linux**: run `sh update.sh`.
 
-The updater shows the notice above and changes nothing until you type **Y** and press Return. Then it:
+The updater first downloads the newest version and checks that the download is complete. It then shows the notice
+above, says how many files it will change, add and remove (and names the ones it removes), and changes nothing until
+you type **Y** and press Return. Then it:
 
-1. downloads the newest version and checks that the download is complete,
-2. saves a copy of your figures in `updates/figures-backup-<date>.zip`,
-3. replaces only the software files (the editor, servers, launchers, docs and examples), keeping the
+1. saves a copy of your figures in `updates/figures-backup-<date>.zip` (the `.json` files, `assets/` and
+   `archive/`; of the figures folder you chose in the editor, when it is somewhere else, only its figures
+   and those in its `archive/`: the pictures in its `assets/` are not in the copy, since they can be large
+   or kept online only by a sync app, and the updater says so),
+2. replaces only the software files (the editor, servers, launchers, docs and examples), keeping the
    previous version of each in `updates/backup-<date>/` (the newest 5 are kept),
-4. puts every file back as it was if anything goes wrong in the middle.
+3. removes the program files that an earlier update (or the one-line installer) installed and that are no longer
+   part of SiliCoDraw: only files on its list `updates/installed-files.txt`, and only when you did not change them
+   since (a changed one stays, and the updater names it); a copy of each goes to `updates/backup-<date>/`, and
+   folders left empty go too,
+4. keeps the newest 5 copies of your figures in `updates/` and removes older ones,
+5. puts every file back as it was if anything goes wrong in the middle (removed files included).
+
+The download comes from GitHub over HTTPS, and the updater checks that it is complete (each file against the
+checksum the archive gives it). It is not signed: that it is the real SiliCoDraw rests on the HTTPS connection to GitHub.
+A file that a newer version no longer has is removed only when an earlier update (or the one-line installer) installed
+it and you did not change it since; with a copy from a ZIP, the first update removes nothing and writes the list.
 
 Your figures, `history/`, `exports/`, `assets/`, `archive/` and `trash/` are never touched. Start
 SiliCoDraw again afterwards and reload the browser page. If you cloned the folder with git, use
-`git pull` instead.
+`git pull` instead: the updater does not run in a git clone, in a folder inside one, or in a folder
+that is not a SiliCoDraw folder. It also stops, before changing anything, if your figures folder is
+inside one of SiliCoDraw's own folders (such as `notices/`), where the update would overwrite it:
+choose another figures folder first (File > Where figures are kept…).
 
 ## Quickest start: hand the link to your AI
 
@@ -233,7 +252,7 @@ format, every element type and the review loop.
 
 ## Features
 
-**A library that covers most fields.** About 1,600 flat, recolorable built-in icons in 25 groups (and many more to import, below): cells &
+**A library that covers most fields.** About 1,750 flat, recolorable built-in icons in 26 groups (and many more to import, below): cells &
 tissues (organelles, cell types, bacteria, viruses, cell processes such as phagocytosis, endocytosis,
 differentiation, migration, angiogenesis and metastasis, the cell cycle and spindle), molecules &
 genetics (receptors, kinases, DNA replication, repair and transcription factors, CRISPR, RNAi,
@@ -242,7 +261,9 @@ reprogramming, parabiosis), immunology & infection (immune cells, antibodies, an
 complement, pathogens from coronavirus to helminths, antibiotics and resistance), anatomy (organs and
 their functional units: alveoli, nephron, villi, islets, blood–brain barrier, retina, cochlea…),
 organisms (from nematode and killifish to naked mole-rat, bat, whale and Arabidopsis), chemistry
-(benzene, amino acid, polymer, titration, distillation, electrolysis…), lab equipment, techniques &
+(benzene, amino acid, polymer, titration, distillation, electrolysis…), analytical chemistry
+(sample preparation, chromatography, mass spectrometry and ion mobility, spectroscopy, sensors, food
+matrices and chemometrics), lab equipment, techniques &
 assays (western blot, ELISA, qPCR, patch clamp, optogenetics, nanopore, single-cell droplets,
 behavioral mazes, organ-on-a-chip, xenografts, cohorts and randomization…), medicine & clinical
 (imaging, vaccines, devices, risk factors), mind & behavior, statistics & data (volcano, Manhattan,
@@ -254,7 +275,7 @@ agriculture, environmental microbiology (microbes and their communities, habitat
 hot spring, the nitrogen, sulfur, phosphorus and iron cycles, wastewater treatment, corers, filters,
 microcosms, 16S amplicons and metagenomes), society & economics (scientist, doctor, family, poster, peer review, open access…),
 food, sport & nutrition, history & humanities, symbols. Every icon has a main and an accent color you
-can change. Search all items (about 1,700 built in, over 12,000 with every library imported) by name or keyword (British or American spelling, plurals, common
+can change. Search all items (about 1,750 built in, over 12,000 with every library imported) by name or keyword (British or American spelling, plurals, common
 synonyms and abbreviations such as *cardiac* or *ab*, and small typos all find it), jump to a group with the
 chips, collapse groups, star favorites, and the things you used recently stay at the top. Missing something? Ask your assistant to draw it;
 an icon is ten lines of SVG and `AGENTS.md` explains the format.
@@ -275,7 +296,21 @@ an icon is ten lines of SVG and `AGENTS.md` explains the format.
   has a word, and undoes in one step.
 - **Formulas**: a LaTeX element with a builder (Greek letters, operators, fractions, roots, matrices,
   ready-made equations, live preview), typeset into real vector paths that export cleanly.
-- **Charts from your data**: type values in the side panel and get bars with error bars, box plots
+- **Data plots with statistics**: paste cells from Excel, Sheets or LibreOffice, or drop a CSV, TSV or `.xlsx`
+  file, and get a plot of every value: dots, bars with points, boxes, a scatter with its fitted line and band, or a
+  time course, with named error bars (SD, SEM, 95 % CI) and colorblind-safe colors. Pick a test (Welch's or Student's
+  t, Mann–Whitney, paired t, Wilcoxon, one-way ANOVA with Tukey, Welch's ANOVA with Games–Howell, Kruskal–Wallis with
+  Dunn, Pearson, Spearman; Holm, Bonferroni or Benjamini–Hochberg for several comparisons): the editor suggests one
+  from the design of your experiment, never from the values, and the plot gets brackets with exact p or stars, a
+  results table and a methods sentence to copy. With a column of subjects (plates, mice), the tests run on their means.
+  **Kaplan–Meier** survival plots take one row per animal (time, 1 = died, 0 = censored) or a count table (day, number
+  dead, number censored): steps, censor marks, a 95 % band, the number at risk, median survival with its interval and
+  the log-rank test (overall and between pairs, with the corrections). A chart of typed values (box, line, scatter) can
+  be turned into a data plot with *Convert to data plot*.
+  **Experimental statistics: not peer-reviewed yet. Do not use them for publications.** (The editor says so wherever it
+  shows or copies a result.) Home → **Data** keeps tables as CSV files in `data/`
+  beside your figures; a plot keeps its own copy and asks before it takes a changed file. Nothing is uploaded.
+- **Charts from typed values**: type values in the side panel and get bars with error bars, box plots
   computed from raw numbers, lines, scatter or a pie.
 - **Function plots**: `sin(x)`, `a*exp(-b*x)`, `1/x`… with parameters, auto-ranged axes and gaps at
   poles. **Geometry** whose angles, side lengths and area update as you drag the corners, a
@@ -312,21 +347,24 @@ an icon is ten lines of SVG and `AGENTS.md` explains the format.
   panel) and choose *Save as icon…*; the elements stay in the figure as they are. Your icons are kept in
   `assets/my-icons.json`, which updates never touch, and are embedded in the figures that use them. An own icon
   named like an icon the library gets later keeps its drawing (it moves to `lake2` beside the built-in `lake`).
-- **More icons from open libraries**: *Import more icons* at the top of the Add panel lists 15 icon packs, about
-  10,700 icons converted from open repositories: Servier Medical Art (3,193 shaded medical drawings), PhyloPic (3,178
-  organism silhouettes), NIH BioArt Source (752), Reactome (645), Health Icons (640), Bioicons (454), SciDraw (367),
+  The icons a figure brings along (one made on another computer, or a pasted copy) stay with that figure: they show,
+  export and can be duplicated there, but go into My icons only when you click *Add to My icons* in the side panel
+  (one icon, or *Add all* for every such icon of the figure).
+- **More icons from open libraries**: *Import more icons* at the top of the Add panel lists 16 icon packs, about
+  13,400 icons converted from open repositories: Servier Medical Art (3,193 shaded medical drawings), PhyloPic (3,178
+  organism silhouettes), the IAN Symbol Library (2,729 ecology, ocean and environment symbols), NIH BioArt Source (752), Reactome (645), Health Icons (640), Bioicons (454), SciDraw (367),
   WMO weather symbols (355), OCHA humanitarian icons (283), Open Crop Icons (221), electric circuit symbols (204),
   BioDraws (160), Arcadia Science's organisms (144), SBOL Visual glyphs for genetic designs (63) and Expression Atlas
   anatomograms (28). Their licenses and how each wants to be credited are in
   [Third-party icon packs](#third-party-icon-packs). The list has a search (name, subject, license) and chips by field
   (biology, medicine, ecology, earth, engineering, imported). A pack opens with its license and how its makers ask to be
-  credited; you tick a box and import it. A **library switcher** under the search then shows every library at once or
-  one of them (SiliCoDraw's own icons, My icons, or a pack). With all libraries shown, the chips are shared categories
+  credited; you tick a box and import it. A **library list** under the search then picks which libraries are shown:
+  tick any of them (SiliCoDraw's own icons, My icons, each pack), with *Select all* and *Clear selection*; its button says
+  what is shown ("All libraries", one library, or "2 of 3 libraries"). With several libraries shown, the chips are shared categories
   (Cells, Molecules, Anatomy, Medicine, Lab, Microbes, Animals, Plants, Immunology…) that gather the matching groups
-  of every library, so a yeast is under Microbes whichever library drew it; inside one library they are its own groups.
+  of those libraries, so a yeast is under Microbes whichever library drew it; with one library ticked they are its own groups.
   Search ranks the icons of every library together, with the ten best in a *Most relevant* block (a built-in icon that
-  matches as well as a pack's comes first; a closer name still wins), and *Show icons from* hides the libraries you do
-  not want listed. Pack icons carry a small mark and a tooltip with source, creator and license, and are recolorable by
+  matches as well as a pack's comes first; a closer name still wins); it looks in the libraries ticked. Pack icons carry a small mark and a tooltip with source, creator and license; the small **i** in a tile's corner (also on keyboard focus, the right-click menu's *About this icon…*, or a long press) opens a card with the icon's creators, license and a link to its page in its repository (the same link is in a placed icon's side panel); they are recolorable by
   **Colors in this icon** (one swatch per group of similar colors, largest first; a new color keeps the shading, *One
   color* tints the whole drawing; a drawing its library had in several colors is one icon whose other colors are
   **colorways**, one click each). A figure carries the drawings it uses, so it opens anywhere, also where the pack
@@ -337,6 +375,26 @@ an icon is ten lines of SVG and `AGENTS.md` explains the format.
   for the legend or the acknowledgments.
   Crediting correctly stays your responsibility, and CC BY-SA can extend to the figure you build: check your
   journal's terms. See "Third-party icon packs" below.
+
+**3D structures.** Drop a structure file (PDB or mmCIF, AlphaFold's files too, also as `.gz`) on the page, or use Add
+panel → Molecules → 3D structure, where you can also type a PDB id (`1CRN`), a UniProt accession (`P69905`, an isoform as `Q9BXM7-2`) or an AlphaFold DB id
+(`AF-Q9BXM7-2-F1`) and press **Look up** (the file comes from RCSB PDB or the AlphaFold Protein Structure Database; see "Privacy and network"; a looked-up
+AlphaFold DB model gets a credit line on the page, CC BY 4.0; for an AlphaFold DB file you dropped, add the credit yourself): it becomes a **3D structure**, a crisp picture of the view you choose. Double-click it
+(or press Rotate) and it turns in 3D right there: drag to turn, Shift+drag to move, the wheel to zoom, a click names the
+atom; Done keeps the view. Looks: cartoon, cartoon and ligands, surface, surface over cartoon, sticks, spheres; colorings:
+by chain, AlphaFold confidence (pLDDT, AlphaFold DB's four bands), secondary structure, rainbow, element, hydrophobicity,
+B-factor or one color; **parts** paint or hide a chain, a residue range, a residue name or the ligands (`A:45-60 | sticks |
+#e11d48`, `HEM | spheres`, `B | hide`); **labels** name residues in 3D, or say your own words (`A:45 | catalytic Lys`); saved
+views; a background or none. PNG, TIFF, PDF and SVG exports get the view rendered at the export's own resolution (print
+quality: soft shadows and outlines); PowerPoint gets a picture of it. **In the slideshow** a structure is live and plays its
+**3D steps** on your clicks (turn, spin, zoom to a part, go to a saved view, set in the Animations sidebar; *Show part* and
+*Hide part* are left out of the menus for now, and figures that have them still play them); you can also turn it by hand with a drag, and R puts it back. Where 3D cannot run (no WebGL, the website offline,
+the presenter view) the show uses a still picture of each step, made where 3D runs. In PowerPoint each 3D step becomes a
+picture of where it ends, faded in on its click, so the clicks count the same (a spin stays still there). In a slide exported
+as a video or GIF the structure turns: one slow turn, or as its spin step turns it.
+Over 200,000 atoms a structure is shown in a simple look (no surface, less detail) so it stays fast; `fig.check` and Help say so. The viewer is [Mol\*](https://molstar.org/) (MIT), the one behind RCSB PDB and AlphaFold DB, run sealed
+off from your figures with no network (see SECURITY.md). Files up to 100 MB (50 MB on the website; *Allow files over the
+size limits* lifts it) and 500,000 atoms. Without WebGL, and offline on the website, a structure stays a still picture.
 
 **Arrows for pathways.** Arrow, open, inhibitor ⊣, circle and diamond ends at either end, straight,
 curved or elbow routing (the automatic elbow bends up to twice, for side-to-side steps and loops back),
@@ -406,7 +464,7 @@ with a slide per figure.
 ## Working in the editor
 
 - **Add** panel: type to search all items, or pick a group with the chips at the top (with icon packs imported:
-  a library with the switcher under the search, and a category with the chips); click a group title to collapse it; items you used recently and favorites (☆ on an item, or F) stay at the top. Click
+  the libraries to show in the list under the search, and a category with the chips); click a group title to collapse it; items you used recently and favorites (☆ on an item, or F) stay at the top. Click
   or drag items onto the page, or press ↓ in the search field, walk the results with the arrow keys and
   press Enter (Shift+Enter also moves to the new element's fields).
   Drop or paste image files to insert them. A picture is never stretched: width and height set a frame
@@ -417,15 +475,25 @@ with a slide per figure.
   darkest to the brightest value, as ImageJ shows them. An iPhone HEIC photo is stored as JPEG where the
   browser can open it (Safari); in Chrome or Firefox export it as JPEG first (Photos or Preview).
 - **Crop** (side panel, right-click, Shift+X) shows only a part of any element (pictures, icons, charts, shapes, fused
-  elements): drag the handles on the frame inward, Enter applies, Esc cancels, **Remove crop** brings everything back; it is in every export.
+  elements): drag the handles on the frame inward, Enter applies, Esc cancels, **Remove crop** brings everything back; it is in every export,
+  and the part cropped away from a picture is cut out of the exported file (see *What exported files carry*).
+- **Flip** (side panel, right-click, `Shift+H` / `Shift+V`) mirrors the selection left to right or top to
+  bottom as one piece (texts in it stay readable), and **Rotate 90°** turns it a quarter. To rotate freely,
+  drag the round ↻ button above a selected element (`Shift`: 15° steps).
 - **Copy to other apps**: `Ctrl+Shift+C` (or right-click → *Copy as picture (PNG)*) copies the selection
   as a crisp picture for Keynote, PowerPoint, Google Slides, Word or Slack; *Copy as SVG* gives
-  Illustrator or Inkscape the vector drawing. `Ctrl+C` copies elements for pasting into another figure.
+  Illustrator or Inkscape the vector drawing. `Ctrl+C` copies elements for pasting into another figure, also in another
+  tab or window of the same browser while one is open (the browser keeps the copy for the session; pasted in another
+  browser or after a restart, a picture comes without its file).
   Right-click → *Paste from clipboard* takes a picture or text copied in another app (the browser may
   ask once whether the page may read the clipboard).
-- **Multi-panel figures**: select the panels and press *Label panels* (bold a, b, c… above each panel
-  in reading order, 8 pt at the print size) or *Grid…* (rows and columns with an even gap, optionally
-  the same height per row; the letters move along). *Re-letter* renumbers them after a rearrange.
+- **Multi-panel figures**: start one from *New figure → Multi-panel figure* (or *Page → Multi-panel layout…*): pick the
+  journal's width and a grid (2 × 2, 2 × 3, one large panel with two small ones…) and drop plots, pictures or whole
+  other figures into the cells. Panels fit their cells, plots keep their text size in pt and their axes line up across
+  panels, row heights follow the content (or all equal), a panel may span cells, and the gaps are dragged or typed in
+  mm. Drag a panel onto another cell and the others move along (Shift swaps); the letters a, b, c… follow the reading
+  order by themselves. The checks say when the figure is taller than the journal allows. Figures arranged by hand:
+  select the panels and press *Make a layout from these panels*; or use *Label panels*, *Grid…* and *Re-letter* as before.
 - Double-click text (or a section box) to edit it in place; double-click a formula for the builder. Right-click for the
   menu (it also has *Convert to editable parts* for icons and *Fuse into one element* for a
   selection). `?` shows all shortcuts.
@@ -440,8 +508,10 @@ with a slide per figure.
 - **Appearance** (the gear button, or **File ▾ → Appearance…**): a light or dark theme (or follow your
   computer), four interface styles (Classic, Soft, Flat, High contrast), five accent colors, three panel
   layouts (standard, swapped, or both panels on the right), larger text, compact spacing, words under
-  the toolbar icons, and fewer animations. `Ctrl+\` hides both side panels (focus mode). These settings
+  the toolbar icons, fewer animations, and **Sidebars in windows**: a button on each sidebar that opens it in a
+  window of its own, for a second monitor (close that window to bring it back). `Ctrl+\` hides both side panels (focus mode). These settings
   change only the editor and are saved in your browser: figures and exports always look the same.
+  The same gear is at the top of Home.
 - **File ▾**: new figure (from templates, the examples, or a copy), duplicate, rename, version
   history, export several figures, a .json copy. The archive-box and trash icons next to the figure
   switcher hold the archive (keeps the figure list short) and the trash (restorable; delete permanently
@@ -467,7 +537,11 @@ with a slide per figure.
 - **Presenting**: the **Present** button (`F5`; `Shift+F5` from the slide shown) plays the slides full screen: click, `Space`,
   `→` or the mouse wheel for the next animation step or slide, `←` (or the wheel up) back, a number and `Enter` to jump, `B` / `W` for a black or white
   screen, `Esc` to end (on a touch screen: tap the right or left half, and the bottom edge for the controls). **Presenter view** opens a second window with the current slide, the next one, your speaker notes,
-  a timer and a clock. In the Page panel each slide can have a **transition** (Fade or Push, with direction, duration and
+  a timer and a clock. **Boards** (Add panel → Shapes & arrows: Whiteboard, Blackboard, Chalkboard, Grid board, Clear board) are areas you
+  draw on during the show with the mouse, a pen or a finger, from the projected screen or the presenter view; outside a board a click goes on as
+  usual. The show's bar has three colors, a thick line, an eraser, undo, clear, a pen for the whole slide (`Ctrl+P`) and a laser pointer (`Ctrl+L`).
+  What you draw stays on the board, in the figure and in every export (PowerPoint gets each stroke as an editable line), until you clear it: this
+  is the one change a slideshow makes to the figure, and `Ctrl+Z` after the show takes it back. In the Page panel each slide can have a **transition** (Fade or Push, with direction, duration and
   an optional advance time; they go into the PowerPoint export as PowerPoint's own) and, with **Different background
   color for this slide**, a background of its own.
 - **Citations**: **Add citation…** (the quotation-mark button in the top bar, `Shift+C`, or *Citation* in the Add panel) turns a reference from Zotero, EndNote,
@@ -491,6 +565,42 @@ with a slide per figure.
 - New figures start with a small gray "Made with SiliCoDraw.com" line in the bottom-left corner. It is an
   ordinary text element: move it, edit it, or delete it.
 
+## Home tabs (experimental)
+
+**These tabs are very experimental and untested.** I am making them available early to hear what needs to be
+improved and what you would like added: please tell me at https://github.com/Alex-D-C/SiliCoDraw/issues.
+Do not rely on them for real work yet, and keep your own copy of anything you make with them.
+
+Home has more sections, one per tab, each marked as experimental, between Figures and the line above Archive, Trash and Templates:
+
+- **Data workspace**: Home → Data opens it on your list of data sets (one entry, Data); open a data set and work on it there (exclusions, computed columns, groups, plots).
+- **References**: one library of the references you import into SiliCoDraw; *Cite in…* cites one in the open figure, and the
+  citations follow the library when an entry changes.
+- **Icon studio**: draw your own icons, save them to My icons, or export one as an SVG or PNG file to use anywhere.
+- **Posters**: the posters in your figures folder, each drawn at its true size, and a new poster from a size, columns, title and authors.
+  A poster is an ordinary figure: its Page panel gathers the print checks in one list. A **smart layout** fits and stretches
+  the boxes to their content; boxes can be added, removed, moved and duplicated; a **My things** pane beside the poster lists
+  your plots, the poster's reference list and My icons to drop in; double-click a box's header to edit it in place.
+- **Presentations**: the presentations in your figures folder (every figure with slides), each shown by its first slide, and a new one with a
+  title slide and a content slide. Each card can open the deck, start the slideshow or the presenter view, and export it to PowerPoint.
+
+Experimental statistics: not peer-reviewed yet. Do not use them for publications. The statistics in the Data workspace
+are the editor's own experimental version, as everywhere else in SiliCoDraw. The Data workspace reads how a data set is built: which column
+is the participant, animal or sample that repeats, the group, the time and the measured value. It says so in one
+sentence ("12 weekly measurements of 120 participants in 2 groups"), and you can change each part. Then n counts the
+participants, not the rows; for measurements over time it asks which summary per participant to test (the mean, the
+slope, the last value or the change), and it suggests the plots that fit, such as a time course with one line per
+participant. Tests that count every row as independent stay available under "Other tests", with a warning, because
+those rows are not independent and such a test can show a difference that is not there.
+
+What a tab places in a figure stays linked to its file and is brought up to date when the figure opens, with Undo.
+A figure that someone else made is never updated from your files without asking you first.
+
+The tabs keep their files in your figures folder, beside your figures (each tab in a folder of its own, and some
+files in `data/` and `assets/`). Like your figures, these never leave your computer, the updater never
+touches them, and Save all figures carries them. On silicodraw.com the tabs of this release show too: there their files
+stay in your browser (or in the folder you linked in Where figures are kept…) and are never sent to the website.
+
 ## Managing figures: active, archived, trash
 
 **Home** shows all your figures with a small picture of each: the house button (or the logo) at the top
@@ -502,7 +612,7 @@ and choose **Archive**, **Move to trash**, **Duplicate** or **Export…** in the
 **Templates** begins a new figure from a poster, a graphical abstract or an example. A search box, sorting by date or name and a list view
 help with many figures; **⋯** on a card (or a right-click) has Open in a new tab, Rename… and the rest.
 Figures you ticked stay ticked while you search for more (the bar then says how many are not shown); the search treats spaces like - and _ and finds several words in any order, so “poster 2025” finds lab-poster-final-2025. The message after Archive, Move to trash, Restore or Make active has **Undo** (or Ctrl+Z), and Duplicate selects the copies.
-A notice board in the bar shows a tip or something new every few seconds, always in full (click it to try the feature; **What’s new** lists the latest update and every tip; **✕** folds it into a **Tips** button).
+A notice board in the bar shows a tip or something new every few seconds, always in full (click it to try the feature; **What’s new** lists the latest update, every tip, and the earlier updates under their release; **✕** folds it into a **Tips** button).
 Delete moves the card with the focus to the trash; the figure you have open asks first.
 Esc goes back to the figure you were on.
 
@@ -515,7 +625,10 @@ Every figure is one `.json` file. The editor sorts them into three places:
 | **Trash** (`trash/`) | figures you no longer want; still restorable | the **trash icon**: *Move “…” to trash* at the bottom; each trashed figure has **Restore** and **✕** (delete permanently) |
 
 Nothing is deleted directly: a figure first goes to the trash, and only **✕** in the trash (or *Empty
-trash*) removes it for good, together with its version history, after a confirmation. Everything is a
+trash*) removes it for good, together with its version history, after a confirmation. The pictures and videos in
+`assets/` that no other figure uses (checked against every other figure, the archive, the trash, their version history
+and My icons; when in doubt a file stays) and its exports in `exports/` (the files named after it) go with it: the
+question says how many and how large, and lists the names on request. Everything is a
 plain file move, so you can also do it in your file manager while the editor is closed.
 
 **A figure file from someone else:** **File ▾ → Load from a .json file…**, or drop the `.json` on the
@@ -546,7 +659,7 @@ sign-in reaches only SiliCoDraw's own folder there, not the rest of your account
 ### Moving all your figures to another device by hand
 
 **File ▾ → Save all figures to a folder…** saves every figure as its own `.json` file, laid out like SiliCoDraw's own
-folder: archived figures in `archive/`, the trash in `trash/`, your own icons and the pictures the figures use in `assets/`.
+folder: archived figures in `archive/`, your own icons and the pictures the figures use in `assets/`. The trash is left out.
 **File ▾ → Open a folder of figures…** brings such a folder in on any device: the website on a phone or a computer, or
 a copy run from your computer. A figure already there unchanged is skipped, and a different figure with the same name
 comes in beside it as `name-restored.json`, so nothing is replaced.
@@ -575,17 +688,19 @@ serve.py / serve.ps1 the server (same API; PowerShell one needs no Python on Win
 update.py / update.ps1   the updater (see "Keeping it up to date")
 install.sh           the one-line installer for macOS and Linux
 Start SiliCoDraw.bat / .command, start.sh, Update SiliCoDraw.bat / .command, update.sh   launchers
-updates/             figure backups and previous software versions made by the updater
+updates/             figure backups (the newest 5), previous software versions and the list of installed program files, made by the updater
 figure.json, *.json  your figures (one file each)
 examples/            example figures: signalling, immunology, chemistry, pathway, gantt, maths, data, icons, icon-library, workflow, environmental-microbiology, one-health
 docs/                the pictures in this README
 brand/               the app icon: SVG, PNG sizes, icon.ico (Windows), SiliCoDraw.icns (macOS), lockup, social preview
-lib/                 MathJax (formulas), qrcode-generator (QR codes), PptxGenJS (PowerPoint), so they work offline
+lib/                 MathJax (formulas), qrcode-generator (QR codes), PptxGenJS (PowerPoint), gifenc (GIF), Mol* (3D structures), so they work offline
 Add SiliCoDraw to the Start menu.bat, shortcut.ps1   Windows: the Start-menu (and Desktop) shortcut
 SECURITY.md          how to report a security problem, and where official downloads come from
-icon-expansions/     15 icon packs from open repositories (about 10,700 icons: servier, phylopic, nih-bioart, reactome, healthicons, bioicons, scidraw, wmo-weather, ocha, opencrop, electric, biodraws, arcadia, sbol, anatomogram), each under its own license (LICENSE.txt and ATTRIBUTION.md per pack)
+icon-expansions/     16 icon packs from open repositories (about 13,400 icons: servier, phylopic, ian, nih-bioart, reactome, healthicons, bioicons, scidraw, wmo-weather, ocha, opencrop, electric, biodraws, arcadia, sbol, anatomogram), each under its own license (LICENSE.txt and ATTRIBUTION.md per pack)
 tests/               automatic tests (server, installer, and the editor in a headless browser; see tests/README.md)
-history/             automatic snapshots      exports/   PNG, PDF, TIFF, SVG, PPTX      assets/   inserted images + my-icons.json (your own icons) + icon-packs.json (the packs you imported)
+history/             automatic snapshots      exports/   PNG, PDF, TIFF, SVG, PPTX      assets/   inserted images, videos and 3D structure files + my-icons.json (your own icons) + icon-packs.json (the packs you imported)
+data/                your data sets (Home → Data), as CSV files
+lab/ and others      the files of the Home tabs (experimental), each tab in a folder of its own
 ```
 
 ## Privacy and network
@@ -593,13 +708,86 @@ history/             automatic snapshots      exports/   PNG, PDF, TIFF, SVG, PP
 The server listens on `localhost` only. `python3 serve.py --host 0.0.0.0` makes it reachable from
 other devices on your network (e.g. a tablet) — there is no password, so do that only on a network
 you trust. Writes (saving figures, exports, file operations, Quit) are accepted only from the editor itself
-(the exact address `http://localhost:8770`, this port) and from tools on your computer that send no browser
+(the exact address `http://localhost:8770`, or `http://127.0.0.1:8770` and `http://[::1]:8770`, this port) and from tools that send no browser
 origin (scripts, curl, AI assistants); a web page on another site, or on another port of your computer (a dev
 server, another app's local page), cannot make your browser write into the figure folder, because the server
-refuses those requests.
+refuses those requests. Those tools must be on your computer: with `--host`, a tool on another device of your
+network can read your figures but is refused when it tries to change, delete or stop anything. The editor
+opened on such a device works in full, so anyone on that network can still read your figures, and change or
+delete them through the editor (the server says so when it starts). Another device gets only the names of the figures
+folder and the program folder from the server, never their whole paths or your sync folders. With `--host` the server
+also keeps `localhost` for itself: it does not start when another program already holds that port at `127.0.0.1` or
+`[::1]`.
 
-**Look up** in Add citation… is the one place where the editor asks a web service about your content, and only when
-you press it: the DOI, PMID or arXiv id you typed, and nothing else, goes to Crossref, DataCite, PubMed or arXiv.
+Pages of other sites, and other local pages, cannot read anything from the server, not even as a picture. A picture or
+export that another page shows straight from SiliCoDraw (an `<img>` pointing at `http://localhost:8770/exports/figure.png`
+in a lab wiki, a Jupyter notebook on `localhost:8888`, a Markdown preview) is refused, so copy the exported file there
+instead. Only the editor itself opens from such a link. A page can still tell that some program answers on the port,
+but not which one or what it holds. The 3D viewer's sealed frame (see SECURITY.md) reads its files from an address with a
+secret part made for your user account on this computer (from its private server id, the same in every SiliCoDraw folder of
+yours; deleting that file gives a new one), which only the editor's own page learns; at every other address they are refused
+like everything else, so the viewer gives other sites no way to tell that SiliCoDraw runs. The 3D viewer makes no network
+request at all.
+
+On a computer that several people use with their own accounts, another account can reach a running SiliCoDraw
+on `localhost` too: there is no password. Quit SiliCoDraw when you leave such a computer.
+
+**Look up** is the one place where the editor asks a web service about your content, and only when you press it. In
+Add citation…, the DOI, PMID or arXiv id you typed goes to Crossref, DataCite, PubMed or arXiv. When you add a 3D
+structure, a PDB id goes to RCSB PDB (`files.rcsb.org`, which sends the entry's mmCIF file), and a UniProt accession (or an AlphaFold DB id, as
+its accession) to the AlphaFold Protein Structure Database (`alphafold.ebi.ac.uk`, whose answer names its model's file; the editor then fetches
+that file, only from that site). Nothing of your figure goes with it, no cookie and no page address, but your browser names
+the site the request comes from, as it does for every such request (`localhost:8770` for the desktop editor,
+`silicodraw.com` on the website), with your IP address and the browser's name. A looked-up file is kept beside the figure
+like one you dropped, with where it came from (the service, the id, the version and the date) in the structure's source
+line. An AlphaFold DB model is under CC BY 4.0, and a looked-up one gets a credit line on the page (a file you dropped does not:
+credit it yourself); a PDB entry is CC0 and needs none, but
+please cite the paper that describes the structure.
+
+Two more requests can happen without a click. If the editor's own copy of a library in `lib/` is missing or damaged,
+it loads the same version from jsDelivr or cdnjs the first time it needs it (a formula, a QR code, a PowerPoint
+export); those sites see your IP address and that a SiliCoDraw page asked, nothing of your figure. On the website
+([silicodraw.com](https://silicodraw.com)), the open editor asks the site about once an hour, and when the connection
+comes back, whether there is a new version. Links to other sites and these requests carry no `Referer`.
+
+**What exported files carry.** A 3D structure's exports hold a picture of its view, never its structure file, which stays
+as it came (a PDB or mmCIF header can name authors and dates) and goes only into your own backups (Save all figures, the
+.zip). A data plot's exports (SVG, PDF, PNG, TIFF, PowerPoint) hold only what is drawn, never its table or the columns it does not show; but every point drawn is a value, which anyone can read back from its position. The figure file itself holds the plot's whole table (as do copies of the plot, Save all figures and the backup .zip). Pictures lose what cameras and programs write beside the pixels when you insert them,
+when you bring them in with Import (a .zip or a folder), and again when you export. A JPEG keeps only its image, its color
+profile and its orientation: no Exif (GPS position, camera, owner, date, the camera's own thumbnail), no XMP, IPTC, C2PA
+Content Credentials or comments, nothing after the picture's end. A PNG keeps only the parts that draw it (pixels,
+palette, transparency, color and gamma, resolution, animation), so text, time, Exif and Content Credentials go. A WebP
+keeps only its image, transparency, animation and color profile. The pixels stay the same bytes; a JPEG, PNG or WebP
+whose structure SiliCoDraw cannot take apart is drawn once and saved again instead (a JPEG at 95 % quality, the others
+as PNG). TIFF, HEIC, BMP and AVIF are redrawn as PNG or JPEG when you insert them. An SVG picture loses its comments,
+its `<metadata>`, what Inkscape and similar programs add (the file name it was exported to, which holds a whole path,
+the document name, layer names) and anything that would load from elsewhere; an SVG that repeats its shapes too many
+times to draw safely is refused. A GIF keeps only its frames, colors, timing, loop setting and color profile: comments,
+text blocks, XMP and other programs' blocks go, and so does anything after its end. An animated picture (GIF, animated
+PNG or WebP) that SiliCoDraw cannot take apart is refused, never kept as it came. A video (MP4 or WebM) loses the
+place a phone filmed it, the camera, the program and other notes (an MP4's `udta`, `meta`, XMP and `©` boxes; a WebM's
+tags, attachments and title) when you insert or import it, in Save all figures and in a PowerPoint export; the frames stay the
+same bytes, and a video SiliCoDraw cannot take apart is refused (in PowerPoint it then goes in as its poster picture). Still
+exports show a video's poster frame, never the video; a PowerPoint file holds the video itself. A slide exported as a video
+(Export → Video (MP4)) holds only its frames: no date, no name, no place, no program notes (a WebM names SiliCoDraw as the
+program that wrote it, as the format asks); one exported as an animated GIF holds its frames, its colors, its timing and the
+loop setting, nothing else. Drawings in a figure (fused elements,
+your own icons, formulas) never name an address on the internet, so an exported SVG fetches nothing when it is opened. PNG and TIFF exports hold only the
+picture and its print resolution. A PDF has the figure's file name as its title. A PowerPoint file has your speaker notes.
+An SVG names each element by its id in the figure: new elements get random ids, which hold no time (ids made by older versions held the time and keep it). The part of a picture you cropped away (Crop, or a
+picture that fills a narrower frame) is not in SVG, vector PDF, *Copy as SVG* or PowerPoint exports: the picture is cut
+to what is seen, at its own pixels, and saved as PNG (a JPEG is not compressed again, so the file can grow). Not cut: an SVG
+drawing inserted as a picture, and in PowerPoint an animated picture or a video (they keep PowerPoint's own crop over the
+whole picture; still exports show their still or poster frame, which is cut). For PowerPoint, Export → *Cut pictures to
+their crop* (on by default) can be turned off to keep the whole picture, so the crop can still be changed in PowerPoint.
+The figure file itself keeps everything, comments, hidden elements, whole pictures (so a crop can be changed later) and your
+pictures' original file names included. `Ctrl+C` puts the copied elements on the system clipboard as tagged text, with
+the links to their pictures in `assets/` (which hold the pictures' file names, after a random prefix, never the time they were
+inserted; a name that holds a date, as a camera's does, becomes just "picture"), so a paste in another browser or after a
+restart brings them whole; this browser keeps its own copy for the session only (the open SiliCoDraw tabs and windows).
+On the website the page's address names the open figure after a `#` (`editor.html#file=<name>`), a part browsers never
+send, so the name stays out of the web host's records (an older `?file=` link is turned into that form when it opens; its
+one request has carried the name).
 
 ## Status and contributing
 
@@ -615,14 +803,26 @@ they also run on GitHub for every push, in Chrome, Edge, Firefox and Safari.
 
 All code, the built-in icons and the example figures in this repository were written for it. Two folders
 hold other people's work: `icon-expansions/` (see "Third-party icon packs" below) and `lib/`, unchanged
-copies of three libraries, each with its license in its folder, so these features work without internet:
+copies of five libraries, each with its license in its folder, so these features work without internet:
 [MathJax](https://www.mathjax.org/) 3.2.2 (Apache 2.0) in `lib/mathjax/`, which typesets formulas,
 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (MIT, Kazuhiko Arase) in
 `lib/qrcode-generator/` for QR codes, and [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 3.12.0
 (MIT, Brent Ely; it includes JSZip, used under its MIT option, and pako, MIT) in `lib/pptxgenjs/` for the
-PowerPoint export. Without the folder the editor fetches the same versions from a CDN, pinned by their
-hashes (`integrity`), so a changed file there is refused. A typeset formula is stored as paths in your
+PowerPoint export, and [gifenc](https://github.com/mattdesl/gifenc) 1.0.3 (MIT, Matt DesLauriers) in `lib/gifenc/`
+for the animated GIF export, and [Mol\*](https://molstar.org/) 5.13.1 (MIT, Mol\* contributors; it bundles React and
+Immutable, MIT, and other MIT, BSD 3-Clause, 0BSD and Apache-2.0 code, listed in `lib/molstar/README.txt`) in `lib/molstar/`, the 3D viewer. Without the folder the editor fetches the first three from a CDN, pinned by their
+hashes (`integrity`), so a changed file there is refused (gifenc has no CDN copy: without it there is no GIF export).
+`lib/silicodraw/` is SiliCoDraw's own code (the GIF export's worker, the 3D viewer's sealed frame and the Home tabs; Mol\* has no CDN
+copy either: it runs only from SiliCoDraw's own server or website). A typeset formula is stored as paths in your
 figure, so it renders anywhere afterwards.
+
+## Using the built-in icons
+
+Figures you make with SiliCoDraw are yours. The built-in icons (the ones that come with SiliCoDraw, not the imported
+libraries below) may be used in any figure, poster, slide or publication, for any purpose, also a commercial one, with no
+credit required. This permission is permanent for every version of SiliCoDraw it was published with: I cannot take it back
+for those. The MIT license (see `LICENSE`) covers the software itself, and it also covers passing on the icon set as a set,
+for example inside another program.
 
 ## Third-party icon packs
 
@@ -646,11 +846,12 @@ and uses none of them until you import a pack in the Add panel:
 | `sbol/` | [SBOL Visual](https://github.com/SynBioDex/SBOL-visual) (the SBOL developers), the glyphs of the Synthetic Biology Open Language's visual standard for genetic designs: sequence features (promoter, CDS, RBS, terminator, origins, sites), molecular species and interactions; from its GitHub repository, not from sbolstandard.org | CC0 1.0 (the glyphs; the rest of that repository is CC BY 4.0) | not required |
 | `opencrop/` | [Open Crop Icons](https://github.com/openfarmcc/open-crop-icons) (OpenFarm contributors), flat drawings of cultivated plants, one per crop: grains and field crops, vegetables, peppers and chilies, fruits and nuts, herbs and medicinal plants, mushrooms | public domain (CC0 1.0) | not required; a credit is welcome |
 | `anatomogram/` | [Expression Atlas anatomograms](https://github.com/ebi-gene-expression-group/anatomogram) (EMBL-EBI), body, organ and plant maps whose tissues are separate shapes: human and mouse bodies and brains, the rat, farm and model animals, Arabidopsis, cereal and tomato plants and their flower parts; the tissues filled in one color under the outline | CC BY 4.0 (the outline of the male body: public domain, from Wikimedia Commons) | one line for the pack, citing the article EMBL-EBI asks for: "Anatomograms from Expression Atlas, EMBL-EBI (Expression Atlas in 2026, Nucleic Acids Research, doi:10.1093/nar/gkaf1238), CC BY 4.0, adapted" |
+| `ian/` | [IAN Symbol Library](https://ian.umces.edu/media-library/symbols/) (Integration and Application Network, University of Maryland Center for Environmental Science, with symbols contributed by its partners), symbols by the authors named per icon: animals, plants and seagrasses, habitats and landscapes, maps without labels, processes, farming and fishing, buildings and transport, science and recreation | CC BY-SA 4.0 (share-alike) | each symbol's authors and organization as the library writes them, "(ian.umces.edu/media-library)", the license and "adapted"; with more than three: "Symbols: IAN Symbol Library, Integration and Application Network, University of Maryland Center for Environmental Science (ian.umces.edu/media-library), CC BY-SA 4.0, adapted" |
 | `servier/` | [Servier Medical Art](https://smart.servier.com), converted from its PowerPoint kits | CC BY 4.0 | "Images adapted from Servier Medical Art (https://smart.servier.com/), licensed under CC BY 4.0", with the license link |
 
 Each folder has the full license text or terms as retrieved (`LICENSE.txt`) and how its makers ask to be credited, in
 their own words (`ATTRIBUTION.md`, with creator, DOI and page per icon where the repository names them). SiliCoDraw is
-not affiliated with or endorsed by these repositories or by NIH, Arcadia Science, Servier, Reactome, Resolve to Save Lives, OCHA or the United Nations, Paderborn University, the WMO, ICAO or the OGC, the SBOL developers, OpenFarm, EMBL-EBI, or the creators of Bioicons, PhyloPic, Health Icons and Open Crop Icons. The repositories' own logos and drawings of
+not affiliated with or endorsed by these repositories or by NIH, Arcadia Science, Servier, Reactome, Resolve to Save Lives, OCHA or the United Nations, Paderborn University, the WMO, ICAO or the OGC, the SBOL developers, OpenFarm, EMBL-EBI, the IAN Symbol Library and its partners, or the creators of Bioicons, PhyloPic, Health Icons and Open Crop Icons. The repositories' own logos and drawings of
 identifiable real people are not in the packs. If you pass SiliCoDraw on, keep these files with the packs. The converter that made them is kept with the project's development files.
 
 ## License

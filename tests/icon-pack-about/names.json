@@ -1,0 +1,7 @@
+{
+"zz-about:good":{"n":"Delta reef","t":"delta reef zzdelta test","c":["#1b9e77","#d95f02"],"by":"Test Author D, Test Organization (example.org/library)","src":"https://example.org/library/delta-reef/","lic":"CC BY-SA 4.0","cat":"Test","f":0},
+"zz-about:script":{"n":"Epsilon kelp","t":"epsilon kelp zzepsilon test","c":["#7570b3","#7570b3"],"by":"Test Author E","src":"javascript:alert(1)","lic":"CC BY-SA 4.0","cat":"Test","f":0},
+"zz-about:login":{"n":"Zeta shoal","t":"zeta shoal zzzeta test","c":["#e7298a","#e7298a"],"by":"Test Author F","src":"https://name:secret@example.org/library/zeta/","lic":"CC0 1.0","cat":"Test","f":0},
+"zz-about:sheet-a":{"n":"Eta node","t":"eta node zzeta test","c":["#66a61e","#66a61e"],"src":"https://example.org/library/all-symbols.svg","lic":"CC0 1.0","cat":"Test","f":0},
+"zz-about:sheet-b":{"n":"Theta node","t":"theta node zztheta test","c":["#e6ab02","#e6ab02"],"src":"https://example.org/library/all-symbols.svg","lic":"CC0 1.0","cat":"Test","f":0}
+}

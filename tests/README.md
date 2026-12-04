@@ -26,10 +26,24 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\smoke.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\browser.ps1
 ```
 
+The smoke tests start their servers on free ports too, and keep the figures they save in an empty folder of the run's own
+in the temporary folder (`silicodraw-data-zz-smoke-<run id>` on Windows, `data-zz-smoke-<run id>` inside a `mktemp -d`
+folder on macOS / Linux), removed at the end, also when a check fails. The checks of a chosen figures folder, of a name
+starting with a dot and (Windows) of the launcher run on a copy of the server (and the launcher) in the temporary folder.
+So they never write into your figures, `history/`, `assets/` or `exports/`; what they read (the editor, `icon-expansions/`,
+`brand/`, `notices/`) comes from the SiliCoDraw folder, and the updater's dry run looks at that folder's software files.
+
 The browser tests start a server of their own on a free port (the editor you work with is not touched), open
 `tests/run.html` in a headless browser, and take 2–3 minutes (most of it is the PowerPoint export of the icon library
-example). They work on a scratch figure called `zz-test-….json` (and `zz-test-…-phone.json` for the phone layout) and on figures named `zz-test-…-ws-….json` they make for the folder and Home tests (never on your own figures: every action on several figures runs with only those in sight);
-all of them are removed at the end.
+example). That server keeps its figures in an empty folder of the run's own in the temporary folder
+(`silicodraw-data-zz-tests-<run id>` on Windows, `data-zz-tests-<run id>` inside a `mktemp -d` folder on macOS / Linux; it
+starts with an empty `assets/` and `exports/`, as a new installation has), and the folder is removed at the end, also
+when a run fails, times out or the browser crashes. So the tests never see or change your own figures, `history/`,
+`trash/`, `archive/`, `exports/`, `assets/my-icons.json` or `assets/icon-packs.json`; the program files (the editor,
+`lib/`, `examples/`, `icon-expansions/`, `notices/`, `brand/`, the tests) still come from the SiliCoDraw folder. Inside
+that folder they work on a scratch figure called `zz-test-….json` (and `zz-test-…-phone.json` for the phone layout) and on
+figures named `zz-test-…-ws-….json` they make for the folder and Home tests; the results go to
+`exports/zz-tests-<run id>.json` there, where the script reads them.
 
 Options for the browser tests:
 
@@ -51,14 +65,24 @@ figure, `api/move` and `api/quit` alike, and leaves no file; a request with no `
 these tests) is accepted as before; a foreign `Host` is refused (`serve.ps1`: 400 from HttpListener, `serve.py`: 403); PUT
 answers 405. Files of the figures folder (a figure, an SVG posted to `assets/`) must come with `Content-Security-Policy:
 sandbox; …` and `X-Content-Type-Options: nosniff`, and the editor page without that policy. Then `api/quit` from the editor's own page answers 204 and the server ends. On Windows `smoke.ps1` also runs
-`Start SiliCoDraw.bat` on a free port with `SILICODRAW_PORT` and `SILICODRAW_NO_BROWSER=1` (no browser opens, the Start-menu
+a copy of `Start SiliCoDraw.bat` (with the servers it starts, in the temporary folder) on a free port with `SILICODRAW_PORT` and `SILICODRAW_NO_BROWSER=1` (no browser opens, the Start-menu
 shortcut is not touched): it must wait until the server answers and end with 0, and its server must stop with `api/quit`;
 and it starts `serve.ps1` in a PowerShell switched to ConstrainedLanguage, which must say that IT policy blocks the local
 server and point to silicodraw.com. The Start-menu shortcut itself (`shortcut.ps1`) is not run by the tests: it would change
 the Start menu of the computer running them.
+## Statistics and data plots
+
+Two tests named `statistics (item 17): …` check the editor's own statistics code (`STATS`: distributions, the tests of the
+data plots, the corrections) against reference values in `stats-ref.json` beside the tests: made-up data sets with fixed seeds
+and the values SciPy computes for them (the software versions are in the file). The file is made by a script in the private
+development copy; never edit its numbers by hand. Tests named `data plots (item 17): …` and `data sets (item 17): …` cover the
+table readers (CSV, TSV, pasted cells, `.xlsx`, including a workbook with a DOCTYPE and one that claims a huge sheet), the
+`dplot` element, its results and exports, and the data sets in `data/`. Experimental statistics: not peer-reviewed yet. Do not
+use them for publications.
+
 ## Icon packs
 
-Nineteen tests named `icon packs: …` (twenty with Servier Medical Art) cover the icon expansions (Import more icons). Four of them use `icon-pack-test/`, a
+Twenty-four tests named `icon packs: …` (twenty-five with Servier Medical Art) cover the icon expansions (Import more icons). Four of them use `icon-pack-test/`, a
 pack of three made-up icons beside the tests (not art from any repository): the list of packs, the pop-up whose Import
 button works only after its box is ticked, the import, the pack's own groups, Show icons from (groups and search),
 the tooltip, the credit line (added once, following the icons, remembered when deleted, plain text when edited, kept
@@ -176,11 +200,14 @@ icon shows Colors in this icon instead of the main and accent color fields, with
 kind to a built-in one brings the two fields back, that a big drawing's Add-panel thumbnail becomes a small picture, places an icon whose part was not
 fetched yet, and checks the credit line, the SVG and the PowerPoint export.
 Colorways (one icon for drawings of a pack that differ only in color): a made-up icon of the test pack with three colorways and the old keys of two merged drawings; `fig.iconColors` listing them and applying one (one undo step, redo), the colorway drawing the merged drawing as its library drew it (mean ΔE under 1 at 96 px), an unknown name refused, a group changed by hand leaving the colorway, a colorway whose groups look alike giving no color-check warning (the same colors set by hand do), `c1` / `c2` following a colorway applied before the drawing came (`cwSync`), the SVG export, a thumbnail and the PNG export with its colors; the side panel's row (named for screen readers, As made first, pressed state, one Tab stop, the line naming the colorway shown, every swatch different, a click as one undo step, the group swatches following, ← → Home End); an old key through `fig.add`, `fig.update`, paste (one recolored by hand keeps its old drawing), Duplicate copying an old key and a kept icon exactly, and a file without the drawing, a figure that embeds the old drawing unchanged; the search words and `cwQuery`, a drag from a search naming a colorway adding it in it, a merged drawing's own name ranking its icon first (`cwAlt`, 9.4); and, where `dev/icon-import/colorways.js` is there (the development copy), the detection finding the same drawing in other colors and neither another shape nor a duplicate, nor a pair listed in `cwApart` (another state). The shipped-pack test checks every `cw` (keys colors of the drawing, values colors, the same in `names.json`), every `alias` (an old key that is no icon, leading to a kept icon and one of its colorways), and that the drawings of another state (empty vs filled, a screen off, a lamp lit, another allele or nucleotide, a lab coat, a stained smear, another sugar, cell subtype or vesicle type, another ripeness or species, a fluorophore; the pairs it knows and, in the development copy, every `cwApart` pair of `dev/icon-import/packs/<id>.json`) are icons of their own: both keys icons, neither an old key, neither a colorway of the other.
+A test of its own covers About this icon with `icon-pack-about/`, another made-up pack beside the tests: the **i** of a tile,
+the card, its link, a refused address, the right-click menu, the side panel and the credits. One more imports the IAN Symbol
+Library and checks its groups and its credit per symbol.
 `smoke.sh` / `smoke.ps1` check that the servers serve the packs with their license files.
 
 ## Icon colors
 
-Two tests named `icon colors: …` cover the color groups of icons from repositories (and the user's own): OKLab / OKLCH
+Three tests named `icon colors: …` cover the color groups of icons from repositories (and the user's own): OKLab / OKLCH
 round trips for 4,000 colors and reference values; a group's shades keeping their hue offset, chroma ratio and
 lightness order after a recolor, also when a very saturated color is clamped into sRGB, a gray new color keeping the
 lightness steps and a gray main's colored member keeping its hue; the same groups twice, the red shades of a made-up
@@ -197,7 +224,8 @@ several icons of one kind sharing the row, different kinds and built-in icons ke
 largest group's color (refused while the new drawing is still loading); `grp` given by `fig.add` / `fig.update` keeping the look and `grp: null` putting the library's c1 / c2 back; an icon recolored with c1 / c2 keeping every other color exactly when one group changes (exact `=#color` entries, dropped when their group changes); the same targets when the two largest groups rank the other way; Esc in a group's color keeping the selection, a click showing the group, a new selection starting closed, the phone sheet's quick row as Color 1; the color check naming two groups that look alike after recoloring; save (the field and the
 embedded drawing in the file), a copy pasted and a figure opened where the icon is unknown drawing the same, SVG, PNG,
 PDF, a Home thumbnail, Convert to editable parts and the PowerPoint picture with the new colors; an icon without color
-keys (`fixed`) recolored by its groups. The Servier test also groups one of its shaded icons (under 60 ms; the time is
+keys (`fixed`) recolored by its groups. The third: an icon that names its main and accent colors (as Icon studio saves them)
+keeps the other color exactly when one of them is recolored. The Servier test also groups one of its shaded icons (under 60 ms; the time is
 in its note with the largest drawing's and the panel's), recolors a third group with all its shades and resets it, and
 checks the panel of a Servier icon with every pack imported. `dev/icon-import/color-groups.js` (private copy) is the
 quality check behind the thresholds: it groups 330 icons of the packs and 20 own icons and draws contact sheets.
@@ -276,15 +304,21 @@ editor the same test checks that there is no storage script, no registration, no
 
 ## In a browser
 
-With SiliCoDraw running, open <http://localhost:8770/tests/run.html>. It shows each test as it runs and the editor
-under test below. `?only=icons,undo` runs only some of them.
+The servers serve `tests/` only when they are started for testing: `python3 serve.py --test --port 8893 --data <an empty
+folder>` (Windows: `serve.ps1 -test -port 8893 -data <an empty folder>`). A server started as usual answers 404 there, because the
+test page runs the whole suite against the figures folder it serves. Then open <http://localhost:8893/tests/run.html>. It shows
+each test as it runs and the editor under test below. `?only=icons,undo` runs only some of them.
 
-Inside an open editor tab on a scratch figure (`?file=zz-mytest.json`; the tests replace that figure's content and put
-it back at the end), from the browser's developer console:
+Inside an open editor tab of that server on a scratch figure (`?file=zz-mytest.json`; the tests replace that figure's content
+and put it back at the end), from the browser's developer console:
 
 ```js
-eval(await (await fetch('tests/editor-tests.js')).text()); await runEditorTests({only: ['rich text']})
+await new Promise(r => { const s = document.createElement('script'); s.src = 'tests/editor-tests.js'; s.onload = r; document.head.append(s); }); await runEditorTests({only: ['rich text']})
 ```
+
+The editor's policy has no `'unsafe-eval'`, so the test files go in as scripts of the server, never through `eval`. `run.html`
+loads `editor-tests.js` into the editor that way, and `peek.js` gives the tests the editor's `let` / `const` names (`scene`,
+`sel`, `fileReady`, ...) in the frames they open (`w.__peek('scene')`); add a name there when a test needs one.
 
 PowerPoint export loads its library from the internet the first time; without a connection those checks are reported
 as skipped, not failed.

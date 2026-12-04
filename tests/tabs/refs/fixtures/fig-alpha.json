@@ -1,0 +1,73 @@
+{
+ "version": 4,
+ "w": 1600,
+ "h": 900,
+ "bg": "#ffffff",
+ "refs": [
+  {
+   "id": "r1",
+   "type": "article",
+   "authors": [
+    {
+     "family": "Example",
+     "given": "Ada"
+    },
+    {
+     "family": "Sample",
+     "given": "Bo"
+    },
+    {
+     "family": "Testcase",
+     "given": "Cy"
+    }
+   ],
+   "year": 2024,
+   "title": "Made-up worms live longer on imaginary diets",
+   "container": "Journal of Made-up Results",
+   "short": "J Madeup Res",
+   "volume": "5",
+   "doi": "10.5555/madeup.001"
+  },
+  {
+   "id": "r2",
+   "type": "article",
+   "authors": [
+    {
+     "family": "Sample",
+     "given": "Bo"
+    }
+   ],
+   "year": 2023,
+   "title": "A fictional atlas of pretend cells",
+   "container": "Pretend Biology",
+   "pmid": "99000001"
+  }
+ ],
+ "objects": [
+  {
+   "id": "o1",
+   "type": "text",
+   "x": 100,
+   "y": 100,
+   "s": 1,
+   "r": 0,
+   "text": "Made-up figure alpha",
+   "size": 28
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 100,
+   "y": 200,
+   "s": 1,
+   "r": 0,
+   "text": "",
+   "size": 16,
+   "anchor": "start",
+   "cite": [
+    "r1"
+   ],
+   "citeStyle": "short"
+  }
+ ]
+}

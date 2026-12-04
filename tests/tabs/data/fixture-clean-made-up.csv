@@ -1,0 +1,25 @@
+mouse_id,genotype,body_mass_g,litter_size
+M01,wild type,10.33,3
+M02,wild type,10.39,4
+M03,wild type,8.58,7
+M04,wild type,7.15,5
+M05,wild type,11.55,6
+M06,wild type,10.29,8
+M07,wild type,9.23,4
+M08,wild type,10.23,6
+M09,wild type,10.37,4
+M10,wild type,10.63,7
+M11,wild type,8.59,5
+M12,wild type,10.52,4
+M13,mutant,12.96,4
+M14,mutant,12.70,8
+M15,mutant,10.35,7
+M16,mutant,12.35,7
+M17,mutant,10.78,5
+M18,mutant,10.16,8
+M19,mutant,11.37,8
+M20,mutant,10.72,5
+M21,mutant,12.53,5
+M22,mutant,11.03,6
+M23,mutant,12.21,7
+M24,mutant,11.42,4

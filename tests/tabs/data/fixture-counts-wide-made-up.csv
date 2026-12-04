@@ -1,0 +1,7 @@
+condition,plate,alive,dead
+control,c1,18,2
+control,c2,16,4
+control,c3,17,3
+drug,d1,11,9
+drug,d2,13,7
+drug,d3,9,11

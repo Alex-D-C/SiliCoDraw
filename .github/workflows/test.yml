@@ -6,6 +6,12 @@ name: install-and-start
 on:
   push:
   workflow_dispatch:
+# (security round 4, C3, C4) the job token may only read the repository, whatever the repository's default says. Every action is pinned
+# to a full commit id (a tag can be moved), with its version as a comment; v5 runs on Node.js 24 (v4 targeted Node.js 20, which GitHub
+# deprecated). To move to a newer release: git ls-remote https://github.com/actions/checkout 'refs/tags/v5*' and take the commit of the
+# newest tag. tests/smoke.sh fails when a workflow has a `uses:` without a commit id or no `permissions:`
+permissions:
+  contents: read
 jobs:
   mac-linux:
     strategy:
@@ -14,8 +20,13 @@ jobs:
         os: [macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5   # v5 runs on Node.js 24 (v4 targeted Node.js 20, which GitHub deprecated: a warning on every job)
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false   # no token left in .git/config for the steps below (nothing here needs git credentials)
       - name: Smoke test (installer, first start, server, updater)
+        # (C16) the installer step installs the ZIP of the commit under test, not the current main (through env:, never inline in run:)
+        env:
+          SILICODRAW_TEST_ZIP: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.zip
         run: sh tests/smoke.sh
       - name: Browser tests (every element type, icon and example; exports; undo/redo; save and reload)
         timeout-minutes: 45   # above the script's own 30 minutes; a step that hangs would hold the job for 6 hours
@@ -28,6 +39,7 @@ jobs:
         if: ${{ !cancelled() && matrix.os == 'macos-latest' }}
         timeout-minutes: 45
         continue-on-error: true   # new: reported, but not yet allowed to turn the run red; remove this line once it has passed on GitHub
+        # (the TIFF test "clipboard and TIFF" failed here; its message now says which pixels differ and whether the drawing or the TIFF coding does)
         run: |
           sudo safaridriver --enable
           sh tests/browser.sh --browser safari
@@ -35,12 +47,14 @@ jobs:
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}   # also when a test above failed: it checks something else
         run: |
           export SILICODRAW_DIR="$RUNNER_TEMP/oneliner/SiliCoDraw" SILICODRAW_NO_START=1
-          curl -fsSL https://raw.githubusercontent.com/Alex-D-C/SiliCoDraw/main/install.sh | sh
+          curl --proto '=https' --proto-redir '=https' -fsSL https://raw.githubusercontent.com/Alex-D-C/SiliCoDraw/main/install.sh | sh
           test -f "$SILICODRAW_DIR/figure-editor.html"
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5   # v5 runs on Node.js 24 (v4 targeted Node.js 20, which GitHub deprecated: a warning on every job)
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false   # no token left in .git/config for the steps below (nothing here needs git credentials)
       - name: Smoke test (built-in PowerShell server, updater)
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\smoke.ps1

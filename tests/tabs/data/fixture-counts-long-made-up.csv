@@ -1,0 +1,5 @@
+genotype,phenotype,count
+wild type,normal,18
+wild type,defect,2
+mutant,normal,7
+mutant,defect,9

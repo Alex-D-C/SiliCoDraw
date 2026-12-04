@@ -1,0 +1,80 @@
+{
+ "version": 4,
+ "w": 1600,
+ "h": 900,
+ "bg": "#ffffff",
+ "refs": [
+  {
+   "id": "r1",
+   "type": "article",
+   "authors": [
+    {
+     "family": "Example",
+     "given": "Ada"
+    },
+    {
+     "family": "Sample",
+     "given": "Bo"
+    },
+    {
+     "family": "Testcase",
+     "given": "Cy"
+    }
+   ],
+   "year": 2024,
+   "title": "Made-up worms live longer on imaginary diets",
+   "container": "Journal of Made-up Results",
+   "short": "J Madeup Res",
+   "volume": "6",
+   "doi": "10.5555/madeup.001",
+   "issue": "2",
+   "pages": "10\u201319"
+  },
+  {
+   "id": "r2",
+   "type": "preprint",
+   "authors": [
+    {
+     "family": "Placeholder",
+     "given": "Cleo"
+    },
+    {
+     "family": "Example",
+     "given": "Ada"
+    }
+   ],
+   "year": 2022,
+   "title": "A toy model of nothing in particular",
+   "container": "madeupRxiv",
+   "doi": "10.5555/madeup.003"
+  }
+ ],
+ "objects": [
+  {
+   "id": "o1",
+   "type": "text",
+   "x": 100,
+   "y": 100,
+   "s": 1,
+   "r": 0,
+   "text": "Made-up figure beta",
+   "size": 28
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 100,
+   "y": 200,
+   "s": 1,
+   "r": 0,
+   "text": "",
+   "size": 16,
+   "anchor": "start",
+   "cite": [
+    "r1",
+    "r2"
+   ],
+   "citeStyle": "short"
+  }
+ ]
+}

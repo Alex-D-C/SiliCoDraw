@@ -1,11 +1,13 @@
 #!/bin/sh
 # Browser test suite for macOS / Linux: runs tests/run.html (tests/editor-tests.js inside the editor) in a headless
 # Chrome, Chromium, Edge or Firefox, or in Safari (macOS, through safaridriver), against a server of its own (serve.py)
-# on a free port, prints the results, exit code 0 = all passed.
+# on a free port, with an empty figures folder of its own in the temporary folder (never this folder's figures), prints
+# the results, exit code 0 = all passed.
 #   sh tests/browser.sh
 #   sh tests/browser.sh --browser firefox            Firefox (headless); --browser safari: Safari (a window of its own; macOS only)
 #   sh tests/browser.sh --only icons,examples       only the tests whose names start with these (icons, types, type <name>, examples, undo/redo, connectors, ...)
 #   sh tests/browser.sh --editor dev/web/editor.html  another editor page in the folder (default: figure-editor.html)
+#   sh tests/browser.sh --editor dev/web/editor.html --staging  a website build for the test site (make-web.ps1 -Staging): its page must say noindex
 #   sh tests/browser.sh --show                      a visible browser window instead of headless;  --timeout <seconds> (default 1800)
 #   SILICODRAW_BROWSER=/path/to/chrome sh tests/browser.sh   use this browser (a path, or chrome / firefox / safari)
 set -u
@@ -13,7 +15,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(dirname "$HERE")
 while [ "$ROOT" != / ] && [ ! -f "$ROOT/serve.py" ]; do ROOT=$(dirname "$ROOT"); done   # the nearest folder above with serve.py
 [ -f "$ROOT/serve.py" ] || { echo "FAIL  no SiliCoDraw folder (serve.py) found above $HERE"; exit 1; }
-ONLY=''; EDITOR=''; TIMEOUT=1800; SHOW=0; BR=${SILICODRAW_BROWSER:-}
+ONLY=''; EDITOR=''; TIMEOUT=1800; SHOW=0; BR=${SILICODRAW_BROWSER:-}; STAGING=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --browser) BR=$2; shift 2 ;;
@@ -21,6 +23,7 @@ while [ $# -gt 0 ]; do
     --editor) EDITOR=$2; shift 2 ;;
     --timeout) TIMEOUT=$2; shift 2 ;;
     --show) SHOW=1; shift ;;
+    --staging) STAGING=1; shift ;;
     *) echo "unknown option: $1"; exit 2 ;;
   esac
 done
@@ -52,10 +55,15 @@ case "$(basename "$BR")" in firefox*) KIND=firefox ;; safaridriver) KIND=safari 
 
 PORT=$("$PY" -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')
 ID="zz-tests-$(date +%Y%m%d%H%M%S)-$$"
-FIG="zz-test-${ID#zz-tests-}"   # the scratch figure: named here, so it is removed even when the page never reports
-REPORT="$ROOT/exports/$ID.json"
-PROG="$ROOT/exports/$ID-progress.json"   # how far the page is (run.html)
+FIG="zz-test-${ID#zz-tests-}"   # the scratch figure's name (run.html)
 TMP=$(mktemp -d 2>/dev/null || mktemp -d -t silicodraw)
+# (2026-11-20) a figures folder of the run's own, removed with $TMP at the end: the tests never write into the folder's own figures,
+# history, trash, exports or assets/my-icons.json / icon-packs.json (they did with --data set to this folder). The program files still come from $ROOT
+DATA="$TMP/data-$ID"
+mkdir -p "$DATA/assets" "$DATA/exports"   # an empty figures folder, as a new installation has
+REPORT="$DATA/exports/$ID.json"
+PROG="$DATA/exports/$ID-progress.json"   # how far the page is (run.html)
+REQLOG="$DATA/exports/$ID-requests.log"   # (item 40) every request the server is sent (serve.py --test --request-log); checked below for a website build
 URL="http://localhost:$PORT/$REL/run.html?report=$ID&figure=$FIG"
 [ -n "$EDITOR" ] && URL="$URL&editor=$EDITOR"
 [ -n "$ONLY" ] && URL="$URL&only=$(printf '%s' "$ONLY" | sed 's/ /%20/g')"
@@ -65,17 +73,15 @@ cleanup() {
   [ -n "$BPID" ] && kill "$BPID" 2>/dev/null
   command -v pkill >/dev/null 2>&1 && pkill -f "$TMP/profile" 2>/dev/null
   [ -n "$SRV" ] && kill "$SRV" 2>/dev/null
-  sleep 1; rm -rf "$TMP"; rm -f "$REPORT" "$PROG"
-  rm -f "$ROOT/$FIG.json" "$ROOT/trash/$FIG.json"; rm -rf "$ROOT/history/$FIG"   # also after a timeout or a browser crash
-  rm -f "$ROOT/$FIG-phone.json" "$ROOT/trash/$FIG-phone.json"; rm -rf "$ROOT/history/$FIG-phone"   # the phone layout test's own figure
-  rm -rf "$ROOT/$FIG"-ws* "$ROOT/archive/$FIG"-ws* "$ROOT/trash/$FIG"-ws* "$ROOT/assets/"*"$FIG"-ws* "$ROOT/history/$FIG"-ws*   # the folder tests' figures and pictures
+  sleep 1; rm -rf "$TMP"   # the profile and the run's figures folder with everything the tests wrote (also after a timeout or a browser crash)
 }
 trap cleanup EXIT INT TERM
 
 echo "SiliCoDraw browser tests, folder: $ROOT"
+echo "  figures: $DATA (removed at the end)"
 echo "  browser: $BR"
 echo "  page:    $URL"
-SILICODRAW_NO_CONFIRM=1 "$PY" "$ROOT/serve.py" --no-browser --port "$PORT" --data "$ROOT" >"$TMP/server.log" 2>&1 &   # --data: its files stay here, whatever figures folder is chosen
+SILICODRAW_NO_CONFIRM=1 "$PY" "$ROOT/serve.py" --test --no-browser --port "$PORT" --data "$DATA" --request-log "$REQLOG" >"$TMP/server.log" 2>&1 &   # --data: the run's own folder, whatever figures folder is chosen; --test: SILICODRAW_NO_CONFIRM counts only then
 SRV=$!
 i=0; until curl -fs --max-time 5 "http://localhost:$PORT/api/files" >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 80 ] && { echo "  FAIL  the server did not start"; cat "$TMP/server.log"; exit 1; }; sleep 0.25; done
 
@@ -145,6 +151,110 @@ while :; do
   kill -0 "$SRV" 2>/dev/null || { echo "  FAIL  the server stopped"; cat "$TMP/server.log"; echo 'Browser tests FAILED.'; exit 1; }
 done
 
+# (security round 4, E5) the editor opened from disk gives itself a Content-Security-Policy (FILE_CSP): a copy of it in this run's
+# temporary folder, with tests/file-probe.js put in, is opened from a file: address with --dump-dom (Chrome, Chromium and Edge only:
+# Firefox and Safari have no such mode; their check is a hand test), and the line the probe writes is read
+FILECHK=''
+if [ "$KIND" = chrome ] && [ -z "$EDITOR" ] && { [ -z "$ONLY" ] || printf '%s' "$ONLY" | grep -q 'file page'; }; then
+  FP="$TMP/file-page"; mkdir -p "$FP/lib" && cp -R "$ROOT/lib/qrcode-generator" "$FP/lib/" && cp "$HERE/file-probe.js" "$FP/"
+  "$PY" - "$ROOT/figure-editor.html" "$FP/figure-editor.html" <<'PYEOF'
+import sys
+s = open(sys.argv[1], encoding='utf-8').read()
+t = '<title>SiliCoDraw</title>'
+assert t in s and '</body>' in s
+s = s.replace(t, t + '\n<script src="file-probe.js" data-at="start"></script>', 1)
+i = s.rindex('</body>')
+s = s[:i] + '<script src="file-probe.js" data-at="end"></script>\n' + s[i:]
+open(sys.argv[2], 'w', encoding='utf-8').write(s)
+PYEOF
+  set -- --headless=new --disable-gpu --mute-audio --no-first-run --no-default-browser-check --disable-extensions --disable-sync \
+    "--user-data-dir=$TMP/profile-file" --virtual-time-budget=20000 --dump-dom
+  [ "$(uname -s)" = Linux ] && set -- --no-sandbox --disable-dev-shm-usage "$@"
+  LINE=$("$BR" "$@" "file://$FP/figure-editor.html" 2>"$TMP/file-page.log" | grep -o 'FILEPROBE [^<]* END' | head -1)
+  WANT='editor=started ; policy=in ; editorViolations=0 ; ownFolderScript=ran ; inlineHandler=refused ; inlineScript=refused ; javascriptLink=refused ; otherSiteScript=refused'
+  case "$LINE" in
+    "FILEPROBE $WANT ; refusedSaid="*) FILECHK=ok; echo "  ok    file page: opened from disk, the editor gives itself its policy (lib/ runs; inline code and other sites' scripts are refused)" ;;
+    *) FILECHK=fail; echo "  FAIL  file page: opened from disk -- expected '$WANT', got '${LINE:-nothing (the page did not finish)}'"; tail -5 "$TMP/file-page.log" ;;
+  esac
+fi
+
+# (item 40) a website build (its folder has silicodraw-web.js with the build's list of program files): every request the server was sent must be
+# for a program file of the editor's folder (no query but t=<digits>; the editor's page itself may carry the old ?file= of the run's own links,
+# the known first-visit exception), or one of this runner's own (run.html and the suite's files, the report, the server check), and the marker
+# the suite's test "privacy: no file name reaches the host" puts in every kind of file name (zq40mk) must be in no path, query or Referer
+LOGCHK=0
+WEBJS="$ROOT/$(dirname "${EDITOR:-figure-editor.html}")/silicodraw-web.js"
+if [ -n "$EDITOR" ] && [ -f "$WEBJS" ] && grep -q 'var PROGRAM_FILES = \[' "$WEBJS"; then
+  PYTHONIOENCODING=utf-8 "$PY" - "$REQLOG" "$WEBJS" "/$(dirname "$EDITOR")/" "$ID" "$FIG" "$REL" <<'PYEOF'
+import json, re, sys, urllib.parse
+log, webjs, folder, rid, fig, rel = sys.argv[1:7]
+MARK = 'zq40mk'
+prog = set(json.loads(re.search(r'var PROGRAM_FILES = (\[.*?\]);', open(webjs, encoding='utf-8').read()).group(1)))
+try:
+    lines = [json.loads(l) for l in open(log, encoding='utf-8') if l.strip()]
+except OSError:
+    print('  FAIL  privacy (item 40): the server wrote no request log'); sys.exit(1)
+bad, own, page_q = [], 0, 0
+for r in lines:
+    m, raw, ref = r.get('m', ''), r.get('p', ''), r.get('ref', '')
+    u = urllib.parse.urlsplit(raw)
+    try:
+        path = urllib.parse.unquote(u.path, errors='strict')
+    except UnicodeDecodeError:
+        path = u.path
+    q = u.query
+    why = ''
+    if MARK in (raw + ' ' + urllib.parse.unquote(raw) + ' ' + ref + ' ' + urllib.parse.unquote(ref)).lower():
+        why = 'the marker of a file name'
+    elif path.startswith(folder):
+        p = path[len(folder):]
+        rp = urllib.parse.urlsplit(ref) if ref else None
+        nav = p in ('', 'editor.html') and m == 'GET' and r.get('mode') == 'navigate'
+        # a Referer only as a worker's own script address (a worker takes its policy from its script's headers: the test server sends
+        # same-origin, the site no-referrer), or run.html opening the editor; never a page's address
+        if ref and not (rp.path.startswith(folder) and rp.path[len(folder):] in prog and rp.path[len(folder):].endswith('.js') and not rp.query or nav and rp.path.startswith('/' + rel + '/')):
+            why = 'a Referer from the editor (%s)' % ref[:80]
+        elif nav:
+            if q: page_q += 1   # (the editor's page asked for with a query: the old ?file= link of run.html and of the tests that try one; L1 of the design)
+        elif p in ('', 'editor.html', 'editor') and m == 'GET' and not q:
+            pass   # (review B1) the offline worker asks for the editor's own page by its bare address (no query) when a link with a name in its query opens it
+        elif p not in prog:
+            why = 'not a program file'
+        elif m not in ('GET', 'HEAD'):
+            why = 'not GET or HEAD'
+        elif q and not re.fullmatch(r't=\d{1,20}', q):
+            why = 'a query on a program file'
+    elif m == 'GET' and (path.startswith('/' + rel + '/') or re.match(r'/(brand|dev/icon-import)/', path) or path == '/favicon.ico' or (path == '/api/files' and not r.get('dest'))):
+        own += 1   # run.html and the suite's files, what the suite reads of the desktop layout, the browser's own icon request for run.html, the runner's server check
+    elif path in ('/exports/%s.json' % rid, '/exports/%s-progress.json' % rid) and m == 'POST' or path == '/exports/%s-requests.log' % rid and m == 'GET':
+        own += 1
+    else:
+        why = 'outside the editor\'s folder'
+    if why:
+        bad.append('%s %s (%s, %s)' % (m, raw[:160], r.get('dest') or '-', why))
+if bad:
+    print('  FAIL  privacy (item 40): %d of %d requests the server was sent are not the editor\'s program files or carry a file name:' % (len(bad), len(lines)))
+    for b in bad[:25]: print('          ' + b)
+    sys.exit(1)
+print('  ok    privacy (item 40): all %d requests the server was sent were program files of the editor (%d of them its page with a query: run.html\'s old ?file= link, a test\'s own) or the runner\'s own (%d); no file name marker in any path, query or Referer' % (len(lines), page_q, own))
+PYEOF
+  [ $? -eq 0 ] || LOGCHK=1
+fi
+
+# (item 58) a website build for the test site (make-web.ps1 -Staging, --staging here) says noindex, nofollow exactly once and its policy names no
+# silicodraw.com address; any other website build has no robots line at all (so a test-site build is never taken for the real one)
+STAGECHK=0
+if [ -n "$EDITOR" ] && [ -f "$WEBJS" ] && grep -q 'var PROGRAM_FILES = \[' "$WEBJS"; then
+  EDF="$ROOT/$EDITOR"; NR=$(grep -ci '<meta[^>]*name="\{0,1\}robots' "$EDF"); NS=$(grep -c '<meta name="robots" content="noindex, nofollow">' "$EDF")
+  if [ "$STAGING" = 1 ]; then
+    if [ "$NR" = 1 ] && [ "$NS" = 1 ] && ! grep -o '<meta http-equiv="Content-Security-Policy" content="[^"]*"' "$EDF" | grep -qi '//\([a-z0-9-]*\.\)*silicodraw\.com'; then
+      echo "  ok    test site: the page says noindex, nofollow once and its policy names no silicodraw.com address"
+    else echo "  FAIL  test site: $NR robots line(s), $NS of them noindex, nofollow, or the policy names silicodraw.com ($EDITOR)"; STAGECHK=1; fi
+  elif [ "$NR" = 0 ]; then echo "  ok    website build: no robots line (only a test-site build has one)"
+  else echo "  FAIL  website build: the page has a robots line, as only a test-site build has (run with --staging for one)"; STAGECHK=1; fi
+elif [ "$STAGING" = 1 ]; then echo "  FAIL  --staging needs a website build (--editor dev/web/editor.html, built by make-web.ps1 -Staging)"; STAGECHK=1
+fi
+
 # print the results (the scratch figure, if the page could not remove it, goes in cleanup)
 PYTHONIOENCODING=utf-8 "$PY" - "$REPORT" <<'EOF'
 import json, sys
@@ -164,4 +274,7 @@ print('All browser tests passed.' if ok else 'Browser tests FAILED.')
 sys.exit(0 if ok else 1)
 EOF
 RC=$?
+[ "$FILECHK" = fail ] && { echo 'Browser tests FAILED (file page).'; RC=1; }
+[ "$LOGCHK" = 1 ] && { echo 'Browser tests FAILED (request log, item 40).'; RC=1; }
+[ "$STAGECHK" = 1 ] && { echo 'Browser tests FAILED (test-site build, item 58).'; RC=1; }
 exit $RC

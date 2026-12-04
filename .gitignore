@@ -5,17 +5,34 @@ assets/
 archive/
 trash/
 updates/
+# your data sets (the Data section on Home): tables kept beside the figures
+data/
 .silicodraw-folder
 .claude/
 
 # private-folder tooling (never part of the public version)
 publish.ps1
 
+# secrets: never in git (publish.ps1 also refuses to publish such files)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+.git-credentials
+
 # editor / OS / tool clutter
 .Rhistory
 .Rproj.user/
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # your own figures (research content). Remove the next line to publish them, or keep it and put
 # shareable figures in examples/
@@ -25,5 +42,26 @@ Thumbs.db
 !icon-expansions/**/*.json
 !tests/icon-pack-test/*.json
 !release/tests/icon-pack-test/*.json
+!tests/icon-pack-about/*.json
+!release/tests/icon-pack-about/*.json
+!tests/stats-ref.json
+!release/tests/stats-ref.json
 !dev/icon-import/packs/*.json
 !notices/*.json
+
+# Python byte code (a stray one under release/ would stop publish.ps1)
+__pycache__/
+*.pyc
+
+# Home tabs (2026-11-27): made-up test fixtures and the collected journal profile are program files, not figures
+!release/tests/tabs/data/
+!release/tests/tabs/**/*.json
+!dev/journals/nature/*.json
+!dev/journals/*/*.json
+!dev/doctypes/*.json
+!dev/journals/*/sources/*.json
+!release/tests/tabs/**/archive/
+# the same in the public repository, where release/tests/ is tests/ (without these lines its fixtures and reference values never reach GitHub)
+!tests/tabs/data/
+!tests/tabs/**/*.json
+!tests/tabs/**/archive/

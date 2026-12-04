@@ -1,0 +1,160 @@
+{
+ "format": 1,
+ "id": "6fc1dd0f6e826beaa8caae6bab5c2952",
+ "name": "old-counts-made-up.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old-counts-made-up.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "662890317b8104541583d736895f8038c6a4e4f03cd7594242cc697d012142c9",
+    "bytes": 1822,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "99300f1de7fc28c4b449919f3749406119d9da593cbb43ddf3dbd86deac43e2b"
+   },
+   "rows": 105,
+   "cols": 3,
+   "kept": "data/old-counts-made-up.import-1.kept"
+  }
+ ],
+ "state": {
+  "group": "strain",
+  "value": "strain",
+  "subject": "",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "test": "",
+   "compare": "all",
+   "correct": "holm"
+  },
+  "roles": {
+   "op": "roles",
+   "unit": "",
+   "group": "strain",
+   "time": "",
+   "value": "strain",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "worm_id",
+   "by": "reading",
+   "asked": [],
+   "summary": null
+  },
+  "xt": {
+   "row": "strain",
+   "col": "phenotype",
+   "count": "",
+   "wcols": [],
+   "event": ""
+  }
+ },
+ "committed": {
+  "group": "strain",
+  "value": "strain",
+  "subject": ""
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old-counts-made-up.csv (105 rows, 3 columns) opened in the workspace. Fingerprints, SHA-256: stored file 662890317b8104541583d736895f8038c6a4e4f03cd7594242cc697d012142c9; values 99300f1de7fc28c4b449919f3749406119d9da593cbb43ddf3dbd86deac43e2b. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "99300f1de7fc28c4b449919f3749406119d9da593cbb43ddf3dbd86deac43e2b"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "822a61bbdfa6a1d4d7eded57ffd2a3946675eb823b462a94151bba3df33bba3c"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “strain”, values from “strain”",
+   "inputs": {
+    "values": "99300f1de7fc28c4b449919f3749406119d9da593cbb43ddf3dbd86deac43e2b"
+   },
+   "setup": {
+    "group": "strain",
+    "value": "strain",
+    "subject": ""
+   },
+   "prev": "822a61bbdfa6a1d4d7eded57ffd2a3946675eb823b462a94151bba3df33bba3c",
+   "hash": "b5a3583f9ca194dbcd59268487ba1ed325b57fe93d506d1fe2d5992671419972"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a stacked bar plot of counts by strain put into figure old-plots (counts: strain × phenotype, each row counted once); it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "99300f1de7fc28c4b449919f3749406119d9da593cbb43ddf3dbd86deac43e2b"
+   },
+   "element": "on4x76ck67i",
+   "key": null,
+   "prev": "b5a3583f9ca194dbcd59268487ba1ed325b57fe93d506d1fe2d5992671419972",
+   "hash": "348bb61aa930f355397f0abeafb25f1e882b86832d219f08cb324ca7db91cf8a"
+  }
+ ],
+ "head": "348bb61aa930f355397f0abeafb25f1e882b86832d219f08cb324ca7db91cf8a",
+ "shown": {},
+ "used": [
+  {
+   "element": "on4x76ck67i",
+   "figure": "old-plots.json",
+   "key": null
+  }
+ ],
+ "testCopies": [],
+ "rev": 2,
+ "undo": [],
+ "redo": [],
+ "plots": [
+  {
+   "id": "p1",
+   "kind": "stack",
+   "made": "2026-12-01T09:23Z"
+  }
+ ],
+ "placed": [
+  {
+   "plot": "p1",
+   "element": "on4x76ck67i",
+   "figure": "old-plots.json",
+   "kind": "stack",
+   "test": false,
+   "at": "2026-12-01T09:23Z",
+   "held": null,
+   "mode": "units",
+   "keep": false,
+   "nl": ""
+  }
+ ]
+}

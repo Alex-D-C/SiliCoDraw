@@ -1,0 +1,153 @@
+{
+ "format": 1,
+ "id": "da888122a720fe3862203d59368584bd",
+ "name": "old-dots-made-up.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old-dots-made-up.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "acc911e9fcc1354114a796567ff10970a799dd92ed1226b24aa70836606c194b",
+    "bytes": 197,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "2825e7bb48913178f995c55a4bd40c164a71a10edbcb9bf4324ab2d33c7206aa"
+   },
+   "rows": 15,
+   "cols": 2,
+   "kept": "data/old-dots-made-up.import-1.kept"
+  }
+ ],
+ "state": {
+  "group": "group",
+  "value": "value",
+  "subject": "",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "test": "",
+   "compare": "all",
+   "correct": "holm"
+  },
+  "roles": {
+   "op": "roles",
+   "unit": "",
+   "group": "group",
+   "time": "",
+   "value": "value",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "",
+   "by": "reading",
+   "asked": [],
+   "summary": null
+  }
+ },
+ "committed": {
+  "group": "group",
+  "value": "value",
+  "subject": ""
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old-dots-made-up.csv (15 rows, 2 columns) opened in the workspace. Fingerprints, SHA-256: stored file acc911e9fcc1354114a796567ff10970a799dd92ed1226b24aa70836606c194b; values 2825e7bb48913178f995c55a4bd40c164a71a10edbcb9bf4324ab2d33c7206aa. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "2825e7bb48913178f995c55a4bd40c164a71a10edbcb9bf4324ab2d33c7206aa"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "47a1ea2fdc12d32e59192024070b2ddfdf1508260453c73478f05154d045993d"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “group”, values from “value”",
+   "inputs": {
+    "values": "2825e7bb48913178f995c55a4bd40c164a71a10edbcb9bf4324ab2d33c7206aa"
+   },
+   "setup": {
+    "group": "group",
+    "value": "value",
+    "subject": ""
+   },
+   "prev": "47a1ea2fdc12d32e59192024070b2ddfdf1508260453c73478f05154d045993d",
+   "hash": "09cfa65b8ea9e0c82b57604e6c7787cec81afa7160f4c7e660f6b7568245c904"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-01T09:23Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a dot plot of value by group put into figure old-plots with 15 rows; it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "2825e7bb48913178f995c55a4bd40c164a71a10edbcb9bf4324ab2d33c7206aa"
+   },
+   "element": "ou9okiz4euf",
+   "key": null,
+   "prev": "09cfa65b8ea9e0c82b57604e6c7787cec81afa7160f4c7e660f6b7568245c904",
+   "hash": "aaa459f5756096bcfb97179e71c0ecb047fb467b4914d7373a295e7c590b17e7"
+  }
+ ],
+ "head": "aaa459f5756096bcfb97179e71c0ecb047fb467b4914d7373a295e7c590b17e7",
+ "shown": {},
+ "used": [
+  {
+   "element": "ou9okiz4euf",
+   "figure": "old-plots.json",
+   "key": null
+  }
+ ],
+ "testCopies": [],
+ "rev": 2,
+ "undo": [],
+ "redo": [],
+ "plots": [
+  {
+   "id": "p1",
+   "kind": "dot",
+   "made": "2026-12-01T09:23Z"
+  }
+ ],
+ "placed": [
+  {
+   "plot": "p1",
+   "element": "ou9okiz4euf",
+   "figure": "old-plots.json",
+   "kind": "dot",
+   "test": false,
+   "at": "2026-12-01T09:23Z",
+   "held": null,
+   "mode": "rows",
+   "keep": false,
+   "nl": ""
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'none'; img-src data:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><title>SiliCoDraw 3D viewer</title></head>
+<!-- SiliCoDraw's sealed 3D frame (item 14): see mol-frame.js. Its policy comes from the server (FRAME_CSP in serve.py; the website's _headers), and again from the <meta> above (the same directives but sandbox and frame-ancestors, which a <meta> cannot carry: a second seal should the server's be missing); its two scripts by their SHA-384. -->
+<body><div id="app"></div>
+<script src="../molstar/molstar.js" integrity="sha384-9+z+aIrxLisNnfRcDEuprDk53CvigVeZ0Mj/Ox2zvqpDv/rMAQ7p6sKB6X2Rco9l" crossorigin="anonymous"></script>
+<script src="mol-frame.js" integrity="sha384-n/gr50BHCDeyb33xaZ+h3Vpsw4okKMpu8HxeTfuxEVaJbY+UeMWHGHm/3HoQfBlN" crossorigin="anonymous"></script>
+</body></html>

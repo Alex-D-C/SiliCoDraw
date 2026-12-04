@@ -1,0 +1,4 @@
+{
+"zz-about:good":{"n":"Delta reef","t":"delta reef zzdelta test","svg":"<circle r=\"40\" fill=\"#1b9e77\"/><circle r=\"16\" fill=\"#d95f02\"/>","k":["#1b9e77","#d95f02"],"c":["#1b9e77","#d95f02"],"b":[80,80],"by":"Test Author D, Test Organization (example.org/library)","src":"https://example.org/library/delta-reef/","lic":"CC BY-SA 4.0","cat":"Test"},
+"zz-about:script":{"n":"Epsilon kelp","t":"epsilon kelp zzepsilon test","svg":"<rect x=\"-35\" y=\"-40\" width=\"70\" height=\"80\" rx=\"10\" fill=\"#7570b3\"/>","k":["#7570b3","#7570b3"],"c":["#7570b3","#7570b3"],"b":[70,80],"by":"Test Author E","src":"javascript:alert(1)","lic":"CC BY-SA 4.0","cat":"Test"}
+}

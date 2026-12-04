@@ -1,0 +1,37 @@
+{
+ "id": "zz-about",
+ "name": "About test pack",
+ "by": "the SiliCoDraw tests (five made-up icons, not from any repository)",
+ "url": "https://example.org/library",
+ "site": "example.org/library",
+ "mark": "AB",
+ "license": "CC BY-SA 4.0 / CC0, per icon",
+ "licenseUrl": "https://example.org/library/terms",
+ "attribution": "mixed",
+ "shareAlike": true,
+ "perIcon": true,
+ "credit": "Symbols: About test pack (example.org/library), CC BY-SA 4.0, adapted",
+ "plain": "A pack only the tests use: made-up page addresses, one good, the others refused.",
+ "ask": "Please credit each symbol.",
+ "askFrom": "https://example.org/library/terms",
+ "how": "Credit every CC BY-SA symbol.",
+ "changes": "Nothing: these icons were written for the tests.",
+ "each": "{n} by {by}, {page}",
+ "fields": [
+  "ecology"
+ ],
+ "retrieved": "2026-12-01",
+ "version": "1",
+ "count": 5,
+ "bytes": 1506,
+ "names": "names.json",
+ "preview": "preview.json",
+ "chunks": [
+  {
+   "file": "icons-test.json",
+   "cat": "Test",
+   "count": 5,
+   "bytes": 1506
+  }
+ ]
+}

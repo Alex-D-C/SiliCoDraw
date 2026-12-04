@@ -8,3 +8,13 @@
 *.webp binary
 *.ico binary
 *.icns binary
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.lnk binary
+*.pptx binary
+*.tif binary
+*.tiff binary

@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "files": {
+  "data/old-dots-made-up.import-1.kept": {
+   "size": 197,
+   "at": "2026-12-01T09:23:23.500Z",
+   "by": "workspace"
+  },
+  "data/old-dots-made-up.analysis.json": {
+   "size": 3704,
+   "at": "2026-12-01T09:23:24.749Z",
+   "by": "workspace"
+  },
+  "data/old-counts-made-up.import-1.kept": {
+   "size": 1822,
+   "at": "2026-12-01T09:23:26.216Z",
+   "by": "workspace"
+  },
+  "data/old-counts-made-up.analysis.json": {
+   "size": 3892,
+   "at": "2026-12-01T09:23:27.157Z",
+   "by": "workspace"
+  },
+  "data/old-xy-made-up.import-1.kept": {
+   "size": 547,
+   "at": "2026-12-01T09:23:28.616Z",
+   "by": "workspace"
+  },
+  "data/old-xy-made-up.analysis.json": {
+   "size": 4888,
+   "at": "2026-12-01T09:23:31.602Z",
+   "by": "workspace"
+  }
+ },
+ "trash": []
+}

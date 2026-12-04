@@ -12,28 +12,40 @@ if not exist "%~dp0serve.ps1" (
   pause
   exit /b 1
 )
+rem Programs are never looked for in this folder first (a python.bat or powershell.exe that came in with something else), and
+rem Windows PowerShell and cmd are named by their full paths
+set "NoDefaultCurrentDirectoryInExePath=1"
+set "PSH=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 cd /d "%~dp0"
 set "PORT=8770"
-if defined SILICODRAW_PORT set "PORT=%SILICODRAW_PORT%"
+rem SILICODRAW_PORT (the tests): digits only, checked before it is expanded into a command line
+if not defined SILICODRAW_PORT goto portset
+set SILICODRAW_PORT | findstr /r /x "SILICODRAW_PORT=[0123456789][0123456789]*" >nul && goto portok
+echo  SILICODRAW_PORT must be a port number.
+exit /b 1
+:portok
+set "PORT=%SILICODRAW_PORT%"
+:portset
 echo Starting SiliCoDraw...
 where python >nul 2>nul && python -c "import sys; sys.exit(0 if sys.version_info >= (3, 7) else 1)" >nul 2>nul
-rem POLL = the address the wait below asks: serve.py listens on 127.0.0.1 only (asking "localhost" tries ::1 first, which Windows
-rem gives up on only after about 2 s), serve.ps1 on the name localhost only (127.0.0.1 gets 400 there). PSRV: only the PowerShell
-rem server is blocked by IT policy (ConstrainedLanguage), so only then does the wait say so.
+rem PSRV: only the PowerShell server is blocked by IT policy (ConstrainedLanguage), so only then does the wait say so.
 if %errorlevel%==0 (
-  set "POLL=127.0.0.1"
   set "PSRV=0"
-  start "SiliCoDraw server" /min cmd /c "python serve.py --port %PORT% --no-browser || pause"
+  start "SiliCoDraw server" /min "%ComSpec%" /c "python serve.py --port %PORT% --no-browser || pause"
 ) else (
-  set "POLL=localhost"
   set "PSRV=1"
-  start "SiliCoDraw server" /min powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0serve.ps1" -port %PORT%
+  start "SiliCoDraw server" /min "%PSH%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0serve.ps1" -port %PORT%
 )
 rem a Start-menu shortcut made for a folder that is gone (this one was moved): it opens this folder from now on (not in the tests:
 rem SILICODRAW_NO_BROWSER, set with SILICODRAW_PORT by tests\smoke.ps1)
-if not defined SILICODRAW_NO_BROWSER if exist "%APPDATA%\Microsoft\Windows\Start Menu\Programs\SiliCoDraw.lnk" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0shortcut.ps1" -Update >nul 2>nul
-rem wait until the server answers (at most 30 s by the clock) instead of opening the browser on an error page
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; if ('%PSRV%' -eq '1' -and $ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { exit 3 }; $t0 = Get-Date; while (((Get-Date) - $t0).TotalSeconds -lt 30) { try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 -Uri 'http://%POLL%:%PORT%/api/storage?brief=1'; if ($r.Content -match 'isDefault') { exit 0 } else { exit 2 } } catch { if ($_.Exception.Response) { exit 2 } }; Start-Sleep -Milliseconds 300 }; exit 1"
+if not defined SILICODRAW_NO_BROWSER if exist "%APPDATA%\Microsoft\Windows\Start Menu\Programs\SiliCoDraw.lnk" "%PSH%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0shortcut.ps1" -Update >nul 2>nul
+rem wait until the server answers (at most 30 s by the clock) instead of opening the browser on an error page, and open it only when the
+rem answer proves to be this user's SiliCoDraw (security round 3): asked api/storage with brief=1 and a random nonce, the server adds
+rem proof = HMAC-SHA256 of "SiliCoDraw nonce 127.0.0.1 port" with the key in LOCALAPPDATA\SiliCoDraw\server-id (see CLAUDE.md,
+rem "Start it"), so another program that took the port never gets the editor's address. Asked at 127.0.0.1 with the name localhost:
+rem serve.ps1 answers that name only, and "localhost" alone would try ::1 first (Windows gives up on it only after about 2 s).
+rem Exit 2 = something else answers there (another program, or a SiliCoDraw from before an update, which cannot prove itself)
+"%PSH%" -NoProfile -ExecutionPolicy Bypass -Command "if ('%PSRV%' -eq '1' -and $ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { exit 3 }; $t0 = Get-Date; while (((Get-Date) - $t0).TotalSeconds -lt 30) { $b = New-Object byte[] 16; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); $n = ([BitConverter]::ToString($b) -replace '-', '').ToLower(); try { $q = [Net.HttpWebRequest]::Create('http://127.0.0.1:%PORT%/api/storage?brief=1&nonce=' + $n); $q.Host = 'localhost:%PORT%'; $q.Proxy = $null; $q.Timeout = 5000; $q.ReadWriteTimeout = 5000; $r = $q.GetResponse(); try { $txt = (New-Object IO.StreamReader($r.GetResponseStream())).ReadToEnd() } finally { $r.Close() } } catch { $e = $_.Exception; while ($e.InnerException -and -not $e.Response) { $e = $e.InnerException }; if ($e.Response) { exit 2 }; Start-Sleep -Milliseconds 300; continue }; $k = ''; try { $k = ([IO.File]::ReadAllText($env:LOCALAPPDATA + '\SiliCoDraw\server-id')).Trim() } catch {}; $p = ''; try { $p = [string](($txt | ConvertFrom-Json).proof) } catch {}; if ($k -cmatch '^[0-9a-f]{64}$') { $h = [Security.Cryptography.HMACSHA256]::new([Text.Encoding]::ASCII.GetBytes($k)); $w = ([BitConverter]::ToString($h.ComputeHash([Text.Encoding]::ASCII.GetBytes('SiliCoDraw ' + $n + ' 127.0.0.1 %PORT%'))) -replace '-', '').ToLower(); if ($p -ceq $w) { exit 0 } }; exit 2 }; exit 1"
 set "WAITED=%errorlevel%"
 if "%WAITED%"=="0" (
   if not defined SILICODRAW_NO_BROWSER start "" http://localhost:%PORT%/
@@ -45,8 +57,8 @@ if "%WAITED%"=="3" (
   echo  ^(PowerShell runs in restricted mode, and Python is not installed^).
   echo  Use SiliCoDraw in your browser instead: https://silicodraw.com
 ) else if "%WAITED%"=="2" (
-  echo  Another program uses port %PORT%, so SiliCoDraw cannot start there.
-  echo  Close that program and start SiliCoDraw again.
+  echo  Another program uses port %PORT%, or a SiliCoDraw from before an update is still running there
+  echo  ^(quit it with File ^> Quit SiliCoDraw^). Close that program and start SiliCoDraw again.
 ) else (
   echo  SiliCoDraw did not answer within 30 seconds.
   echo  Click "SiliCoDraw server" in the taskbar to see why, then start SiliCoDraw again.

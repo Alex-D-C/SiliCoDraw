@@ -9,6 +9,8 @@
 DIR=$(cd "$(dirname "$0")" && pwd -P) || exit 1
 cd "$DIR" || exit 1
 MAC=0; [ "$(uname -s)" = Darwin ] && MAC=1
+NL='
+'; CR=$(printf '\r')
 
 tty_ok() { [ -t 1 ] && (: </dev/tty) 2>/dev/null; }
 pause() { if tty_ok; then printf '\nPress Return to close this window. '; read -r _ </dev/tty; fi; }
@@ -92,7 +94,7 @@ make_app() {
 make_desktop() {
   [ "$KEEPAPP" = 1 ] && return 0
   [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] || return 0
-  case "$DIR" in *'"'*|*'`'*|*'$'*|*'\'*|*'%'*) return 0 ;; esac
+  case "$DIR" in *'"'*|*'`'*|*'$'*|*'\'*|*'%'*|*"$NL"*|*"$CR"*) return 0 ;; esac   # a line break would add lines of its own to the entry
   apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"; f="$apps/SiliCoDraw.desktop"
   want=$(printf '[Desktop Entry]\nType=Application\nName=SiliCoDraw\nComment=Scientific figure editor (opens in your browser)\nExec=sh "%s/start.sh"\nPath=%s\nIcon=%s/brand/icon-256.png\nTerminal=true\nCategories=Graphics;Science;Education;\n' "$DIR" "$DIR" "$DIR")
   [ -f "$f" ] && [ "$(cat "$f")" = "$want" ] && return 0
@@ -101,9 +103,14 @@ make_desktop() {
 }
 
 setup() {
-  chmod +x ./*.command ./*.sh serve.py update.py 2>/dev/null          # GitHub ZIPs of web-uploaded files are not executable
+  # the program's own launchers only (a fixed list): GitHub ZIPs of web-uploaded files are not executable, and on a Mac downloaded
+  # files are quarantined, so double-clicks are refused; a picture or script that came from the web some other way keeps its warning
+  for f in "Start SiliCoDraw.command" "Update SiliCoDraw.command" start.sh update.sh install.sh serve.py update.py; do
+    [ -f "$f" ] || continue
+    chmod +x "$f" 2>/dev/null
+    [ $MAC = 1 ] && xattr -d com.apple.quarantine "$f" 2>/dev/null
+  done
   if [ $MAC = 1 ]; then
-    xattr -dr com.apple.quarantine . 2>/dev/null                       # downloaded files are quarantined: double-clicks are refused
     make_app
   else
     make_desktop

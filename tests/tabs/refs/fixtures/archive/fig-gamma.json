@@ -1,0 +1,34 @@
+{
+ "version": 4,
+ "w": 1600,
+ "h": 900,
+ "bg": "#ffffff",
+ "refs": [
+  {
+   "id": "r1",
+   "type": "article",
+   "authors": [
+    {
+     "family": "Sample",
+     "given": "Bo"
+    }
+   ],
+   "year": 2023,
+   "title": "A fictional atlas of pretend cells",
+   "container": "Pretend Biology",
+   "volume": "12"
+  }
+ ],
+ "objects": [
+  {
+   "id": "o1",
+   "type": "text",
+   "x": 100,
+   "y": 100,
+   "s": 1,
+   "r": 0,
+   "text": "Made-up archived figure gamma",
+   "size": 28
+  }
+ ]
+}

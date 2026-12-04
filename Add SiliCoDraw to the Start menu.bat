@@ -11,9 +11,11 @@ if not exist "%~dp0shortcut.ps1" (
   pause
   exit /b 1
 )
+rem Windows PowerShell by its full path: a bare "powershell" is looked for in this folder first
+set "NoDefaultCurrentDirectoryInExePath=1"
 set "SCARG="
 if /i "%~1"=="/remove" set "SCARG=-Remove"
 if /i "%~1"=="/desktop" set "SCARG=-Desktop"
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0shortcut.ps1" %SCARG%
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0shortcut.ps1" %SCARG%
 if errorlevel 1 pause
 if /i "%~1"=="/remove" pause

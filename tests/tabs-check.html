@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiliCoDraw tab check</title>
+<style>
+  body { margin: 0; padding: 12px; font: 14px/1.4 system-ui, sans-serif; background: #fff; color: #1f2328; }
+  #state { color: #6b7280; } pre { white-space: pre-wrap; font-size: 12px; }
+  iframe { width: 1400px; height: 900px; max-width: 100%; border: 1px solid #d0d7de; }
+</style>
+</head>
+<body>
+<div id="state">Starting…</div>
+<pre id="out"></pre>
+<iframe id="ed" title="Editor under test"></iframe>
+<script>
+// The check of one Home tab, for any browser, served only with --test:
+//   /release/tests/tabs-check.html?tab=<key>&report=tabcheck-<id>
+// Loads the editor in the frame on zz-<key>.json with ?tabdev, checks that tab-<key>.js was not fetched before the tab opened, opens it,
+// waits until it is mounted (or failed), runs the part's selfTest(api) when it has one, closes Home, adds an element and checks it reaches the
+// figure file, collects CSP violations and errors, and POSTs the report to exports/<report>.json (tools/tab-check.sh reads it).
+(async () => {
+  const q = new URLSearchParams(location.search), key = q.get('tab') || '', report = q.get('report') || '';
+  const out = document.getElementById('out'), st = document.getElementById('state'), sleep = ms => new Promise(r => setTimeout(r, ms));
+  const R = { key, browser: navigator.userAgent, steps: [], errors: [] };
+  const step = (name, pass, got) => { R.steps.push({ name, pass: !!pass, got }); out.textContent += (pass ? 'ok   ' : 'FAIL ') + name + (got === undefined ? '' : ' ' + JSON.stringify(got).slice(0, 300)) + '\n'; };
+  const send = async () => { R.done = true; R.pass = R.steps.every(s => s.pass) && !R.errors.length; st.textContent = R.pass ? 'Passed' : 'Failed'; if (/^tabcheck-[\w\-]+$/.test(report)) await fetch('/exports/' + report + '.json', { method: 'POST', body: JSON.stringify(R, null, 1) }); };
+  const until = async (fn, ms) => { const t = Date.now(); for (;;) { let v; try { v = fn(); } catch (e) { v = false; } if (v) return v; if (Date.now() - t > ms) return false; await sleep(100); } };
+  try {
+    if (!/^[a-z]+$/.test(key)) throw new Error('no ?tab=<key>');
+    const fr = document.getElementById('ed');
+    fr.src = '/?file=zz-' + key + '.json&tabdev=1';
+    const W = await until(() => fr.contentWindow && fr.contentWindow.fig && fr.contentWindow.SiliCoDrawTabs && fr.contentWindow, 30000);
+    if (!W) throw new Error('the editor did not start in the frame');
+    W.addEventListener('error', e => R.errors.push('page error: ' + (e.message || e.type)));
+    await sleep(800);
+    const T = W.SiliCoDrawTabs, tabRes = () => W.performance.getEntriesByType('resource').map(e => e.name).filter(n => /\/lib\/silicodraw\/tab-/.test(n)).map(n => n.replace(location.origin, ''));
+    // (ground work 2026-11-27) a figure that holds something this tab placed (a linked chart left by an earlier check) loads the tab's file for
+    // it, without its view: then the step checks that, and that the tab was not mounted; otherwise nothing of the tab is fetched (item 36)
+    const held = T.linked ? (T.linked()[key] || []) : [];
+    if (held.length) step('loaded for the figure that holds its things, not mounted, before the tab is opened', T.log.some(x => x.what === 'load-for-figure' && x.key === key) && !T.log.some(x => x.what === 'mounted' && x.key === key), { fetched: tabRes(), held });
+    else step('not fetched before the tab is opened', tabRes().length === 0 && T.state(key) === 'idle', { fetched: tabRes(), state: T.state(key) });
+    T.open(key);
+    const end = await until(() => T.state(key) === 'failed' || T.log.some(x => x.what === 'mounted' && x.key === key), 35000);
+    step('loaded and mounted when opened', end && T.state(key) === 'ready', { state: T.state(key), fetched: tabRes(), why: (T.tabs().find(t => t.key === key) || {}).why });
+    step('the experimental label shows', !!W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-exp'));
+    // (item 50) one notice: very experimental and untested, why it is out early, the link to the issues page (a new tab, noopener noreferrer), the tab's own line in the same box;
+    // and "(experimental)" before the tab's name in Home's list
+    { const b = W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-head .sdt-exp'), a = b && b.querySelector('a[data-sdt-issues]'), n = W.document.querySelector('#hmNav button[data-sec="tab-' + key + '"] .hmpre');
+      step('the notice: very experimental and untested, the issues link, the tab\'s own line in the same box', !!b && /^Very experimental and untested\./.test(b.textContent.trim()) && !!a && a.getAttribute('href') === 'https://github.com/Alex-D-C/SiliCoDraw/issues' && a.target === '_blank' && a.rel === 'noopener noreferrer' && !!b.querySelector('.sdt-ny') && W.document.querySelectorAll('.sdt[data-tab=' + key + '] .sdt-exp').length === 1, b && b.textContent.slice(0, 200));
+      step('Home\'s list: "(experimental)" before the tab\'s name', !!n && n.textContent === '(experimental)', n && n.parentElement.textContent); }
+    if (T.state(key) === 'ready') {
+      try { const s = await T.selfTest(key); if (s) for (const x of s) step('selfTest: ' + x.name, x.pass, x.got); else step('selfTest: none (the part has no selfTest)', true); }
+      catch (e) { step('selfTest ran', false, String(e && e.message || e)); }
+    }
+    W.fig.home(false); await sleep(400);
+    const id = W.fig.add('text', { text: 'Made-up check label', x: 200, y: 150 });
+    const saved = await (async () => { for (let i = 0; i < 40; i++) { await sleep(250); const r = await fetch('/zz-' + key + '.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if ((j.objects || []).some(o => o.id === id)) return true; } } return false; })();
+    step('the editor still saves (fig.add reached the figure file)', saved, id);
+    step('no content-security-policy violation', T.csp.length === 0, T.csp);
+    R.log = T.log; R.missing = T.editor.missing;
+  } catch (e) { R.errors.push(String(e && e.stack || e)); out.textContent += 'ERROR ' + e + '\n'; }
+  await send();
+})();
+</script>
+</body>
+</html>
