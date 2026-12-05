@@ -38,7 +38,7 @@ Five rounds of security reviews went into these:
   (also each step's picture for PowerPoint and each frame of a slide's video), which the editor checks again: the size it
   asked for, no more bytes than such a picture can take, and only the parts a picture needs are kept (a viewer taken over by a
   hostile file could still hide a little data in the pixels themselves, which no cleaning removes). In the slideshow a second such frame, made the same way, holds the structure of the
-  slide shown; the keys pressed inside it reach the show only as key names. A figure's 3D steps (which part to show or
+  slide shown; the keys pressed inside it reach the show only as key names, and a residue clicked in a live view comes out only as its chain, number and name, which the editor checks again. A figure's 3D steps (which part to show or
   hide, which saved view, how far to turn) are checked as data when the figure is read, like every other field. Before anything parses a structure file, SiliCoDraw checks its size, unpacks a `.gz`
   only up to that size, counts its atoms (at most 500,000) and its longest line; the viewer is restarted after any
   failure. The browser tests try every way out of the frame and fail if one works. Because the frame has no origin of its

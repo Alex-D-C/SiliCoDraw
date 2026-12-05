@@ -657,7 +657,7 @@ r="$(raw $P10 "POST /lab/semi.json;x HTTP/1.0\r\nHost: localhost:$P10\r\nContent
 r="$(post --data '{}' "$B10/lab/Foo.json") $(post --data '{}' "$B10/lab/Foo.json/x.json") $(post --data '{}' "$B10/lab/a.png/x.json") $(post --data '{}' "$B10/documents/j.json/x.json") $(post --data '{}' "$B10/lab/trash/x.csv/y.kept")"
 [ "$r" = '204 404 404 404 404' ] && [ -f "$D10/lab/Foo.json" ] && [ ! -e "$D10/lab/a.png" ] && [ ! -e "$D10/documents/j.json" ] && ok "Home's files: a folder named like a file (lab/Foo.json/x.json, a.png/, j.json/, x.csv/) is refused (404), nothing made" || bad "Home's files: folder named like a file: $r"
 M=$(curl -s -X POST --data '{"v":2}' "$B10/lab/foo.json"); r="$(post --data '{"v":2}' "$B10/lab/foo.json") $(post --data '{}' "$B10/lab/NOTEBOOK/2026/x.json") $(post --data '{}' "$B10/TABLES/x.json") $(post --data '{"v":3}' "$B10/lab/Foo.json") $(post --data '{}' "$B10/lab/notebook/2026/2026-11-27.JSON")"
-[ "$r" = '409 409 404 204 404' ] && [ "$(cat "$D10/lab/Foo.json")" = '{"v":3}' ] && [ ! -e "$D10/lab/foo.json" ] && [ ! -e "$D10/lab/NOTEBOOK" ] && printf '%s' "$M" | grep -q 'another letter case' \
+[ "$r" = '409 409 404 204 404' ] && [ "$(cat "$D10/lab/Foo.json")" = '{"v":3}' ] && ! ls "$D10/lab" | grep -qx -e foo.json -e NOTEBOOK && printf '%s' "$M" | grep -q 'another letter case' \
   && ok "Home's files: a name that differs only in letter case from one there (file or folder) is refused with 409 and a plain message; its own case is written" || bad "Home's files: letter case: $r / $M"
 # (reviews B10, B11) serve.py's tab_put: a failed write takes away the folders it made (not those that were there); a folder pruned between being made and the write is
 # made again and the write goes through (once)

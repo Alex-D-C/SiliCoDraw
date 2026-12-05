@@ -9,9 +9,12 @@
 #   -Browser edge | chrome | firefox | <path to msedge.exe, chrome.exe or firefox.exe>   (or set SILICODRAW_BROWSER);
 #                              default: Edge, then Chrome, then Firefox
 #   -Root <folder>             the SiliCoDraw folder to test (default: the nearest folder above this script with serve.ps1)
+#   -Staging                   a website build for the test site (make-web.ps1 -Staging; with -Editor dev/web/editor.html): its page must say noindex
 #   -Show                      a visible browser window instead of headless;  -Timeout <seconds> (default 1800)
-param([string]$Root = '', [int]$Port = 0, [string]$Browser = $env:SILICODRAW_BROWSER, [string]$Editor = '', [string]$Only = '', [int]$Timeout = 1800, [switch]$Show)
+param([string]$Root = '', [int]$Port = 0, [string]$Browser = $env:SILICODRAW_BROWSER, [string]$Editor = '', [string]$Only = '', [int]$Timeout = 1800, [switch]$Show, [switch]$Staging)
 try { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false } catch {}
+# A hand-typed Windows path (dev\web\editor.html) works too: run.html takes the page's address with forward slashes only.
+if ($Editor) { $Editor = $Editor.Replace('\', '/') }
 if (-not $Root) { $d = Split-Path $PSScriptRoot -Parent; while ($d -and -not (Test-Path (Join-Path $d 'serve.ps1'))) { $d = Split-Path $d -Parent }; $Root = $d }
 if (-not $Root -or -not (Test-Path (Join-Path $Root 'serve.ps1'))) { Write-Host 'FAIL  no SiliCoDraw folder (serve.ps1) found; pass -Root'; exit 1 }
 $Root = (Resolve-Path $Root).Path.TrimEnd('\')
@@ -47,6 +50,31 @@ $reqLog = Join-Path $data "exports\$id-requests.log"   # (item 40) every request
 # program file of the editor's folder (no query but t=<digits>; the editor's page itself may carry the old ?file= of the run's own links, the known
 # first-visit exception), or one of this runner's own (run.html and the suite's files, the report, the server check), and the marker the suite's test
 # "privacy: no file name reaches the host" puts in every kind of file name (zq40mk) must be in no path, query or Referer. browser.sh has the same check
+# (item 58, as browser.sh --staging) a website build for the test site (make-web.ps1 -Staging, -Staging here) says noindex, nofollow exactly once
+# and its policy names no silicodraw.com address; any other website build has no robots line at all (so a test-site build is never taken for the
+# real one). Prints one line; returns $true when that check failed
+function Test-StagingPage {
+  $web = $false; $edf = ''
+  if ($Editor) {
+    $edf = Join-Path $Root $Editor; $wj = Join-Path (Split-Path $edf -Parent) 'silicodraw-web.js'
+    $web = (Test-Path -LiteralPath $wj) -and [IO.File]::ReadAllText($wj).Contains('var PROGRAM_FILES = [') -and (Test-Path -LiteralPath $edf)
+  }
+  if (-not $web) {
+    if ($Staging) { Write-Host '  FAIL  -Staging needs a website build (-Editor dev/web/editor.html, built by make-web.ps1 -Staging)'; return $true }
+    return $false
+  }
+  $lines = [IO.File]::ReadAllLines($edf)
+  $nr = @($lines | Where-Object { $_ -match '(?i)<meta[^>]*name="?robots' }).Count
+  $ns = @($lines | Where-Object { $_.Contains('<meta name="robots" content="noindex, nofollow">') }).Count
+  if ($Staging) {
+    $csp = [regex]::Matches(($lines -join "`n"), '<meta http-equiv="Content-Security-Policy" content="[^"]*"')
+    $named = @($csp | Where-Object { $_.Value -match '(?i)//([a-z0-9-]*\.)*silicodraw\.com' }).Count
+    if ($nr -eq 1 -and $ns -eq 1 -and $named -eq 0) { Write-Host '  ok    test site: the page says noindex, nofollow once and its policy names no silicodraw.com address'; return $false }
+    Write-Host "  FAIL  test site: $nr robots line(s), $ns of them noindex, nofollow, or the policy names silicodraw.com ($Editor)"; return $true
+  }
+  if ($nr -eq 0) { Write-Host '  ok    website build: no robots line (only a test-site build has one)'; return $false }
+  Write-Host '  FAIL  website build: the page has a robots line, as only a test-site build has (run with -Staging for one)'; return $true
+}
 function Test-RequestLog([string]$log, [string]$webJs, [string]$folder, [string]$rid, [string]$rel) {
   $m = [regex]::Match([IO.File]::ReadAllText($webJs), 'var PROGRAM_FILES = (\[.*?\]);')
   $prog = @{}; foreach ($f in ($m.Groups[1].Value | ConvertFrom-Json)) { $prog[[string]$f] = $true }
@@ -160,5 +188,6 @@ if ($res) {
   if ($res.ok -eq $true) { $fail = 0 }
 }
 if ($logFail) { Write-Host 'Browser tests FAILED (request log, item 40).'; $fail = 1 }
+if (Test-StagingPage) { Write-Host 'Browser tests FAILED (test-site build, item 58).'; $fail = 1 }
 if ($fail) { Write-Host 'Browser tests FAILED.' } else { Write-Host 'All browser tests passed.' }
 exit $fail

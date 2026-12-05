@@ -84,11 +84,11 @@ module.exports = async (page, ctx, t) => {
     });
     // ---------- 3. every kind lists its thing ----------
     let K = [];
-    await step('every kind lists its made-up thing (Plots, Tables, Schedule pictures, My icons; a picture where one is cheap) and the reference list says how to get one; other figure files are said not to be placeable yet', async () => {
+    await step('every kind lists its made-up thing (Plots, Tables, Schedule pictures, My icons; a picture where one is cheap) and the reference list says how to get one; (item 83) Figures lists the plain figure (with its picture, never the poster itself) and the pane says a placed figure follows its file', async () => {
       K = await kinds(); const by = k => K.find(x => x.k === k) || { items: [] };
       const foot = await ev(() => (document.querySelector('#things [data-pth="figures"]') || {}).textContent || '');
       return { pass: by('plots').items.some(i => i.id === 'things-made-up.csv' && i.pv) && by('tables').items.some(i => i.id === 'tables/things-t.json' && i.name === 'Made-up counts of things' && i.pv) &&
-        by('schedule').items.some(i => i.name === 'Made-up lifespan run') && by('icons').items.some(i => i.name === 'Made-up thing icon' && i.pv) && !by('refs').items.length && /Cite with the Cite button/.test(by('refs').empty) && /cannot be placed here yet/.test(foot), got: K };
+        by('schedule').items.some(i => i.name === 'Made-up lifespan run') && by('icons').items.some(i => i.name === 'Made-up thing icon' && i.pv) && !by('refs').items.length && /Cite with the Cite button/.test(by('refs').empty) && by('figures').items.some(i => i.id === PLAIN && i.pv) && !by('figures').items.some(i => i.id === POSTER) && /follows it/.test(foot) && !/cannot be placed here yet/.test(foot), got: K };
     });
     // ---------- 4. the search ----------
     await step('the search narrows every kind at once ("counts" leaves the table only; a word nothing has says so)', async () => {

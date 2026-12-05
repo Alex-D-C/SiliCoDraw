@@ -51,8 +51,35 @@
     ok(!doc.querySelector('parsererror'), what + ': SVG does not parse: ' + short((doc.querySelector('parsererror') || {}).textContent || ''));
     return doc;
   }
+  // (2026-12-04) can this browser make a picture from a canvas at all? Safari 27.2 on GitHub's macOS runner gave no image (toBlob: null, toDataURL: "data:,")
+  // from the run's first PNG export on, at 800 x 450 px, and 44 tests failed with "too large" and the like. rasterProbe draws 16 x 16 px on a plain canvas and on
+  // one made with willReadFrequently and says what each gave back. It runs once at the start of a run (RASTER): when the plain canvas gives no image, the tests
+  // that need one skip with what the probe saw (needRaster), as the 3D tests skip without WebGL, and a part of a test that needs one is left out and named in the
+  // test's line (rasterSkip); the test "canvas: ..." fails and says it. When the probe works, nothing is skipped. A failed PNG check probes again (rasterNow), so the
+  // log tells a canvas that never worked from one that stopped working later in the run (memory)
+  let RASTER = { ok: true, say: 'not probed' }, rasterLeft = [];
+  async function rasterProbe() {
+    const one = async opt => { const c = D.createElement('canvas'); c.width = c.height = 16; const o = {};
+      try { const x = c.getContext('2d', opt); if (!x) return { ctx: 'none' };
+        x.fillStyle = '#ff0000'; x.fillRect(0, 0, 16, 16);
+        try { o.px = [...x.getImageData(8, 8, 1, 1).data].join(','); } catch (e) { o.px = e.name + ': ' + e.message; }
+        try { o.url = c.toDataURL('image/png').length; } catch (e) { o.url = e.name; }
+        o.blob = await new Promise(res => { const tm = setTimeout(() => res('no answer in 5 s'), 5000); try { c.toBlob(b => { clearTimeout(tm); res(b ? b.size : null); }, 'image/png'); } catch (e) { clearTimeout(tm); res(e.name + ': ' + e.message); } });
+      } catch (e) { o.err = e.name + ': ' + e.message; } finally { c.width = c.height = 0; }
+      return o; };
+    const red = v => typeof v === 'string' && /^\d+,\d+,\d+,\d+$/.test(v) && (q => q[0] > 200 && q[1] < 60 && q[2] < 60 && q[3] === 255)(v.split(',').map(Number));
+    const good = o => typeof o.blob === 'number' && o.blob > 0 && o.url > 30 && red(o.px);
+    const say = o => o.ctx ? 'no 2D context' : o.err ? o.err : 'toBlob ' + (typeof o.blob === 'number' ? o.blob + ' bytes' : J(o.blob)) + ', toDataURL ' + (typeof o.url === 'number' ? o.url + ' characters' + (o.url <= 6 ? ' ("data:,": no image)' : '') : o.url) + ', getImageData ' + (red(o.px) ? 'red' : J(o.px));
+    const a = await one(), b = await one({ willReadFrequently: true });
+    return { ok: good(a), read: good(b), say: '16 x 16 px, plain canvas: ' + say(a) + '; willReadFrequently: ' + say(b) + '; devicePixelRatio ' + W.devicePixelRatio + ', ' + (navigator.hardwareConcurrency || '?') + ' cores, OffscreenCanvas ' + (typeof OffscreenCanvas === 'function' ? 'yes' : 'no') + ', webdriver ' + !!navigator.webdriver };
+  }
+  const needRaster = what => { if (!RASTER.ok) throw new Skip((what ? what + ': ' : '') + 'this browser makes no picture from a canvas (the probe at the start: ' + RASTER.say + ')'); };
+  const rasterSkip = what => { if (RASTER.ok) return false; if (!rasterLeft.includes(what)) rasterLeft.push(what); return true; };
+  const rasterNow = async () => { try { const r = await rasterProbe(); return ' [a canvas now: ' + (r.ok ? 'works' : 'gives no image') + '; ' + r.say + ']'; } catch (e) { return ' [the probe failed: ' + e.message + ']'; } };
   async function checkPng(W0, what) {
-    const p = await makePng(W0, 96, {}), b = p.bytes;
+    if (rasterSkip('the PNG export')) return;
+    let p; try { p = await makePng(W0, 96, {}); } catch (e) { e.message += ' (' + what + ': a PNG ' + W0 + ' px wide asked for, of a page ' + scene.w + ' x ' + scene.h + ')' + await rasterNow(); throw e; }
+    const b = p.bytes;
     eq([...b.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], what + ': PNG signature');
     const w = new DataView(b.buffer, b.byteOffset).getUint32(16);
     eq(w, W0, what + ': PNG width');
@@ -91,6 +118,7 @@
     const env = { editor: location.pathname, web: typeof WEB !== 'undefined' && WEB, ua: navigator.userAgent, file: typeof FILE !== 'undefined' ? FILE : null };
     const list = [];
     const test = (name, fn, timeout = 120000) => list.push({ name, fn, timeout });
+    let stepAt = ''; const step = s => { stepAt = s; };   // (2026-12-04) where a long test is: a test that times out says the last step it reached
     // a test that feeds the page attacks on purpose: the policy reports what it blocked (handler attributes read in svgScrub's inert document), which is no failure
     let cspAllow = false; const allowCsp = () => { cspAllow = true; };
     // (2026-11-20) after every test the figure it left is read by the schema reader (readFig): what the editor made must read without a report row. A test that
@@ -239,7 +267,10 @@
       sel = new Set(); buildPanel();
     }));
     test('types: SVG of all types together parses, no NaN', async () => { await settle(); checkSvg(await svgString({}), 'all types'); eq(svgString.cut, 0, 'the export backstop (svgScrub rules) took parts of a real drawing'); checkSvg(await svgString({ transparent: true }), 'all types, transparent'); });
-    test('types: PNG export', async () => checkPng(800, 'all types'));
+    test('canvas: this browser makes a picture from a canvas (the probe at the start of the run; without one, the tests that need a picture skip)', async () => {
+      ok(RASTER.ok, 'no picture from a canvas: ' + RASTER.say + '. Every PNG, GIF and video export and every check of pixels needs one: those tests skip, their lines say so'); return { note: RASTER.say };
+    });
+    test('types: PNG export', async () => { needRaster(); return checkPng(800, 'all types'); });
     test('exports: no picture link is ever the page\'s own address while the export backstop runs (Firefox loaded <image href="#">), and 40 SVG exports ask for no copy of the page', async () => {
       const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
       blank(); const ids = []; for (let i = 0; i < 4; i++) ids.push(fig.add('image', { x: 200 + i * 150, y: 300, w: 100, h: 80, fit: 'stretch', src: png })); await settle();
@@ -279,17 +310,21 @@
     // ---------- undo / redo ----------
     test('undo/redo: each step goes back and forward exactly', async () => {
       blank(); await settle();
+      // (2026-12-04) rev is no part of the figure but a stamp every write puts on the state (schema read, phase 3c: "rev is written on the first real save"): the
+      // state before the first change has none, and a save that lands while it is undone to (seen on GitHub's Windows runner, Firefox: the figure's save timer of an
+      // earlier change ran inside the test) stamps it. So the steps are compared without rev; that a write stamps it is checked in phase 3c
+      const unrev = t => t.replace(/^\{"version":(\d+),"rev":\d+,/, '{"version":$1,'), eqS = (a, b, m) => eq(unrev(a), unrev(b), m);
       const st = [J(scene)];
       const a = fig.add('box', { x: 300, y: 300 }); await settle(); st.push(J(scene));
       const b = fig.add('text', { x: 700, y: 300, text: 'Undo me' }); await settle(); st.push(J(scene));
       fig.update(a, { fill: '#ffcc00', x: 350 }); await settle(); st.push(J(scene));
       fig.remove(b); await settle(); st.push(J(scene));
       fig.add('shape', { kind: 'diamond', x: 500, y: 600 }); await settle(); st.push(J(scene));
-      for (let i = st.length - 2; i >= 0; i--) { undo(); await settle(); eq(J(scene), st[i], 'undo to step ' + i); }
-      for (let i = 1; i < st.length; i++) { redo(); await settle(); eq(J(scene), st[i], 'redo to step ' + i); }
-      undo(); undo(); await settle(); eq(J(scene), st[st.length - 3], 'two undos');
+      for (let i = st.length - 2; i >= 0; i--) { undo(); await settle(); eqS(J(scene), st[i], 'undo to step ' + i); }
+      for (let i = 1; i < st.length; i++) { redo(); await settle(); eqS(J(scene), st[i], 'redo to step ' + i); }
+      undo(); undo(); await settle(); eqS(J(scene), st[st.length - 3], 'two undos');
       fig.add('chip', { x: 200, y: 700 }); await settle(); eq(fut.length, 0, 'a new change after undo clears redo');
-      const before = J(scene); redo(); await settle(); eq(J(scene), before, 'redo with nothing to redo');
+      const before = J(scene); redo(); await settle(); eqS(J(scene), before, 'redo with nothing to redo');
     });
     test('undo/redo: big figures keep compact steps that give back exactly the same figure', async () => {
       const objs = []; for (let i = 0; i < 600; i++) objs.push({ id: 'k' + i, type: i % 3 ? 'text' : 'box', x: 40 + (i % 30) * 50, y: 40 + Math.floor(i / 30) * 40, text: 'Item ' + i });
@@ -698,7 +733,7 @@
         cbd.write = its => { calls.push({ sync: inHandler, types: its.map(i => i.types.join()).join(' | ') }); items = its; return Promise.resolve(); };
         cbd.writeText = () => Promise.resolve(); cbd.read = async () => readAns; cbd.readText = async () => '';
         sel = new Set([a, t]); render();
-        if (window.ClipboardItem) {
+        if (window.ClipboardItem && !rasterSkip('Copy as picture')) {
           inHandler = true; const p = copySelPng(); inHandler = false; await p;
           ok(calls.length === 1 && calls[0].sync, 'the clipboard write starts inside the key press (Safari allows it only then)');
           eq(calls[0].types, 'image/png', 'Copy as picture puts a PNG on the clipboard');
@@ -740,7 +775,7 @@
       const pxSay = (s, n) => s.bad + ' of ' + n + ' differ' + (s.bad ? ' (largest difference ' + s.big + ', in alpha: ' + s.alpha + '; by 9-16: ' + s.lo + ', 17-64: ' + s.mid + ', over 64: ' + s.hi
         + (s.big <= 24 ? ': all small, like noise or a color conversion' : s.hi > s.bad / 2 ? ': mostly large, like a blank or broken picture' : '') + '; first ' + s.first.join(', ') + ')' : '');
       const tiffBad = []; let prev = null;
-      for (const o of [{ lzw: true }, { lzw: false }, { lzw: true, transparent: true }]) {
+      for (const o of rasterSkip('the TIFF pixels against the PNG') ? [] : [{ lzw: true }, { lzw: false }, { lzw: true, transparent: true }]) {
         const { blob } = await makeTiff(240, 96, o), d = await tiffDecode(new Uint8Array(await blob.arrayBuffer()));
         if (prev && !o.transparent && !prev.every((v, i) => v === d.px[i])) tiffBad.push('LZW and uncompressed TIFF read back to different pixels'); prev = d.px;
         const { bytes } = await makePng(240, 96, { transparent: !!o.transparent }), img = new Image(); img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/png' })); await imgReady(img);
@@ -1579,7 +1614,7 @@
       eq(kp(), want, 'kept as they came'); eq(({}).polluted, undefined, 'Object.prototype');
       leak(D.querySelector('#content').innerHTML, 'the canvas'); { const pg = D.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, ''); ok(!pg.includes(C) && !/example\.invalid/.test(pg), 'the canary in the page'); }
       leak(sceneSvg(readStrictFig(JSON.parse(lastSaved)), 320, 180), 'a Home thumbnail'); leak(sceneSvg(scene, 320, 180), 'a thumbnail of the open figure');
-      leak(await svgString({}), 'the SVG export'); await makePng(400, 96, {});
+      leak(await svgString({}), 'the SVG export'); if (!rasterSkip('the PNG export')) await makePng(400, 96, {});
       { const r = await makePdf({ mm: 100, dpi: 150 }); leak(new TextDecoder('latin1').decode(new Uint8Array(await r.blob.arrayBuffer())), 'the PDF'); }
       try { const r = await exportPptx(), ents = await unzip(await r.blob.arrayBuffer(), n => /\.xml$/.test(n)); ok(ents.length > 3, 'no PowerPoint parts'); for (const e of ents) if (e.data) leak(new TextDecoder().decode(e.data), 'the PowerPoint ' + e.name); }
       catch (e) { if (!OFFLINE.test(e.message)) throw e; }
@@ -3067,6 +3102,7 @@
       if (location.protocol.startsWith('http')) { const tag = f => [...D.scripts].find(s => s.getAttribute('src') === f); for (const L of [LIB_QR, LIB_PPTX]) { const t = tag(L.local); ok(t && t.integrity === L.sri && t.crossOrigin === 'anonymous', L.local + ' loaded without its hash: ' + (t && t.integrity)); } }
     });
     test('privacy: inserted and exported pictures lose their Exif, GPS, XMP, IPTC, comments and text chunks; the ICC profile, the orientation and every pixel stay', async () => {
+      needRaster('pictures made on a canvas');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       const L = s => [...s].map(c => c.charCodeAt(0)), cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
       const lat = b => { let t = ''; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return t; };
       const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), b64 = b => btoa(lat(b)), bytesOf = async b => new Uint8Array(await b.arrayBuffer());
@@ -3245,8 +3281,9 @@
       await part('pixels', async () => {
         for (const raw of [false, true]) { const a = gifDirty(raw), b = gifClean(a);
           for (let n = 0; n < 3; n++) { const p = gifDecode(a, n), q = gifDecode(b, n); ok(p && q && gsame(p.px, q.px), (raw ? 'literal codes' : 'LZW') + ': frame ' + n + ' changed'); eq(gpx(q.px, 1, 0, 8), [[220, 0, 0], [0, 160, 0], [0, 0, 220]][n].concat(255), 'frame ' + n + ' color'); eq(gpx(q.px, 0, 0, 8), [255, 255, 255, 255], 'frame ' + n + ' corner'); }
+          if (rasterSkip('the GIFs as the browser draws them')) continue;
           const p = await gimg(a, 'image/gif'), q = await gimg(b, 'image/gif'); ok(gsame(p.px, q.px), 'the browser draws the cleaned GIF differently'); ok(gsame(q.px, gifDecode(b, 0).px), 'gifDecode differs from the browser (frame 0)'); }
-        if (typeof ImageDecoder === 'function' && await ImageDecoder.isTypeSupported('image/gif')) for (let n = 0; n < 3; n++) { const cv = await animFrame(c, n), x = cv.getContext('2d').getImageData(0, 0, 8, 8).data; ok(gsame(x, gifDecode(c, n).px), 'ImageDecoder and gifDecode differ, frame ' + n); }
+        if (!rasterSkip('the frames ImageDecoder draws') && typeof ImageDecoder === 'function' && await ImageDecoder.isTypeSupported('image/gif')) for (let n = 0; n < 3; n++) { const cv = await animFrame(c, n), x = cv.getContext('2d').getImageData(0, 0, 8, 8).data; ok(gsame(x, gifDecode(c, n).px), 'ImageDecoder and gifDecode differ, frame ' + n); }
       });
       await part('damaged', async () => {
         const t0 = performance.now(); let kept = 0;
@@ -3283,8 +3320,8 @@
           want.push(c.slice()); last = f; prev = keep; } }
       for (let n = 0; n < 5; n++) { const r = gifDecode(g, n); ok(r, 'frame ' + n + ' not decoded'); eq([r.w, r.h], [W0, H0], 'size'); const bad = want[n].findIndex((v, i) => v !== r.px[i]); ok(bad < 0, 'frame ' + n + ': pixel ' + (bad >> 2) + ' is ' + [...r.px.slice(bad & ~3, (bad & ~3) + 4)] + ', not ' + want[n].slice(bad & ~3, (bad & ~3) + 4)); }
       eq(gifDecode(g, 5), null, 'a frame past the last');
-      { const r = await gimg(g, 'image/gif'); ok(gsame(r.px, want[0]), 'the browser draws frame 0 otherwise'); }
-      if (typeof ImageDecoder === 'function' && await ImageDecoder.isTypeSupported('image/gif')) for (let n = 0; n < 5; n++) { const cv = await animFrame(g, n), x = cv.getContext('2d').getImageData(0, 0, W0, H0).data; const bad = want[n].findIndex((v, i) => v !== x[i]); ok(bad < 0, 'ImageDecoder, frame ' + n + ': pixel ' + (bad >> 2) + ' ' + [...x.slice(bad & ~3, (bad & ~3) + 4)] + ' vs ' + want[n].slice(bad & ~3, (bad & ~3) + 4)); }
+      if (!rasterSkip('frame 0 as the browser draws it')) { const r = await gimg(g, 'image/gif'); ok(gsame(r.px, want[0]), 'the browser draws frame 0 otherwise'); }
+      if (!rasterSkip('the frames ImageDecoder draws') && typeof ImageDecoder === 'function' && await ImageDecoder.isTypeSupported('image/gif')) for (let n = 0; n < 5; n++) { const cv = await animFrame(g, n), x = cv.getContext('2d').getImageData(0, 0, W0, H0).data; const bad = want[n].findIndex((v, i) => v !== x[i]); ok(bad < 0, 'ImageDecoder, frame ' + n + ': pixel ' + (bad >> 2) + ' ' + [...x.slice(bad & ~3, (bad & ~3) + 4)] + ' vs ' + want[n].slice(bad & ~3, (bad & ~3) + 4)); }
       // a long run (codes up to 12 bits and a full table): the same through LZW and literal codes
       { const n = 160, px = fill(n, n, (x, y) => ((x >> 3) ^ (y >> 2)) & 7), a = gifMake({ w: n, h: n, pal, frames: [{ px }] }), b = gifMake({ w: n, h: n, pal, frames: [{ px }], raw: true }); ok(a.length < b.length / 3, 'the test LZW did not compress: ' + a.length);
         const p = gifDecode(a, 0), q = gifDecode(b, 0), r = await gimg(a, 'image/gif'); ok(p && q && gsame(p.px, q.px) && gsame(p.px, r.px), 'a large frame decodes otherwise'); }
@@ -3312,9 +3349,11 @@
         eq(ims.length, 1, 'the wide GIF'); const s0 = ims[0].src;
         if (!WEB || !webMedia(s0)) { ok(/^data:image\/gif;base64,/.test(s0), 'the wide GIF became ' + s0.slice(0, 30)); eq(animInfo(gfrom64(s0.split(',')[1])).frames, 2, 'the wide GIF lost frames'); }
         ok(/kept at full size/.test($('#toast').textContent), 'the message does not say it is kept at full size: ' + $('#toast').textContent);
+        if (rasterSkip('a still GIF over 2400 px drawn smaller')) return;
         const still = gifMake({ w: 3000, h: 6, pal: RGB3, frames: [{ px: new Array(18000).fill(0) }] }), s1 = (await ins(still, 'zz-wide1.gif'))[0].src; ok(/^data:image\/png/.test(s1), 'a still GIF over 2400 px is no longer reduced: ' + s1.slice(0, 30));
       });
       await part('picRecode', async () => {
+        if (rasterSkip('picRecode')) return;
         const cv = D.createElement('canvas'); cv.width = 6; cv.height = 4; cv.getContext('2d').fillRect(0, 0, 3, 4); const p0 = picClean(await gbytes(await new Promise(r => cv.toBlob(r, 'image/png'))));
         const ch = (t, dd) => { const td = gcat(GL(t), dd), c = new Uint8Array(td.length + 8), v = new DataView(c.buffer); v.setUint32(0, dd.length); c.set(td, 4); v.setUint32(td.length + 4, crc32(td)); return c; };
         const ap = gcat(p0.subarray(0, 33), ch('acTL', [0, 0, 0, 2, 0, 0, 0, 0]), p0.subarray(33, p0.length - 12));   // animated, without IEND: picClean cannot take it apart
@@ -3360,6 +3399,7 @@
       W.fetch = RF; blank(); ok(!failed.length, failed.join(' | '));
     });
     test('animated pictures: still exports (PNG, TIFF, vector PDF, SVG, Copy as SVG) show the frame picked (the first by default), PowerPoint keeps the animated GIF, the panel picks the frame and stores its still, the canvas pauses', async () => {
+      needRaster('the still exports');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       const RF = W.fetch, failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { failed.push(k + ': ' + e.message ); } };
       const COL = [[220, 0, 0], [0, 160, 0], [0, 0, 220]], near3 = (p, c, what) => ok(p.slice(0, 3).every((v, i) => Math.abs(v - c[i]) <= 6), what + ': ' + p.slice(0, 3) + ', not ' + c);
       const g = gif3(8), src = 'data:image/gif;base64,' + gb64(g);
@@ -3563,7 +3603,7 @@
           ok(/declares more data/.test(molCheck(molBcif(30, { src: 400000000 }), 'x.bcif').why), 'a column that declares 400 million values');
           ok(/not a BinaryCIF/.test(molCheck(molBcif(30).slice(0, 60), 'x.bcif').why), 'a BinaryCIF cut short');
           // (frame-4) PNG bytes from the frame: no more than its pixels can take, cleaned of everything but its picture
-          { const cv = D.createElement('canvas'); cv.width = 8; cv.height = 6; cv.getContext('2d').fillRect(0, 0, 4, 3); const png = new Uint8Array(await (await new Promise(r => cv.toBlob(r, 'image/png'))).arrayBuffer());
+          if (!rasterSkip('the frame\'s PNG bytes (molPng)')) { const cv = D.createElement('canvas'); cv.width = 8; cv.height = 6; cv.getContext('2d').fillRect(0, 0, 4, 3); const png = new Uint8Array(await (await new Promise(r => cv.toBlob(r, 'image/png'))).arrayBuffer());
             const chunk = (ty, data) => { const b = new Uint8Array(12 + data.length), v = new DataView(b.buffer); v.setUint32(0, data.length); b.set(enc(ty), 4); b.set(data, 8); v.setUint32(8 + data.length, crc32(b.subarray(4, 8 + data.length))); return b; };
             const tx = chunk('tEXt', enc('Comment\0' + location.href)), sm = new Uint8Array(png.length + tx.length + 9); sm.set(png.subarray(0, 33)); sm.set(tx, 33); sm.set(png.subarray(33), 33 + tx.length); sm.set(enc('after end'), 33 + tx.length + png.length - 33);
             const u = molPng({ png: sm.slice().buffer }, 8, 6); ok(u, 'a PNG with a text chunk was refused instead of cleaned'); const back = atob(u.split(',')[1]); ok(!back.includes('tEXt') && !back.includes('after end') && !back.includes(location.host), 'the PNG kept its text chunk or what follows its end');
@@ -3604,6 +3644,7 @@
           const o = await molIns(molBcif(30, { enc: 'NoSuchEncoding' }), 'zz-broken.bcif'); ok(o, 'the broken file was refused before the frame: ' + toastT());   // (a BinaryCIF only the viewer's parser can judge: its sizes are sound, its encoding none)
           const u = await molStill(o, 80, 60); ok(!u && MOL_BAD.has(o.src), 'a still of a file that does not parse');
           ok(!MOLF.el || MOLF.src === '', 'the frame was not torn down after the failure');
+          if (rasterSkip('the next structure\'s picture')) return;
           const g = await molIns(enc(molPdb()), 'zz-pep3.pdb'); const v = await molStill({ ...g, quality: 'fast' }, 80, 60); ok(v, 'the next structure did not render (the frame was not made again): ' + molStill.why);
         });
         await part('BinaryCIF and mmCIF in the viewer (independent review, frame-2 and frame-3)', async () => {
@@ -3634,6 +3675,7 @@
         const sv = await svgString({}); checkSvg(sv, 'the SVG export without 3D'); await checkPng(400, 'PNG without 3D'); ok(!await fig.structuresReady(), 'structuresReady says ready');
         return;   // (no WebGL here: the parts that need the viewer cannot run; the stored picture and the reason were checked)
       }
+      needRaster('the poster');   // (2026-12-04: the viewer's picture goes through a canvas too)
       fig.update(o.id, { quality: 'fast', w: 400, h: 300 }); ok(await fig.structuresReady(), 'no poster: ' + molStill.why); await settle();
       ok(o.poster && o.pkey === molKeyOf(o), 'the poster is not stored with the key of its fields'); ok(WEB ? /^(data:image\/png|assets\/.*-3d\.png$)/.test(o.poster) : /^assets\/.*-3d\.png$/.test(o.poster), 'the poster: ' + String(o.poster).slice(0, 40));
       ok(molViewOk(o.view), 'the first view is not kept'); const I = await fig.structure(o.id); eq([I.atoms, I.chains.slice(0, 2), I.ligands], [117, ['A', 'B'], ['LIG']], 'what the viewer read');
@@ -3684,14 +3726,14 @@
       ok(MOLF.live && MOLF.live.id === o.id, 'the live view ended by itself before Done'); { const r = await molAsk('getView', {}); near(r.view.q[1], turned.q[1], 1e-3, 'the frame did not take the view: ' + J(r.view)); }
       await molLiveOff(true); ok(!MOLF.live && !$('#molBar'), 'still live after Done');
       { const n = get(o.id); for (let i = 0; i < 4; i++) near(n.view.q[i], turned.q[i], 1e-3, 'the view kept, q[' + i + ']'); near(n.view.d, turned.d, 1e-2, 'the distance kept'); }
-      ok(await fig.structuresReady(), 'no poster of the new view'); undo(); eq([JSON.stringify(get(o.id).view), get(o.id).r], [v0, 30], 'one undo did not bring back exactly the view before Done (Done is one step)');
+      if (!rasterSkip('the poster of the new view')) ok(await fig.structuresReady(), 'no poster of the new view'); undo(); eq([JSON.stringify(get(o.id).view), get(o.id).r], [v0, 30], 'one undo did not bring back exactly the view before Done (Done is one step)');
       // Esc and a press outside end it; a second structure takes the live view from the first
       await molLiveOn(get(o.id)); D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(300); ok(!MOLF.live, 'Esc did not end it');
       await molLiveOn(get(o.id)); D.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 2, clientY: 2 })); D.body.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: 2, clientY: 2 })); await sleep(300); ok(!MOLF.live, 'a press outside did not end it');   // (outside the canvas: a press there would start a drag of its own)
       const o2 = await molIns(enc(molPdb()), 'zz-pepl2.pdb'); fig.update(o2.id, { quality: 'fast', x: 200, y: 150 }); await molLiveOn(get(o.id)); await molLiveOn(get(o2.id)); await sleep(200); ok(MOLF.live && MOLF.live.id === o2.id, 'the second did not take the live view'); eq(D.querySelectorAll('iframe.molframe').length, 1, 'one frame only');
       // the viewer stops (a lost WebGL context, a crash): the live view ends, the poster shows, it starts again with the next use
-      const fr = MOLF.el; molDrop('broke'); await sleep(200); ok(!MOLF.live && !fr.isConnected, 'the live view outlived its viewer'); render(); ok(D.querySelector(`#content [data-id="${o2.id}"] image`), 'no poster after the viewer stopped');   // (a new frame may already be on its way for the next poster)
-      ok(await molStill(get(o2.id), 60, 45), 'the viewer did not start again: ' + molStill.why);
+      const fr = MOLF.el; molDrop('broke'); await sleep(200); ok(!MOLF.live && !fr.isConnected, 'the live view outlived its viewer'); render(); if (!rasterSkip('the poster after the viewer stopped')) ok(D.querySelector(`#content [data-id="${o2.id}"] image`), 'no poster after the viewer stopped');   // (a new frame may already be on its way for the next poster)
+      if (!rasterSkip('the picture of the viewer started again')) ok(await molStill(get(o2.id), 60, 45), 'the viewer did not start again: ' + molStill.why);
     }, 240000);
     test('structures (item 14): Save all figures and the .zip carry a structure\'s file as it came; Import brings it back (checked again: one that is no structure file stays out)', async () => {
       if (WEB) throw new Skip('the desktop\'s backups (the website\'s: "videos (website)" covers its media store, which structures share)');
@@ -3775,34 +3817,58 @@
           const S = molPlan(o, [{ fx: 'turn', axis: 'y', deg: 90 }, { fx: 'turn', axis: 'y', deg: -90 }, { fx: 'zoom', by: 2 }, { fx: 'view', view: 'side' }, { fx: 'hide', sel: 'B' }, { fx: 'show', sel: 'B' }, { fx: 'spin', axis: 'y', deg: 30 }, { fx: 'zoom', sel: 'LIG' }, { fx: 'turn', axis: 'x', deg: 360 }]);
           near(S[1].view.q[1], -Math.SQRT1_2, 1e-5, 'turn 90° about y: the camera turns the other way, q[1]'); near(S[1].view.q[3], Math.SQRT1_2, 1e-5, 'q[3]'); eq(S[1].view.c, [1, 2, 3], 'a turn keeps the point looked at');
           near(S[2].view.q[3], 1, 1e-5, 'turned back'); eq(S[3].view.d, 20, 'zoom ×2 halves the distance'); eq(S[4].view, { q: o.views[0].q, c: [1, 2, 3], d: 30 }, 'go to the saved view');
-          eq([S[5].hide, S[5].show, S[6].hide, S[6].show], [['B'], [], [], ['B']], 'hide, then show'); eq(S[7].spin, { axis: 'y', deg: 30 }, 'a spin'); eq(S[7].key, S[6].key, 'a spin is a new state');
+          eq([S[5].ops, S[6].ops], [[{ h: 1, sel: 'B' }], [{ h: 0, sel: 'B' }]], 'hide, then show (item 74: the parts hidden and shown in order; a show replaces the hide of the same words, and a chain is not drawn as sticks)'); eq(S[7].spin, { axis: 'y', deg: 30 }, 'a spin'); eq(S[7].key, S[6].key, 'a spin is a new state');
           eq(S[8].view, null, 'a zoom to a part is not known without the viewer'); eq(S[9].view, null, 'nor what follows it');
           eq(new Set(S.slice(0, 7).map(x => x.key)).size, 7, 'states that differ share a key'); eq(molPlan(o, [{ fx: 'view', view: 'side' }])[1].key, molPlan(o, [{ fx: 'turn', axis: 'y', deg: 33 }, { fx: 'view', view: 'side' }])[2].key, 'a view step does not forget the turns before it');
           { const R = await molPlanViews(o, S, async (t, v) => ({ q: v.q, c: [8, 2, 6], d: 12 })), dq = (a, b) => Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]); eq([R[8].view.c, R[8].view.d], [[8, 2, 6], 12], 'the view of a part from the viewer'); near(dq(R[9].view.q, R[8].view.q), 1, 1e-5, 'a whole turn ends where it began'); eq(R[8].key, S[8].key, 'the key does not depend on the viewer'); }
-          eq(molLookMsg(o, S[5]).parts.map(p => [p.sel.c, p.look]), [['B', 'hide']], 'a hidden part goes to the viewer as a hide part');
-          eq(molLookMsg({ ...o, parts: 'B | hide\nA | sticks' }, S[6]).parts.map(p => [p.sel.c, p.look]), [['A', 'sticks']], 'a part shown again takes the element\'s own hide away');
+          { const m = molLookMsg(o, S[5]); eq([m.parts, m.mask], [[], [{ h: true, sel: { k: 'chain', c: 'B' } }]], 'a hidden part goes to the viewer in the mask (item 74)'); }
+          { const m = molLookMsg({ ...o, parts: 'B | hide\nA | sticks' }, S[6]); eq([m.parts.map(p => [p.sel.c, p.look]), m.mask], [[['B', 'hide'], ['A', 'sticks']], [{ h: false, sel: { k: 'chain', c: 'B' } }]], 'a part shown again: the element\'s own hide stays, the mask after it brings the part back (item 74)'); }
+          ok(!('mask' in molLookMsg(o, S[4])) && !('hl' in molLookMsg(o, S[4])), 'a state without hidden, shown or highlighted parts sends the look as before item 74 (no rebuild of the same look)');
           MOL_INFO.set('assets/zz-big.cif', { atoms: MOL_SIMPLE + 1, chains: [], ligands: [] }); MOL_INFO.set('assets/zz-small.cif', { atoms: 1000, chains: [], ligands: [] });
           eq([molLookMsg({ ...o, src: 'assets/zz-big.cif' }).simple, molLookMsg({ ...o, src: 'assets/zz-small.cif' }).simple], [true, false], 'the simple look over ' + MOL_SIMPLE + ' atoms'); MOL_INFO.delete('assets/zz-big.cif'); MOL_INFO.delete('assets/zz-small.cif');
         });
         await part('the stills field', async () => {
+          if (rasterSkip('the stills field (its PNG made on a canvas)')) return;
           const p = molSolid('#ff0000', 4, 4), r = readFig({ version: 4, w: 400, h: 300, objects: [{ id: 's1', type: 'structure', x: 1, y: 1, src: 'assets/x.pdb', stills: [{ k: 'abc12', src: p }, { k: 'BAD!', src: p }, { k: 'zz', src: 'assets/a-3d.png' }, { k: 'q1', src: 'javascript:alert(1)' }, { k: 'q2', src: 'assets/a.svg' }, { k: 'q3', src: 'data:image/svg+xml,<svg/>' }, 5] }] }, 'keep');
           eq(r.scene.objects[0].stills.map(x => x.k), ['abc12', 'zz'], 'only {k, src} of a PNG are kept'); ok(r.report.rows.some(x => /stills that are no/.test(x.why)), 'the reader does not say what went: ' + J(r.report.rows.map(x => x.why)));
         });
         await part('the pane', async () => {
           fig.set(molDeck([])); sel = new Set(['m1']); render(); animPane(true); buildPanel(); animBarDraw(); await sleep(50);
-          const B = $('#abBody'), g = B.querySelector('.abgal.k-mol'); ok(g, 'no 3D steps in the gallery for a structure'); eq([...g.querySelectorAll('.abfx')].map(b => b.textContent), ['Turn', 'Spin', 'Zoom', 'Go to view'], 'the 3D steps offered (Show part / Hide part held from the menus, LAPTOP 2026-12-02)');
+          const B = $('#abBody'), g = B.querySelector('.abgal.k-mol'); ok(g, 'no 3D steps in the gallery for a structure'); eq([...g.querySelectorAll('.abfx')].map(b => b.textContent), ['Turn', 'Spin', 'Zoom', 'Go to view'], 'the 3D steps offered (Show part / Hide part held from the menus, LAPTOP 2026-12-02; Highlight part / End highlight held with them, item 74)');
           g.querySelector('[data-fx="mol:turn"]').click(); await sleep(250); let L = slideAnims(); eq(L.map(a => [a.kind, a.fx, a.axis, a.deg]), [['mol', 'turn', 'y', 90]], 'Turn added');
           ok(/3D · Turn 90° about y/.test(B.textContent), 'the row does not say what it does: ' + short(B.textContent, 300));
           const f = k => B.querySelector(`.abopt [data-f="${k}"]`); ok(f('axis') && f('deg') && f('fx'), 'no axis, degrees or effect in the options');
           f('deg').value = '180'; f('deg').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims()[0].deg, 180, 'the degrees');
           f('axis').value = 'x'; f('axis').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims()[0].axis, 'x', 'the axis');
           f('fx').value = 'view'; f('fx').dispatchEvent(new Event('change')); await sleep(80); eq([slideAnims()[0].fx, slideAnims()[0].view], ['view', 'side'], 'Go to view takes the first saved view'); ok(f('view'), 'no list of views');
-          ok(![...f('fx').options].some(o => o.value === 'hide' || o.value === 'show'), 'Show part / Hide part are offered in the effect list (held, LAPTOP 2026-12-02)');
-          /* held with the menu entries (LAPTOP 2026-12-02); put these three steps back when Show part / Hide part return:
-          f('fx').value = 'hide'; f('fx').dispatchEvent(new Event('change')); await sleep(80); eq([slideAnims()[0].fx, slideAnims()[0].sel], ['hide', 'ligands'], 'Hide part');
-          f('sel').value = '<x>'; f('sel').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims()[0].sel, 'ligands', 'a part that is none was taken'); ok(/is no part/.test($('#toast').textContent), 'not said: ' + $('#toast').textContent);
-          f('sel').value = 'B'; f('sel').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims()[0].sel, 'B', 'the part');
-          */
+          ok(![...f('fx').options].some(o => ['hide', 'show', 'highlight', 'unhighlight'].includes(o.value)), 'Show part / Hide part / Highlight part / End highlight are offered in the effect list (held, LAPTOP 2026-12-02 and item 74)');
+          // (item 74) the same steps with the hold lifted, as they will be when they are released (MOL_HELD.clear() in the console tries them today)
+          const held = [...MOL_HELD]; MOL_HELD.clear();
+          try {
+            animBarDraw(); await sleep(50); eq([...B.querySelectorAll('.abgal.k-mol .abfx')].map(b => b.textContent), ['Turn', 'Spin', 'Zoom', 'Go to view', 'Show part', 'Hide part', 'Highlight part', 'End highlight'], 'the 3D steps offered once released');
+            ok(['show', 'hide', 'highlight', 'unhighlight'].every(k => [...f('fx').options].some(o => o.value === k)), 'the effect list once released');
+            MOL_INFO.set('assets/zz-step.pdb', { atoms: 100, residues: 20, chains: ['A', 'B'], ligands: ['LIG'], models: 1 });
+            f('fx').value = 'hide'; f('fx').dispatchEvent(new Event('change')); await sleep(80); eq([slideAnims()[0].fx, slideAnims()[0].sel], ['hide', 'ligands'], 'Hide part (a file with ligands: the ligands)');
+            f('sel').value = '<x>'; f('sel').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims()[0].sel, 'ligands', 'a part that is none was taken'); ok(/is no part/.test($('#toast').textContent), 'not said: ' + $('#toast').textContent);
+            f('sel').value = 'B'; f('sel').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims()[0].sel, 'B', 'the part');
+            // a file without ligands (an AlphaFold model): a new step takes its last chain, and "ligands" is said to do nothing where the step is edited
+            MOL_INFO.set('assets/zz-step.pdb', { atoms: 100, residues: 20, chains: ['A', 'B'], ligands: [], models: 1 });
+            f('sel').value = 'ligands'; f('sel').dispatchEvent(new Event('change')); await sleep(80); ok(/It does nothing: its file has no ligands/.test(B.querySelector('.abopt').textContent), 'the pane does not say that "ligands" does nothing here: ' + short(B.querySelector('.abopt').textContent, 300));
+            B.querySelector('.abgal.k-mol [data-fx="mol:highlight"]').click(); await sleep(250); let a = slideAnims()[slideAnims().length - 1];
+            eq([a.fx, a.sel, a.mark, a.color], ['highlight', 'B', 'color', MOL_HL_COLOR], 'Highlight part added with the file\'s last chain, in the highlight color');
+            ok(f('mark') && f('color') && f('until') && B.querySelector('.abopt [data-m="labk"]') && B.querySelector('.abopt [data-m="zoom"]'), 'the highlight\'s options: look, color, label, zoom, how long');
+            f('mark').value = 'dim'; f('mark').dispatchEvent(new Event('change')); await sleep(80); a = slideAnims().find(x => x.id === a.id); eq([a.mark, 'color' in a, !!f('color')], ['dim', false, false], 'the rest pale: no color');
+            f('mark').value = 'color'; f('mark').dispatchEvent(new Event('change')); await sleep(80); f('color').value = '#00aa00'; f('color').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims().find(x => x.id === a.id).color, '#00aa00', 'its color');
+            { const e = B.querySelector('.abopt [data-m="labk"]'); e.value = 'name'; e.dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims().find(x => x.id === a.id).label, true, 'label: its name'); }
+            { const e = B.querySelector('.abopt [data-m="labk"]'); e.value = 'text'; e.dispatchEvent(new Event('change')); await sleep(80); const t = B.querySelector('.abopt [data-m="labt"]'); ok(t, 'no box for the label\'s words'); t.value = 'active site'; t.dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims().find(x => x.id === a.id).label, 'active site', 'label: my words');
+              const t2 = B.querySelector('.abopt [data-m="labt"]'); t2.value = '<b>x</b>'; t2.dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims().find(x => x.id === a.id).label, 'active site', 'markup as a label was taken'); }
+            { const e = B.querySelector('.abopt [data-m="zoom"]'); e.checked = true; e.dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims().find(x => x.id === a.id).zoom, true, 'zoom to it as well'); ok(/Highlight B and zoom to it/.test(B.textContent), 'the row\'s name'); }
+            f('until').value = 'next'; f('until').dispatchEvent(new Event('change')); await sleep(80); eq(slideAnims().find(x => x.id === a.id).until, 'next', 'until the next 3D step'); f('until').value = ''; f('until').dispatchEvent(new Event('change')); await sleep(80); ok(!('until' in slideAnims().find(x => x.id === a.id)), 'until End highlight is the default (not written)');
+            // Pick on the structure: offered where 3D may run, not without WebGL, not on a phone (the text box stays the way in)
+            { const gl = MOLF.gl, why = MOLF.why, bad = MOL_BAD.get('assets/zz-step.pdb'), ph = W.molPhone; try { MOLF.gl = true; MOLF.why = ''; MOL_BAD.delete('assets/zz-step.pdb'); animBarDraw(); await sleep(30); ok(B.querySelector('.abopt [data-m="pick"]'), 'no Pick on the structure where 3D runs'); f('fx').value = 'view'; f('fx').dispatchEvent(new Event('change')); await sleep(80); ok(B.querySelector('.abopt [data-m="useview"]'), 'no Set from the structure for Go to view');
+                MOLF.gl = false; animBarDraw(); await sleep(30); ok(!B.querySelector('.abopt [data-m="useview"]'), 'Set from the structure without WebGL'); MOLF.gl = true; W.molPhone = () => true; animBarDraw(); await sleep(30); ok(!B.querySelector('.abopt [data-m="useview"]'), 'Set from the structure on a phone'); }
+              finally { MOLF.gl = gl; MOLF.why = why; if (bad) MOL_BAD.set('assets/zz-step.pdb', bad); W.molPhone = ph; } }
+          } finally { held.forEach(k => MOL_HELD.add(k)); MOL_INFO.delete('assets/zz-step.pdb'); }
           sel = new Set(['t1']); render(); animBarDraw(); ok(!B.querySelector('.abgal.k-mol'), 'the 3D steps are offered for a text');
         });
         await part('a copy keeps its 3D steps (also in a group)', async () => {
@@ -3821,6 +3887,7 @@
     }, 120000);
 
     test('structures (item 14): 3D steps where 3D cannot run (no WebGL, the website offline, the presenter view): the show uses a still per state, each step shows the still of its target, back shows the one before, the reason is said once; a click still goes on', async () => {
+      needRaster('the stills (made on a canvas)');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       const gl = MOLF.gl, why = MOLF.why, A = molSolid('#ff0000'), Bc = molSolid('#00ff00'), poster = molSolid('#0000ff');
       try {
         MOLF.gl = false; molDrop();   // (no 3D here: in Firefox headless that is so anyway)
@@ -3860,6 +3927,7 @@
         const f = await molAsk('focus', { sel: molSel('LIG'), view: o.view }); ok(f && f.ok, 'focus: ' + J(f)); near(f.view.c[0], 8, .6, 'the ligand\'s middle, x'); near(f.view.c[2], 6, .6, 'z'); ok(f.view.d > 3 && f.view.d < 30, 'a distance that fits the ligand: ' + f.view.d);
         { const r = await molAsk('focus', { sel: molSel('chain Q'), view: o.view }); ok(r && !r.ok, 'a part that matches nothing has a view'); }
         const base = molLookMsg(o), lab = { ...base, labels: [{ sel: molSel('A:5'), text: 'catalytic' }] }; let r = await molAsk('look', lab); ok(r && r.ok && r.own === 1, 'an own label text was not made by the free-text label: ' + J(r));
+        if (rasterSkip('the pictures of the own label and the looks')) return;
         const pa = await molPx(molPng(await molAsk('render', { w: 160, h: 120, quality: 'fast', transparent: true }), 160, 120)); r = await molAsk('look', { ...lab, labels: [{ sel: molSel('A:5'), text: '' }] }); ok(r && r.ok && !r.own, 'a blank text is the residue\'s name');
         const pb = await molPx(molPng(await molAsk('render', { w: 160, h: 120, quality: 'fast', transparent: true }), 160, 120)); let dd = 0; for (let i = 0; i < pa.px.length; i += 4) if (Math.abs(pa.px[i] - pb.px[i]) + Math.abs(pa.px[i + 3] - pb.px[i + 3]) > 60) dd++; await molAsk('look', { ...lab, labels: [] }); const pz = await molPx(molPng(await molAsk('render', { w: 160, h: 120, quality: 'fast', transparent: true }), 160, 120)); let d0 = 0, d1 = 0, op = 0; for (let i = 3; i < pa.px.length; i += 4) if (pa.px[i] > 100) op++; for (let i = 0; i < pa.px.length; i += 4) { if (Math.abs(pz.px[i] - pb.px[i]) + Math.abs(pz.px[i + 3] - pb.px[i + 3]) > 60) d0++; if (Math.abs(pz.px[i] - pa.px[i]) + Math.abs(pz.px[i + 3] - pa.px[i + 3]) > 60) d1++; } ok(dd > 20, 'the own text draws nothing other than the residue name: ' + dd + ' pixels differ; none vs residue ' + d0 + ', none vs own ' + d1 + ', opaque ' + op);
         r = await molAsk('look', { ...base, look: 'surface', simple: true }); ok(r && r.ok && r.simple, 'the simple look was not taken'); const ps = await molPx(molPng(await molAsk('render', { w: 160, h: 120, quality: 'fast', transparent: true }), 160, 120));
@@ -3870,6 +3938,7 @@
       const S0 = JSON.parse(J(get(o0.id).view || (await fig.structure(o0.id)).view)), side = molTurn(S0, 'x', 50);
       fig.set({ version: 4, w: 800, h: 450, bg: '#ffffff', palette: [], slides: [{ id: 's1', anims: [{ id: 'a1', on: o0.id, kind: 'mol', fx: 'turn', axis: 'y', deg: 90, start: 'click', dur: .4 }, { id: 'a2', on: o0.id, kind: 'mol', fx: 'view', view: 'side', start: 'click', dur: .4 }, { id: 'a3', on: o0.id, kind: 'mol', fx: 'zoom', by: 2, start: 'click', dur: .4 }, { id: 'a4', on: o0.id, kind: 'mol', fx: 'hide', sel: 'B', start: 'click', dur: .4 }], objects: [{ ...JSON.parse(J(get(o0.id))), x: 300, y: 220, views: [{ name: 'side', ...side }] }, { id: 't1', type: 'text', x: 650, y: 400, text: 'note', size: 20 }] }, { id: 's2', objects: [{ id: 't2', type: 'text', x: 100, y: 100, text: 'two', size: 30 }] }] });
       await settle(); await part('the stills of each step, made where 3D runs', async () => {
+        if (rasterSkip('the stills of each step')) return;
         ok(await fig.structuresReady(), 'fig.structuresReady: the steps have no stills'); await settle(); const o = get(o0.id), S = molPlan(o, molRowsNow(o)), ks = [...new Set(S.slice(1).map(x => x.key))];
         eq(ks.length, 4, 'four states after the four steps'); for (const k of ks) { const u = molStillOf(o, k); ok(WEB ? /^(data:image\/png|assets\/)/.test(u) : /^assets\/.*\.png$/.test(u), 'no still for a state: ' + short(o.stills)); }
         eq(o.stills.length, 4, 'stills of states no step reaches'); ok(!fig.check([o0.id]).some(r => /no still picture yet/.test(r.msg)), 'fig.check says stills are missing');
@@ -3881,6 +3950,7 @@
       const mot0 = UI.motion; setUI({ motion: 'full' });
       try {
         await part('live in its layer', async () => {
+          if (rasterSkip('live in its layer (it stands on the poster)')) return;
           await fig.present({ fullscreen: false }); ok(await waitFor(() => SHOW && SHOW.ready, 8000), 'the show did not start');
           { let st = ''; const ok2 = await waitFor(() => { const x = X(); if (x && x.live) st = x.live.st; return x && x.live && x.live.ready && x.live.shown; }, 30000); ok(ok2, 'the structure did not go live in the show: ' + J({ st, x: !!X(), live: !!(X() && X().live), gl: MOLF.gl, why: molWhy() })); } const x = X();
           ok(x.live.fo.closest('svg.al') && x.live.fo.parentNode === x.im.parentNode, 'the frame is not in the structure\'s layer'); ok(x.live.H0.el.getAttribute('sandbox') === 'allow-scripts', 'the show\'s frame is not sealed'); ok(MOLF.el !== x.live.H0.el, 'the editor\'s own frame was taken');
@@ -3900,7 +3970,7 @@
           // a key pressed inside the frame comes to the show (the frame sends it): the next step
           const st = fig.presenting().step; molShowKey('ArrowRight', false); ok(await waitFor(() => fig.presenting().step === st + 1, 3000), 'a key from the frame did not go on');
           // the hide step changes the look, not the camera
-          await sleep(900); vnear(await V(), want[3], 'a hide step moved the camera'); ok(/"B"/.test(x.live.H0.lookKey) && /hide/.test(x.live.H0.lookKey), 'the part was not hidden in the frame: ' + short(x.live.H0.lookKey, 200));
+          await sleep(900); vnear(await V(), want[3], 'a hide step moved the camera'); ok(x.live.H0.lookKey.includes('"mask":[{"h":true,"sel":{"k":"chain","c":"B"}}]'), 'the part was not hidden in the frame (item 74: the steps\' hides go in the mask): ' + short(x.live.H0.lookKey, 200));
           // a click outside the structure goes on (here: to the next slide); the frame of a slide that is left goes
           SHOW.el.dispatchEvent(new MouseEvent('click', { bubbles: true, button: 0, clientX: 3, clientY: 3 })); ok(await waitFor(() => fig.presenting().slide === 2, 4000), 'a click did not go on'); ok(await waitFor(() => !x.live && !MOL_SH.size, 3000), 'the frame of the slide left stays');
           showPrev(); ok(await waitFor(() => X() && X().live && X().live.shown, 30000), 'back on the slide: not live again'); await sleep(200); vnear(await V(), want[3], 'arrived going back: the last state');
@@ -3912,6 +3982,121 @@
         });
         fig.present(false); ok(!MOL_SH.size && !D.querySelector('#show'), 'the show\'s frames stay after the show');
       } finally { try { fig.present(false); } catch (e) {} setUI({ motion: mot0 }); vflat(); await settle(); }
+      ok(!failed.length, failed.join(' | '));
+    }, 240000);
+    test('structures (item 74): Show part / Hide part in order (a later step over an earlier one; a small part shown is drawn as sticks), Highlight part and End highlight (states, keys, the look sent, the reader, fig.animate, names, checks, PowerPoint), the default part per file, a click in the live view in selection words', async () => {
+      const failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { failed.push(k + ': ' + e.message); } };
+      try {
+        await part('the default part', async () => {
+          const o = { src: 'assets/zz-def.pdb' }, set = (ch, lig) => MOL_INFO.set(o.src, { atoms: 10, chains: ch, ligands: lig });
+          eq(molSelDefault(o), 'ligands', 'a file not read yet'); set(['A', 'B'], ['HEM']); eq(molSelDefault(o), 'ligands', 'a file with ligands'); set(['A', 'B'], []); eq(molSelDefault(o), 'B', 'two chains, no ligands: the last chain');
+          set(['A'], []); eq(molSelDefault(o), 'A:1-20', 'an AlphaFold model: one chain, no ligands'); set(['ABC', 'XYZ'], []); eq(molSelDefault(o), 'chain XYZ', 'a long chain id'); set(['1', '2'], []); eq(molSelDefault(o), 'ligands', 'chain ids of digits only, which the viewer cannot name');
+          for (const t of ['B', 'A:1-20', 'chain XYZ']) ok(molSelText(t), 'the default is no part: ' + t); MOL_INFO.delete(o.src);
+        });
+        await part('Show part and Hide part in order', async () => {
+          fig.set(molDeck([])); const o = get('m1'), P = rows => molPlan(o, rows), last = rows => { const S = P(rows); return S[S.length - 1]; };
+          eq(last([{ fx: 'hide', sel: 'all' }, { fx: 'show', sel: 'A' }]).ops, [{ h: 1, sel: 'all' }, { h: 0, sel: 'A' }], 'hide all, then show A: both, in order (the frame shows A only)');
+          eq(last([{ fx: 'show', sel: 'A:45' }]).ops, [{ h: 0, sel: 'A:45', s: 1 }], 'a residue nothing hid is drawn as sticks');
+          eq(last([{ fx: 'show', sel: 'water' }]).ops, [{ h: 0, sel: 'water', s: 1 }], 'water (never drawn by a look) is drawn as sticks');
+          eq(last([{ fx: 'hide', sel: 'A:45' }, { fx: 'show', sel: 'A:45' }]).ops, [{ h: 0, sel: 'A:45' }], 'a residue hidden, then shown: back as it was, no sticks');
+          eq(molPlan({ ...o, parts: 'B:3 | hide' }, [{ fx: 'show', sel: 'B:3' }])[1].ops, [{ h: 0, sel: 'B:3' }], 'a residue the element hides itself, shown: back, no sticks');
+          eq(last([{ fx: 'hide', sel: 'B' }, { fx: 'show', sel: 'B:3' }]).ops, [{ h: 1, sel: 'B' }, { h: 0, sel: 'B:3', s: 1 }], 'a residue of a hidden chain: back, and drawn as sticks');
+          eq(last([{ fx: 'show', sel: 'A' }, { fx: 'hide', sel: 'B' }, { fx: 'hide', sel: 'A' }]).ops, [{ h: 1, sel: 'B' }, { h: 1, sel: 'A' }], 'a later step on the same words replaces the earlier one');
+          eq(last([{ fx: 'show', sel: 'A:2-30' }]).ops, [{ h: 0, sel: 'A:2-30' }], 'a long stretch is not drawn as sticks');
+          const S = P([{ fx: 'hide', sel: 'all' }, { fx: 'show', sel: 'A:5' }]), m = molLookMsg(o, S[2]);
+          eq([m.mask, m.parts.map(p => [p.sel.k, p.look, p.color])], [[{ h: true, sel: { k: 'all' } }, { h: false, sel: { k: 'res', c: 'A', a: 5 } }], [['res', 'sticks', 'element']]], 'the look sent: the mask in order, the sticks as a part');
+          eq(S[0].key, readHash(molKeyOf(o) + '#[[],[]]'), 'the first state\'s key is the one it had before item 74 (stored stills stay valid)');
+        });
+        await part('Highlight part and End highlight', async () => {
+          fig.set(molDeck([])); const o = get('m1');
+          const S = molPlan(o, [{ fx: 'highlight', sel: 'A:45' }, { fx: 'turn', axis: 'y', deg: 90 }, { fx: 'highlight', sel: 'B', mark: 'dim', label: true, until: 'next' }, { fx: 'highlight', sel: 'A:45', color: '#00AA00', label: 'His' }, { fx: 'unhighlight' }, { fx: 'highlight', sel: 'LIG', zoom: true }]);
+          eq(S[1].hl, [{ sel: 'A:45', mark: 'color', color: MOL_HL_COLOR }], 'a highlight: the part in the highlight color'); eq(S[2].hl, S[1].hl, 'it lasts through a turn'); eq(S[2].view, molTurn(o.view, 'y', 90), 'the turn turns');
+          eq(S[3].hl, [{ sel: 'A:45', mark: 'color', color: MOL_HL_COLOR }, { sel: 'B', mark: 'dim', label: true, next: 1 }], 'highlights add up');
+          eq(S[4].hl, [{ sel: 'A:45', mark: 'color', color: '#00aa00', label: 'His' }], 'until the next 3D step: it ends there; the same words replace the earlier highlight');
+          eq(S[5].hl, [], 'End highlight ends them all'); ok(S[5].key !== S[4].key && S[1].key !== S[0].key, 'a highlight makes a state of its own');
+          eq([S[6].view, S[5].view && true], [null, true], 'a highlight with its zoom: the view of the part is not known without the viewer');
+          { const R = await molPlanViews(o, S, async (t, v) => ({ q: v.q, c: [8, 2, 6], d: 12 })); eq([R[6].view.c, R[6].view.d], [[8, 2, 6], 12], 'a highlight with its zoom goes to the view of the part'); }
+          const m = molLookMsg(o, S[3]);
+          eq(m.hl, [{ sel: { k: 'res', c: 'A', a: 45 }, mark: 'color', color: MOL_HL_COLOR }, { sel: { k: 'chain', c: 'B' }, mark: 'dim', color: MOL_HL_COLOR }], 'the highlights sent to the frame');
+          eq(m.labels, [{ sel: { k: 'chain', c: 'B' }, text: 'B', above: true }], 'a highlight\'s label: a part\'s words above it'); eq(molLookMsg(o, molPlan(o, [{ fx: 'highlight', sel: 'A:45', label: true }])[1]).labels, [{ sel: { k: 'res', c: 'A', a: 45 }, text: '', above: true }], 'a residue\'s own name ("LYS 45")');
+          eq(['show', 'hide', 'unhighlight'].map(fx => molLookOnly({ fx })).concat([molLookOnly({ fx: 'highlight' }), molLookOnly({ fx: 'highlight', zoom: true }), molLookOnly({ fx: 'zoom' })]), [true, true, true, true, false, false], 'the steps that leave the camera (the show) and fade quickly in PowerPoint');
+        });
+        await part('the reader, fig.animate, names, checks', async () => {
+          fig.set(molDeck([
+            { id: 'a1', on: 'm1', kind: 'mol', fx: 'highlight', sel: 'A:45', mark: 'color', color: '#ABCDEF', label: 'site', zoom: true, until: 'next', start: 'click' },
+            { id: 'a2', on: 'm1', kind: 'mol', fx: 'highlight', sel: 'B', mark: 'dim', color: '#123456', label: true },
+            { id: 'a3', on: 'm1', kind: 'mol', fx: 'highlight', sel: '<b>', mark: { x: 1 }, color: 'red', label: '<img src=x>', zoom: 'yes', until: 3 },
+            { id: 'a4', on: 'm1', kind: 'mol', fx: 'unhighlight', sel: 'A', mark: 'dim', color: '#000000', label: 'x', zoom: true }]));
+          const by = id => slideAnims().find(a => a.id === id);
+          eq(by('a1'), { id: 'a1', on: 'm1', kind: 'mol', fx: 'highlight', sel: 'A:45', mark: 'color', color: '#abcdef', label: 'site', zoom: true, until: 'next', start: 'click', dur: 1.5, delay: 0 }, 'a highlight');
+          eq(Object.keys(by('a2')), ['id', 'on', 'kind', 'fx', 'sel', 'mark', 'label', 'start', 'dur', 'delay'], 'the rest pale: no color'); eq(by('a2').label, true, 'label: its name');
+          eq([by('a3').sel, by('a3').mark, by('a3').color, 'label' in by('a3'), 'zoom' in by('a3'), 'until' in by('a3')], [undefined, 'color', MOL_HL_COLOR, false, false, false], 'junk in a highlight'); ok(!J(scene).includes('<img') && !J(scene).includes('<b>'), 'markup kept');
+          eq(Object.keys(by('a4')), ['id', 'on', 'kind', 'fx', 'start', 'dur', 'delay'], 'fields End highlight does not have');
+          const rr = readFig({ ...molDeck([{ id: 'a1', on: 'm1', kind: 'mol', fx: 'highlight', sel: 'A', mark: 'glow', until: 'later' }]), rev: REV }, 'keep'); ok(rr.report.rows.some(x => /highlight look this version does not know \(glow\)/.test(x.why)) && rr.report.rows.some(x => /highlight end this version does not know \(later\)/.test(x.why)), 'the reader does not name a newer look and end: ' + J(rr.report.rows.map(x => x.why)));
+          eq(fig.anims().filter(a => ['a1', 'a2', 'a4'].includes(a.id)).map(a => a.name), ['Highlight A:45 and zoom to it', 'Highlight B', 'End highlight'], 'the names');
+          const th = (f, re, m) => { let e = null; try { f(); } catch (x) { e = x; } ok(e && re.test(e.message), m + ': ' + (e && e.message)); };
+          th(() => fig.animate('m1', { kind: 'mol', fx: 'highlight' }), /needs sel/, 'a highlight without its part'); th(() => fig.animate('m1', { kind: 'mol', fx: 'highlight', sel: 'A', mark: 'glow' }), /color or dim/, 'a look that is none');
+          th(() => fig.animate('m1', { kind: 'mol', fx: 'highlight', sel: 'A', color: 'red' }), /#rrggbb/, 'a color that is none'); th(() => fig.animate('m1', { kind: 'mol', fx: 'highlight', sel: 'A', label: '<b>' }), /label is true/, 'markup as a label');
+          th(() => fig.animate('m1', { kind: 'mol', fx: 'highlight', sel: 'A', zoom: 1 }), /zoom is true or false/, 'zoom'); th(() => fig.animate('m1', { kind: 'mol', fx: 'highlight', sel: 'A', until: 'later' }), /until is next/, 'until');
+          { const [id] = fig.animate('m1', { kind: 'mol', fx: 'highlight', sel: 'A:5-9', mark: 'dim', label: 'helix', zoom: true, start: 'after' }); eq(slideAnims().find(x => x.id === id), { id, on: 'm1', kind: 'mol', fx: 'highlight', sel: 'A:5-9', mark: 'dim', label: 'helix', zoom: true, start: 'after', dur: 1.5, delay: 0 }, 'fig.animate made the highlight'); }
+          { const [id] = fig.animate('m1', { kind: 'mol', fx: 'unhighlight' }); eq(slideAnims().find(x => x.id === id).fx, 'unhighlight', 'fig.animate made End highlight'); }
+          MOL_INFO.set('assets/zz-step.pdb', { atoms: 100, residues: 20, chains: ['A', 'B'], ligands: [], models: 1 });
+          try { fig.set(molDeck([{ id: 'a1', on: 'm1', kind: 'mol', fx: 'highlight', sel: 'ligands' }, { id: 'a2', on: 'm1', kind: 'mol', fx: 'hide', sel: 'ligands' }, { id: 'a3', on: 'm1', kind: 'mol', fx: 'highlight', sel: 'Q' }]));
+            const ck = fig.check().map(r => r.msg).join(' | '); ok(/a1 \(3D Highlight ligands\): its file has no ligands: it does nothing/.test(ck) && /a2 \(3D Hide ligands\): its file has no ligands/.test(ck) && /a3 \(3D Highlight Q\): its file has no chain Q/.test(ck), 'fig.check: ' + ck); }
+          finally { MOL_INFO.delete('assets/zz-step.pdb'); }
+        });
+        await part('a click in the live view, in selection words', async () => {
+          eq([molPickAt(null), molPickAt({ c: 'A' }), molPickAt({ c: 'A) (x', a: 5 }), molPickAt({ c: 'A', a: 1.5 }), molPickAt({ c: 'A', a: 1e9 }), molPickAt([1])], [null, null, null, null, null, null], 'what the frame says is checked here again');
+          eq(molPickAt({ c: 'A', a: 45, n: 'HIS<', shift: 'yes' }), { c: 'A', a: 45, n: '', shift: false }, 'a name that is none and a shift that is no boolean');
+          const L = { lastAt: null }, w = (c, a, shift) => molPickWords(L, { c, a, n: 'ALA', shift: !!shift });
+          eq(w('A', 45), 'A:45', 'a click: the residue'); eq(w('A', 60, true), 'A:45-60', 'Shift+click: the stretch from the residue before'); eq(w('A', 40, true), 'A:40-45', 'from the same first residue, either way');
+          eq(w('B', 3), 'B:3', 'another chain'); eq(w('B', 3), 'B', 'the same residue again at once: a double-click, its chain'); eq(w('B', 3), 'B:3', 'a third click: the residue again');
+          eq(w('LONG', 7), 'LONG:7', 'a long chain id'); eq((L.lastAt = { c: 'LONG', a: 7, t: performance.now() }, w('LONG', 7)), 'chain LONG', 'its chain in words'); eq(w('12', 3), '', 'a chain id of digits only: no words');
+        });
+        // with 3D (Chromium here, a real GPU on the laptop): the frame draws the mask and the highlights, the stills of the states, the show, and picking in the live view
+        if (failed.length) throw new Error(failed.join(' | '));   // (before a skip: what failed so far is said)
+        if (!WEB && !(FILE_SYNC && serverOk)) throw new Skip('no server to store the file; the parts without 3D passed');
+        blank(); const enc = s => new TextEncoder().encode(s), o0 = await molIns(enc(molPdb()), 'zz-pep74.pdb'); ok(o0, 'not taken');
+        if (!(await molFrame())) throw new Skip('no 3D here (' + molWhy() + '); the parts without 3D passed');
+        fig.update(o0.id, { quality: 'fast', w: 240, h: 180 }); await fig.structuresReady(); await settle();
+        await part('the frame: mask, sticks, highlights, junk', async () => {
+          const o = get(o0.id), px = async m => { const r = await molAsk('look', m); ok(r && r.ok, 'look: ' + J(r)); const u = molPng(await molAsk('render', { w: 160, h: 120, quality: 'fast', transparent: true }), 160, 120); const { px } = await molPx(u); let op = 0, mg = 0; for (let i = 0; i < px.length; i += 4) { if (px[i + 3] > 200) op++; if (px[i + 3] > 200 && px[i] > 170 && px[i + 2] > 170 && px[i + 1] < 90) mg++; } return { op, mg, r }; };
+          await molQ(async () => { try { await molShow(o); const base = molLookMsg(o), b = await px(base);
+            const a = await px({ ...base, mask: [{ h: true, sel: molSel('all') }, { h: false, sel: molSel('A') }] }); ok(a.op < b.op * 0.85 && a.op > 30, 'hide all, then show A: ' + a.op + ' of ' + b.op + ' opaque pixels');
+            const n = await px({ ...base, mask: [{ h: true, sel: molSel('all') }] }); ok(n.op < 5, 'hide all left ' + n.op + ' pixels');
+            const h = await px({ ...base, hl: [{ sel: molSel('A:2-8'), mark: 'color', color: '#ff00ff' }] }); ok(h.r.hl === 1 && h.mg > 150 && b.mg < 20, 'a highlight in magenta: ' + h.mg + ' magenta pixels (' + b.mg + ' before)');
+            const hh = await px({ ...base, mask: [{ h: true, sel: molSel('A') }], hl: [{ sel: molSel('A:2-8'), mark: 'color', color: '#ff00ff' }] }); ok(hh.mg < 20, 'a highlight of a hidden part shows: ' + hh.mg);
+            const j = await px({ ...base, hl: [{ sel: { k: 'chain', c: 'A) (x' }, mark: 'color' }, null, 5, { sel: 'A' }, { sel: { k: 'res', c: 'A', a: '1e99' } }], mask: [{ h: 'yes', sel: molSel('all') }, 'x'] }); ok(j.r.hl === 0 && Math.abs(j.op - b.op) < b.op * 0.05, 'junk highlights or mask entries were drawn: ' + J(j.r) + ' ' + j.op + '/' + b.op);
+          } finally { MOLF.lookKey = ''; } });
+        });
+        await part('the stills of highlight states, made where 3D runs', async () => {
+          fig.set({ version: 4, w: 800, h: 450, bg: '#ffffff', palette: [], slides: [{ id: 's1', anims: [{ id: 'a1', on: o0.id, kind: 'mol', fx: 'highlight', sel: 'A:2-8', start: 'click', dur: .4 }, { id: 'a2', on: o0.id, kind: 'mol', fx: 'unhighlight', start: 'click', dur: .4 }], objects: [{ ...JSON.parse(J(get(o0.id))), x: 300, y: 220 }] }] }); await settle();
+          ok(await fig.structuresReady(), 'no stills for the highlight steps'); const o = get(o0.id), S = molPlan(o, molRowsNow(o)); ok(molStillOf(o, S[1].key), 'no still of the highlight'); eq(S[2].key, S[0].key, 'End highlight goes back to the first state (its picture is the poster)');
+          const u = await molStillUrl(molStillOf(o, S[1].key)); const { px } = await molPx(u); let mg = 0; for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200 && px[i] > 170 && px[i + 2] > 170 && px[i + 1] < 90) mg++; ok(mg > 100, 'the still of the highlight is not magenta: ' + mg);
+        });
+        await part('picking in the live view: the part goes into the step, Animate this… adds steps, the structure keeps its view', async () => {
+          const held = [...MOL_HELD]; MOL_HELD.clear();
+          try { const o = get(o0.id), v0 = J(o.view); const [id] = fig.animate(o.id, { kind: 'mol', fx: 'highlight', sel: 'A:1' });
+            await molLiveOn(o, { pick: id }); ok(MOLF.live && MOLF.live.mode && MOLF.live.mode.pick === id, 'not live for picking'); const bar = $('#molBar'), an = bar.querySelector('[data-a="anim"]'); ok(an && an.disabled, 'Animate this… before a part was clicked');
+            ok(/Click a residue/.test(bar.textContent), 'the bar does not say how to pick: ' + bar.textContent);
+            molLivePick('A:ALA5 CA', { c: 'A', a: 5, n: 'ALA', shift: false }); await sleep(100); eq(slideAnims().find(a => a.id === id).sel, 'A:5', 'a click did not fill the part'); ok(!an.disabled, 'Animate this… stays off'); ok(/A:5/.test(bar.textContent), 'the bar does not name the part');
+            molLivePick('A:ALA9 CA', { c: 'A', a: 9, n: 'ALA', shift: true }); await sleep(100); eq(slideAnims().find(a => a.id === id).sel, 'A:5-9', 'Shift+click: the stretch');
+            ok(await waitFor(() => /"hl"/.test(MOLF.lookKey) && /"c":"A","a":5,"b":9/.test(MOLF.lookKey), 5000), 'the part is not highlighted in the live view: ' + short(MOLF.lookKey, 200));
+            const n0 = slideAnims().length; eq(molAnimThis(o, 'only', 'A:5-9').length, 2, 'Show only: two steps'); eq(slideAnims().slice(n0).map(a => [a.fx, a.sel, a.start]), [['hide', 'all', 'click'], ['show', 'A:5-9', 'with']], 'Show only = Hide all, then Show the part with it');
+            an.click(); await sleep(50); ok(/Highlight A:5-9/.test($('#ctxMenu').textContent) && /Zoom to A:5-9/.test($('#ctxMenu').textContent), 'the menu of Animate this…: ' + $('#ctxMenu').textContent); D.body.click();
+            ok(MOLF.live, 'the live view ended with the menu'); await molLiveOff(true); ok(!MOLF.live, 'still live'); eq(J(get(o0.id).view), v0, 'picking changed the structure\'s own view');
+            ok(await fig.structuresReady(), 'the stills were not made again when picking ended');
+          } finally { held.forEach(k => MOL_HELD.add(k)); if (MOLF.live) await molLiveOff(false); }
+        });
+        await part('the highlight in the show', async () => {
+          fig.set({ version: 4, w: 800, h: 450, bg: '#ffffff', palette: [], slides: [{ id: 's1', anims: [{ id: 'a1', on: o0.id, kind: 'mol', fx: 'highlight', sel: 'A:2-8', start: 'click', dur: .4 }, { id: 'a2', on: o0.id, kind: 'mol', fx: 'unhighlight', start: 'click', dur: .4 }], objects: [{ ...JSON.parse(J(get(o0.id))), x: 300, y: 220 }] }] }); await settle(); await fig.structuresReady();
+          const X = () => SHOW && SHOW.cur && SHOW.cur.mols && SHOW.cur.mols.get(o0.id);
+          try { await fig.present({ fullscreen: false }); ok(await waitFor(() => X() && X().live && X().live.shown, 30000), 'not live in the show'); const H = X().live.H0, v1 = (await molAsk('getView', {}, [], 10000, H)).view;
+            showNext(); ok(await waitFor(() => /"hl"/.test(H.lookKey), 5000), 'the highlight step did not reach the frame'); await sleep(300); const v2 = (await molAsk('getView', {}, [], 10000, H)).view; ok(v1 && v2 && v1.q.every((x, i) => Math.abs(x - v2.q[i]) < 1e-3) && Math.abs(v1.d - v2.d) < 0.05, 'a highlight without its zoom moved the camera: ' + J([v1, v2]));
+            showNext(); ok(await waitFor(() => !/"hl"/.test(H.lookKey), 5000), 'End highlight did not end it'); showPrev(); ok(await waitFor(() => /"hl"/.test(H.lookKey), 5000), 'back: the highlight again');
+          } finally { try { fig.present(false); } catch (e) {} }
+        });
+      } finally { vflat(); await settle(); }
       ok(!failed.length, failed.join(' | '));
     }, 240000);
     test('videos: mp4Clean and webmClean take out udta, meta, uuid (XMP), © boxes, Tags, Attachments and the Title as free / Void of the same size, keep the file playable with the same frames; cut, damaged, looping and oversized files are refused', async () => {
@@ -4170,6 +4355,7 @@
         out.push({ id: p.getElementsByTagNameNS(P, 'cNvPr')[0].getAttribute('id'), png: png && z.file(png) ? 'data:image/png;base64,' + await z.file(png).async('base64') : '', svg: svg && z.file(svg) ? await z.file(svg).async('string') : '' }); } return out; };
     const midPx = async u => { const { w, h, px } = await molPx(u), i = (Math.floor(h / 2) * w + Math.floor(w / 2)) * 4; return [px[i], px[i + 1], px[i + 2]]; };
     test('structures (item 14, phase 4): PowerPoint gets a picture per view state, each faded in (the one before faded out) on its step\'s click, so the clicks count as in the show; a spin or a step without a picture stays in place; its entrance, exit and group; no 3D mark; without WebGL the slide\'s video says the structure stays still', async () => {
+      needRaster('the stills (made on a canvas)');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       const gl = MOLF.gl, why = MOLF.why, A = molSolid('#ff0000'), Bc = molSolid('#00ff00'), poster = molSolid('#0000ff'), failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { failed.push(k + ': ' + e.message); } };
       try {
         MOLF.gl = false; molDrop(); MOL_BAD.delete('assets/zz-step.pdb');   // (the stored stills: the same in both browsers)
@@ -4223,6 +4409,7 @@
       blank(); const o0 = await molIns(new TextEncoder().encode(molPdb()), 'zz-pep4.pdb'); ok(o0, 'not taken');
       if (!(await molFrame())) throw new Skip('no 3D here (' + molWhy() + ')');
       const failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { failed.push(k + ': ' + e.message); } };
+      needRaster('the pictures of the states');
       fig.update(o0.id, { quality: 'fast', w: 120, h: 90 }); await fig.structuresReady(); await settle();
       fig.set({ version: 4, w: 800, h: 450, bg: '#ffffff', palette: [], slides: [{ id: 's1', anims: [{ id: 'a1', on: o0.id, kind: 'mol', fx: 'turn', axis: 'y', deg: 90, start: 'click', dur: .4 }], objects: [{ ...JSON.parse(J(get(o0.id))), x: 300, y: 220 }, { id: 't1', type: 'text', x: 650, y: 400, text: 'note', size: 20 }] }, { id: 's2', objects: [{ id: 't2', type: 'text', x: 100, y: 100, text: 'two', size: 30 }] }] });
       await settle(); await fig.structuresReady(); await settle();
@@ -4304,7 +4491,7 @@
           eq(credLine().length, 0, 'a PDB entry (CC0) got a credit line'); ok(!fig.check().some(x => /attribution/.test(x.msg)), 'fig.check asks for credit for a PDB entry');
           sel = new Set([r.o.id]); buildPanel(); await sleep(50); const P = $('#props'); ok(/PDB entry 1CRN is free to use \(CC0\)/.test(P.textContent) && /cite the paper that describes this structure/.test(P.textContent), 'the panel: ' + short(P.textContent, 400));
           ok([...P.querySelectorAll('button')].some(b => b.textContent === 'Copy credit line'), 'Copy credit line'); eq(molPdbCredit('1CRN'), 'Structure: PDB entry 1CRN, from the Protein Data Bank (RCSB PDB). Please cite the paper that describes this structure.', 'the line to copy');
-          if (await molFrame()) { ok(await fig.structuresReady(), 'the looked-up file was not shown: ' + (MOL_BAD.get(r.o.src) || molStill.why)); const I = await fig.structure(r.o.id); eq(I.atoms, 117, 'atoms read from the mmCIF'); }
+          if (await molFrame()) { if (!rasterSkip('the looked-up structure\'s poster')) ok(await fig.structuresReady(), 'the looked-up file was not shown: ' + (MOL_BAD.get(r.o.src) || molStill.why)); const I = await fig.structure(r.o.id); eq(I.atoms, 117, 'atoms read from the mmCIF'); }
         });
         await part('AlphaFold DB, its credit line', async () => {
           blank(); await settle(); calls = []; mode = 'ok'; const r = await look('P69905'); ok(r.o, 'not added: ' + r.said);
@@ -4451,6 +4638,7 @@
           // Try again, with the viewer back: the picture is made
           molOpen = realOpen; molDiag = realDiag; sel = new Set([o.id]); buildPanel(); await sleep(50);
           const b = [...$('#props').querySelectorAll('button')].find(x => x.textContent === 'Try again'); ok(b, 'no Try again'); if (b) b.click();
+          if (rasterSkip('the picture Try again makes')) return;
           ok(await waitFor(() => !!(get(o.id).poster && get(o.id).pkey === molKeyOf(get(o.id)) || MPOST.has(molKeyOf(get(o.id))) || MOLF.gl === false), 60000), 'Try again made no picture: ' + molWhy() + ' ' + molStill.why);
           if (MOLF.gl === false) { render(); const g2 = D.querySelector(`#content [data-id="${o.id}"]`), t2 = g2 ? g2.textContent : ''; ok(/No picture: this browser cannot show 3D/.test(t2) && /no WebGL/.test(molWhy()), 'the real viewer, without WebGL: ' + t2 + ' / ' + molWhy()); return; }   // (the viewer itself loaded and found no WebGL, which only the real frame can tell: headless Firefox; the picture cannot come, and the element says why)
           render(); { const g2 = D.querySelector(`#content [data-id="${o.id}"]`); ok(g2 && g2.querySelector('image') && !/No picture/.test(g2.textContent), 'the element still says no picture'); }
@@ -4491,6 +4679,23 @@
     const axNear = (a, b, t = 40) => a.every((v, i) => Math.abs(v - b[i]) <= t);
     const axOut = (d, W, R) => { const o = Array.from(d); for (let y = Math.max(0, R[1]); y < Math.min(d.length / 4 / W, R[1] + R[3]); y++) for (let x = Math.max(0, R[0]); x < Math.min(W, R[0] + R[2]); x++) o.fill(0, (y * W + x) * 4, (y * W + x) * 4 + 4); return o; };
     // the share of pixels of box R (frame px) whose channels differ by more than t between two RGBA arrays of width W, and their mean difference there
+    // (2026-12-04) where the pixels that differ by more than t lie: near an edge between colors of the PNG (a pixel within 5 px there differs from it by more than t:
+    // the smoothing of a scaled, turned picture and the anti-aliasing of its outline differ between the canvas and the browser's SVG drawing) or inside a flat area
+    // (a wrong crop, turn, opacity or frame); the box they lie in, and a coarse map of the box checked (10 x 7 cells; . none, 1-9 the share of a cell that differs,
+    // 9 = 80 % or more). Windows Firefox 161 on GitHub: 3.41 % over 64, mean 4.54, where Linux Firefox and Chromium give 0.00 %, mean 0.3
+    const axWhere = (a, b, W, R, t = 64) => { const H = b.length / 4 / W, d = (p, q) => Math.max(Math.abs(b[p] - b[q]), Math.abs(b[p + 1] - b[q + 1]), Math.abs(b[p + 2] - b[q + 2])), G = new Array(70).fill(0); let edge = 0, flat = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+      for (let y = R[1]; y < R[1] + R[3]; y++) for (let x = R[0]; x < R[0] + R[2]; x++) { const o = (y * W + x) * 4; let m = 0; for (let c = 0; c < 3; c++) m = Math.max(m, Math.abs(a[o + c] - b[o + c])); if (m <= t) continue;
+        let e = false; for (let v = Math.max(0, y - 5); v <= Math.min(H - 1, y + 5) && !e; v++) for (let u = Math.max(0, x - 5); u <= Math.min(W - 1, x + 5); u++) if (d(o, (v * W + u) * 4) > t) { e = true; break; }
+        if (e) edge++; else flat++; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); G[Math.floor((y - R[1]) * 7 / R[3]) * 10 + Math.floor((x - R[0]) * 10 / R[2])]++; }
+      const n = edge + flat, cell = R[2] * R[3] / 70, map = G.map(g => g ? String(Math.min(9, 1 + Math.floor(g / cell * 10))) : '.').join('').replace(/(.{10})(?=.)/g, '$1/');
+      return n ? Math.round(edge / n * 100) + ' % of them within 5 px of an edge between colors of the PNG, ' + (flat / (R[2] * R[3]) * 100).toFixed(2) + ' % of the area differ inside flat parts; they lie in x ' + x0 + '-' + x1 + ', y ' + y0 + '-' + y1 + ' of the box ' + R.join(', ') + '; map ' + map : 'none'; };
+    // (2026-12-05) the share of the box that differs by more than t FARTHER than r px from any edge between colors of the PNG (b): a resampling
+    // difference stays near the edges (Windows Firefox draws the turned GIF of the SVG with another filter than the canvas: 3.41 % on GitHub and on
+    // the laptop, the same both times), while a wrong crop, mirror or turn moves whole stripes of the 10x-enlarged GIF (40 px) and shows far from them
+    const axFar = (a, b, W, R, t = 64, r = 12) => { const H = b.length / 4 / W, d = (p, q) => Math.max(Math.abs(b[p] - b[q]), Math.abs(b[p + 1] - b[q + 1]), Math.abs(b[p + 2] - b[q + 2])); let far = 0;
+      for (let y = R[1]; y < R[1] + R[3]; y++) for (let x = R[0]; x < R[0] + R[2]; x++) { const o = (y * W + x) * 4; let m = 0; for (let c = 0; c < 3; c++) m = Math.max(m, Math.abs(a[o + c] - b[o + c])); if (m <= t) continue;
+        let e = false; for (let v = Math.max(0, y - r); v <= Math.min(H - 1, y + r) && !e; v++) for (let u = Math.max(0, x - r); u <= Math.min(W - 1, x + r); u++) if (d(o, (v * W + u) * 4) > t) { e = true; break; } if (!e) far++; }
+      return far / (R[2] * R[3]); };
     const axDiff = (a, b, W, R, t = 64) => { let n = 0, over = 0, sum = 0; for (let y = R[1]; y < R[1] + R[3]; y++) for (let x = R[0]; x < R[0] + R[2]; x++) { const o = (y * W + x) * 4; let m = 0; for (let c = 0; c < 3; c++) m = Math.max(m, Math.abs(a[o + c] - b[o + c])); n++; sum += m; if (m > t) over++; } return { over: over / n, mean: sum / n }; };
     // an MP4's box by its path (the content, without the header); a WebM's elements walked (segment, cluster, info, tracks, entry: inside)
     const axBox = (b, path) => { const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let s = 0, e = b.length, hit = null; for (const t of path) { hit = null; let p = s; while (p + 8 <= e) { const n = v.getUint32(p), ty = glat(b.subarray(p + 4, p + 8)); if (n < 8 || p + n > e) return null; if (ty === t) { hit = [p + 8, p + n]; break; } p += n; } if (!hit) return null; s = hit[0] + (t === 'stsd' ? 8 : 0); e = hit[1]; } return b.subarray(hit[0], hit[1]); };
@@ -4505,6 +4710,7 @@
       for (let i = 0; i < n; i++) { draw(x, i); const f = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); e.encode(f, { keyFrame: i % fps === 0 }); f.close(); } await e.flush(); e.close(); if (err) throw err;
       return new Uint8Array(await webmMux(S, w, h, fps, /^vp09/.test(vc.config.codec) ? 'V_VP9' : 'V_VP8').arrayBuffer()); };
     test('slide as video (phase 5): the frames: still elements the same in every frame, each moving picture at its own time (delays as browsers play them), frame 0 as the PNG export draws it (crop, corners, turn, mirror, opacity, border); size and length limits; what is refused', async () => {
+      needRaster('the frames');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       const failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { failed.push(k + ': ' + e.message); } }, keep = { ...ANIM_MAX }, GB = [280, 210, 240, 180];   // (the GIF's box on the page)
       const slide = (extra = {}) => { blank(); const g = fig.add('image', { src: axUrl(axGif()), w: 240, h: 180, x: 400, y: 300, fit: 'stretch', ...extra }); fig.add('shape', { kind: 'rect', w: 300, h: 200, x: 1100, y: 300, fill: '#123456', stroke: '#123456' }); fig.add('text', { text: 'Still title', size: 48, x: 200, y: 700 }); return g; };
       try {
@@ -4520,7 +4726,8 @@
           for (const [what, ex] of [['stretched', {}], ['turned, mirrored, cropped, rounded, faded, with a border', { r: 25, flip: true, fit: 'crop', fx: .2, fy: .3, h: 120, rounded: 30, border: true, op: .6, crop: { l: .1, t: .05, r: .15, b: 0 } }]]) {
             slide(ex); await settle(); const P = await animPlan({ width: 1600, fps: 10 });
             try { await axDraw(P, 0); const a = P.ox.getImageData(0, 0, 1600, 900).data, pn = await gimg((await makePng(1600, 96, {})).bytes, 'image/png'), d = axDiff(a, pn.px, 1600, [250, 160, 300, 280]);
-              ok(d.over < .03 && d.mean < 6, what + ': frame 0 differs from the PNG export: ' + (d.over * 100).toFixed(2) + ' % of the pixels by more than 64, mean ' + d.mean.toFixed(2));
+              const far = axFar(a, pn.px, 1600, [250, 160, 300, 280]);   // (2026-12-05) the turned case may differ near color edges by the browser's filter (Windows Firefox: 3.41 %), never away from them
+              ok((d.over < .03 || (ex.r && d.over < .08 && far < .002)) && d.mean < 6, what + ': frame 0 differs from the PNG export: ' + (d.over * 100).toFixed(2) + ' % of the pixels by more than 64, ' + (far * 100).toFixed(2) + ' % farther than 12 px from an edge, mean ' + d.mean.toFixed(2) + ' (' + axWhere(a, pn.px, 1600, [250, 160, 300, 280]) + ')');
               const d2 = axDiff(a, pn.px, 1600, [0, 0, 1600, 900], 8); ok(d2.over < .005, what + ': the frame differs from the PNG elsewhere: ' + (d2.over * 100).toFixed(3) + ' %'); } finally { P.close(); }
           }
         });
@@ -4549,6 +4756,7 @@
       ok(!failed.length, failed.join(' | '));
     });
     test('slide as video (phase 5): MP4 / WebM out: it parses, plays here, has the size, frame count and length asked for and no metadata; Cancel leaves nothing behind; the size limit and its switch; the Export dialog', async () => {
+      needRaster('the video');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       if (typeof VideoEncoder !== 'function') throw new Skip('this browser has no VideoEncoder');
       const VC = [[220, 0, 0], [0, 160, 0], [0, 0, 220]], b = await axEncode(15, (x, i) => { x.fillStyle = `rgb(${VC[Math.floor(i / 5)]})`; x.fillRect(0, 0, 160, 90); }, 160, 90, 10);   // a video of 1.5 s: red, green, blue for 0.5 s each
       ok(b, 'no video encoder for a WebM'); const made = [], failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { if (e instanceof Skip) failed.skip = (failed.skip || []).concat(k + ': ' + e.message); else failed.push(k + ': ' + e.message); } }, cap = SIZE_CAP.video, RF = W.fetch;
@@ -4596,7 +4804,7 @@
             F.value = 'mp4'; F.dispatchEvent(new Event('input')); ok(!$('#exAnim').hidden && $('#exPng').hidden && $('#exSlRow').hidden && $('#exTr').closest('.row').hidden, 'the dialog\'s rows for a video');
             ok(await waitFor(() => /frames at 20 per second/.test(ai()) && /This browser makes (MP4|WebM)/.test(ai()), 10000), 'the dialog\'s line: ' + ai()); ok(/one loop of “zz-ax\.webm”/.test(ai()) && /Moving: /.test(ai()), 'what moves, in the line: ' + ai());
             $('#exAw').value = '320'; $('#exAl').value = '6'; $('#exAw').dispatchEvent(new Event('input'));   // (6 s: long enough to be canceled on the way) W.fetch = (u, o) => { if (o && o.method === 'POST') posts.push(String(u)); return RF(u, o); };
-            $('#exGo').click(); ok(await waitFor(() => /^Frame \d+ of/.test(msg()), 20000), 'no progress: ' + msg()); $('#exAc').click(); ok(await waitFor(() => msg() === ANIM_CANCEL, 20000), 'Cancel in the dialog: ' + msg()); eq(posts, [], 'Cancel in the dialog saved something');
+            $('#exGo').click(); ok(await waitFor(() => /^Frame \d+ of/.test(msg()), 20000), 'no progress: ' + msg()); $('#exAc').click(); ok(await waitFor(() => msg() === ANIM_CANCEL, 20000), 'Cancel in the dialog: ' + msg()); eq(posts.filter(u => u !== FILE), [], 'Cancel in the dialog saved something');   /* the figure's own save may land here (seen in Firefox on GitHub's Linux runner, 2026-12-04): it is not the export */
             if (!WEB) { $('#exAl').value = ''; $('#exGo').click(); ok(await waitFor(() => /frames at 20 per second/.test(msg()), 60000), 'the export: ' + msg()); const p = posts.find(u => /^exports\/.*-320px\.(mp4|webm)$/.test(decodeURIComponent(u))); ok(p && /Saved to/.test(msg()), 'not saved into exports/: ' + posts.join() + ' ' + msg());
               const x = new Uint8Array(await (await RF(p, { cache: 'no-store' })).arrayBuffer()), w = vidWalk(x); ok(w && w.w === 320, 'the saved file: ' + J(w && [w.w, w.h])); }
           } finally { W.fetch = RF; closeModal(); }
@@ -4688,6 +4896,7 @@
         if (t === 0x2C) { const fp = b[p + 9]; fr.push({ x: b[p + 1] | b[p + 2] << 8, y: b[p + 3] | b[p + 4] << 8, w: b[p + 5] | b[p + 6] << 8, h: b[p + 7] | b[p + 8] << 8, lct: !!(fp & 0x80), ...g }); g = null; p = subs(p + 10 + (fp & 0x80 ? 3 << ((fp & 7) + 1) : 0) + 1); continue; } return null; }
       return { w: b[6] | b[7] << 8, h: b[8] | b[9] << 8, gct: !!(pk & 0x80), fr, apps, other, end: b[p] === 0x3B && p === b.length - 1 }; };
     test('slide as GIF (phase 5): the GIF of a slide: one palette, each frame only its changed rectangle, frames that did not change merged, delays, the loop block and nothing else; a still element the same in every frame; worker and page give the same bytes; Cancel, limits, the dialog', async () => {
+      needRaster('the GIF');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       const A = await animMain(); ok(A && A.diffRect && A.index, 'SDAnim did not load on the page');
       const px = (...c) => Uint8Array.from(c.flat()), a = px([1, 2, 3, 255], [1, 2, 3, 255], [9, 9, 9, 255], [9, 9, 9, 255], [5, 5, 5, 255], [5, 5, 5, 255]), b = px([1, 2, 3, 255], [1, 2, 3, 255], [9, 9, 9, 255], [200, 0, 0, 255], [5, 5, 5, 255], [5, 5, 5, 255]);
       eq(A.diffRect(a, a, 2, 3), null, 'no change'); eq(A.diffRect(a, b, 2, 3), { x: 1, y: 1, w: 1, h: 1 }, 'one pixel changed');
@@ -4748,6 +4957,7 @@
       ok(!failed.length, failed.join(' | '));
     }, 240000);
     test('slide as video (phase 5): a 72-frame slide of a turning molecule (as a GIF and as a video on the slide), exported as a video and as a GIF: how long it takes, how large the files are', async () => {
+      needRaster('the video and the GIF');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
       if (typeof VideoEncoder !== 'function') throw new Skip('this browser has no VideoEncoder');
       // a turning molecule made here: 36 shaded balls on a double helix, 240 × 240 px; as a GIF of 72 frames (20 per second, colors of a 6 × 6 × 6 cube)
       const spin = (S, a) => { const c = D.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, S, S); const P = [];
@@ -5454,7 +5664,7 @@
         eq(CUR, 0, 'the slide shown is kept'); pick('#exSl', 'one'); ok(/Big title/.test(q('#exCheck').textContent) && !/slide 2/.test(q('#exCheck').textContent), 'this slide: ' + q('#exCheck').textContent);
         // inches: the width converted, the sizes in inches, the exact width saved (88.9 mm was saved as 89)
         pick('#exUnit', 'in'); eq(q('#exMm').value, '7.09', 'the width in inches'); const m = q('#exMm'); m.value = '3.25'; evt(m, 'input'); ok(/3\.25 × 1\.83 in/.test(q('#exInfo').textContent), 'the size in inches: ' + q('#exInfo').textContent);
-        pick('#exFmt', 'png'); pick('#exSl', 'one'); await run(); eq(scene.exportMm, 82.6, 'the print width to 0.1 mm'); eq(names.pop(), BASE + '-01-82.6mm-200dpi.png', 'one slide: its number in the name');
+        if (!rasterSkip('a PNG of one slide')) { pick('#exFmt', 'png'); pick('#exSl', 'one'); await run(); eq(scene.exportMm, 82.6, 'the print width to 0.1 mm'); eq(names.pop(), BASE + '-01-82.6mm-200dpi.png', 'one slide: its number in the name'); }
         pick('#exFmt', 'svg'); pick('#exSl', 'one'); await run(); eq(names.pop(), BASE + '-01.svg', 'an SVG of one slide');
         pick('#exFmt', 'pptx'); pick('#exSl', 'one'); ok(/in: 1 native object, 0 pictures/.test(await run()), 'the PowerPoint message: ' + q('#exMsg').textContent); eq(names.pop(), BASE + '-01.pptx', 'one slide of PowerPoint did not overwrite the whole presentation\'s');
         closeModal();
@@ -6307,7 +6517,7 @@
         // every export of the slide
         const BG = '<rect width="1600" height="900" fill="#0f172a"/>'; ok((await svgString({})).includes(BG), 'SVG'); ok(!(await svgString({ transparent: true })).includes(BG), 'a transparent SVG has no background');
         { const sv = []; await slideEach([0, 1, 2], async i => { sv.push(await svgString({})); }); eq(sv.map(s => s.includes(BG)), [false, true, false], 'each slide\'s picture has its own background'); eq(CUR, 1, 'back on the slide shown'); }
-        { const png = await makePng(160, 72), im = new Image(); im.src = URL.createObjectURL(new Blob([png.bytes], { type: 'image/png' })); await im.decode(); const cv = D.createElement('canvas'); cv.width = 160; cv.height = 90; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); URL.revokeObjectURL(im.src);
+        if (!rasterSkip('the PNG of a dark slide')) { const png = await makePng(160, 72), im = new Image(); im.src = URL.createObjectURL(new Blob([png.bytes], { type: 'image/png' })); await im.decode(); const cv = D.createElement('canvas'); cv.width = 160; cv.height = 90; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); URL.revokeObjectURL(im.src);
           eq([...x.getImageData(2, 2, 1, 1).data], [15, 23, 42, 255], 'PNG'); }
         // (2026-11-25) tiffDecode is async and gives px: this check never ran before (d was a promise with no data)
         if (typeof makeTiff === 'function' && typeof tiffDecode === 'function') { const t = await makeTiff(80, 72, { lzw: false }), d = await tiffDecode(new Uint8Array(await t.blob.arrayBuffer())); eq([...d.px.slice(8, 12)], [15, 23, 42, 255], 'TIFF (uncompressed)'); }
@@ -6486,7 +6696,7 @@
         fig.add('board', { id: 'bc', x: 300, y: 200, w: 300, h: 200, style: 'clear', sw: 0 }); await settle(); ok(D.querySelector('#content [data-id="bc"] .hit'), 'a see-through board can be found on the canvas');
         const sv = await svgString({}); ok(/class="bdInk"/.test(sv) && /clip-path="url\(#bdcbd\)"/.test(sv), 'the SVG has the ink in its clip'); ok(!/class="hit"/.test(sv), 'the unseen surface is not exported');
         // PNG: the board's color, the stroke through its middle, nothing of the stroke outside the board
-        { const p = await makePng(1600, 96, {}), bm = await createImageBitmap(new Blob([p.bytes], { type: 'image/png' })), cv = D.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; const x = cv.getContext('2d'); x.drawImage(bm, 0, 0);
+        if (!rasterSkip('the board in the PNG')) { const p = await makePng(1600, 96, {}), bm = await createImageBitmap(new Blob([p.bytes], { type: 'image/png' })), cv = D.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; const x = cv.getContext('2d'); x.drawImage(bm, 0, 0);
           const at = (px, py) => [...x.getImageData(Math.round(px * bm.width / 1600), Math.round(py * bm.height / 900), 1, 1).data].slice(0, 3);
           const bd = at(630, 615), st = at(800, 450), out = at(1250, 550); ok(bd[0] < 60 && bd[1] < 60 && bd[2] < 60, 'the blackboard: ' + bd); ok(st[2] > 150 && st[0] < 120, 'the blue stroke: ' + st); ok(out.every(v => v > 230), 'the stroke is cut at the board\'s edge: ' + out); }
         { const r = await makePdf({ mm: 180 }); ok(r.blob.size > 1000 && r.notes.pics === 0, 'the PDF draws the board as vectors (no picture): ' + J(r.notes)); }
@@ -6546,7 +6756,9 @@
         fr = D.createElement('iframe'); fr.style.cssText = 'position:fixed;left:0;top:0;width:1100px;height:700px;border:0;opacity:0;pointer-events:none'; D.body.appendChild(fr); W.open = () => fr.contentWindow;
         ok(showView(true), 'the presenter view'); const pd = fr.contentDocument, pc = pd.getElementById('pvCur'); ok(pd.querySelectorAll('#pvInk [data-ink]').length >= 10 && [...pd.querySelectorAll('#pvInk [data-ink]')].every(b => b.getAttribute('aria-label')), 'its tools, named');
         { const Q = pc.getBoundingClientRect(), pv = (x, y) => [Q.left + x / 1600 * Q.width, Q.top + y / 900 * Q.height], b5 = n('b1'); pe('pointerdown', 'mouse', 1, pv(300, 250), null, pc); pe('pointermove', 'mouse', 1, pv(400, 260), null, pc); pe('pointerup', 'mouse', 1, pv(500, 250), null, pc);
-          eq(n('b1'), b5 + 1, 'a stroke drawn in the presenter view'); eq(SHOW.cur.host.shadowRoot.querySelectorAll('[data-el="b1"] .bdInk path').length, b5 + 1, 'shows in the show'); eq(SHOW.view.cur.host.shadowRoot.querySelectorAll('[data-el="b1"] .bdInk path').length, b5 + 1, 'and in the view');
+          // (2026-12-04) Safari on GitHub's macOS runner: "expected 7, got 6": what a failure needs is where the view's slide was and what is under the points
+          const under = (x, y) => { const e = pd.elementFromPoint(x, y); return e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.getAttribute && e.getAttribute('class') ? '.' + String(e.getAttribute('class')).split(' ')[0] : '') : 'nothing'; };
+          eq(n('b1'), b5 + 1, 'a stroke drawn in the presenter view (its slide at ' + [Q.left, Q.top, Q.width, Q.height].map(v => Math.round(v)).join(', ') + ' in a frame of ' + fr.contentWindow.innerWidth + ' x ' + fr.contentWindow.innerHeight + '; under the stroke\'s start: ' + under(...pv(300, 250)) + ', its end: ' + under(...pv(500, 250)) + ')'); eq(SHOW.cur.host.shadowRoot.querySelectorAll('[data-el="b1"] .bdInk path').length, b5 + 1, 'shows in the show'); eq(SHOW.view.cur.host.shadowRoot.querySelectorAll('[data-el="b1"] .bdInk path').length, b5 + 1, 'and in the view');
           pd.querySelector('#pvInk [data-ink="c2"]').click(); eq(SHOW.tool.c, 2, 'a color from the view'); drag('mouse', 1, [[600, 300], [650, 320]]); eq(SHOW.ink.get('0|b1').strokes.slice(-1)[0].c, BD_INK.light[2][0], 'drawn in that color'); pd.querySelector('#pvInk [data-ink="c0"]').click(); }
         // the pen for the whole slide: draws anywhere, a click never goes on, Esc leaves it; the laser: a dot in both windows, Esc
         key('p', { ctrlKey: true }); eq(SHOW.tool.pen, true, 'Ctrl+P: the pen'); drag('mouse', 1, [[1000, 800], [1100, 820], [1200, 810]]); click(); eq([(SHOW.ink.get('0|__pen') || { strokes: [] }).strokes.length, P().slide, P().step], [1, ...s0], 'drawn beside the boards, no step');
@@ -6688,9 +6900,13 @@
       try {
         fig.home('templates'); ok(await waitFor(() => hmMain().querySelectorAll('.hmc.hmtpl').length >= NEW_TPLS.length), 'the template cards');
         const m = hmMain(); if (m.scrollHeight - m.clientHeight < 120) throw new Skip('Templates fit this window: nothing to scroll');
-        m.scrollTop = Math.round((m.scrollHeight - m.clientHeight) * 0.7); const t0 = m.scrollTop;
-        homeDraw(); await sleep(60); ok(await waitFor(() => m.querySelectorAll('.hmc.hmtpl').length >= NEW_TPLS.length), 'the template cards again'); await sleep(300);
-        ok(Math.abs(m.scrollTop - t0) <= 4, 'Templates drawn again: the page went from ' + t0 + ' to ' + m.scrollTop);
+        m.scrollTop = Math.round((m.scrollHeight - m.clientHeight) * 0.7); const t0 = m.scrollTop, h0 = [m.scrollHeight, m.clientHeight], seen = [];
+        // (2026-12-04) Safari on GitHub's macOS runner: "from 137 to 196", which is the end of the page (137 = 70 % of 196). What a failure needs: where it went when,
+        // the sizes before and after, and the element with the focus (homeDraw focuses a card with preventScroll; a focus that scrolls would take the page to that card)
+        const onS = () => seen.push(Math.round(performance.now() - tD) + ' ms: ' + m.scrollTop); let tD = performance.now(); m.addEventListener('scroll', onS);
+        try { tD = performance.now(); homeDraw(); await sleep(60); ok(await waitFor(() => m.querySelectorAll('.hmc.hmtpl').length >= NEW_TPLS.length), 'the template cards again'); await sleep(300); } finally { m.removeEventListener('scroll', onS); }
+        const ae = D.activeElement, aeAt = ae && m.contains(ae) ? Math.round(ae.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop) : null;
+        ok(Math.abs(m.scrollTop - t0) <= 4, 'Templates drawn again: the page went from ' + t0 + ' to ' + m.scrollTop + ' (scrollHeight / clientHeight before ' + h0.join(' / ') + ', after ' + m.scrollHeight + ' / ' + m.clientHeight + '; the end of the page is ' + (m.scrollHeight - m.clientHeight) + '; the focus: ' + (ae ? ae.tagName.toLowerCase() + (ae.className ? '.' + String(ae.className).split(' ')[0] : '') + (aeAt !== null ? ' at ' + aeAt + ' px in the page' : ' outside the page') : 'none') + '; scroll events: ' + (seen.slice(0, 8).join(', ') || 'none') + ')');
         fig.home('figures'); await sleep(200); eq(m.scrollTop, 0, 'another section starts at its top');
       } finally { fig.home(false); }
     });
@@ -7684,6 +7900,24 @@
         await part('the database as the current build makes it: figures, a picture and a data set beside them', async () => {
           ok((await fetch(enc(pre + '-db.json'), { method: 'POST', body: blankFig() })).ok, 'a figure'); await M.put('assets/' + N + '-db.gif', new Blob([gifMake({ w: 2, h: 2, pal: RGB3, raw: true, frames: [{ px: [0, 1, 2, 0] }, { px: [2, 1, 0, 0] }] })], { type: 'image/gif' }));
           ok((await fetch('data/' + N + '-db.csv', { method: 'POST', body: 'group,value\na,1\n' })).ok, 'a data set'); db0 = await mediaKeys(); eq([db0.version, db0.stores], [1, ['media']], 'the media database before');
+        });
+        // (item 83) a figure placed live (the Posters tab's Figures kind): its file is read in the page, never asked of the host (the marker is in its
+        // name; the server's request log and the guard are checked at the end); its picture goes in as data:; a save in another window reaches it
+        await part('a figure placed live from a figure file whose name holds the marker: listed, placed, its picture in, following a save made in another window', async () => {
+          const src = pre + '-figsrc.json', host = pre + '-fighost.json', txt = v => J({ version: 4, w: 800, h: 600, bg: '#ffffff', objects: [{ id: 't1', type: 'text', x: 400, y: 300, text: 'made-up placed figure ' + v, size: 40 }, { id: 'i1', type: 'image', x: 200, y: 150, w: 40, h: 40, src: 'data:image/png;base64,' + btoa(String.fromCharCode(...png)) }] });
+          const post = async (u, b) => { const r = await fetch(u, { method: 'POST', body: b }); await r.text(); return r.ok; };   // (every answer's body is read: an unread one stalls serve.ps1 in Edge)
+          ok(await post(enc(src), txt('one')), 'the figure to place'); ok(await post(enc(host), blankFig()), 'the figure it goes in');
+          const h = await open(host); let s = null;
+          try {
+            if (!h.T.has('posters')) return;   // (a copy without the Posters tab: nothing to place)
+            const P = await h.T.use('posters'); ok(P && typeof P.place === 'function' && typeof P.things === 'function', 'the Posters tab gives no things/place');
+            ok((await P.things()).some(t => t.id === src), 'the figure is not listed');
+            const r = await P.place(src, {}), o = () => h.w.fig.get().objects.find(q => q.id === (r && r.id)) || {};
+            ok(/made-up placed figure one/.test(o().svg || '') && /data:image\/png/.test(o().svg || ''), 'the placed drawing lacks the figure\'s text or picture');
+            eq(h.T.links.state(o(), 'posters', src), 'ok', 'the placement is not followed');
+            s = await open(src); s.w.fig.update('t1', { text: 'made-up placed figure two' }); await s.w.flushSave();
+            ok(await waitFor(() => /made-up placed figure two/.test(o().svg || ''), 20000), 'the placement did not follow the save made in another window');
+          } finally { if (s) close(s); close(h); }
         });
         x = await open(pre + '-own.json');
         await part('the store answers in the page: every root, final paths, list, index and record', async () => {
@@ -9464,7 +9698,7 @@
           const id = fig.add('membrane', { x: 600, y: 400, pts: [[-150, 0], [-50, 0], [50, 0], [250, 0]] }); fig.select([id]); await frame(); [...D.querySelectorAll('#props button')].find(x => x.textContent === 'Remove point').click();
           const o = get(id), xs = o.pts.map(p => p[0]); eq([Math.min(...xs) + Math.max(...xs), o.x], [0, 550], 'recentered after Remove point'); }
         // several pictures inserted at once: one undo step, all of them selected (no upload: the test writes nothing into assets/)
-        { W.fetch = (u, o) => /assets\//.test(String(u)) && o && o.method === 'POST' ? Promise.resolve({ ok: false }) : fetch0(u, o);
+        if (!rasterSkip('several pictures inserted at once')) { W.fetch = (u, o) => /assets\//.test(String(u)) && o && o.method === 'POST' ? Promise.resolve({ ok: false }) : fetch0(u, o);
           const mk = c => new Promise(r => { const cv = D.createElement('canvas'); cv.width = 30; cv.height = 20; const x = cv.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 30, 20); cv.toBlob(bl => r(new File([bl], 'pic-' + c.slice(1) + '.png', { type: 'image/png' })), 'image/png'); });
           const fs = [await mk('#ff0000'), await mk('#00ff00'), await mk('#0000ff')], n0 = scene.objects.length, h0 = hist.length; await insertImages(fs); W.fetch = fetch0;
           eq([scene.objects.length - n0, sel.size, hist.length - h0], [3, 3, h0 >= 300 ? 0 : 1], 'three pictures, all selected, one step'); undo(); eq(scene.objects.length, n0, 'one Ctrl+Z takes them all away'); }
@@ -9877,18 +10111,18 @@
       const SVG = '<rect x="-40" y="-30" width="80" height="60" rx="6" fill="#c0392b"/><circle cx="-14" r="12" fill="#922b21"/><circle cx="18" cy="4" r="9" fill="#f1c40f"/>';
       const BLUE = { '#c0392b': '#2f6fd0', '=#922b21': '#1c3f80' }, GRAY = { '#c0392b': '#8a8a8a', '=#922b21': '#555555', '#f1c40f': '#d0d0d0' }, PALE = { '#c0392b': '#dddddd', '=#922b21': '#dddddd', '#f1c40f': '#dedede' };
       const VAR = SVG.replace('#c0392b', '#2f6fd0').replace('#922b21', '#1c3f80');   // the variant as its library drew it
-      const px = svg => new Promise((res, rej) => { const im = new Image(); im.onload = () => { const c = D.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 96, 96); x.drawImage(im, 0, 0, 96, 96); res(x.getImageData(0, 0, 96, 96).data); }; im.onerror = () => rej(new Error('not drawn')); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="96" height="96">' + svg + '</svg>'); });
+      const px = svg => new Promise((res, rej) => { const im = new Image(), tm = setTimeout(() => rej(new Error('the drawing did not load within 10 s')), 10000); im.onload = () => { clearTimeout(tm); try { const c = D.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 96, 96); x.drawImage(im, 0, 0, 96, 96); res(x.getImageData(0, 0, 96, 96).data); } catch (e) { rej(e); } }; im.onerror = () => { clearTimeout(tm); rej(new Error('not drawn')); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="96" height="96">' + svg + '</svg>'); });
       const lab = (r, g, b) => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, [R, G, B] = [f(r), f(g), f(b)], x = (R * .4124 + G * .3576 + B * .1805) / .95047, y = R * .2126 + G * .7152 + B * .0722, z = (R * .0193 + G * .1192 + B * .9505) / 1.08883, h = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; return [116 * h(y) - 16, 500 * (h(x) - h(y)), 200 * (h(y) - h(z))]; };
       const dE = async (s1, s2) => { const A = await px(s1), B = await px(s2); let n = 0, s = 0; for (let i = 0; i < A.length; i += 4) { const a = lab(A[i], A[i + 1], A[i + 2]), b = lab(B[i], B[i + 1], B[i + 2]); s += Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); n++; } return s / n; };
       try {
-        await usePack(true); blank();
+        step('the test pack'); await usePack(true); blank();
         registerIcon(K, { n: 'Test cell', t: 'test cell zzcw blue gray grey', pack: TP, svg: SVG, k: ['#c0392b', '#f1c40f'], c: ['#c0392b', '#f1c40f'], b: [80, 60], cwn: 'Red', cw: [{ n: 'Blue', grp: BLUE, v: 'Test cell (blue)' }, { n: 'Gray', grp: GRAY, v: 'Test cell (gray)' }, { n: 'Pale', grp: PALE, v: 'Test cell (pale)' }] }); ICONS[K].lib = true; PACKS.keys.add(K);
         PACKS.alias.set(OLD, [K, 'Blue']); PACKS.alias.set(OTHER, [K, 'Gray']);
         // the API: the colorways listed, one applied (one undo step), as made again
         const id = fig.add('icon', { kind: K, x: 300, y: 300, size: 200 }); await settle(); let ci = fig.iconColors(id);
         eq(ci.colorways.map(c => c.n), ['as made', 'Blue', 'Gray', 'Pale'], 'fig.iconColors lists the colorways'); eq(ci.colorway, 'as made', 'as made at first'); eq(ci.colorways[0].name, 'Red', 'the name of its own colors');
         fig.iconColors(id, { colorway: 'blue' }); let o = get(id); eq(J(o.grp), J(BLUE), 'a colorway sets grp to its preset'); eq(fig.iconColors(id).colorway, 'Blue', 'and is named as shown');
-        { const m = await dE(iconIds(grpBody(o, ICONS[K]), o), VAR); ok(m < 1, 'the colorway draws the variant as its library drew it (mean ΔE ' + m.toFixed(2) + ')'); }
+        step('the colorway against the variant (both drawn on a canvas)'); if (!rasterSkip('the colorway against the variant, in pixels')) { const m = await dE(iconIds(grpBody(o, ICONS[K]), o), VAR); ok(m < 1, 'the colorway draws the variant as its library drew it (mean ΔE ' + m.toFixed(2) + ')'); }
         undo(); await settle(); ok(!('grp' in get(id)) && fig.iconColors(id).colorway === 'as made', 'one undo step takes it back'); redo(); await settle(); eq(fig.iconColors(id).colorway, 'Blue', 'redo');
         let err = ''; try { fig.iconColors(id, { colorway: 'Purple' }); } catch (e) { err = e.message; } ok(/no colorway/.test(err) && /Blue, Gray/.test(err), 'an unknown colorway is refused: ' + err);
         fig.iconColors(id, { 1: '#00aa00' }); eq(fig.iconColors(id).colorway, null, 'a group changed by hand: no colorway'); fig.iconColors(id, { colorway: 'as made' }); ok(!('grp' in get(id)), '"as made" takes grp off');
@@ -9898,10 +10132,10 @@
         // c1 / c2 follow a colorway applied before the drawing came (cwSync, when its part arrives)
         { const z = fig.add('icon', { kind: K, x: 700, y: 500 }), oz = get(z); oz.grp = JSON.parse(J(BLUE)); oz.c1 = '#c0392b'; ok(cwSync(oz) && oz.c1 === '#2f6fd0', 'c1 = the colorway\'s largest group: ' + oz.c1); ok(!cwSync(oz), 'and stays'); fig.remove(z); }
         // exports keep the colors of a colorway
-        fig.iconColors(id, { colorway: 'Gray' }); const s = await svgString({}); ok(s.includes('fill="#8a8a8a"') && s.includes('fill="#555555"') && s.includes('fill="#d0d0d0"') && !s.includes('fill="#c0392b"'), 'SVG export: the colorway\'s colors');
+        step('the exports'); fig.iconColors(id, { colorway: 'Gray' }); const s = await svgString({}); ok(s.includes('fill="#8a8a8a"') && s.includes('fill="#555555"') && s.includes('fill="#d0d0d0"') && !s.includes('fill="#c0392b"'), 'SVG export: the colorway\'s colors');
         { const sv = sceneSvg(fig.get(), 160, 90); ok(sv.includes('#8a8a8a'), 'a thumbnail too'); } await checkPng(300, 'colorway');
         // the panel: Colorways before the groups, as made first; a click is one undo step; the arrows move along; names for screen readers
-        fig.iconColors(id, null); fig.select([id]); await settle(); const P = $q('#props'), cw = () => [...P.querySelectorAll('.cwrow .cwsw')];
+        step('the panel'); fig.iconColors(id, null); fig.select([id]); await settle(); const P = $q('#props'), cw = () => [...P.querySelectorAll('.cwrow .cwsw')];
         ok(P.querySelector('.cwrow[role=group]') && P.querySelector('.cwrow').getAttribute('aria-label'), 'a row named for screen readers'); eq(cw().map(b => b.getAttribute('aria-label')), ['As made (Red)', 'Colorway Blue', 'Colorway Gray', 'Colorway Pale'], 'a swatch per colorway, as made first');
         ok(cw().every(b => b.title && b.type === 'button'), 'each with a tooltip'); eq(cw().map(b => b.getAttribute('aria-pressed')), ['true', 'false', 'false', 'false'], 'as made pressed');
         eq(cw().map(b => b.tabIndex), [0, -1, -1, -1], 'one Tab stop for the row (roving)'); eq(P.querySelector('.cwrow .cwnow').textContent, 'As made (Red)', 'the row names the colorway shown (a touch screen has no tooltip)');
@@ -9913,7 +10147,7 @@
         P.querySelector('.cwrow').dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })); eq(D.activeElement, cw()[3], 'End: the last'); P.querySelector('.cwrow').dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true })); eq(D.activeElement, cw()[0], 'Home: as made'); cw()[0].blur();
         cw()[0].click(); await settle(); ok(!('grp' in get(id)), 'as made');
         // old keys: fig.add, fig.update, paste, a file without the drawing; one recolored by hand keeps its old drawing
-        const a = fig.add('icon', { kind: OLD, x: 500, y: 300 }); o = get(a); ok(o.kind === K && J(o.grp) === J(BLUE), 'fig.add with an old key: the kept icon in that colorway ' + J(o));
+        step('the old keys'); const a = fig.add('icon', { kind: OLD, x: 500, y: 300 }); o = get(a); ok(o.kind === K && J(o.grp) === J(BLUE), 'fig.add with an old key: the kept icon in that colorway ' + J(o));
         const u = fig.add('icon', { kind: K, x: 600, y: 300 }); fig.update(u, { kind: OTHER }); ok(get(u).kind === K && J(get(u).grp) === J(GRAY), 'fig.update with an old key too');
         const oldDef = { n: 'Test cell (gray)', t: '', pack: TP, svg: SVG, k: ['#c0392b', '#f1c40f'], c: ['#c0392b', '#f1c40f'] };
         pasteObjs([{ id: 'p1', type: 'icon', kind: OLD, x: 100, y: 100, s: 1, r: 0, size: 80, c1: '#c0392b', c2: '#f1c40f', iconDef: oldDef }, { id: 'p2', type: 'icon', kind: OLD, x: 200, y: 100, s: 1, r: 0, size: 80, c1: '#00ff00', c2: '#f1c40f', iconDef: oldDef }]); await settle();
@@ -9929,7 +10163,7 @@
         { const rows = [{ n: 'Test cell', t: '', ty: 'icon', src: TP, k: K, a: cwAlt(K) }, { n: 'Test cells (blue) 2', t: '', ty: 'icon', src: TP, k: 'zz2' }, { n: 'Cell', t: 'test blue', ty: 'icon', src: TP, k: 'zz3' }], h = palRank('Test cell (blue)', rows).hits;
           eq(h[0].r.k, K, 'a merged drawing\'s own name finds the icon it became first ' + J(h.map(x => [x.r.k, x.s]))); ok(h[0].s === 9.4, 'as a name, under an icon named so itself'); }
         // the detection (dev/icon-import/colorways.js, in the development copy only): one shape in other colors is found, another shape and the same colors are not
-        let src = ''; for (const b of [new URL('/dev/icon-import/colorways.js', location.origin).href]) { try { const r = await fetch(b, { cache: 'no-store' }); if (r.ok) src = await r.text(); } catch (e) {} }
+        step('the detection (colorways.js)'); let src = ''; for (const b of [new URL('/dev/icon-import/colorways.js', location.origin).href]) { try { const r = await fetch(b, { cache: 'no-store' }); if (r.ok) src = await r.text(); } catch (e) {} }
         if (src) { const CW = new Function(src + '\nreturn {cwDetect};')(), mk = (svg, n) => ({ n, t: '', svg, k: [], c: ['#000000', '#000000'], b: [80, 60] }), S2 = '<rect x="-40" y="-30" width="80" height="60" rx="6" fill="#c0392b"/><circle cx="14" cy="-10" r="12" fill="#922b21"/><circle cx="18" cy="4" r="9" fill="#f1c40f"/>';
           const ic = { 'zzd:a': mk(SVG, 'Cell (red)'), 'zzd:b': mk(VAR, 'Cell (blue)'), 'zzd:c': mk(S2.replace('#c0392b', '#2f6fd0'), 'Cell moved'), 'zzd:d': mk(SVG, 'Cell copy') }, names = {}; for (const k of Object.keys(ic)) names[k] = { n: ic[k].n };
           const r = await CW.cwDetect('zzd', { data: { id: 'zzd', names, ic, pack: {}, parts: [], def: {} }, post: false }); eq(J(r.groups), J({ a: ['b'] }), 'detection: the same drawing in other colors, nothing else ' + J(r)); ok(r.detail.b && r.detail.b.mean < 1, 'its colorway checked against it');
@@ -10069,8 +10303,8 @@
             eq([names['nih-bioart:human-female-outline-type-i-215'].cwn, names['nih-bioart:human-male-outline-type-ii-234'].cwn].join(), 'Type I,Type II', W1 + 'the outlines as made are Type I and Type II');
             // white and light parts stay on a dark page (a plate's white body, a white strand, a light gray tick lost them once): what shows on #1e1e1e at 128 px
             const svgOf = async k => { const m = names['nih-bioart:' + k]; return (await (await get1(P.dir + P.chunks[m.f].file)).json())['nih-bioart:' + k].svg; };
-            const onDark = svg => new Promise((res, rej) => { const im = new Image(); im.onload = () => { const c = D.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#1e1e1e'; x.fillRect(0, 0, 128, 128); x.drawImage(im, 0, 0, 128, 128); const d = x.getImageData(0, 0, 128, 128).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 - 30) > 25) n++; res(n); }; im.onerror = () => rej(new Error('not drawn')); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="128" height="128">' + svg + '</svg>'); });
-            for (const [k, min] of [['96-well-plate-7', 5200], ['chromatin-77', 1700], ['unfed-tick-grey-blue-glands-530', 3000], ['unfed-tick-grey-yellow-glands-531', 3000]]) { const n = await onDark(await svgOf(k)); ok(n >= min, W1 + k + ' on a dark page: ' + n + ' pixels show (at least ' + min + ')'); }
+            const onDark = svg => new Promise((res, rej) => { const im = new Image(); im.onload = () => { try { const c = D.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#1e1e1e'; x.fillRect(0, 0, 128, 128); x.drawImage(im, 0, 0, 128, 128); const d = x.getImageData(0, 0, 128, 128).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 - 30) > 25) n++; res(n); } catch (e) { rej(e); } }; im.onerror = () => rej(new Error('not drawn')); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="128" height="128">' + svg + '</svg>'); });
+            if (!rasterSkip('icons on a dark page (their pixels)')) for (const [k, min] of [['96-well-plate-7', 5200], ['chromatin-77', 1700], ['unfed-tick-grey-blue-glands-530', 3000], ['unfed-tick-grey-yellow-glands-531', 3000]]) { const n = await onDark(await svgOf(k)); ok(n >= min, W1 + k + ' on a dark page: ' + n + ' pixels show (at least ' + min + ')'); }
             ok(/<pattern\b/.test(await svgOf('mature-adult-male-395')), W1 + 'a pattern fill (an argyle sweater) is kept');
           }
           if (P.id === 'arcadia') {   // CC0, no credit asked; per icon Arcadia Science, the library's DOI and the file's page; each organism in both styles; the ten drawings adapted from PhyloPic name the uploader
@@ -10398,7 +10632,7 @@
           ok(typeof s === 'string' && /^<svg viewBox=/.test(s), 'a thumbnail: ' + String(s).slice(0, 40)); const vb = v => (/viewBox="([^"]*)"/.exec(v) || [])[1]; eq(vb(s), vb(old), k + ': the frame');
           const n = v => { const d = D.createElement('div'); d.innerHTML = v.replace(/sdx-n[0-9a-z]+-/g, 'sdx-N-'); return d.innerHTML; }; eq(n(s), n(old), k + ': the drawing');
         }
-        { const s = '<svg data-tr="trzz" viewBox="0 0 10 10">' + '<rect width="10" height="10" fill="#d64545"/>'.repeat(300) + '</svg>'; thumbCache.set('zz-raster', s); thumbRaster('zz-raster', s, 'trzz');
+        if (!rasterSkip('a long drawing\'s thumbnail as a small picture')) { const s = '<svg data-tr="trzz" viewBox="0 0 10 10">' + '<rect width="10" height="10" fill="#d64545"/>'.repeat(300) + '</svg>'; thumbCache.set('zz-raster', s); thumbRaster('zz-raster', s, 'trzz');
           for (let i = 0; i < 60 && thumbCache.get('zz-raster') === s; i++) await sleep(50); ok(/^<svg viewBox="0 0 96 96"[^>]*><image href="data:image\/png/.test(thumbCache.get('zz-raster')), 'a long drawing becomes a small picture: ' + String(thumbCache.get('zz-raster')).slice(0, 60)); thumbCache.delete('zz-raster'); }
         // the icon's kind list: made once and copied (each panel its own list), the value shown, a pack icon's own entry only in its panel
         blank(); const a = fig.add('icon', { kind: 'mito', x: 200, y: 200 }), b = fig.add('icon', { kind: TPK('alpha'), x: 400, y: 200 }); await fig.iconsReady(); const N = SCHEMA.icon[0][2].length, ks = () => D.querySelector('#props select[data-k="kind"]');
@@ -11108,7 +11342,7 @@
           const i3 = G.groups.findIndex((g, i) => i >= 2 && g.kind === 'color'); if (i3 > 0) { fig.iconColors(id, { [i3 + 1]: '#2255cc' }); const m = G.groups[i3].members; ok(m.every(c => !html().includes('"' + c + '"') || G.groups.some((g, j) => j !== i3 && g.members.includes(c))), 'a third group recolored with all its shades'); ok(html().includes('"#2255cc"'), 'its main color is the new one'); fig.iconColors(id, null); ok(def.kt[0].every(c => html().includes('"' + c + '"')), 'Reset colors: as made'); }
           fig.select([]); await settle(); const t3 = performance.now(); fig.select([id]); buildPanel(); const pms = performance.now() - t3; ok(D.querySelector('#props .grpbox'), 'the row'); ok(pms < 400, 'the panel of a Servier icon took ' + pms.toFixed(0) + ' ms');
           grpNote = `groups ${gms.toFixed(1)} ms (largest drawing ${(ICONS[big].def.svg.length / 1e3).toFixed(0)} kB: ${bms.toFixed(1)} ms), panel ${pms.toFixed(0)} ms`; }
-        { const big = keys.find(x => ICONS[x] && !ICONS[x].stub && ICONS[x].def && ICONS[x].def.svg.length > THUMB_RASTER * 1.5); ok(big, 'a drawing big enough for a picture thumbnail'); if (big) { const ck = 'icon' + JSON.stringify({ kind: big }); thumbCache.delete(ck); thumbOf('icon', { kind: big }); for (let i = 0; i < 50 && !/data:image\/png/.test(thumbCache.get(ck) || ''); i++) await sleep(50); ok(/^<svg viewBox="0 0 96 96"[^>]*><image href="data:image\/png/.test(thumbCache.get(ck) || '') && thumbCache.get(ck).length < 30000, 'a big drawing: its Add-panel thumbnail is a small picture (' + (thumbCache.get(ck) || '').length + ' bytes, the drawing ' + ICONS[big].def.svg.length + ')'); } }
+        { const big = keys.find(x => ICONS[x] && !ICONS[x].stub && ICONS[x].def && ICONS[x].def.svg.length > THUMB_RASTER * 1.5); ok(big, 'a drawing big enough for a picture thumbnail'); if (big && !rasterSkip('a big drawing\'s thumbnail as a small picture')) { const ck = 'icon' + JSON.stringify({ kind: big }); thumbCache.delete(ck); thumbOf('icon', { kind: big }); for (let i = 0; i < 50 && !/data:image\/png/.test(thumbCache.get(ck) || ''); i++) await sleep(50); ok(/^<svg viewBox="0 0 96 96"[^>]*><image href="data:image\/png/.test(thumbCache.get(ck) || '') && thumbCache.get(ck).length < 30000, 'a big drawing: its Add-panel thumbnail is a small picture (' + (thumbCache.get(ck) || '').length + ' bytes, the drawing ' + ICONS[big].def.svg.length + ')'); } }
         const k2 = keys.find(x => ICONS[x] && ICONS[x].stub); if (k2) { const id2 = fig.add('icon', { kind: k2, x: 800, y: 300 }); await fig.iconsReady(); ok(!ICONS[k2].stub && !D.querySelector('#content [data-id="' + id2 + '"] circle[stroke-dasharray]'), 'an icon of a part not fetched yet: the part comes when it is placed'); eq(credLine().length, 1, 'still one line'); }
         const s = await svgString({}); ok(s.includes('Servier Medical Art') && s.toLowerCase().includes('"' + def.c[0] + '"'), 'SVG: the icon and its credit');
         let p = null; try { p = await exportPptx(); } catch (e) { if (opts.strict || !OFFLINE.test(e.message)) throw e; }
@@ -11242,7 +11476,7 @@
         near(bbox(im).w, 120, .7, 'picture: width'); near(bbox(im).h, 96, .7, 'picture: height'); eq([get(im).fit, get(im).fx, get(im).fy, get(im).w], ['crop', .5, .5, 200], 'the picture keeps its fit');
         const doc = checkSvg(await svgString({}), 'cropped'); eq(doc.querySelectorAll('clipPath[id^="crop"]').length, 4, 'SVG: clip paths'); for (const g of doc.querySelectorAll('g.cropped')) { const m = /#([^)]+)/.exec(g.getAttribute('clip-path')); ok(m && doc.getElementById(m[1]), 'SVG: a clip that is not there'); }
         // PNG: the cropped-away half of the rectangle is page color
-        { const p = await makePng(800, 96, {}), bm = await createImageBitmap(new Blob([p.bytes], { type: 'image/png' })), cv = D.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; const g = cv.getContext('2d'); g.drawImage(bm, 0, 0); const px = (x, y) => [...g.getImageData(Math.round(x / 2), Math.round(y / 2), 1, 1).data].slice(0, 3);
+        if (!rasterSkip('the PNG export')) { const p = await makePng(800, 96, {}), bm = await createImageBitmap(new Blob([p.bytes], { type: 'image/png' })), cv = D.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; const g = cv.getContext('2d'); g.drawImage(bm, 0, 0); const px = (x, y) => [...g.getImageData(Math.round(x / 2), Math.round(y / 2), 1, 1).data].slice(0, 3);
           eq(px(200, 200), [255, 255, 255], 'PNG: the cropped-away half'); eq(px(400, 200), [95, 174, 139], 'PNG: the half that shows'); }
         // PDF: a real clip per cropped element, text stays text, nothing becomes a picture but the pictures
         { let clips = 0, texts = 0, pics = 0; const o1 = W.pdfClip, o2 = W.pdfText, o3 = W.pdfPic; W.pdfClip = (...x) => { clips++; return o1(...x); }; W.pdfText = (...x) => { texts++; return o2(...x); }; W.pdfPic = (...x) => { pics++; return o3(...x); };
@@ -11276,6 +11510,7 @@
           out.push({ w, h, has: [...has].sort().join('') }); }
         return out; };
       test('crop (privacy, round 5, F2): SVG, vector PDF, Copy as SVG and PowerPoint hold only what is seen of a picture; it looks the same; the figure keeps the whole picture; PowerPoint\'s switch off keeps it whole', async () => {
+        needRaster('the striped picture (made on a canvas)');   // (2026-12-04) the probe at the start of the run: no picture from a canvas here, so this test cannot run
         blank(); const A = fig.add('image', { x: 400, y: 300, w: 200, h: 100, fit: 'crop', src: STRIPES }), B = fig.add('image', { x: 900, y: 300, w: 100, h: 100, fit: 'crop', fx: .5, fy: .5, src: STRIPES }), C = fig.add('image', { x: 400, y: 600, w: 200, h: 100, fit: 'crop', src: STRIPES });
         fig.crop(A, { l: .5 }); await imgNatP(STRIPES); render(); await settle();   // A: its right half (blue, yellow); B: Fill the frame shows the middle (green, blue); C: nothing hidden
         // the SVG export: A and B cut, C whole; the clips are still there
@@ -11412,6 +11647,7 @@
           if (/\.\w+$/.test(want)) ok(SRV.test('assets/' + n), 'a name the servers refuse: ' + n); ok(n.length <= 8 + 1 + 40 + 5, 'too long: ' + n); }
         { const N = 2000, all = new Set(); for (let i = 0; i < N; i++) all.add(assetName('zz.png')); eq(all.size, N, 'two names alike'); ok([...all].filter(n => n.startsWith(stamp)).length < 3, 'names start with the time'); }
         if (!FILE_SYNC) return;   // (the website: no assets/ uploads; its media store takes names from the same assetName, checked above)
+        if (rasterSkip('pictures inserted (made on a canvas)')) return;
         // inserting (desktop): what is sent to assets/
         const posted = [], RF = W.fetch; W.fetch = function (u, o) { if (/^assets\//.test(String(u)) && o && o.method === 'POST') { posted.push(String(u)); return Promise.resolve({ ok: false }); } return RF.apply(this, arguments); };
         try { blank(); const png = await new Promise(r => { const c = D.createElement('canvas'); c.width = 4; c.height = 3; c.getContext('2d').fillRect(0, 0, 4, 3); c.toBlob(b => b.arrayBuffer().then(x => r(new Uint8Array(x))), 'image/png'); });
@@ -11658,9 +11894,11 @@
       }, 120000);
       test('icons (round 5 red team, R2): a figure\'s icons stay with that figure (opening it or pasting a copy adds nothing to My icons); they draw, export and can be used there; Add to My icons (one, or all of the figure\'s) puts them in the library', async () => {
         const def = (n, c) => ({ n, t: 'mitochondrion organelle', svg: '<rect x="-40" y="-40" width="80" height="80" fill="' + c + '"/>', k: [c, '#000000'], c: [c, '#000000'] }), K = ['zzfigic1', 'zzfigic2', 'zzfigic3'];
-        const forget = () => { for (const k of K) { if (USER[k]) removeUserIcon(k); delete ICONS[k]; USER_REMOVED.delete(k); } };
+        // (2026-12-04) the save that removeUserIcon queues reads the library file back and takes in every icon there that is not in USER_REMOVED: cleared before
+        // that save ran, it brought the three icons back into My icons (the leftover check of the run loop found them). So: removed, saved, then cleared
+        const forget = async () => { for (const k of K) { if (USER[k]) removeUserIcon(k); delete ICONS[k]; } await saveUserIcons(); for (const k of K) USER_REMOVED.delete(k); };
         const lib = async () => { if (FILE_SYNC) { const r = await fetch(USER_FILE + '?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.text() : ''; } return localStorage.getItem(USER_KEY) || ''; };
-        forget(); await saveUserIcons(); const mine0 = Object.keys(USER).sort();
+        await forget(); const mine0 = Object.keys(USER).sort();
         try {
           fig.set({ version: 4, w: 800, h: 450, bg: '#ffffff', palette: [], icons: { zzfigic1: def('Mitochondrion', '#123456'), zzfigic2: def('Other', '#654321') }, objects: [{ id: 'f1', type: 'icon', kind: 'zzfigic1', x: 200, y: 200, s: 1, r: 0, size: 80 }, { id: 'f2', type: 'icon', kind: 'zzfigic2', x: 500, y: 200, s: 1, r: 0, size: 80 }] }); await settle(); await saveUserIcons();
           ok(ICONS.zzfigic1 && ICONS.zzfigic1.user && ICONS.zzfigic2, 'the figure\'s icons are not registered'); ok(!USER.zzfigic1 && !USER.zzfigic2, 'opening the figure put its icons into My icons'); ok(!/zzfigic/.test(await lib()), 'the library file has the figure\'s icons');
@@ -11683,7 +11921,7 @@
           sel = new Set(['f2']); buildPanel(); ok(B('Add all 2'), 'Add all for the rest'); B('Add all 2').click(); await saveUserIcons.q; ok(USER.zzfigic2 && USER.zzfigic3, 'Add all'); sel = new Set(['f1']); buildPanel(); ok(!B('Add to My icons'), 'the button stays for an icon in My icons');
           ok(mine0.every(k => USER[k]), 'an icon already in My icons went');
           // what the user makes still goes to My icons (Save as icon…; its own test covers the rest)
-        } finally { sel = new Set(); forget(); await saveUserIcons(); blank(); }
+        } finally { sel = new Set(); await forget(); blank(); }
       }, 120000);
       test('crop: copies, parts, fused elements, own icons, repairs, checks, the API, save and load', async () => {
         blank(); const ic = fig.add('icon', { kind: 'cell', x: 300, y: 300, size: 200, label: 'Cell' }), a = rect(700, 300, 200, 100), b2 = rect(700, 500, 200, 100, { r: 90 }); fig.crop(ic, { l: .3, b: .25 }); fig.crop(a, { r: .5 }); fig.crop(b2, { t: .5 }); await settle();
@@ -12366,8 +12604,13 @@
     const srvAnswers = async ms => { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms), t1 = performance.now();
       try { const r = await RF0.call(W, 'api/storage?brief=1', { cache: 'no-store', signal: ac.signal }); return r.ok ? Math.round(performance.now() - t1) : -r.status; } catch (e) { return null; } finally { clearTimeout(tm); } };
     let srvDown = null, srvGone = null;
+    try { RASTER = await rasterProbe(); } catch (e) { RASTER = { ok: true, say: 'the probe failed: ' + e.message }; }   // (before any test: see rasterProbe)
+    env.canvas = RASTER.say;
     for (let i = 0; i < run.length; i++) {
-      const T = run[i], t0 = performance.now(), e0 = errs.length, c0 = cspV.length; cspAllow = false; junkAllow = false; savedTexts = []; savedBytes = 0;
+      const T = run[i], t0 = performance.now(), e0 = errs.length, c0 = cspV.length; cspAllow = false; junkAllow = false; savedTexts = []; savedBytes = 0; rasterLeft = []; stepAt = '';
+      // (2026-12-04) icons of the user's own (My icons) a test adds and leaves behind: on GitHub's Windows runner (Firefox) one was left by an earlier test and the
+      // icon-pack tests saw an extra library. A test that runs in someone's own copy must leave their library as it was: named here, and that test fails
+      const myIcons0 = typeof USER === 'object' && USER ? new Set(Object.keys(USER)) : null;
       if (stuck) { tests.push({ name: T.name, ok: false, skip: true, msg: 'not run: "' + stuck + '" timed out and was still running', ms: 0 }); continue; }
       if (srvGone) { tests.push({ name: T.name, ok: false, skip: true, msg: 'not run: the server stopped answering after "' + srvGone + '" (no answer for 90 s)', ms: 0 }); continue; }
       let srvNote = '';
@@ -12381,6 +12624,7 @@
       try {
         const v = await Promise.race([p, sleep(T.timeout).then(() => { timedOut = true; throw new Error('timed out after ' + T.timeout / 1000 + ' s'); })]);
         r = { name: T.name, ok: true }; if (v && v.note) r.msg = v.note;
+        if (rasterLeft.length) r.msg = (r.msg ? r.msg + '; ' : '') + 'not checked here (no picture from a canvas in this browser): ' + rasterLeft.join(', ');
         if (errs.length > e0) r = { name: T.name, ok: false, msg: 'uncaught error: ' + errs.slice(e0).join(' | ') };
         else if (cspV.length > c0 && !cspAllow) r = { name: T.name, ok: false, msg: 'the security policy blocked: ' + [...new Set(cspV.slice(c0))].join(' | ') };
         else if (!junkAllow && typeof readFig === 'function') { const seen = new Set(), rows = []; for (const t of [...savedTexts, J(scene)]) { if (seen.has(t)) continue; seen.add(t); for (const x of readRows(t)) if (!rows.includes(x)) rows.push(x); }
@@ -12388,6 +12632,8 @@
           // (2026-11-20, phase 3) what the editor made keeps nothing aside (no _x), and a second read of what it left is the first
           else { const kx = [...seen].filter(t => t.indexOf('"_x":') >= 0).length, a = kx ? null : readFig(J(scene)).scene; if (kx) r = { name: T.name, ok: false, msg: 'kept data (_x) in ' + kx + ' of ' + seen.size + ' states the editor made' }; else if (a && J(readFig(J(a)).scene) !== J(a)) r = { name: T.name, ok: false, msg: 'a second read of the figure it left differs' }; } }
       } catch (e) { r = e instanceof Skip ? { name: T.name, ok: false, skip: true, msg: e.message } : { name: T.name, ok: false, msg: String(e && e.message || e) + (e && e.stack && !/expected|timed out/.test(e.message || '') ? ' @ ' + String(e.stack).split('\n').slice(1, 3).join(' ').trim().slice(0, 200) : '') }; }
+      if (timedOut && stepAt) r.msg += ' (the last step it reached: ' + stepAt + ')';
+      if (myIcons0 && !timedOut && typeof USER === 'object' && USER) { const left = Object.keys(USER).filter(k => !myIcons0.has(k)); if (left.length) { const m = 'it left ' + left.length + ' icon' + (left.length > 1 ? 's' : '') + ' in My icons (the user\'s own library): ' + left.slice(0, 5).join(', '); r = r.ok || r.skip ? { name: T.name, ok: false, msg: m + (r.msg ? ' (' + (r.skip ? 'skipped: ' : '') + r.msg + ')' : '') } : { ...r, msg: r.msg + ' | ' + m }; } }
       r.ms = Math.round(performance.now() - t0); if (srvNote) r.msg = r.msg ? r.msg + srvNote : srvNote.trim(); tests.push(r);
       if (desk && !r.ok && !r.skip && !timedOut) { const a = await srvAnswers(5000); if (a === null) { srvDown = T.name; r.msg += ' (afterwards the server did not answer within 5 s)'; } else if (a < 0) r.msg += ' (afterwards the server answered ' + -a + ')'; }
       if (timedOut) {   // let it finish (up to 60 s more) before the next test touches the figure; if it still runs, stop here

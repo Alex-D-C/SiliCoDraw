@@ -38,8 +38,10 @@ in it is kept). What could be established from the file itself (its license comm
     webgl2examples (MIT, Copyright 2017 Tarek Sherif, Shuai Shao), niagara (MIT, Copyright (c) 2018 Arseny Kapoulkine), a Shadertoy cylinder
     impostor (MIT, Copyright 2016 Inigo Quilez) and Rendu (MIT, Copyright (c) 2017 Simon Rodriguez).
   - h264-mp4-encoder (MIT): bundled (its H264MP4Encoder and an embedded WebAssembly module are in the file), without a license comment.
+    Its notice (1.0.12, Copyright (c) 2020 Trevor Sundberg) is in THIRD-PARTY-NOTICES.txt in this folder (added 2026-12-04).
   - rxjs (Apache-2.0): very likely bundled (Mol* is built on it; its class names are minified, so the file does not show it for certain).
     Apache-2.0 asks that its text go with the code: LICENSE-Apache-2.0.txt in this folder (the same text as lib/mathjax/LICENSE).
+    Its copyright and license notice (7.8.2, the only version Mol*'s range ^7.8.2 allows) is in THIRD-PARTY-NOTICES.txt.
   - The other runtime dependencies Mol* declares (all MIT or 0BSD by the npm registry: io-ts, mutative, react-markdown, remark-gfm, tslib, ...)
     could not be told apart in the minified file; their licenses ask for the notice that Mol*'s LICENSE gives for the whole. Not established:
     whether each of them is in the bundle, and their exact copyright lines (no network here: to check against the packages before publishing).

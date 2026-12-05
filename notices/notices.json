@@ -171,6 +171,33 @@
  ],
  "news": [
   {
+   "id": "n-traces",
+   "title": "Traces and calibration lines",
+   "text": "Plot chromatograms and spectra; a calibration line gives LOD and LOQ by ICH Q2. Experimental.",
+   "picture": "notices/traces.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "2026-12"
+  },
+  {
+   "id": "n-spectra",
+   "title": "Mass spectra and heat maps",
+   "text": "Stick spectra with a mirror plot, heat maps of a matrix, smoothing of traces. Experimental.",
+   "picture": "notices/spectra.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "2026-12"
+  },
+  {
+   "id": "n-figures",
+   "title": "Your figures in a poster",
+   "text": "Place one of your figures in a poster: it follows its file each time you save it.",
+   "picture": "notices/figures-in-poster.svg",
+   "action": "home:posters",
+   "tab": "posters",
+   "since": "2026-12"
+  },
+  {
    "id": "n-analytical",
    "title": "Analytical chemistry icons",
    "text": "154 new icons: chromatography, mass spectrometry, spectroscopy, sample prep and chemometrics.",

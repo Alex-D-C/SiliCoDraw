@@ -125,7 +125,7 @@ module.exports = async (page, ctx, t) => {
       const after = await snap(); await undo(); const back = JSON.parse(await snap()), o = back.objects.find(q => q.id === take);
       return { pass: !/More words, typed in place/.test(o.text) && after !== JSON.stringify(back) && clean(await geo()), got: { text: o.text } };
     });
-    await step('typing in place in a box with the page zoomed in (2×) and scrolled down to it: the text stays open and the typing is one undo step (a box\'s own text is laid out without pstAt1; the stage\'s scroll hush for pstAt1 has no step of its own yet)', async () => {
+    await step('typing in place in a box with the page zoomed in (2×) and scrolled down to it: the text stays open and the typing is one undo step (a box\'s own text is laid out without pstAt1; the next step covers the stage\'s scroll hush)', async () => {
       const pre = await ev(id => { setZoom(2); const o = get(id), m = svg.getScreenCTM(), st = document.querySelector('#stage'), r = st.getBoundingClientRect(); st.scrollLeft += (m.a * (o.x - o.w / 2) + m.e) - r.left - 60; st.scrollTop += (m.d * (o.y - (+o.h || 0) / 2) + m.f) - r.top - 80;
         return { l: st.scrollLeft, t: st.scrollTop, z: zoom }; }, take); await wait(600);
       const h0 = await histN(), p = await bodyPt(take); await page.mouse.dblclick(p.x, p.y); await wait(500); const f = await field();
@@ -134,6 +134,31 @@ module.exports = async (page, ctx, t) => {
       const open = await ev(() => !!document.querySelector('textarea.inline-edit')), at = await ev(() => { const st = document.querySelector('#stage'); return [st.scrollLeft, st.scrollTop]; });
       await away(); const h1 = await histN(); if (h1 > h0) await undo(); await ev(() => setZoom(.5)); await wait(400);
       return { pass: !!f && open && h1 === h0 + 1, got: { pre, f, open, at, h0, h1 } };
+    });
+    await step('typing in place in a text ITEM placed in the lowest section, with the page zoomed in (2×) and scrolled down to it, past the range the stage has while the layout measures the page at 1× (pstAt1): the layout measures the typed item at each key, the stage\'s scroll is clamped and put back, and the text stays open (the stage\'s scroll hush), the typed words land in the item, and the typing is one undo step', async () => {
+      await ev(() => setZoom(.5)); await wait(300);
+      // a text element dropped low in the main section that lies lowest on the page: the smart layout adopts it as an item of that section
+      const add = await ev(() => { const S = posterOf(scene).sections.filter(x => (!x.zone || x.zone === 'main') && get(x.el)), bot = x => { const o = get(x.el); return o.y + boxH(o) / 2; }, x = S.sort((a, b) => bot(b) - bot(a))[0], o = get(x.el);
+        const t = addObjAt('text', { text: 'An item of the lowest box.' }, o.x, o.y - boxH(o) / 2 + boxH(o) * .85); return { sec: x.id, id: t.id }; }); await wait(1300);
+      const inSec = await ev(a => (posterOf(scene).sections.find(x => x.id === a.sec).items || []).some(i => i.el === a.id), add);
+      // count pstAt1's calls and whether the stage's scroll was clamped inside one (the path the hush is for)
+      await ev(() => { window.__hush = { calls: 0, clamped: 0 }; const f0 = window.__pstAt1 = pstAt1; window.pstAt1 = fn => { window.__hush.calls++; const sg = document.querySelector('#stage'), l = sg.scrollLeft, tp = sg.scrollTop;
+        return f0(M => { if (sg.scrollLeft !== l || sg.scrollTop !== tp) window.__hush.clamped++; return fn(M); }); }; });
+      await ev(() => setZoom(2)); await wait(600);
+      const pre = await ev(id => { const b = bbox(id), m = svg.getScreenCTM(), st = document.querySelector('#stage'), r = st.getBoundingClientRect(); st.scrollLeft += (m.a * b.x + m.e) - r.left - 120; st.scrollTop += (m.d * (b.y + b.h / 2) + m.f) - r.top - r.height / 2;
+        return { l: Math.round(st.scrollLeft), t: Math.round(st.scrollTop), z: zoom }; }, add.id); await wait(700);
+      const h0 = await histN(), c = await ev(id => { const b = bbox(id); return { X: b.x + b.w / 2, Y: b.y + b.h / 2 }; }, add.id), q = await toClient(c.X, c.Y);
+      const hitAt = await ev(([x, y, id]) => { const e = document.elementFromPoint(x, y), g = e && e.closest && e.closest('#content > g[data-id]'), r = document.querySelector('#stage').getBoundingClientRect(); return { tag: e && e.tagName, id: g && g.dataset.id, want: id, x: Math.round(x), y: Math.round(y), stage: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] }; }, [q.x, q.y, add.id]);
+      await page.mouse.dblclick(q.x, q.y); await wait(500); const f = await field();
+      await ev(() => { const t = document.querySelector('textarea.inline-edit'); if (t) t.setSelectionRange(t.value.length, t.value.length); window.__hush.calls = 0; window.__hush.clamped = 0; });
+      await page.keyboard.type(' Typed at 2x.', { delay: 40 }); await wait(500);
+      const open = await ev(() => !!document.querySelector('textarea.inline-edit')), live = await ev(id => get(id).text, add.id), H = await ev(() => ({ ...window.__hush }));
+      await ev(() => { window.pstAt1 = window.__pstAt1; delete window.__pstAt1; });
+      await away(); const h1 = await histN(), txt = await ev(id => get(id) && get(id).text, add.id);
+      // put the poster back as it was: the typing undone, the item taken out
+      if (h1 > h0) await undo(); await ev(a => { const p = posterOf(scene); for (const x of p.sections) if (x.items) x.items = x.items.filter(i => i.el !== a.id); scene.objects = scene.objects.filter(o => o.id !== a.id); sel = new Set(); commit(); render(); }, add); await ev(() => setZoom(.5)); await wait(900);
+      const gone = await ev(id => !get(id), add.id);
+      return { pass: inSec && !!f && f.part === '' && H.calls > 0 && H.clamped > 0 && open && /Typed at 2x\.$/.test(live) && /Typed at 2x\.$/.test(txt || '') && h1 === h0 + 1 && gone && clean(await geo()), got: { add, inSec, pre, hitAt, f, H, open, live, txt, h0, h1, gone } };
     });
     await step('a short text instead (the whole sentence replaced): the plots move up below it, nothing over it', async () => {
       const a = (await geo()).find(s => s.id === 'take-home').firstY;

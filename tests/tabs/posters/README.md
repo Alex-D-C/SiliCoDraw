@@ -9,8 +9,9 @@ A poster is a figure file of poster size with the `poster` field; it is edited i
 | `check-smart.js` | The smart layout (item 56, first version): a step file for the same runner (Chromium, 1366 × 768, then dark and 390 × 800), on a fresh, empty figures folder (29 steps, below). |
 | `fill-reference.js` | A brute-force reference for the smart layout's balanced column fill (`pstBreaks`): it tries every way to cut the sections, in their order, into the columns. `check-smart.js` compares the editor with it in the page; `node fill-reference.js <figure-editor.html> [cases]` compares the editor's own function with it on made-up cases (exit 0 = all equal). |
 | `check-things.js` | The "My things" pane beside a poster (item 60): a step file for the same runner (Chromium, 1366 × 768, then dark and 390 × 800), on a fresh, empty figures folder; it writes its own made-up files (20 steps, below). |
+| `check-figures.js` | Figures placed live in a poster (item 83, first version: they follow their file and are not edited in place): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up figures (15 steps, below). |
 | `check-boxes.js` | Adding, removing, moving and duplicating the boxes of a poster in smart layout (item 63): a step file for the same runner (Chromium, 1366 × 768, then dark), on a fresh, empty figures folder; it writes its own made-up files (21 steps, below). |
-| `check-flow.js` | A box's own text and the things placed in it as one flow (item 71), and a box's header typed in place (item 72): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up files and needs the Data workspace tab (25 steps, below). |
+| `check-flow.js` | A box's own text and the things placed in it as one flow (item 71), and a box's header typed in place (item 72): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up files and needs the Data workspace tab (26 steps, below). |
 | `make-flow-fixture.js`, `flow-overlap-poster.json` | A made-up smart poster with plots placed in its boxes, as the editor saved it before item 71 (its Take-home sentence drawn over a plot); the step file made it with that editor (it is generated, never written by hand) and `check-flow.js` opens it. |
 | `check-posters.js` | A step file for the checks' runner (`shot.js`; Chromium through Playwright, 1366 × 768, then 390 × 800 and dark): it clicks and types through the tab and the editor as a person would, on a fresh, empty figures folder (26 steps, below). |
 
@@ -62,8 +63,8 @@ within 15 % of the bottom ends at the bottom, and that file opened again writes 
 What `check-things.js` proves, in order (it first writes a plain figure and an icon of My icons, a data set opened in the
 Data workspace (so it has an analysis)): on a plain figure the Add and Layers sidebar is pinned and there is no pane; a new poster opens
 with that sidebar tucked into its tab and the My things pane beside the canvas, and the browser's sidebar setting (`fig.panels`) is not written; every
-kind lists its thing, with a picture where one is cheap, the reference list says how to get one, and the pane says that other figure files cannot be
-placed yet; the search narrows every kind at once and says when nothing matches; a click on the plot, Enter on the table and a drag of the schedule
+kind lists its thing, with a picture where one is cheap, the reference list says how to get one, Figures lists the plain figure (never the poster
+itself) and the pane says a placed figure follows its file; the search narrows every kind at once and says when nothing matches; a click on the plot, Enter on the table and a drag of the schedule
 picture place them, each with its link fields and a link token recorded for the poster (the same element the tab's own "put in the figure" makes);
 the drop onto Results joins that section in the same undo step and one Ctrl+Z takes it out again; a table dropped onto Methods joins it, no wider than
 the column and on a row of its own; after a citation the reference list is offered and placed; an icon of My icons is placed with its drawing kept in
@@ -72,6 +73,19 @@ reload for this window, and so is the way back; a plain figure in the same windo
 nothing wider than the pane; no pane on a phone; a copy without one of the other tabs (its loader told so, as a public cut is) offers no kind for it; no
 uncaught error. The drags are the browser's drag events dispatched in the page (dragstart on the entry, then dragover and drop on the canvas at the
 point). Screenshots `things-*.png` go to the run's folder.
+
+What `check-figures.js` proves, in order (it first writes two plain figures A and B and a presentation, makes a new A0 poster in smart layout and a copy of
+it on disk as a second poster): My things' Figures lists A and B with a picture each and neither poster nor the presentation, and the pane says a placed
+figure follows its file; the search finds A by its name; a click places A: a drawing whose `source` is A's file, made from it (its text and its color, no
+picture, script or handler in the drawing, its version mark), with a link token recorded for the poster; its panel says it follows its file, is not edited
+here, and offers Open the figure; a drag of B onto Results joins that section in one undo step and takes the section's inner width, its shape kept; A saved
+in a second window of the editor redraws the placement at once, with the lasting note; A changed on disk while the poster is closed is drawn anew when the
+poster opens, and the note says so; the SVG export holds A's text and color, the PNG and the TIFF have A's color where it sits, the PDF's page fills with
+A's color as a vector operation, the PowerPoint file has it as a picture (an SVG with A's color), and Home's thumbnail (`sceneSvg`) draws it; a double-click opens A itself and the poster file on disk holds the placement
+(saved first); a made-up figure C that holds the poster is listed but placing it is refused with a word about a loop; B turned into a loop (it now holds the
+poster) makes the poster open at once with B drawn as the plain placeholder and the panel saying why; A renamed on disk leaves the last drawing, a note
+that it was not found and a plain line in the panel; a copy of the poster made on disk asks before following ("figure “figs-a”" in the line) and keeps its
+drawing; "Update from my files" gives it its own token and it follows; no uncaught error. Screenshots `figures-*.png` go to the run's folder.
 
 What `check-boxes.js` proves, in order (it first writes an icon of My icons and a data set opened in the Data workspace (so it
 has an analysis), then makes a new A0 poster in smart layout): there is a "+" in every gap between two boxes, at the top of the
@@ -103,7 +117,10 @@ dropped into the Take-home message box (its sentence centered) lies below the se
 Ctrl+Z take the last two out; a plot dropped into Introduction, References and Contact lies below each box's text; a plot placed with a click in My things
 too; with ragged column bottoms the QR code pinned to Contact's bottom corner sits below the plot, not over it; more text typed in place into the Take-home
 message box moves its plots down while typing, nothing lies over it, a click away ends it as one undo step and one Ctrl+Z gives back the text and every
-position; a short text moves the plots up; Manual moves nothing and nothing lies over a text, nor after Ctrl+Z back to Smart; after a reload nothing lies over
+position; typing in place in that box with the page zoomed in (2×) and scrolled down to it keeps the field open, one undo step; a text
+element placed low in the lowest section joins it as an item, and typing into it in place at 2×, scrolled down past the range the stage has while the layout
+measures the page at 1× (`pstAt1`, which clamps the stage's scroll and puts it back at each key), keeps the field open, the typed words land in the item, one
+undo step (this step fails with the stage's scroll hush, `stageHush`, taken out: the field closes after the first key); a short text moves the plots up; Manual moves nothing and nothing lies over a text, nor after Ctrl+Z back to Smart; after a reload nothing lies over
 a text and opening wrote nothing; `flow-overlap-poster.json` opens with nothing over its texts, no repair row, and opening writes nothing; the same file in
 manual layout keeps every element where the file has it; a duplicated Take-home box has nothing over its text; a box for a figure with a sentence typed in
 while it waits draws its waiting frame below the sentence and the plot placed into it below the header and the sentence; the Poster check names a placed
@@ -120,8 +137,9 @@ tolerance of 1 px. Screenshots `flow-*.png` go to the run's folder.
 rm -rf <scratch>/posters; NOTAB=1 W=1366 H=768 PORT=8940 node shot.js posters tests/tabs/posters/check-posters.js   # "script": {"pass": true, "passed": 26, "of": 26}
 rm -rf <scratch>/smart; NOTAB=1 W=1366 H=768 PORT=8941 node shot.js smart tests/tabs/posters/check-smart.js       # "script": {"pass": true, "passed": 29, "of": 29}
 rm -rf <scratch>/things; NOTAB=1 W=1366 H=768 PORT=8942 node shot.js things tests/tabs/posters/check-things.js     # "script": {"pass": true, "passed": 20, "of": 20}
+rm -rf <scratch>/figures; NOTAB=1 W=1366 H=768 PORT=8946 node shot.js figures tests/tabs/posters/check-figures.js   # "script": {"pass": true, "passed": 15, "of": 15}
 rm -rf <scratch>/boxes; NOTAB=1 W=1366 H=768 PORT=8943 node shot.js boxes tests/tabs/posters/check-boxes.js       # "script": {"pass": true, "passed": 21, "of": 21}
 rm -rf <scratch>/flow; NOTAB=1 W=1366 H=768 PORT=8945 node shot.js flow tests/tabs/posters/check-flow.js           # "script": {"pass": true, "passed": 25, "of": 25}
 node tests/tabs/posters/fill-reference.js figure-editor.html 3000                                                   # {"cases": 3000, "differ": 0}
-tabs-check.html?tab=posters in Chromium and in Firefox                                                            # 14 steps (exit 0 = passed)
+tabs-check.html?tab=posters in Chromium and in Firefox                                                            # 17 steps (exit 0 = passed)
 ```

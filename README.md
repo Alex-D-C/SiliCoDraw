@@ -387,8 +387,8 @@ B-factor or one color; **parts** paint or hide a chain, a residue range, a resid
 #e11d48`, `HEM | spheres`, `B | hide`); **labels** name residues in 3D, or say your own words (`A:45 | catalytic Lys`); saved
 views; a background or none. PNG, TIFF, PDF and SVG exports get the view rendered at the export's own resolution (print
 quality: soft shadows and outlines); PowerPoint gets a picture of it. **In the slideshow** a structure is live and plays its
-**3D steps** on your clicks (turn, spin, zoom to a part, go to a saved view, set in the Animations sidebar; *Show part* and
-*Hide part* are left out of the menus for now, and figures that have them still play them); you can also turn it by hand with a drag, and R puts it back. Where 3D cannot run (no WebGL, the website offline,
+**3D steps** on your clicks (turn, spin, zoom to a part, go to a saved view, set in the Animations sidebar; *Show part*,
+*Hide part*, *Highlight part* and *End highlight* are left out of the menus for now, and figures that have them still play them); you can also turn it by hand with a drag, and R puts it back. For a step that needs a part, *Pick on the structure* turns it live in place: click a residue, Shift+click a second one for the stretch between, double-click for its chain. Where 3D cannot run (no WebGL, the website offline,
 the presenter view) the show uses a still picture of each step, made where 3D runs. In PowerPoint each 3D step becomes a
 picture of where it ends, faded in on its click, so the clicks count the same (a spin stays still there). In a slide exported
 as a video or GIF the structure turns: one slow turn, or as its spin step turns it.
@@ -580,7 +580,9 @@ Home has more sections, one per tab, each marked as experimental, between Figure
 - **Posters**: the posters in your figures folder, each drawn at its true size, and a new poster from a size, columns, title and authors.
   A poster is an ordinary figure: its Page panel gathers the print checks in one list. A **smart layout** fits and stretches
   the boxes to their content; boxes can be added, removed, moved and duplicated; a **My things** pane beside the poster lists
-  your plots, the poster's reference list and My icons to drop in; double-click a box's header to edit it in place.
+  your plots, the poster's reference list, My icons and your other figures to drop in. A placed figure is live: it shows
+  its own file and follows it each time you save that file (double-click it to open the figure; it is not edited in the
+  poster). Double-click a box's header to edit it in place.
 - **Presentations**: the presentations in your figures folder (every figure with slides), each shown by its first slide, and a new one with a
   title slide and a content slide. Each card can open the deck, start the slideshow or the presenter view, and export it to PowerPoint.
 
@@ -592,6 +594,12 @@ participants, not the rows; for measurements over time it asks which summary per
 slope, the last value or the change), and it suggests the plots that fit, such as a time course with one line per
 participant. Tests that count every row as independent stay available under "Other tests", with a warning, because
 those rows are not independent and such a test can show a difference that is not there.
+
+Analytical data (experimental): a table read as a trace (a chromatogram or a spectrum) is drawn as lines, with peak
+labels, markers and processing steps (crop, normalize, moving average, Savitzky-Golay). Any two measurements can be used
+as a calibration curve, with LOD and LOQ by ICH Q2(R2) as estimates to be confirmed by experiment. A column named m/z is
+read as a mass spectrum (sticks, or a mirror plot of two spectra), and a table with numbers as column headers is read as
+a matrix and drawn as a heat map (viridis, cividis or gray).
 
 What a tab places in a figure stays linked to its file and is brought up to date when the figure opens, with Undo.
 A figure that someone else made is never updated from your files without asking you first.
