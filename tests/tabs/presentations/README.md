@@ -28,7 +28,7 @@ Present on the card of the deck that is open starts the show at once, with no pa
 and Put back; a crafted deck (500 slides, markup in its texts, slide names and notes, a first slide holding a picture of about 9 MB) is listed
 within seconds as "500 slides", its card says the first slide is too large to draw, nothing is made from its markup and nothing runs, and it
 opens and edits normally in the editor; with 30 decks, the cards far below the window are drawn only when they come near it; Home's Figures
-list tags decks "Presentation" before "N slides" and a figure without slides has neither; the wall at 1366 dark, 390 and 390 dark, and the bar
+list leaves decks out (item 81) and, in the Archive, tags them "Presentation" before "N slides" while a figure without slides has neither; the wall at 1366 dark, 390 and 390 dark, and the bar
 at 390, fit the width; no uncaught error. Screenshots `presentations-*.png` go to the run's folder.
 
 What a headless test browser cannot show: whether the slideshow really fills a real screen, and how a real pop-up blocker treats the presenter

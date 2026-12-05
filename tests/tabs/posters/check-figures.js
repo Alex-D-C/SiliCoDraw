@@ -173,6 +173,112 @@ module.exports = async (page, ctx, t) => {
       const o = (await placed()).find(x => x.source === A);
       return { pass: ok && (await linkOk(o.id, A)) === 'ok', got: ok };
     });
+    await followUp(aId, bId);
     await t.shot('figures-end');
+  }
+
+  // ---------- the follow-up of 2026-12-05: renames, "Choose its file…", small text and its print size, presentations ----------
+  async function followUp(aId, bId) {
+    const A2 = 'figs-a2.json', B2 = 'figs-b2.json', GONE = 'figs-a-gone.json', D = 'figs-d.json', E = 'figs-e.json';
+    const placedIn = id => ev(id => { const o = fig.get().objects.find(x => x.id === id); return o ? { source: o.source, s: o.s, w: o.w, h: o.h, svg: o.svg } : null; }, id);
+    async function renameIn(pg, from, to) {   // the File menu's Rename in an editor window (askNewName's own dialog), as a person does it
+      await go(from, pg); pg.evaluate(() => menuActs.rename()).catch(() => {});
+      await pg.waitForSelector('#akIn'); await pg.fill('#akIn', to.replace(/\.json$/, ''));
+      await Promise.all([pg.waitForURL(u => String(u).includes('file=' + to), { timeout: 20000 }), pg.click('#akOk')]); await ready(to, pg);
+    }
+    const choiceIds = () => page.$$eval('#pfgChL [data-pfg-choose]', L => L.map(b => b.dataset.pfgChoose));
+    const rows = id => ev(id => posterCheck().filter(r => r.id === id && r.kind === 'text').map(r => ({ msg: r.msg, acts: [].concat(r.act || []).map(a => a.label) })), id);
+    await go(POSTER); await wait(800);
+
+    await step('figure A renamed in another window (File, Rename): the open poster re-points its placement at once: its source is the new file, still followed, one undo step, a lasting note; nothing is asked', async () => {
+      const p2 = await page.context().newPage(); await go(A, p2); await p2.evaluate(() => flushSave()); await wait(1500);   // (opening A may save it: the poster follows that first, a step of its own)
+      const h0 = await ev(() => hist.length);
+      await renameIn(p2, A, A2); await p2.close();
+      const ok = await until(([id, n]) => (fig.get().objects.find(o => o.id === id) || {}).source === n, [aId, A2], 15000); await wait(500);
+      const h1 = await ev(() => hist.length), note = await caught(), st = await linkOk(aId, A2), rec = await ev(() => SiliCoDrawTabs.links.read()), ask = await ev(() => !!document.querySelector('[data-sdt-ask]'));
+      return { pass: ok && st === 'ok' && h1 === h0 + 1 && /renamed to “figs-a2”/.test(note) && !ask && rec.some(x => x.tab === 'posters' && x.src === A2 && x.file === POSTER) && !rec.some(x => x.src === A), got: { ok, st, h0, h1, note, ask } };
+    });
+    await step('figure B renamed while the poster is closed: opened again, the poster follows the new name (its source is the new file; no "not found" note)', async () => {
+      await ev(() => flushSave()); await go(A2); const p2 = await page.context().newPage(); await renameIn(p2, B, B2); await p2.close();
+      await go(POSTER); const ok = await until(([id, n]) => (fig.get().objects.find(o => o.id === id) || {}).source === n, [bId, B2], 15000); await wait(600);
+      const note = await caught();
+      return { pass: ok && (await linkOk(bId, B2)) === 'ok' && /renamed to “figs-b2”/.test(note) && !/not found/.test(note), got: { ok, note } };
+    });
+    await step('a placement whose file was renamed outside SiliCoDraw: the note says to choose its file, the panel offers "Choose its file…", and its list offers plain figures only; one that would make a loop is refused and nothing changes', async () => {
+      await ev(() => flushSave()); fs.renameSync(path.join(DATA, A2), path.join(DATA, GONE));
+      await page.reload({ waitUntil: 'load' }); await ready(POSTER); await until(() => /not found/.test([...document.querySelectorAll('.sdt-catch .sdt-catch-l')].map(x => x.textContent).join(' ')), null, 15000);
+      const note = await caught(), T = await panelText(aId);
+      await ev(id => { fig.select([id]); buildPanel(); }, aId); await page.click('#props button:has-text("Choose its file")');
+      await page.waitForSelector('#pfgChL [data-pfg-choose]', { timeout: 15000 }); const ids = await choiceIds(); await wait(400); await t.shot('figures-choose');
+      await page.click('#pfgChL [data-pfg-choose="' + C + '"]'); await until(() => /loop/.test((document.querySelector('#pfgChMsg') || {}).textContent || ''), null, 15000);
+      const msg = await ev(() => document.querySelector('#pfgChMsg').textContent), still = (await placedIn(aId)).source;
+      return { pass: /choose its file/i.test(note) && /Choose its file/.test(T) && ids.includes(GONE) && ids.includes(B2) && !ids.includes(POSTER) && !ids.includes(OTHER) && !ids.includes(DECK) && /loop/.test(msg) && still === A2, got: { note, ids, msg, still } };
+    });
+    await step('choosing the renamed file: the placement shows it and follows it (a fresh token recorded for this poster, one undo step); a save of that figure in another window redraws it', async () => {
+      const h0 = await ev(() => hist.length);
+      await page.click('#pfgChL [data-pfg-choose="' + GONE + '"]'); await until(() => document.querySelector('#modal').hidden, null, 15000);
+      const o = await placedIn(aId), h1 = await ev(() => hist.length), st = await linkOk(aId, GONE);
+      const p2 = await page.context().newPage(); await go(GONE, p2); await p2.evaluate(() => { fig.update('t1', { text: 'Made-up figure A, version 5' }); }); await p2.evaluate(() => flushSave()); await p2.waitForTimeout(400); await p2.close();
+      const ok = await until(id => /version 5/.test((fig.get().objects.find(o => o.id === id) || {}).svg || ''), aId, 15000);
+      return { pass: o.source === GONE && /version 4/.test(o.svg) && st === 'ok' && h1 === h0 + 1 && ok, got: { source: o.source, st, h0, h1, ok } };
+    });
+    // small text: figure D (no print size, 16 px text) dropped into Results takes the column's width; figure E (a print size of 600 mm) placed by hand
+    WT(D, { version: 4, w: 1600, h: 900, bg: '#ffffff', objects: [{ id: 't1', type: 'text', x: 800, y: 450, text: 'Made-up small text D', size: 16, anchor: 'middle' }] });
+    WT(E, { version: 4, w: 1600, h: 900, bg: '#ffffff', exportMm: 600, objects: [{ id: 't1', type: 'text', x: 800, y: 450, text: 'Made-up small text E', size: 16, anchor: 'middle' }] });
+    let dId = '', eId = '';
+    await step('small text inside a placed figure that fills its column: the Poster check names the placed figure, says the column sets its width, and offers "Open the figure" (not "Raise all", which cannot change a figure\'s own text)', async () => {
+      await ev(() => window.dispatchEvent(new Event('focus'))); await until(d => !!document.querySelector('#things .pth-it[data-thing="' + d + '"]'), D, 15000);
+      const R = await sectionOf('results'), before = (await objs()).map(o => o.id);
+      await dropOn('#things .pth-it[data-kind="figures"][data-thing="' + D + '"]', R.x, R.y);
+      await until(b => fig.get().objects.some(o => o.source === 'figs-d.json' && !b.includes(o.id)), before, 15000); await wait(1200);
+      dId = (await placed()).find(x => x.source === D && !before.includes(x.id)).id;
+      const L = await rows(dId);
+      return { pass: L.length === 1 && /Text in the placed figure “figs-d” prints at [\d.]+ pt, under 24 pt/.test(L[0].msg) && /column sets its width/.test(L[0].msg) && L[0].acts.join() === 'Open the figure', got: L };
+    });
+    await step('figure E (a print size of 600 mm) placed by hand at a third of that: the Poster check offers "Keep its print size"; it shows E 600 mm wide on the poster (one undo step), and its row says no more than the text it has then', async () => {
+      const before = (await objs()).map(o => o.id);
+      await ev(() => { const p = posterOf(scene); p.smart.on = false; commit(); });   // the poster's Layout: Manual (as its switch does)
+      const r = await ev(async e => (await (await SiliCoDrawTabs.use('posters')).place(e, {})), E); eId = r.id;
+      const mm = await ev(() => printMm()), W = await ev(() => scene.w);
+      await ev(([id, s]) => fig.update(id, { s }), [eId, +(200 * W / mm / 1600).toFixed(4)]); await wait(300);
+      const L0 = await rows(eId), h0 = await ev(() => hist.length);
+      await ev(id => { const r = posterCheck().find(x => x.id === id && x.kind === 'text'); [].concat(r.act).find(a => a.label === 'Keep its print size').fn(); }, eId);
+      const ok = await until(([id, W, mm]) => { const o = fig.get().objects.find(x => x.id === id); return o && Math.abs(o.s * o.w * mm / W - 600) < 3; }, [eId, W, mm], 15000);
+      const o = await placedIn(eId), h1 = await ev(() => hist.length), toast = await ev(() => document.querySelector('#toast').textContent);
+      return { pass: L0.length === 1 && L0[0].acts.includes('Keep its print size') && ok && h1 === h0 + 1 && /shown at its print size, 600 mm wide/.test(toast) && !before.includes(eId), got: { L0, s: o.s, mmWide: o.s * o.w * mm / W, h0, h1, toast } };
+    });
+    await ev(() => { const p = posterOf(scene); p.smart.on = true; commit(); }); await ev(() => flushSave());
+
+    // ---------- a presentation: the same Figures choice in its My things ----------
+    await step('a presentation has My things too: hidden at first (its tab at the canvas edge shows it; the icons are not tucked); Figures lists the plain figures, never a poster or the presentation itself', async () => {
+      await go(DECK); const tab = await until(() => { const t = document.getElementById('expT'); return !!t && !t.hidden && !document.documentElement.classList.contains('pst-things'); }, null, 15000);
+      await page.click('#expT'); await until(() => document.documentElement.classList.contains('pst-things'), null, 15000); await settled();
+      const ids = (await figItems()).map(i => i.id), tucked = await ev(() => !!PANELS.l), help = await ev(() => document.querySelector('#things .pth-help').textContent);
+      await t.shot('figures-deck-pane');
+      return { pass: tab && ids.includes(D) && ids.includes(B2) && !ids.includes(DECK) && !ids.includes(POSTER) && !tucked && /in this slide/.test(help), got: { tab, ids, tucked, help } };
+    });
+    let d1 = '', b2 = '';
+    await step('a click places figure D on the slide shown, at most 80 % of the slide, followed (a token recorded); the line offers "Keep its print size", which shows it at its own size as far as the slide allows', async () => {
+      await page.click('#things .pth-it[data-kind="figures"][data-thing="' + D + '"]'); await until(() => fig.get().objects.some(o => o.source === 'figs-d.json'), null, 15000); await wait(500);
+      const o = (await placed()).find(x => x.source === D); d1 = o.id;
+      const btn = await ev(() => [...document.querySelectorAll('#toast button')].map(b => b.textContent)), st = await linkOk(d1, D);
+      await page.click('#toast button:has-text("Keep its print size")'); const ok = await until(id => Math.abs((fig.get().objects.find(x => x.id === id) || {}).s - 0.9) < 0.002, d1, 15000);
+      return { pass: Math.abs(o.s - 0.8) < 0.002 && btn.includes('Keep its print size') && st === 'ok' && ok, got: { s: o.s, btn, st, ok } };
+    });
+    await step('figure B2 placed on slide 2 follows its file while slide 1 is shown: a save in another window redraws it there', async () => {
+      await ev(() => fig.slide(2)); await wait(300);
+      await page.click('#things .pth-it[data-kind="figures"][data-thing="' + B2 + '"]'); await until(() => fig.get().objects.some(o => o.source === 'figs-b2.json'), null, 15000); await wait(400);
+      b2 = (await placed()).find(x => x.source === B2).id; await ev(() => fig.slide(1)); await wait(300);
+      const p2 = await page.context().newPage(); await go(B2, p2); await p2.evaluate(() => { fig.update('t1', { text: 'Made-up figure B, later' }); }); await p2.evaluate(() => flushSave()); await p2.waitForTimeout(400); await p2.close();
+      const ok = await until(id => /figure B, later/.test(((fig.get({ slides: true }).slides[1].objects || []).find(o => o.id === id) || {}).svg || ''), b2, 15000);
+      const shown = await ev(() => fig.slide().n);
+      return { pass: ok && shown === 1, got: { ok, shown } };
+    });
+    await step('the presentation\'s placement follows a rename inside SiliCoDraw too, on a slide that is not shown', async () => {
+      await ev(() => flushSave()); const p2 = await page.context().newPage(); await renameIn(p2, D, 'figs-d2.json'); await p2.close();
+      await ev(() => fig.slide(2)); await wait(200);
+      const ok = await until(id => ((fig.get({ slides: true }).slides[0].objects || []).find(o => o.id === id) || {}).source === 'figs-d2.json', d1, 15000);
+      return { pass: ok && /renamed to “figs-d2”/.test(await caught()), got: { ok, note: await caught() } };
+    });
   }
 };

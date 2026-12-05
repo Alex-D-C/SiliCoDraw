@@ -9,7 +9,7 @@ A poster is a figure file of poster size with the `poster` field; it is edited i
 | `check-smart.js` | The smart layout (item 56, first version): a step file for the same runner (Chromium, 1366 × 768, then dark and 390 × 800), on a fresh, empty figures folder (29 steps, below). |
 | `fill-reference.js` | A brute-force reference for the smart layout's balanced column fill (`pstBreaks`): it tries every way to cut the sections, in their order, into the columns. `check-smart.js` compares the editor with it in the page; `node fill-reference.js <figure-editor.html> [cases]` compares the editor's own function with it on made-up cases (exit 0 = all equal). |
 | `check-things.js` | The "My things" pane beside a poster (item 60): a step file for the same runner (Chromium, 1366 × 768, then dark and 390 × 800), on a fresh, empty figures folder; it writes its own made-up files (20 steps, below). |
-| `check-figures.js` | Figures placed live in a poster (item 83, first version: they follow their file and are not edited in place): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up figures (15 steps, below). |
+| `check-figures.js` | Figures placed live in a poster (item 83, first version: they follow their file and are not edited in place): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up figures (25 steps, below; 15 before the follow-up of 2026-12-05). |
 | `check-boxes.js` | Adding, removing, moving and duplicating the boxes of a poster in smart layout (item 63): a step file for the same runner (Chromium, 1366 × 768, then dark), on a fresh, empty figures folder; it writes its own made-up files (21 steps, below). |
 | `check-flow.js` | A box's own text and the things placed in it as one flow (item 71), and a box's header typed in place (item 72): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up files and needs the Data workspace tab (26 steps, below). |
 | `make-flow-fixture.js`, `flow-overlap-poster.json` | A made-up smart poster with plots placed in its boxes, as the editor saved it before item 71 (its Take-home sentence drawn over a plot); the step file made it with that editor (it is generated, never written by hand) and `check-flow.js` opens it. |
@@ -28,7 +28,7 @@ the Poster panel shows the size, the check list, the rule-of-thumb line, the fon
 list finds a deliberately tiny text and a box off the page, and Show it selects each (also `fig.posterCheck()`); a Data
 workspace plot placed on the poster carries a recorded link token; Export for print opens the Export dialog with PDF chosen and the PDF's MediaBox
 is 841 × 1189 mm; Name this version names the printed poster; the sources change while the poster is closed, the poster follows them when it
-opens, and the named version stands still; Home's Figures list tags poster files "Poster" (and not other figures); New poster A1 landscape
+opens, and the named version stands still; Home's Figures list leaves poster files out (item 81) and lists other figures without a "Poster" tag; New poster A1 landscape
 with 4 columns (the template is not offered, plain columns are) gives the sheet's shape and a clean field, and its panel says A1 landscape;
 the wall tags each card with its size and draws A1 half as tall as A0 portrait, beside a person; Rename (the named version's working figure
 follows), Duplicate, Move to trash, In the trash and Put back, Open; a crafted poster file (markup in its title, a negative page width, a
@@ -85,7 +85,16 @@ A's color as a vector operation, the PowerPoint file has it as a picture (an SVG
 (saved first); a made-up figure C that holds the poster is listed but placing it is refused with a word about a loop; B turned into a loop (it now holds the
 poster) makes the poster open at once with B drawn as the plain placeholder and the panel saying why; A renamed on disk leaves the last drawing, a note
 that it was not found and a plain line in the panel; a copy of the poster made on disk asks before following ("figure “figs-a”" in the line) and keeps its
-drawing; "Update from my files" gives it its own token and it follows; no uncaught error. Screenshots `figures-*.png` go to the run's folder.
+drawing; "Update from my files" gives it its own token and it follows. The follow-up of 2026-12-05: A renamed in a second window (File, Rename) is
+followed at once by the open poster (its `source` the new name, still followed, one undo step, a note, nothing asked); B renamed while the poster is
+closed is followed when it opens again; A renamed on disk outside SiliCoDraw: the note says to choose its file, the panel offers "Choose its file…", its
+list offers plain figures only and refuses C (a loop) with nothing changed; choosing the renamed file shows it and follows it (a fresh token, one undo
+step; a save in another window redraws it); small text inside a placed figure that fills its column gets a Poster check row naming the figure, saying
+the column sets its width and offering Open the figure (not Raise all); figure E (print size 600 mm) placed by hand at a third of that gets "Keep its
+print size", which makes it 600 mm wide in one undo step; a presentation has My things too (hidden at first, its tab shows it; its icons not tucked), Figures lists plain figures only;
+a click places D on the slide (80 % of the slide) and the line offers "Keep its print size" (its own size, as far as the slide allows: 90 %); B2 on
+slide 2 follows a save while slide 1 is shown; a rename of D is followed on a slide that is not shown; no uncaught error. Screenshots `figures-*.png`
+go to the run's folder.
 
 What `check-boxes.js` proves, in order (it first writes an icon of My icons and a data set opened in the Data workspace (so it
 has an analysis), then makes a new A0 poster in smart layout): there is a "+" in every gap between two boxes, at the top of the
@@ -137,7 +146,7 @@ tolerance of 1 px. Screenshots `flow-*.png` go to the run's folder.
 rm -rf <scratch>/posters; NOTAB=1 W=1366 H=768 PORT=8940 node shot.js posters tests/tabs/posters/check-posters.js   # "script": {"pass": true, "passed": 26, "of": 26}
 rm -rf <scratch>/smart; NOTAB=1 W=1366 H=768 PORT=8941 node shot.js smart tests/tabs/posters/check-smart.js       # "script": {"pass": true, "passed": 29, "of": 29}
 rm -rf <scratch>/things; NOTAB=1 W=1366 H=768 PORT=8942 node shot.js things tests/tabs/posters/check-things.js     # "script": {"pass": true, "passed": 20, "of": 20}
-rm -rf <scratch>/figures; NOTAB=1 W=1366 H=768 PORT=8946 node shot.js figures tests/tabs/posters/check-figures.js   # "script": {"pass": true, "passed": 15, "of": 15}
+rm -rf <scratch>/figures; NOTAB=1 W=1366 H=768 PORT=8946 node shot.js figures tests/tabs/posters/check-figures.js   # "script": {"pass": true, "passed": 25, "of": 25}
 rm -rf <scratch>/boxes; NOTAB=1 W=1366 H=768 PORT=8943 node shot.js boxes tests/tabs/posters/check-boxes.js       # "script": {"pass": true, "passed": 21, "of": 21}
 rm -rf <scratch>/flow; NOTAB=1 W=1366 H=768 PORT=8945 node shot.js flow tests/tabs/posters/check-flow.js           # "script": {"pass": true, "passed": 25, "of": 25}
 node tests/tabs/posters/fill-reference.js figure-editor.html 3000                                                   # {"cases": 3000, "differ": 0}

@@ -174,13 +174,16 @@ async function run(page, ctx, { OUT, shot }, R) {
   await page.evaluate(() => SiliCoDrawTabs.open('iconstudio')); await page.waitForSelector('svg.ics-art'); await wait(600);
   const nm = await ev(() => document.querySelector('.ics-name').textContent);
   ok('draft reopened after a reload', nm === 'Zz reopened draft', nm);
-  const drafts = await ev(() => [...document.querySelectorAll('.ics-draftsel option')].map(o => o.textContent));
-  ok('other drafts listed (the open one not among them, and the count says how many are listed)', drafts.length >= 2 && !drafts.slice(1).some(t => /^Zz reopened draft/.test(t)) && new RegExp('\\(' + (drafts.length - 1) + '[,)]').test(drafts[0]), drafts);
+  // (D1, 2026-12-05) no dropdowns at the top any more: "All my icons…" lists every draft (the open one says so on its card)
+  const wallNames = async () => { await page.click('[data-act="all-icons"]'); await page.waitForSelector('.hmc[data-wall-id]'); await wait(400); return ev(() => [...document.querySelectorAll('.hmc[data-wall-id]')].map(c => ({ id: c.dataset.wallId, t: c.textContent }))); };
+  const drafts = await wallNames(), noSel = await ev(() => !document.querySelector('.ics-draftsel, select[data-removed]'));
+  ok('the other drafts are on All my icons… (no dropdown at the top); the open one is there too, marked open', noSel && drafts.length >= 2 && drafts.some(d => /Zz reopened draft/.test(d.t) && /open in the studio/.test(d.t)), drafts.map(d => d.t.slice(0, 60)));
+  await page.click('[data-wall-back="iconstudio"]'); await page.waitForSelector('svg.ics-art'); await wait(300);
   // 13. a hostile draft file is read as data (no script, no markup, no outside paint)
   await page.evaluate(t => SiliCoDrawTabs.store.write('assets/icon-draft-zzhostile1.json', t), JSON.stringify({ name: '<img src=x onerror="window.__pwned=1">', c1: 'url(https://example.invalid/x)', c2: '#4f6bb8', under: '<image href="https://example.invalid/a.png"/><script>window.__pwned=2</script>', parts: [{ k: 'rect', x: 0, y: 0, w: 10, h: 10, fill: '"/><script>window.__pwned=3</script>', stroke: 'url(#x)', sw: 'NaN' }] }));   // (item 54) through the store, so the list of drafts offers it
   await page.evaluate(() => fig.home(false)); await wait(200); await page.evaluate(() => SiliCoDrawTabs.open('iconstudio')); await wait(900);
-  // (item 54) opened from the list of drafts, as a person does: each window now reopens its own draft, so the key of the last draft of any window no longer opens it here
-  await page.evaluate(() => { const s = document.querySelector('.ics-draftsel:not([data-removed])'); if (s) { s.value = 'zzhostile1'; s.dispatchEvent(new Event('change', { bubbles: true })); } }); await wait(900);
+  // (item 54) opened from All my icons…, as a person does: each window now reopens its own draft, so the key of the last draft of any window no longer opens it here
+  await page.click('[data-act="all-icons"]'); await page.waitForSelector('.hmc[data-wall-id="zzhostile1"]'); await page.click('.hmc[data-wall-id="zzhostile1"]'); await page.waitForSelector('svg.ics-art'); await wait(900);
   const hz = await ev(() => ({ pwned: window.__pwned || 0, name: document.querySelector('.ics-name').textContent, imgs: document.querySelectorAll('.ics img, .ics script, .ics [href^="http"], .ics image[href]:not([href^="data:"])').length, under: (document.querySelector('.ics-art > g:nth-of-type(2)') || {}).innerHTML, csp: SiliCoDrawTabs.csp.length }));
   ok('hostile draft: shown as text, nothing ran or loaded', hz.pwned === 0 && hz.imgs === 0 && /<img/.test(hz.name), hz);
 
@@ -214,26 +217,31 @@ async function run(page, ctx, { OUT, shot }, R) {
     const m1 = await ev(() => document.querySelector('.ics-msg').textContent), m2 = await p2.evaluate(() => document.querySelector('.ics-msg').textContent);
     ok('two windows changing one draft at once: both changes are kept (one as a new draft, said in words)', has(20, 20) && has(-45, 20) && /another window/.test(m1 + m2), { w1: has(-45, 20), w2: has(20, 20), m1, m2, names: all.map(j => j.name) }); }
   await p2.close(); await reopen();
-  // 16. remove a draft, then put it back from "In the trash (n)…"
+  // 16. remove a draft, then put it back from All my icons… → "In the trash (n)…" (D1: the only way back) and open it
   { const nm0 = await ev(() => document.querySelector('.ics-name').textContent);
     await page.click('button:has-text("Remove draft…")'); await page.waitForSelector('#akOk');
     const txt = await ev(() => document.querySelector('#modal').textContent); await page.click('#akOk'); await wait(1200);
-    ok('the remove dialog says where it can be put back', /In the trash \(n\)…/.test(txt) && !/Home.s Trash (shows|lists) it\b/.test(txt), txt.slice(0, 220));
-    const opt = await ev(() => { const s = document.querySelector('select[data-removed]'); return s ? [...s.options].slice(1).map(o => o.value) : null; });
-    ok('"In the trash (n)…" lists it', opt && opt.length >= 1, opt);
-    if (opt && opt.length) { await page.selectOption('select[data-removed]', opt[0]); await wait(1500); }
+    ok('the remove dialog says where it can be put back (All my icons…, "In the trash (n)…")', /All my icons… → “In the trash \(n\)…”/.test(txt) && !/Home.s Trash (shows|lists) it\b/.test(txt), txt.slice(0, 220));
+    await page.click('[data-act="all-icons"]'); await page.waitForSelector('[data-wall-trash]'); await page.click('[data-wall-trash]'); await page.waitForSelector('[data-wall-trashed]');
+    const rows = await ev(() => [...document.querySelectorAll('[data-wall-trashed]')].map(r => ({ id: r.dataset.wallTrashed, t: r.textContent })));
+    const row = rows.find(r => r.t.includes(nm0));
+    ok('"In the trash (n)…" on All my icons… lists it by name', !!row, rows.map(r => r.t.slice(0, 60)));
+    let back = '';
+    if (row) { await page.click('[data-wall-trashed="' + row.id + '"] button'); await wait(1200);
+      back = await ev(n => { const c = [...document.querySelectorAll('.hmc[data-wall-id]')].find(c => c.textContent.includes(n)); return c ? c.dataset.wallId : ''; }, nm0);
+      if (back) { await page.click('.hmc[data-wall-id="' + back + '"]'); await page.waitForSelector('svg.ics-art'); await wait(900); } }
     const nm1 = await ev(() => document.querySelector('.ics-name').textContent);
-    ok('put back: the removed draft is open again', nm1 === nm0, [nm0, nm1]); }
+    ok('put back: the removed draft is a card again, and opens', !!back && nm1 === nm0, [nm0, nm1, back]); }
   // 17. the keyboard alone: focus the drawing area, choose a tool, Enter adds it, N picks a part, arrows move it
   { const n0 = await nParts();
     await page.focus('svg.ics-art'); await page.keyboard.press('r'); await page.focus('svg.ics-art'); await page.keyboard.press('Enter'); await wait(100);
     const n1 = await nParts(); await page.keyboard.press('n'); await page.keyboard.press('Shift+N'); await page.keyboard.press('Shift+ArrowRight'); await wait(900);
     d = await draft(); const last = d.parts[d.parts.length - 1];
     ok('keyboard: Enter on the drawing area adds a rectangle; N / Shift+N select; Shift+arrow moves it by 2.5', n1 === n0 + 1 && last.k === 'rect' && last.x === -17.5 && last.w === 40, { n0, n1, last: last && [last.k, last.x, last.w] }); }
-  // 18. the phone width: the drafts menus stay inside the top card
+  // 18. the phone width: the top card's buttons stay inside it (since D1 there are no drafts menus there)
   await page.setViewportSize({ width: 390, height: 844 }); await wait(400);
   { const o = await ev(() => { const t = document.querySelector('.ics-top').getBoundingClientRect(); return [...document.querySelectorAll('.ics-top select, .ics-top button')].map(e => e.getBoundingClientRect()).every(r => r.right <= t.right + 0.5 && r.left >= t.left - 0.5) && document.documentElement.scrollWidth <= innerWidth; });
-    ok('390 px: the drafts menus and buttons stay inside the top card, no sideways scroll', o, o); }
+    ok('390 px: the buttons stay inside the top card, no sideways scroll', o, o); }
   await shot('icons-phone-top');
   await page.setViewportSize({ width: 1366, height: 900 });
 }

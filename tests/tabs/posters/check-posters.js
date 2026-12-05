@@ -150,11 +150,11 @@ module.exports = async (page, ctx, t) => {
     });
     // ---------- 8. Home's Figures list ----------
     await go('zz-posters.json');
-    await step('Home\'s Figures list still shows the poster files, with a small "Poster" tag; a figure without the field has none', async () => {
-      await ev(() => fig.home('figures')); await page.waitForSelector('.hmc[data-n="made-up-a0.json"]');
-      const okk = await until(() => { const c = document.querySelector('.hmc[data-n="made-up-a0.json"] .hmsl'); return !!c && /Poster/.test(c.textContent); }, null, 15000);
-      const z = await ev(() => { const c = document.querySelector('.hmc[data-n="zz-posters.json"] .hmsl'); return c ? c.textContent : null; });
-      return { pass: okk && !/Poster/.test(z || ''), got: { zz: z } };
+    await step('(item 81) Home\'s Figures list leaves the poster files out (Posters lists them); a figure without the field is listed, with no "Poster" tag', async () => {
+      await ev(() => fig.home('figures')); await page.waitForSelector('.hmc[data-n="zz-posters.json"]');
+      const gone = await until(() => !document.querySelector('#hmMain .hmc[data-n="made-up-a0.json"]'), null, 15000);
+      const z = await until(() => { const c = document.querySelector('.hmc[data-n="zz-posters.json"]'); return !!c && !!c.querySelector('[data-done]'); }, null, 15000) && await ev(() => document.querySelector('.hmc[data-n="zz-posters.json"] .hmsl').textContent);
+      return { pass: gone && typeof z === 'string' && !/Poster/.test(z), got: { gone, zz: z } };
     });
     await ev(() => fig.home(false)); await wait(300);
     // ---------- 9. another preset: A1 landscape, 4 plain columns ----------

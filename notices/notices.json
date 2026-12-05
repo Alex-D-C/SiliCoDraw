@@ -171,6 +171,32 @@
  ],
  "news": [
   {
+   "id": "n-figures-follow",
+   "title": "Placed figures follow renames",
+   "text": "Rename a figure and its posters follow. Keep its print size, and place figures on slides too.",
+   "picture": "notices/figures-in-poster.svg",
+   "action": "home:posters",
+   "tab": "posters",
+   "since": "2026-12-05"
+  },
+  {
+   "id": "n-figures-only",
+   "title": "Figures shows figures only",
+   "text": "Home's Figures list no longer mixes in posters and presentations: they are in their own tabs.",
+   "picture": "notices/home.svg",
+   "tab": "posters",
+   "since": "2026-12-05"
+  },
+  {
+   "id": "n-heat-named",
+   "title": "Heat maps from named columns",
+   "text": "A table with row names and named columns of numbers can be drawn as a heat map. Experimental.",
+   "picture": "notices/spectra.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "2026-12-05"
+  },
+  {
    "id": "n-traces",
    "title": "Traces and calibration lines",
    "text": "Plot chromatograms and spectra; a calibration line gives LOD and LOQ by ICH Q2. Experimental.",

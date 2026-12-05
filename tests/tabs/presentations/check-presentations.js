@@ -223,13 +223,20 @@ module.exports = async (page, ctx, t) => {
     for (let i = 0; i < 24; i++) fs.rmSync(path.join(DATA, 'zz-lazy-' + String(i).padStart(2, '0') + '.json'), { force: true });
     // ---------- 15. Home's Figures list ----------
     await go('zz-presentations.json');
-    await step('Home\'s Figures list still shows every deck, with a small "Presentation" tag before "N slides"; a figure without slides has neither', async () => {
-      await ev(() => fig.home('figures')); await page.waitForSelector('.hmc[data-n="made-up-five.json"]');
+    await step('(item 81) Home\'s Figures list leaves the decks out (Presentations lists them); in the Archive a deck has a small "Presentation" tag before "N slides"; a figure without slides has neither', async () => {
+      await ev(() => fig.home('figures')); await page.waitForSelector('.hmc[data-n="zz-presentations.json"]');
+      const gone = await until(() => !document.querySelector('#hmMain .hmc[data-n="made-up-five.json"]') && !document.querySelector('#hmMain .hmc[data-n="made-up-one.json"]'), null, 15000);
+      const zz0 = await ev(() => !!document.querySelector('#hmMain .hmc[data-n="zz-presentations.json"]'));
+      for (const f of ['made-up-five.json', 'made-up-one.json']) await ev(f => moveFile(f, 'active', 'archive'), f);
+      await ev(() => { homeLoad(true); fig.home('archive'); }); await page.waitForSelector('.hmc[data-n="made-up-five.json"]');
       const tagOf = async f => { let r = null; for (let i = 0; i < 40; i++) { r = await ev(f => { const c = document.querySelector('.hmc[data-n="' + f + '"]'); if (!c) return null; c.scrollIntoView(); return c.querySelector('[data-done]') ? (c.querySelector('.hmsl') || {}).textContent || '' : null; }, f); if (r !== null) break; await wait(300); } return r; };
-      const T = { five: await tagOf('made-up-five.json'), one: await tagOf('made-up-one.json'), zz: await tagOf('zz-presentations.json') };
+      const T = { five: await tagOf('made-up-five.json'), one: await tagOf('made-up-one.json') };
       const tip = await ev(() => (document.querySelector('.hmc[data-n="made-up-five.json"] .hmsl .hmtag') || {}).title);
       await t.shot('presentations-home-figures-1366');
-      return { pass: T.five === 'Presentation5 slides' && T.one === 'Presentation' && T.zz === '' && tip === 'A presentation (Home → Presentations lists it)', got: { T, tip } };
+      await ev(() => fig.home('figures')); await page.waitForSelector('.hmc[data-n="zz-presentations.json"]'); T.zz = await tagOf('zz-presentations.json');
+      for (const f of ['made-up-five.json', 'made-up-one.json']) await ev(f => moveFile(f, 'archive', 'active'), f);   // (back for the steps below)
+      await ev(() => homeLoad(true));
+      return { pass: gone && zz0 && T.five === 'Presentation5 slides' && T.one === 'Presentation' && T.zz === '' && tip === 'A presentation (Home → Presentations lists it)', got: { gone, zz0, T, tip } };
     });
     await ev(() => fig.home(false)); await wait(300);
     // ---------- 16. phone and dark ----------

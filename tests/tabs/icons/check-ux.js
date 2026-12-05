@@ -119,24 +119,26 @@ module.exports = async (page, ctx, { shot }) => {
       await page.click('button:has-text("New blank")'); await wait(500);
       const after = await ev(() => ({ msg: document.querySelector('.ics-msg').textContent, q: (document.querySelector('.ics-start input[type=search]') || {}).value || '', pick: (document.querySelector('.ics-found [aria-pressed=true]') || {}).title || '' }));
       ok('I-5: New blank clears the old "Saved …" line and the search', /Saved/.test(before) && !/Saved/.test(after.msg) && after.q === '' && !after.pick, { before, after }); }
-    // I-3: one clock: the drafts list shows each draft's time as local time in the viewer's format, as the "Draft kept" line does
-    { const r = await ev(async () => { const L = (await SiliCoDrawTabs.store.list('assets/')).filter(x => /^assets\/icon-draft-/.test(x.path) && x.size > 2);
-        const opts = [...document.querySelectorAll('.ics-drafts select:not([data-removed]) option')].slice(1).map(o => o.textContent);
-        const fmt = at => new Date(at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-        return { opts, want: L.map(x => fmt(x.at)), utc: L.map(x => String(x.at).slice(0, 16).replace('T', ' ')) }; });
-      ok('I-3: the drafts list shows local times in the viewer\'s format (not UTC from the file)', r.opts.length >= 1 && r.opts.every(t => r.want.some(w => t.endsWith(' · ' + w))) && !r.opts.some(t => r.utc.some(u => t.includes(u))), r); }
+    // I-3 (since D1 of 2026-12-05: the drafts list at the top is gone; the drafts are on All my icons…, whose dates are the loader's wall's, checked by
+    // check-walls): no dropdown at the top, and the "Draft kept" line still says local time
+    { const r = await ev(() => ({ sel: !!document.querySelector('.ics-top select, .ics-draftsel'), st: (document.querySelector('.ics-status') || {}).textContent || '' }));
+      ok('I-3: no drafts dropdown at the top (All my icons… lists them); the "Draft kept" line is in local time', !r.sel && (!/Draft kept/.test(r.st) || !/T\d\d:/.test(r.st)), r); }
     // S-1: a removed draft is put back from the tab after a reload, byte for byte; the question says where
     { await page.locator('.ics-save input[aria-label="Name"]').fill('made-up trash draft'); await wait(1200);
       const id = await ev(() => localStorage.getItem('fig.tab.iconstudio.last')), p = 'assets/icon-draft-' + id + '.json', bytes = await ev(p => SiliCoDrawTabs.store.read(p), p);
       await page.click('.ics-top button:has-text("Remove draft…")'); await wait(300);
       const ask = await ev(() => { const b = document.getElementById('akOk'), m = b && b.parentElement.parentElement.querySelector('p.muted'); return m ? m.textContent : ''; });
       await page.click('#akOk'); await wait(1200);
-      ok('S-1: the remove question says where it is put back (no "trash of the new tabs")', /In the trash \(n\)…/.test(ask) && /after a reload/.test(ask) && !/new tabs|Home's Trash/.test(ask), ask);
+      ok('S-1: the remove question says where it is put back: All my icons…, "In the trash (n)…" (no "trash of the new tabs")', /All my icons… → “In the trash \(n\)…”/.test(ask) && /after a reload/.test(ask) && !/new tabs|Home's Trash/.test(ask), ask);
       await page.reload({ waitUntil: 'load' }); await page.waitForFunction(() => window.SiliCoDrawTabs && window.fig); await back(); await wait(800);
-      const sel = await ev(() => { const s = document.querySelector('.ics-drafts select[data-removed]'); return s ? [...s.options].map(o => [o.value, o.textContent]) : null; });
-      const row = sel && sel.find(o => /made-up trash draft/.test(o[1]));
-      ok('S-1: after a reload, "In the trash (n)…" at the top lists the draft by name, with when it was removed', sel && /^In the trash \(\d+\)…$/.test(sel[0][1]) && row && /· removed /.test(row[1]), sel);
-      if (row) { await page.selectOption('.ics-drafts select[data-removed]', row[0]); await wait(1500); }
+      await page.click('[data-act="all-icons"]'); await page.waitForSelector('[data-wall-trash]'); await page.waitForFunction(() => /\(\d+\)/.test(document.querySelector('[data-wall-trash]').textContent), null, { timeout: 8000 }).catch(() => {}); const tb = await ev(() => document.querySelector('[data-wall-trash]').textContent);
+      await page.click('[data-wall-trash]'); await page.waitForSelector('[data-wall-trashed]');
+      const rows = await ev(() => [...document.querySelectorAll('[data-wall-trashed]')].map(r => [r.dataset.wallTrashed, r.textContent]));
+      const row = rows.find(o => /made-up trash draft/.test(o[1]));
+      ok('S-1: after a reload, All my icons… → "In the trash (n)…" lists the draft by name, with when it was moved', /^In the trash \(\d+\)…$/.test(tb) && row && /moved /.test(row[1]), { tb, rows });
+      if (row) { await page.click('[data-wall-trashed="' + row[0] + '"] button'); await wait(1200);
+        const c = await ev(() => { const x = [...document.querySelectorAll('.hmc[data-wall-id]')].find(c => /made-up trash draft/.test(c.textContent)); return x ? x.dataset.wallId : ''; });
+        if (c) { await page.click('.hmc[data-wall-id="' + c + '"]'); await page.waitForSelector('svg.ics-art'); await wait(900); } }
       const now = await ev(p => SiliCoDrawTabs.store.read(p), p), nm = await ev(() => document.querySelector('.ics-name').textContent);
       ok('S-1: Put back brings the draft back byte for byte, and opens it', !!bytes && now === bytes && nm === 'made-up trash draft', { same: now === bytes, nm }); }
     // item 52: an icon you start from fits inside the box. The library's tallest, widest and largest icons (measured here, from their parts as taken

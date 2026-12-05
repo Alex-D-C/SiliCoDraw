@@ -221,6 +221,24 @@ module.exports = async (page, ctx, { shot }) => {
     ok('…the file in data/ is unchanged byte for byte', fs.readFileSync(path.join(DATA, 'data', GC)).equals(fs.readFileSync(path.join(__dirname, RS.gcims.set))));
     await q('[data-relplot="heat"]').scrollIntoViewIfNeeded(); await shot('heatmap');
     await q('[data-pan="mat"]').scrollIntoViewIfNeeded(); await narrow('the matrix panel');
+
+    // ---------- (D24, 2026-12-05) a matrix whose column headers are names: a quiet button, never automatic ----------
+    const NM = 'made-up-named-matrix.csv', NMT = 'gene,ctrl_1,ctrl_2,treated_1,treated_2\nmadeup_a,1.2,1.4,3.1,2.9\nmadeup_b,0.4,0.5,0.6,\nmadeup_c,2.2,2.0,0.9,1.1\nmadeup_d,1.0,1.1,1.0,0.9\nmadeup_e,3.3,3.0,4.2,4.4\nmadeup_f,0.1,0.2,0.1,0.3\n';
+    fs.writeFileSync(path.join(DATA, 'data', NM), NMT);
+    await open(NM);
+    ok('D24: a table with row headers and named columns of numbers is not read as a matrix by itself; a quiet "Draw as a heat map" is offered', (await q('[data-pan="mat"]').count()) === 0 && (await q('[data-ask="mat-quiet"] button[data-do="mat-on"]').count()) === 1 && !((await A()).state.mat || {}).on);
+    await q('button[data-do="mat-on"]').click(); await settle(700);
+    const rn = await q('[data-mat-read]').textContent().catch(() => '');
+    ok('D24: "Draw as a heat map": the Matrix panel reads it, columns named and in the order of the table; a setup step; no Two measurements panel, no offer any more', rn === 'A matrix: 6 rows (row headers in gene) × 4 columns (named ctrl_1, ctrl_2, treated_1, treated_2, drawn in the order of the table); 24 cells, 1 missing.' && ((await A()).state.mat || {}).on === true && (await q('[data-pan="xy"]').count()) === 0 && (await q('[data-ask="mat-quiet"]').count()) === 0 && /The columns are named, not numbers/.test(await q('[data-pan="mat"]').textContent()) && !/read as numbers/.test(await q('[data-pan="mat"]').textContent()), rn);
+    const np2 = ((await A()).placed || []).length;
+    await q('button[data-do="plot-heat"]').click(); await page.waitForFunction(n => (window.__sdtWorkspace.A().placed || []).length === n + 1, np2, { timeout: 8000 }).catch(() => {});
+    const hn = ((await A()).placed || []).length - 1, onm = await placedObj(hn), svgn = await ev(id => { const o = fig.get().objects.find(x => x.id === id); return o ? drawDplot(o) : ''; }, onm && onm.id);
+    ok('D24: placed as the editor’s kind heat: 23 cells colored, 1 crossed out, the color bar; the columns evenly spaced (said in the legend text)', !!onm && onm.kind === 'heat' && /data-heat-cells="23"/.test(svgn) && /data-heat-missing="1"/.test(svgn) && /data-heat-bar="viridis"/.test(svgn) && /columns evenly spaced/.test(await q('[data-caption="heat"]').textContent().catch(() => '')), onm && { kind: onm.kind, cells: (/data-heat-cells="(\d+)"/.exec(svgn) || [])[1] });
+    await q('button[data-do="mat-off"]').click(); await settle(600);
+    ok('D24: "Not a heat map" takes it back to the offer', (await q('[data-pan="mat"]').count()) === 0 && (await q('button[data-do="mat-on"]').count()) === 1);
+    await q('button[data-do="undo"]').click(); await settle(600);
+    ok('D24: Undo: the heat map again; the file in data/ is unchanged byte for byte', (await q('[data-pan="mat"]').count()) === 1 && fs.readFileSync(path.join(DATA, 'data', NM), 'utf8') === NMT);
+    await q('[data-pan="mat"]').scrollIntoViewIfNeeded(); await shot('heatmap-named');
   } catch (e) { ok('the steps ran to the end', false, String(e && e.stack || e).slice(0, 600)); }
   const failed = steps.filter(s => !s.pass).map(s => s.name);
   return { pass: !failed.length, passed: steps.length - failed.length, of: steps.length, failed, steps };

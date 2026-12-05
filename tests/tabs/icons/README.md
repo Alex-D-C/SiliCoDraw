@@ -23,7 +23,8 @@ tabs-check.html?tab=iconstudio in firefox
    icon in the open figure (then checks the figure file on disk); saves over; starts from a built-in icon as parts and as an underlay;
    compares 66 built-in icons taken apart with the originals, pixel by pixel at 96 px; reopens the draft after a reload; opens a hostile
    draft file; a reload right after an edit loses nothing; two windows on one draft; Save over updates the open figure's own copy;
-   Remove draft and "In the trash (n)…"; the keyboard alone adds, selects and moves a part; at 390 px the drafts menus stay inside their card.
+   Remove draft and All my icons… → "In the trash (n)…" (since D1 of 2026-12-05 the other drafts and the trash are only on that wall; the two
+   dropdowns at the top are gone); the keyboard alone adds, selects and moves a part; at 390 px the top card's buttons stay inside it.
    Since the day build it turns the smart guides off first (they would pull its grid-placed parts to other parts' edges; the choice is
    kept in this browser, so its second window has them off too) and opens the folded starting points before using them.
 2. **The drawing tools of the day build** (`check-studio.js`, Chromium, real mouse and keyboard, 43 steps). Three jobs from a blank box:
