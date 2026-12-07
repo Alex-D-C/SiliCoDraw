@@ -27,6 +27,7 @@ module.exports = async (page, ctx, { shot }) => {
   const item = (k, col) => q('[data-pan="quality"] li[data-qc="' + k + '"]' + (col ? '[data-col="' + col + '"]' : ''));
   const entries = async k => (await A()).log.filter(e => e.kind === k);
   try {
+    await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
     await ev(() => SiliCoDrawTabs.open('workspace')); await page.waitForSelector('.sdt[data-tab="workspace"] .dw', { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => window.__sdtWorkspace && typeof window.__sdtWorkspace.list === 'function', null, { timeout: 15000 });
 
@@ -78,7 +79,8 @@ module.exports = async (page, ctx, { shot }) => {
     ok('…Undo takes the exclusion back; the log keeps the entry (entries are never removed)', !((await A()).state.hand || []).length && (await entries('exclude-hand')).length === 1);
     // a category spelled two ways: suggested, never merged
     const groups = await ev(() => { const W = window.__sdtWorkspace, S = W.A().state; return W.compute(W.W().set.T, S).order; });
-    ok('a category spelled three ways is suggested, never merged: control, Control and contol stay three groups', /“control” \(18\), “Control” \(1\), “contol” \(1\) look like one category spelled in several ways\. They are kept apart/.test(await t('spelling')) && ['control', 'Control', 'contol', 'treated'].every(g => groups.includes(g)), { t: await t('spelling'), groups });
+    // (item 87, round 1, the owner's request: names that differ only in letter case or spaces are one group; a one-letter typo is suggested, never merged)
+    ok('a category spelled three ways: Control is read as control (letter case only), contol is suggested and kept apart, and the line says both', /“control” \(18\), “Control” \(1\), “contol” \(1\) look like one category spelled in several ways\. Names that differ only in letter case or spaces are read as one group in this analysis .*; the others are kept apart/.test(await t('spelling')) && ['control', 'contol', 'treated'].every(g => groups.includes(g)) && !groups.includes('Control'), { t: await t('spelling'), groups });
     await shot('quality-slips');
 
     // ---------- nothing to check ----------

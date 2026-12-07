@@ -1,0 +1,169 @@
+{
+ "about": "Made by make-ref-lm.py (statsmodels); made-up data; do not edit by hand.",
+ "software": {
+  "python": "3.14.4",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "statsmodels": "0.15.0"
+ },
+ "twoway": {
+  "III": [
+   {
+    "F": 44.878061523469064,
+    "df": 1.0,
+    "p": 1.4578712431975825e-07,
+    "ss": 264.7183714783578
+   },
+   {
+    "F": 16.283868975588856,
+    "df": 2.0,
+    "p": 1.3248005680678564e-05,
+    "ss": 192.10452190902143
+   },
+   {
+    "F": 5.7497844580023605,
+    "df": 2.0,
+    "p": 0.0073559776961826945,
+    "ss": 67.83152063187872
+   }
+  ],
+  "resid": {
+   "ss": 188.75565476190482,
+   "df": 32.0
+  },
+  "II": [
+   {
+    "F": 41.50307733630937,
+    "df": 1.0,
+    "p": 3.035453845990409e-07,
+    "ss": 244.81064178903273
+   },
+   {
+    "F": 18.81192721152094,
+    "df": 2.0,
+    "p": 3.965250732101459e-06,
+    "ss": 221.92860238399558
+   },
+   {
+    "F": 5.7497844580023605,
+    "df": 2.0,
+    "p": 0.0073559776961826945,
+    "ss": 67.83152063187872
+   }
+  ],
+  "cells": [
+   {
+    "a": "WT",
+    "b": "saline",
+    "n": 6,
+    "mean": 26.0
+   },
+   {
+    "a": "WT",
+    "b": "drug",
+    "n": 7,
+    "mean": 26.314285714285713
+   },
+   {
+    "a": "WT",
+    "b": "drug+",
+    "n": 5,
+    "mean": 28.4
+   },
+   {
+    "a": "KO",
+    "b": "saline",
+    "n": 8,
+    "mean": 27.737499999999997
+   },
+   {
+    "a": "KO",
+    "b": "drug",
+    "n": 6,
+    "mean": 32.4
+   },
+   {
+    "a": "KO",
+    "b": "drug+",
+    "n": 6,
+    "mean": 36.58333333333333
+   }
+  ],
+  "csv": "mouse,genotype,treatment,weight_g\nm01,WT,saline,24.4\nm02,WT,saline,21.5\nm03,WT,saline,32.2\nm04,WT,saline,23.0\nm05,WT,saline,26.6\nm06,WT,saline,28.3\nm07,WT,drug,25.9\nm08,WT,drug,26.7\nm09,WT,drug,24.0\nm10,WT,drug,28.4\nm11,WT,drug,26.2\nm12,WT,drug,27.2\nm13,WT,drug,25.8\nm14,WT,drug+,28.6\nm15,WT,drug+,27.8\nm16,WT,drug+,29.3\nm17,WT,drug+,31.8\nm18,WT,drug+,24.5\nm19,KO,saline,29.4\nm20,KO,saline,26.1\nm21,KO,saline,25.7\nm22,KO,saline,28.4\nm23,KO,saline,27.0\nm24,KO,saline,29.3\nm25,KO,saline,28.7\nm26,KO,saline,27.3\nm27,KO,drug,32.0\nm28,KO,drug,30.5\nm29,KO,drug,33.7\nm30,KO,drug,33.5\nm31,KO,drug,33.9\nm32,KO,drug,30.8\nm33,KO,drug+,31.9\nm34,KO,drug+,37.3\nm35,KO,drug+,34.4\nm36,KO,drug+,36.3\nm37,KO,drug+,39.5\nm38,KO,drug+,40.1\n"
+ },
+ "ancova": {
+  "csv": "subject,group,baseline,outcome\ns01,control,52.3,45.36\ns02,control,56.9,43.81\ns03,control,51.8,45.09\ns04,control,55.4,46.34\ns05,control,60.5,51.4\ns06,control,39.9,32.86\ns07,control,48.7,40.73\ns08,control,67.0,54.74\ns09,control,46.1,41.09\ns10,control,53.9,46.17\ns11,control,52.6,41.3\ns12,control,47.6,45.67\ns13,control,27.2,32.62\ns14,control,45.1,37.1\ns15,treated,68.9,62.94\ns16,treated,57.7,59.08\ns17,treated,67.3,60.57\ns18,treated,66.2,62.27\ns19,treated,42.7,43.87\ns20,treated,52.0,41.89\ns21,treated,65.4,61.15\ns22,treated,48.7,50.43\ns23,treated,47.5,49.24\ns24,treated,47.4,43.69\ns25,treated,60.6,55.25\ns26,treated,40.5,40.05\ns27,treated,55.0,56.19\ns28,treated,57.0,50.82\n",
+  "group": {
+   "F": 23.050892597753396,
+   "p": 6.238144876283458e-05
+  },
+  "cov": {
+   "F": 109.54249453665531,
+   "p": 1.2681514894840106e-10
+  },
+  "resid": {
+   "df": 25.0
+  },
+  "slope": 0.6890397098724046,
+  "xMean": 52.925,
+  "adj": [
+   {
+    "adj": 44.93221268356521,
+    "ci": [
+     43.15429705311388,
+     46.71012831401654
+    ]
+   },
+   {
+    "adj": 50.90493017357764,
+    "ci": [
+     49.12701454312631,
+     52.68284580402897
+    ]
+   }
+  ],
+  "slopes": {
+   "F": 2.127819664167746,
+   "p": 0.15761071940422453
+  }
+ },
+ "slopes": {
+  "csv": "subject,group,baseline,outcome\ns01,control,52.2,22.7\ns02,control,60.1,18.52\ns03,control,55.0,18.94\ns04,control,73.5,26.12\ns05,control,47.9,17.58\ns06,control,47.9,15.27\ns07,control,61.2,24.43\ns08,control,57.6,19.97\ns09,control,46.9,18.59\ns10,control,31.1,9.03\ns11,control,61.1,22.22\ns12,control,55.9,17.22\ns13,control,36.4,13.05\ns14,control,57.0,21.41\ns15,treated,64.0,91.6\ns16,treated,51.4,72.94\ns17,treated,42.6,64.52\ns18,treated,59.9,88.42\ns19,treated,40.8,60.56\ns20,treated,53.2,78.15\ns21,treated,48.1,70.74\ns22,treated,47.1,66.3\ns23,treated,54.1,79.21\ns24,treated,57.6,83.72\ns25,treated,63.9,93.39\ns26,treated,47.4,71.61\ns27,treated,55.4,83.05\ns28,treated,63.6,90.95\n",
+  "group": {
+   "F": 1027.4072688042204,
+   "p": 7.950792140739499e-22
+  },
+  "cov": {
+   "F": 49.36379965553185,
+   "p": 2.3015177034707164e-07
+  },
+  "resid": {
+   "df": 25.0
+  },
+  "slope": 0.7179535514840099,
+  "xMean": 53.31785714285714,
+  "adj": [
+   {
+    "adj": 19.068041207963482,
+    "ci": [
+     16.386725518415492,
+     21.749356897511472
+    ]
+   },
+   {
+    "adj": 78.0898159349017,
+    "ci": [
+     75.40850024535335,
+     80.77113162445004
+    ]
+   }
+  ],
+  "slopes": {
+   "F": 148.20035689868027,
+   "p": 9.276049966648193e-12
+  }
+ },
+ "plain": {
+  "csv": "group,weight_g\ncontrol,19.1\ncontrol,20.8\ncontrol,16.4\ncontrol,17.8\ncontrol,19.5\ncontrol,19.6\ncontrol,25.7\ncontrol,18.6\ntreated,21.3\ntreated,23.7\ntreated,26.7\ntreated,26.1\ntreated,24.7\ntreated,22.8\ntreated,25.6\ntreated,23.7\n"
+ }
+}

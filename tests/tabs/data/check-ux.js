@@ -5,6 +5,7 @@
 // Real clicks and keys. Each step names what it covers and fails without its fix. Made-up values only.
 const fs = require('fs'), path = require('path');
 module.exports = async (page, ctx, { OUT, shot }) => {
+  await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } }).catch(() => {});   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
   const R = [], ok = (name, pass, got) => { R.push({ name, pass: !!pass, got }); };
   const q = s => page.locator('.sdt[data-tab="workspace"] ' + s);
   const ev = (fn, arg) => page.evaluate(fn, arg);

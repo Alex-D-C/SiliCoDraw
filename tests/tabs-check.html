@@ -44,12 +44,20 @@
     T.open(key);
     const end = await until(() => T.state(key) === 'failed' || T.log.some(x => x.what === 'mounted' && x.key === key), 35000);
     step('loaded and mounted when opened', end && T.state(key) === 'ready', { state: T.state(key), fetched: tabRes(), why: (T.tabs().find(t => t.key === key) || {}).why });
-    step('the experimental label shows', !!W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-exp'));
-    // (item 50) one notice: very experimental and untested, why it is out early, the link to the issues page (a new tab, noopener noreferrer), the tab's own line in the same box;
-    // and "(experimental)" before the tab's name in Home's list
-    { const b = W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-head .sdt-exp'), a = b && b.querySelector('a[data-sdt-issues]'), n = W.document.querySelector('#hmNav button[data-sec="tab-' + key + '"] .hmpre');
-      step('the notice: very experimental and untested, the issues link, the tab\'s own line in the same box', !!b && /^Very experimental and untested\./.test(b.textContent.trim()) && !!a && a.getAttribute('href') === 'https://github.com/Alex-D-C/SiliCoDraw/issues' && a.target === '_blank' && a.rel === 'noopener noreferrer' && !!b.querySelector('.sdt-ny') && W.document.querySelectorAll('.sdt[data-tab=' + key + '] .sdt-exp').length === 1, b && b.textContent.slice(0, 200));
-      step('Home\'s list: "(experimental)" before the tab\'s name', !!n && n.textContent === '(experimental)', n && n.parentElement.textContent); }
+    if ((T.tabs().find(t => t.key === key) || {}).tested) {   // (2026-12-06) a tested tab: no notice, no "(experimental)" in Home's list
+      const n = W.document.querySelector('#hmNav button[data-sec="tab-' + key + '"]');
+      step('tested: no experimental notice', !W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-exp'));
+      step('tested: no "(experimental)" before the tab\'s name in Home\'s list', !!n && !n.querySelector('.hmpre') && !/experimental/i.test(n.textContent), n && n.textContent);
+    } else {
+      { const ny = W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-exp .sdt-ny'), priv = !/TABS_NOTYET=false;/.test(await (await fetch(W.location.href.split('#')[0], { cache: 'no-store' })).text()), t = ny ? ny.textContent.trim() : '';   // (2026-12-06) the tab's own line: the private copy only (which copy: the editor's own source, since its policy forbids eval; publish.ps1 cuts the PRIVATE block)
+        step(priv ? 'the private copy: the tab\'s own line after "Experimental: first version."' : 'a public copy: "Experimental: first version." alone, no "Not there yet"', !!ny && (priv ? t.length > 'Experimental: first version.'.length : t === 'Experimental: first version.'), t.slice(0, 160)); }
+      step('the experimental label shows', !!W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-exp'));
+      // (item 50) one notice: very experimental and untested, why it is out early, the link to the issues page (a new tab, noopener noreferrer), the tab's own line in the same box;
+      // and "(experimental)" before the tab's name in Home's list
+      { const b = W.document.querySelector('.sdt[data-tab=' + key + '] .sdt-head .sdt-exp'), a = b && b.querySelector('a[data-sdt-issues]'), n = W.document.querySelector('#hmNav button[data-sec="tab-' + key + '"] .hmpre');
+        step('the notice: very experimental and untested, the issues link, the tab\'s own line in the same box', !!b && /^Very experimental and untested\./.test(b.textContent.trim()) && !!a && a.getAttribute('href') === 'https://github.com/Alex-D-C/SiliCoDraw/issues' && a.target === '_blank' && a.rel === 'noopener noreferrer' && !!b.querySelector('.sdt-ny') && W.document.querySelectorAll('.sdt[data-tab=' + key + '] .sdt-exp').length === 1, b && b.textContent.slice(0, 200));
+        step('Home\'s list: "(experimental)" before the tab\'s name', !!n && n.textContent === '(experimental)', n && n.parentElement.textContent); }
+    }
     if (T.state(key) === 'ready') {
       try { const s = await T.selfTest(key); if (s) for (const x of s) step('selfTest: ' + x.name, x.pass, x.got); else step('selfTest: none (the part has no selfTest)', true); }
       catch (e) { step('selfTest ran', false, String(e && e.message || e)); }

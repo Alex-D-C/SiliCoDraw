@@ -1,0 +1,59 @@
+{
+ "about": "Made by make-ref-tidy.py (SciPy); made-up data; do not edit by hand.",
+ "software": {
+  "python": "3.14.4",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5"
+ },
+ "export": {
+  "csv": "Experiment 7: body weight\nExported 2026-11-03\n\nmouse,group,weight_g\n,,g\nm1,control,10.4\nm2,control,21.2\nm3,control,22.6\nm4,control,18.6\nm5,control,26.6\nm6,control,17.3\nm7,control,20.1\nm8,control,15.2\nm9,treated,24.2\nm10,treated,27.5\nm11,treated,26.0\nm12,treated,16.4\nm13,treated,25.2\nm14,treated,25.6\nm15,treated,23.7\nm16,treated,23.7\n\nMean,,21.52\nSD,,4.82\nn,,16\n",
+  "tidy": "mouse,group,weight_g\nm1,control,10.4\nm2,control,21.2\nm3,control,22.6\nm4,control,18.6\nm5,control,26.6\nm6,control,17.3\nm7,control,20.1\nm8,control,15.2\nm9,treated,24.2\nm10,treated,27.5\nm11,treated,26.0\nm12,treated,16.4\nm13,treated,25.2\nm14,treated,25.6\nm15,treated,23.7\nm16,treated,23.7\n",
+  "welch": {
+   "t": -2.401345080786286,
+   "p": 0.032903431540113305
+  },
+  "notes": [
+   "title",
+   "units",
+   "footer"
+  ]
+ },
+ "euro": {
+  "csv": "Gruppe;Gewicht_mg\nKontrolle;1.749,4\nKontrolle;1.934,0\nKontrolle;2.047,9\nKontrolle;1.648,8\nKontrolle;1.610,7\nKontrolle;1.791,8\nKontrolle;1.963,2\nKontrolle;1.870,9\nKontrolle;1.920,5\nBehandelt;2.324,5\nBehandelt;2.694,8\nBehandelt;2.619,5\nBehandelt;2.794,1\nBehandelt;2.515,8\nBehandelt;2.499,5\nBehandelt;2.230,7\nBehandelt;2.200,2\nBehandelt;2.767,9\n",
+  "tidy": "Gruppe,Gewicht_mg\nKontrolle,1749.4\nKontrolle,1934\nKontrolle,2047.9\nKontrolle,1648.8\nKontrolle,1610.7\nKontrolle,1791.8\nKontrolle,1963.2\nKontrolle,1870.9\nKontrolle,1920.5\nBehandelt,2324.5\nBehandelt,2694.8\nBehandelt,2619.5\nBehandelt,2794.1\nBehandelt,2515.8\nBehandelt,2499.5\nBehandelt,2230.7\nBehandelt,2200.2\nBehandelt,2767.9\n",
+  "welch": {
+   "t": -7.591108972751443,
+   "p": 2.6886302471901298e-06
+  },
+  "notes": [
+   "numbers"
+  ]
+ },
+ "limits": {
+  "csv": "group,viability\ncontrol,59.5%\ncontrol,51.2%\ncontrol,46.7%\ncontrol,69.8%\ncontrol,42.7%\ncontrol,59.0%\ncontrol,68.1%\ncontrol,65.3%\ncontrol,57.1%\ncontrol,<5\ndrug,60.6%\ndrug,42.9%\ndrug,43.8%\ndrug,45.4%\ndrug,49.8%\ndrug,45.6%\ndrug,51.9%\ndrug,47.8%\ndrug,43.9%\ndrug,<5\n",
+  "tidy": "group,viability\ncontrol,59.5\ncontrol,51.2\ncontrol,46.7\ncontrol,69.8\ncontrol,42.7\ncontrol,59\ncontrol,68.1\ncontrol,65.3\ncontrol,57.1\ncontrol,\ndrug,60.6\ndrug,42.9\ndrug,43.8\ndrug,45.4\ndrug,49.8\ndrug,45.6\ndrug,51.9\ndrug,47.8\ndrug,43.9\ndrug,\n",
+  "welch": {
+   "t": 2.674078773192023,
+   "p": 0.019075094161410625
+  },
+  "notes": [
+   "numbers",
+   "stray"
+  ]
+ },
+ "blocks": {
+  "csv": "# made-up assay, plate 2\nstrain,length_mm\nN2,4.73\n,5.14\n,4.95\n,4.83\n,5.12\n,4.91\n,4.64\n# second strain\ndaf-2,5.79\n,5.62\n,5.94\n,5.82\n,6.53\n,5.41\n,6.01\n",
+  "tidy": "strain,length_mm\nN2,4.73\nN2,5.14\nN2,4.95\nN2,4.83\nN2,5.12\nN2,4.91\nN2,4.64\ndaf-2,5.79\ndaf-2,5.62\ndaf-2,5.94\ndaf-2,5.82\ndaf-2,6.53\ndaf-2,5.41\ndaf-2,6.01\n",
+  "welch": {
+   "t": -6.4492408920332,
+   "p": 0.00011036533951310518
+  },
+  "notes": [
+   "comments",
+   "filled"
+  ]
+ },
+ "plain": {
+  "csv": "group,weight_g\ncontrol,22.8\ncontrol,22.3\ncontrol,20.0\ncontrol,16.0\ncontrol,22.8\ncontrol,18.5\ncontrol,23.9\ncontrol,21.2\ntreated,27.7\ntreated,24.3\ntreated,22.2\ntreated,25.0\ntreated,23.6\ntreated,20.9\ntreated,23.3\ntreated,24.7\n"
+ }
+}

@@ -16,6 +16,7 @@
 // Returns {pass, passed, of, steps}.
 const fs = require('fs'), path = require('path');
 module.exports = async (page, ctx, t) => {
+  await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } }).catch(() => {});   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
   const DATA = process.env.DATA, S = [], perr = [];
   page.on('pageerror', e => perr.push(String(e.stack || e.message).slice(0, 600)));
   const step = async (name, fn) => { try { const g = await fn(); S.push({ name, pass: g !== false && !(g && g.pass === false), got: g && g.got !== undefined ? g.got : g }); } catch (e) { S.push({ name, pass: false, error: String(e && e.message || e).slice(0, 600) }); await t.shot('plots-error-' + S.length).catch(() => {}); } };

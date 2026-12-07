@@ -37,6 +37,7 @@ module.exports = async (page, ctx, { shot }) => {
   const pCell = async () => (await q('[data-pan="tests"] [data-res] tbody tr').first().locator('td').allTextContents())[2];
   const resRow = async stat => (await q('[data-counts-res] tr[data-stat="' + stat + '"] td').allTextContents());
   try {
+    await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
     await ev(() => SiliCoDrawTabs.open('workspace')); await page.waitForSelector('.sdt[data-tab="workspace"] .dw', { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => window.__sdtWorkspace && typeof window.__sdtWorkspace.list === 'function', null, { timeout: 15000 });
 

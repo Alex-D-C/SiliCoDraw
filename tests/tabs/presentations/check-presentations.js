@@ -53,12 +53,12 @@ module.exports = async (page, ctx, t) => {
       return { pass: f.length === 0, got: f };
     });
     // ---------- 2. the empty wall ----------
-    await step('the empty wall says what a presentation is here and offers New presentation; Home lists the tab with "(experimental)"', async () => {
+    await step('the empty wall says what a presentation is here and offers New presentation; Home lists the tab, tested: no "(experimental)" and no notice (2026-12-06)', async () => {
       await openTab();
-      const E = await ev(s => { const e = document.querySelector(s + ' [data-wall-empty]'), b = document.querySelector('#hmNav button[data-sec="tab-presentations"]'); return { shown: !!e && !e.hidden, text: e ? e.innerText : '', newb: (document.querySelector(s + ' [data-wall-empty] [data-wall-newb="0"]') || {}).textContent, nav: b ? b.innerText : '' }; }, P);
+      const E = await ev(s => { const e = document.querySelector(s + ' [data-wall-empty]'), b = document.querySelector('#hmNav button[data-sec="tab-presentations"]'); return { shown: !!e && !e.hidden, text: e ? e.innerText : '', newb: (document.querySelector(s + ' [data-wall-empty] [data-wall-newb="0"]') || {}).textContent, nav: b ? b.innerText : '', notice: !!document.querySelector(s + ' .sdt-exp') }; }, P);
       const f = await ev(() => performance.getEntriesByType('resource').some(e => /tab-presentations\.js/.test(e.name)));
       await t.shot('presentations-wall-empty-1366');
-      return { pass: E.shown && /No presentations yet/.test(E.text) && /figure file with slides/.test(E.text) && E.newb === 'New presentation' && /\(experimental\)/.test(E.nav) && /Presentations/.test(E.nav) && f && !(await cards()).length, got: E };
+      return { pass: E.shown && /No presentations yet/.test(E.text) && /figure file with slides/.test(E.text) && E.newb === 'New presentation' && !/experimental/i.test(E.nav) && !E.notice && /Presentations/.test(E.nav) && f && !(await cards()).length, got: E };
     });
     // ---------- 3. New presentation: the editor's own dialog and template ----------
     await step('New presentation: the editor\'s dialog asks for the name only; Create writes a file with 2 slides (16 : 9) and opens it', async () => {

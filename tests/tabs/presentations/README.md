@@ -15,7 +15,7 @@ not a plain figure or a poster; a file without "slides" in its text is never par
 markup in it kept as text; the card's menu has Present from the beginning, Presenter view, Export… and the reference slide's switch (one line, by the deck's refSlide; item 55).
 
 What `check-presentations.js` proves, in order: the tab's file is not fetched before the tab is opened; the empty wall says what a presentation
-is and offers New presentation, and Home lists the tab with "(experimental)"; New presentation opens the editor's own dialog (name only) and
+is and offers New presentation, and Home lists the tab without "(experimental)" and the tab has no notice (tested, 2026-12-06); New presentation opens the editor's own dialog (name only) and
 writes a file with 2 slides at 1600 × 900, opened in the editor; made-up decks of 1, 5 and 40 slides (and the new one) give four cards after the
 New card, with "1 slide", "5 slides", "40 slides", "2 slides", and the plain figure is not on the wall; each card draws its deck's first slide
 (each slide has a background of its own, so the picture tells which slide was drawn) and its tooltip counts the speaker notes; a click on a

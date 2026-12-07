@@ -37,6 +37,7 @@ module.exports = async (page, ctx, { shot }) => {
   const testOpts = () => q('select[aria-label="Test"] option').evaluateAll(o => o.map(x => x.value).filter(Boolean));
   const lastTest = async () => (await A()).log.filter(e => e.kind === 'test').slice(-1)[0];
   try {
+    await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
     await ev(() => SiliCoDrawTabs.open('workspace')); await page.waitForSelector('.sdt[data-tab="workspace"] .dw', { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => window.__sdtWorkspace && typeof window.__sdtWorkspace.shapiroWilk === 'function', null, { timeout: 15000 });
 

@@ -6,6 +6,7 @@
 // the replay of that export from the list. Returns {pass, failed, steps}; screenshots go to the run's folder.
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
 module.exports = async (page, ctx, { OUT, shot }) => {
+  await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } }).catch(() => {});   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
   const REF = JSON.parse(fs.readFileSync(path.join(__dirname, 'ref.json'), 'utf8'));
   const RD = JSON.parse(fs.readFileSync(path.join(__dirname, 'ref-day.json'), 'utf8'));
   const DATA = process.env.DATA, SET = 'made-up-demo.csv', WIDE = 'made-up-wide.csv';

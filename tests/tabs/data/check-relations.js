@@ -38,6 +38,7 @@ module.exports = async (page, ctx, { shot }) => {
   const entries = async k => (await A()).log.filter(e => e.kind === k);
   const placedObj = i => ev(i => { const A = window.__sdtWorkspace.A(), p = A.placed[i]; return p ? fig.get().objects.find(x => x.id === p.element) || null : null; }, i);
   try {
+    await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
     await ev(() => SiliCoDrawTabs.open('workspace')); await page.waitForSelector('.sdt[data-tab="workspace"] .dw', { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => window.__sdtWorkspace && typeof window.__sdtWorkspace.fisher2 === 'function', null, { timeout: 15000 });
 

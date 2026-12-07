@@ -30,6 +30,7 @@ module.exports = async (page, ctx, { shot }) => {
   const logged = async () => (await A()).log.filter(e => e.kind === 'notice-repeated');
   page.setDefaultTimeout(10000);
   try {
+    await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
     await ev(() => SiliCoDrawTabs.open('workspace')); await page.waitForSelector('.sdt[data-tab="workspace"] .dw', { timeout: 15000 }).catch(() => {});
     // ---- the repeated-measures set ----
     await open(SETS.rep);

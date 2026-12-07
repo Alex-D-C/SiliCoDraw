@@ -8226,7 +8226,7 @@
           if (!pub) { ok(!x.T.webTabs, 'a copy without TAB_PUBLISHED shows tabs on the website without a switch: ' + J(x.T.webTabs)); return; }
           eq(x.T.tabs().map(t => t.key).sort(), pub.slice().sort(), 'the tabs listed are not the published ones'); eq((x.T.webTabs || []).slice().sort(), pub.slice().sort(), 'WEB_TABS'); ok(!x.T.has('example'), 'the example tab shows without the switch');
           x.T.open(pub[0]); ok(await waitFor(() => !!x.q('#hmNav button[data-sec="tab-' + pub[0] + '"]'), 10000), 'Home lists no published tab');
-          for (const k of pub) { const b = x.q('#hmNav button[data-sec="tab-' + k + '"]'); ok(b && /\(experimental\)/.test(b.textContent), 'Home\'s entry for ' + k + ': ' + (b ? b.textContent : 'none')); }
+          for (const k of pub) { const b = x.q('#hmNav button[data-sec="tab-' + k + '"]'), tested = !!(x.T.tabs().find(t => t.key === k) || {}).tested; ok(b && /\(experimental\)/.test(b.textContent) !== tested, 'Home\'s entry for ' + k + (tested ? ' (tested: no mark)' : '') + ': ' + (b ? b.textContent : 'none')); }
           for (const k of ALL.filter(k => !pub.includes(k))) ok(!x.q('#hmNav button[data-sec="tab-' + k + '"]') && !x.T.has(k), 'a held tab has a Home entry: ' + k);
         });
         await part('each tab opens with Home\'s notice; the line on where its files are kept shows once, until Got it, then on no tab', async () => {
@@ -8234,7 +8234,7 @@
           const inBrowser = SiliCoDrawWeb.storage.current().kind === 'browser';
           for (let i = 0; i < K.length; i++) {
             const k = K[i]; await show(x, k); const h = x.q('.sdt[data-tab="' + k + '"]');
-            ok(h && /Very experimental and untested\./.test((h.querySelector('.sdt-exp') || {}).textContent || ''), 'no notice on ' + k);
+            if ((x.T.tabs().find(t => t.key === k) || {}).tested) ok(h && !h.querySelector('.sdt-exp'), 'a notice on the tested tab ' + k); else ok(h && /Very experimental and untested\./.test((h.querySelector('.sdt-exp') || {}).textContent || ''), 'no notice on ' + k);
             const n = h.querySelector('.sdt-first');
             if (!inBrowser) { ok(!n, 'the first-use line with the files elsewhere'); continue; }
             if (i === 0) {
@@ -12210,6 +12210,35 @@
           eq(S.kmAtRisk(gg, r.atRisk[i].at), r.atRisk[i].n, 'number at risk'); note('number at risk', 0); });
       }
       for (const r of R.adjust) for (const k of ['bonferroni', 'holm', 'bh']) S.adjust(r.p, k).forEach((v, i) => chk('correction ' + k, v, r[k][i], 1e-12, 1e-15));
+      // (item 87, round 4) one group against a value (scipy.stats.ttest_1samp, wilcoxon); the 4PL dose-response curve (scipy.optimize.curve_fit; a fitted
+      // curve agrees to the minimizers' precision, so the parameters are held to 1e-6 and their SEs and intervals to 1e-5, relative)
+      for (const r of R.onesample || []) {
+        const g = S.oneSample(r.x, r.mu), w = r.t; chk('one-sample t', g.stat, w.stat, 1e-10, 1e-12); chk('one-sample df', g.df, w.df, 1e-12, 0); chk('one-sample p', g.p, w.p, 1e-9, 1e-15);
+        g.ci.forEach((v, i) => chk('one-sample CI of the mean', v, w.ci[i], 1e-10, 1e-12)); chk('one-sample d', g.d, w.d, 1e-10, 1e-12);
+        const a = S.oneWilcoxon(r.x, r.mu, 'normal'); chk('one-sample Wilcoxon W+', a.stat, r.wplus, 1e-12, 0); chk('one-sample Wilcoxon normal p', a.p, r.wNormal.p, 1e-9, 1e-15);
+        if (r.wExact) chk('one-sample Wilcoxon exact p', S.oneWilcoxon(r.x, r.mu, 'exact').p, r.wExact.p, 1e-9, 1e-15);
+      }
+      for (const r of R.fit4pl || []) {
+        const g = S.fit4pl(r.dose.map(Math.log10), r.y); ok(g.converged, '4PL fitted: ' + r.name + (g.why ? ' (' + g.why + ')' : ''));
+        for (const k of ['bottom', 'top', 'logEC50', 'hill', 'ec50']) chk('4PL ' + k, g[k], r[k], 1e-6, 1e-9);
+        chk('4PL sum of squares', g.ss, r.ss, 1e-9, 1e-12); chk('4PL R²', g.r2, r.r2, 1e-9, 1e-12);
+        for (const k of ['bottom', 'top', 'logEC50', 'hill']) chk('4PL SE', g.se[k], r.se[k], 1e-5, 1e-9);
+        for (const k of Object.keys(r.ci)) g.ci[k].forEach((v, i) => chk('4PL 95% CI ' + k, v, r.ci[k][i], 1e-5, 1e-9));
+      }
+      // (item 87, round 7) two-way ANOVA (type III and II) and ANCOVA: statsmodels (ols, anova_lm; get_prediction for the adjusted means)
+      for (const r of R.anova2 || []) for (const ss of ['III', 'II']) {
+        const g = S.anova2(r.y, r.a, r.b, { ss }); ok(!g.why, 'two-way ANOVA computed: ' + r.name + (g.why ? ' (' + g.why + ')' : ''));
+        (g.rows || []).forEach((x, i) => { const w = r[ss][i]; chk('two-way ANOVA ' + ss + ' sum of squares', x.ss, w.ss, 1e-9, 1e-12); chk('two-way ANOVA ' + ss + ' F', x.F, w.F, 1e-9, 1e-12); chk('two-way ANOVA ' + ss + ' p', x.p, w.p, 1e-8, 1e-15); eq(x.df, w.df, 'two-way ANOVA df'); });
+        if (g.resid) { chk('two-way ANOVA residual sum of squares', g.resid.ss, r.resid.ss, 1e-10, 1e-12); eq(g.resid.df, r.resid.df, 'two-way ANOVA residual df'); }
+      }
+      for (const r of R.ancova || []) {
+        const g = S.ancova(r.y, r.g, r.x); ok(!g.why, 'ANCOVA computed: ' + r.name + (g.why ? ' (' + g.why + ')' : '')); if (g.why) continue;
+        for (const k of ['ss', 'F']) { chk('ANCOVA group ' + k, g.group[k], r.group[k], 1e-9, 1e-12); chk('ANCOVA covariate ' + k, g.cov[k], r.cov[k], 1e-9, 1e-12); }
+        chk('ANCOVA group p', g.group.p, r.group.p, 1e-8, 1e-15); chk('ANCOVA covariate p', g.cov.p, r.cov.p, 1e-8, 1e-15); eq(g.group.df, r.group.df, 'ANCOVA group df');
+        chk('ANCOVA slope', g.slope, r.slope, 1e-10, 1e-12); chk('ANCOVA slope SE', g.slopeSe, r.slopeSe, 1e-9, 1e-12);
+        g.adj.forEach((x, i) => { const w = r.adj[i]; chk('ANCOVA adjusted mean', x.adj, w.adj, 1e-10, 1e-12); chk('ANCOVA adjusted mean SE', x.se, w.se, 1e-9, 1e-12); x.ci.forEach((v, j) => chk('ANCOVA adjusted mean 95% CI', v, w.ci[j], 1e-9, 1e-12)); });
+        chk('ANCOVA equal slopes F', g.slopes.F, r.slopes.F, 1e-8, 1e-12); chk('ANCOVA equal slopes p', g.slopes.p, r.slopes.p, 1e-8, 1e-15); eq(g.slopes.df[1], r.slopes.df[1], 'ANCOVA equal slopes df');
+      }
       return worst;
     };
     test('statistics (item 17): distributions, tests and corrections agree with SciPy (tests/stats-ref.json, made by dev/stats-ref/make-refs.py)', async () => {
@@ -12224,8 +12253,11 @@
       ok(Number.isNaN(S.welch([1], [2, 3]).p), 'Welch with n = 1 gives no p');
       ok(Number.isNaN(S.student([2, 2, 2], [2, 2, 2]).p), 'two constant equal groups give no p');
       ok(Number.isNaN(S.describe([]).mean) && S.describe([NaN, 'x', 3]).n === 1, 'only numbers count; the others are missing');
+      ok(S.fit4pl([1, 2, 3, 4, 5, 6], [3, 3, 3, 3, 3, 3]).why && S.fit4pl([1, 2, 3], [1, 2, 3]).why && !S.fit4pl([1, 2, 3, 4], [1, 2, 3, 4, 5]).converged, 'a 4PL curve is not made up from a flat response or too few points');
+      ok(Number.isNaN(S.oneSample([4], 3).p), 'one value against a value gives no p');
+      ok(S.anova2([1, 2, 3, 4, 5, 6], ['a', 'a', 'b', 'b', 'a', 'b'], ['x', 'x', 'x', 'x', 'y', 'x']).why && S.anova2([1, 2, 3], ['a', 'b', 'c'], ['x', 'x', 'x']).why && S.ancova([1, 2, 3, 4], ['a', 'a', 'b', 'b'], [5, 5, 6, 6]).why, 'a two-way ANOVA or an ANCOVA is not made up from an empty combination, one level or a covariate that does not vary within the groups');
       eq(S.describe([NaN, 'x', 3]).missing, 2, 'missing values are counted');
-      for (const v of [1e308, -1e308, 1e-308, Infinity, NaN]) { S.welch([v, 1, 2], [3, v, 4]); S.mannWhitney([v, 1], [2, 3]); S.anova([[v, 1], [2, 3], [4, 5]]); S.ptukey(v, 3, 10); S.tPpf(.975, v); S.logrank([[{ t: v, e: 1 }, { t: 2, e: 1 }], [{ t: 3, e: 0 }]]); }
+      for (const v of [1e308, -1e308, 1e-308, Infinity, NaN]) { S.welch([v, 1, 2], [3, v, 4]); S.mannWhitney([v, 1], [2, 3]); S.anova([[v, 1], [2, 3], [4, 5]]); S.ptukey(v, 3, 10); S.tPpf(.975, v); S.logrank([[{ t: v, e: 1 }, { t: 2, e: 1 }], [{ t: 3, e: 0 }]]); S.fit4pl([v, 1, 2, 3, 4, 5], [1, v, 3, 4, 5, 6]); S.oneSample([v, 1, 2], v); }
       near(S.tPpf(.975, Infinity), S.normPpf(.975), 1e-12, 'infinite df: the normal'); ok(Number.isNaN(S.tPpf(.975, NaN)) && Number.isNaN(S.tPpf(.975, -1)), 'no df: no quantile');
       ok(performance.now() - t0 < 5000, 'hostile numbers finish within 5 s (' + Math.round(performance.now() - t0) + ' ms)');
       near(S.mannWhitney([1, 2, 3], [4, 5, 6]).pMin, 0.1, 1e-12, 'Mann-Whitney 3 vs 3 cannot go below p = 0.1');

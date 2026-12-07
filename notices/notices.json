@@ -171,6 +171,42 @@
  ],
  "news": [
   {
+   "id": "n-data-guide",
+   "title": "Data that guides you",
+   "text": "Data reads your table, asks when unsure and gives the result in plain words. Experimental.",
+   "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "2026-12-06"
+  },
+  {
+   "id": "n-data-models",
+   "title": "Two factors, a baseline, a dose",
+   "text": "New: two-way ANOVA, ANCOVA, one-sample tests and dose–response curves (EC50). Experimental.",
+   "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "2026-12-06"
+  },
+  {
+   "id": "n-data-tidy",
+   "title": "Messy exports, tidied",
+   "text": "Messy tables get a tidy copy: title lines, units rows and decimal commas fixed. Experimental.",
+   "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "2026-12-06"
+  },
+  {
+   "id": "n-data-shapes",
+   "title": "Plates, growth curves, several outcomes",
+   "text": "96-well plates, growth curves (rate, lag) and many outcomes with one correction. Experimental.",
+   "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "2026-12-06"
+  },
+  {
    "id": "n-figures-follow",
    "title": "Placed figures follow renames",
    "text": "Rename a figure and its posters follow. Keep its print size, and place figures on slides too.",

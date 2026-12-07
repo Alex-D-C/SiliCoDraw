@@ -15,6 +15,7 @@ module.exports = async (page, ctx, { OUT, shot }) => {
 
   page.setDefaultTimeout(10000);
   try {
+  await ev(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
   // 1. open the data set from the list
   await q('[data-n="' + SET + '"] button[data-do="open"]').click();
   await page.waitForSelector('.dw[data-set="' + SET + '"]');

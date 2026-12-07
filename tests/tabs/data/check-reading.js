@@ -34,6 +34,7 @@ module.exports = async (page, ctx, { shot }) => {
   const csvOf = (head, rows) => [head.join(',')].concat(rows.map(r => r.join(','))).join('\n') + '\n';
   let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   try {
+    await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
     await ev(() => SiliCoDrawTabs.open('workspace')); await page.waitForSelector('.sdt[data-tab="workspace"] .dw', { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => window.__sdtWorkspace && typeof window.__sdtWorkspace.readRoles === 'function', null, { timeout: 15000 });
     // ---------- the rules ----------
