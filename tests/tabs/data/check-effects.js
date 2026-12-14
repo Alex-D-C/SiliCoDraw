@@ -108,7 +108,8 @@ module.exports = async (page, ctx, { shot }) => {
     // ---------- 10 mice under 4 conditions: Friedman ----------
     await open(SETS.fr);
     const fo = await testOpts();
-    ok('3 or more conditions on the same units: Friedman’s test first, then the paired tests for the pairs; no “not in SiliCoDraw yet” line', fo.join() === 'friedman,paired,wilcoxon' && !(await q('[data-why="missing-test"]').count()), fo);
+    // (round psych) the repeated-measures ANOVA is listed beside Friedman's test (second here: the reading finds these weights skewed, so ranks come first)
+    ok('3 or more conditions on the same units: Friedman’s test first, the repeated-measures ANOVA beside it, then the paired tests for the pairs; no “not in SiliCoDraw yet” line', fo.join() === 'friedman,rmanova,paired,wilcoxon' && !(await q('[data-why="missing-test"]').count()), fo);
     await test('friedman');
     ok('Friedman’s line names the units measured in every condition', (await q('[data-why-test]').textContent()) === 'Friedman’s test + Wilcoxon for the pairs: compares 3 or more conditions measured on the same units, by ranks within each unit, then the Wilcoxon signed-rank test for the pairs. Here on 10 mice (those measured in every condition).', await q('[data-why-test]').textContent());
     const Ef = S['fixture-effects-friedman-made-up.csv'], fov = await q('[data-overall]').textContent();
@@ -139,7 +140,12 @@ module.exports = async (page, ctx, { shot }) => {
     ok('the placed plot is the editor’s Kaplan–Meier kind with the log-rank test and the plate carried along', kp.kind === 'km' && kp.test === 'logrank' && kp.colX === 'day' && kp.head === 'day\tevent\tcondition\tplate', kp);
     const fc = await ev(id => fig.check([id]).filter(r => r.level === 'warn').map(r => r.msg), kp.id);
     ok('the plot in the figure raises no warning in the figure’s check', Array.isArray(fc) && !fc.length, fc);
-    await q('[data-other="tests"] summary').click(); await q('[data-other="tests"] select').selectOption('welch'); await q('button[data-do="rows-anyway"]').click(); await page.waitForSelector('.dw [data-res]'); await settle(400);
+    // (round wrap) the placement's log entries redraw the panel a moment later, and a redraw closes "Other tests" (a details box): on a busy machine
+    // the click on its summary landed before that redraw, and the select inside was then hidden. Wait until the log is still (two looks in a row),
+    // then open it; should a late redraw close it again, open it again (3 tries). What is chosen and checked below is unchanged.
+    { let last = -1, same = 0; for (let i = 0; i < 40 && same < 2; i++) { await settle(250); const n = (await A()).log.length; same = n === last ? same + 1 : 0; last = n; } }
+    for (let i = 0; i < 3; i++) { if (!(await q('[data-other="tests"]').evaluate(d => d.open))) await q('[data-other="tests"] summary').click(); await settle(150); if (await q('[data-other="tests"] select').isVisible()) break; }
+    await q('[data-other="tests"] select').selectOption('welch'); await q('button[data-do="rows-anyway"]').click(); await page.waitForSelector('.dw [data-res]'); await settle(400);
     const ack = (await A()).log.filter(e => e.kind === 'ack').slice(-1)[0];
     ok('a test on the times: one click, logged with the acknowledgment “censoring ignored”, and said in the result', ack && ack.ack === 'censoring ignored' && /compares the survival times as plain numbers; 17 censored animals are read as deaths/.test(ack.body) && /censoring was ignored, so 17 censored animals were read as deaths/.test(await q('.dw-res').textContent()), ack);
     await shot('fx-survival');

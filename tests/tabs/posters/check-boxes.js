@@ -44,11 +44,12 @@ module.exports = async (page, ctx, t) => {
     const bad = []; for (const b of document.querySelectorAll('#pstAff button')) { const q = b.getBoundingClientRect(); for (const [id, r] of R) if (q.left < r.right - .5 && q.right > r.left + .5 && q.top < r.bottom - .5 && q.bottom > r.top + .5) bad.push([b.dataset.pstAff, id]); }
     return { buttons: document.querySelectorAll('#pstAff button').length, bad: bad.slice(0, 8), zoom: +zoom.toFixed(3) }; });
   const roomiest = () => ev(() => {   // measured from the drawing: the last box of each column, how much empty room it has below what it shows (down to the main zone's bottom: fill: last leaves a column with much room ragged)
-    const C = pstCols(posterOf(scene)).cols.filter(C => C.secs.length), M = svg.getScreenCTM(), G = pstGeo(scene); let best = null, room = -1;
-    for (const c of C) { const z = c.secs[c.secs.length - 1], g = document.querySelector(`#content > g[data-id="${z.x.el}"]`); let bot = -Infinity;
+    // (polish round 3, 2026-12-08) of that column, the last section that is no take-home message, references, contact or acknowledgments (a column of only those is passed over)
+    const C = pstCols(posterOf(scene)).cols.filter(C => C.secs.length), M = svg.getScreenCTM(), G = pstGeo(scene), NO = ['take-home', 'refs', 'contact', 'ack']; let best = null, room = -1;
+    for (const c of C) { const ok = c.secs.filter(s => !NO.includes(s.x.role)); if (!ok.length) continue; const z = c.secs[c.secs.length - 1], g = document.querySelector(`#content > g[data-id="${z.x.el}"]`); let bot = -Infinity;
       for (const tx of g.querySelectorAll('text')) bot = Math.max(bot, tx.getBoundingClientRect().bottom);
       for (const el of z.x.items || []) { const q = document.querySelector(`#content > g[data-id="${el.el}"]`); if (q) bot = Math.max(bot, q.getBoundingClientRect().bottom); }
-      const boxBot = M.d * Math.max(z.B, G.top + G.room) + M.f, r = boxBot - bot; if (r > room + 1) { room = r; best = z.x.id; } }
+      const boxBot = M.d * Math.max(z.B, G.top + G.room) + M.f, r = boxBot - bot; if (r > room + 1) { room = r; best = ok[ok.length - 1].x.id; } }
     return { best, room }; });
   const linkOk = (id, tabKey, src) => ev(([id, k, s]) => SiliCoDrawTabs.links.state(fig.get().objects.find(o => o.id === id), k, s), [id, tabKey, src]);
   const toClient = (X, Y) => ev(([X, Y]) => { const m = svg.getScreenCTM(); return { x: m.a * X + m.c * Y + m.e, y: m.b * X + m.d * Y + m.f }; }, [X, Y]);
@@ -68,7 +69,7 @@ module.exports = async (page, ctx, t) => {
   page.setDefaultTimeout(15000);
   const POSTER = 'boxes-poster.json', DS = 'boxes-made-up.csv';
   const CSV = 'group,value\ncontrol,18.2\ncontrol,19.5\ncontrol,17.9\ncontrol,20.1\ncontrol,18.8\ndrug-x,22.4\ndrug-x,23.1\ndrug-x,21.7\ndrug-x,24\ndrug-x,23.6\n';
-  const files = () => { const out = {}; const visit = d => { for (const e of fs.readdirSync(path.join(DATA, d), { withFileTypes: true })) { const r = d + '/' + e.name; if (e.isDirectory()) visit(r); else out[r] = fs.readFileSync(path.join(DATA, r), 'utf8'); } }; visit('data'); const L = path.join(DATA, 'assets', 'tabs__links.json'); out.links = fs.existsSync(L) ? fs.readFileSync(L, 'utf8') : null; return out; };
+  const files = () => { const out = {}; const visit = d => { for (const e of fs.readdirSync(path.join(DATA, d), { withFileTypes: true })) { const r = d + '/' + e.name; if (e.isDirectory()) visit(r); else out[r] = fs.readFileSync(path.join(DATA, r), 'utf8'); } }; visit('data'); const L = require('../kept.js')(DATA).links();   /* (item 42) where the server keeps the record of placements */ out.links = fs.existsSync(L) ? fs.readFileSync(L, 'utf8') : null; return out; };
 
   try { await flow(); } catch (e) { S.push({ name: 'the check ran to its end', pass: false, error: String(e && e.stack || e).slice(0, 900) }); await t.shot('boxes-error-end').catch(() => {}); }
   S.push({ name: 'no uncaught error in the page', pass: !perr.length, got: perr.slice(0, 4) });
@@ -243,7 +244,7 @@ module.exports = async (page, ctx, t) => {
       await undo(); const back = await snap();
       return { pass: r.dropped && !!r.mark && r.mark.col === '1' && +r.mark.at === o0.indexOf(b) && !r.after && !!nw && o1.indexOf(nw.id) === o1.indexOf(a) + 1 && nw.items.join() === ic && h1 === h0 + 1 && back === before, got: { r, nw, ic, h0, h1, same: back === before } };
     });
-    await step('a click in My things on the full poster puts the thing into the section with the most room (measured from the drawing: the last box of the column with the most empty room below what it shows), in one step', async () => {
+    await step('a click in My things on the full poster puts the thing into the section with the most room (measured from the drawing: the column with the most empty room below what it shows, its last box that is no take-home message, references, contact or acknowledgments), in one step', async () => {
       const R = await roomiest(), ids0 = await ev(() => fig.get().objects.map(o => o.id)), h0 = await histN();
       await page.click('#things .pth-it[data-kind="icons"]'); await until(b => fig.get().objects.some(o => o.type === 'icon' && !b.includes(o.id)), ids0, 10000); await wait(1000);
       const ic = await ev(b => (fig.get().objects.find(o => o.type === 'icon' && !b.includes(o.id)) || {}).id, ids0), x = (await secs()).find(s => s.items.includes(ic)), h1 = await histN();

@@ -1,0 +1,494 @@
+{
+ "about": "Made by make-ref-fields.py (SciPy, statsmodels); made-up data; do not edit by hand.",
+ "software": {
+  "python": "3.14.4",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "statsmodels": "0.15.0"
+ },
+ "abundance": {
+  "csv": "site,habitat,Carabus nemoralis,Pterostichus niger,Abax parallelepipedus,Nebria brevicollis,Harpalus rufipes,Poecilus cupreus,Amara aenea,Calathus fuscipes\nS01,meadow,1,1,0,6,14,9,8,5\nS02,forest,7,12,11,6,2,1,0,0\nS03,edge,1,6,2,8,3,7,3,3\nS04,meadow,2,0,1,3,15,7,8,2\nS05,forest,8,18,7,0,1,0,0,5\nS06,edge,3,6,1,2,2,7,4,1\nS07,meadow,1,2,1,5,10,10,8,6\nS08,forest,6,7,6,3,1,0,0,6\nS09,edge,0,5,3,5,3,5,3,2\nS10,meadow,3,0,0,11,6,3,5,1\nS11,forest,9,22,8,8,1,0,0,1\nS12,edge,5,5,4,8,9,3,3,1\n",
+  "div": [
+   {
+    "site": "S01",
+    "group": "meadow",
+    "S": 7,
+    "N": 44,
+    "H": 1.6897554856996904,
+    "J": 0.8683625431112639
+   },
+   {
+    "site": "S02",
+    "group": "forest",
+    "S": 6,
+    "N": 39,
+    "H": 1.5621783123318647,
+    "J": 0.8718683166803071
+   },
+   {
+    "site": "S03",
+    "group": "edge",
+    "S": 8,
+    "N": 33,
+    "H": 1.9122267993050535,
+    "J": 0.9195867068041254
+   },
+   {
+    "site": "S04",
+    "group": "meadow",
+    "S": 7,
+    "N": 38,
+    "H": 1.6126892654736718,
+    "J": 0.8287583402844108
+   },
+   {
+    "site": "S05",
+    "group": "forest",
+    "S": 5,
+    "N": 39,
+    "H": 1.3473876825109965,
+    "J": 0.837179037539397
+   },
+   {
+    "site": "S06",
+    "group": "edge",
+    "S": 8,
+    "N": 26,
+    "H": 1.8740376575799744,
+    "J": 0.9012216116765995
+   },
+   {
+    "site": "S07",
+    "group": "meadow",
+    "S": 8,
+    "N": 43,
+    "H": 1.8339611637870896,
+    "J": 0.8819488920595288
+   },
+   {
+    "site": "S08",
+    "group": "forest",
+    "S": 6,
+    "N": 29,
+    "H": 1.6718172660038357,
+    "J": 0.9330589818085939
+   },
+   {
+    "site": "S09",
+    "group": "edge",
+    "S": 7,
+    "N": 26,
+    "H": 1.8959667824197752,
+    "J": 0.9743341866736324
+   },
+   {
+    "site": "S10",
+    "group": "meadow",
+    "S": 6,
+    "N": 29,
+    "H": 1.5822521020440754,
+    "J": 0.8830717120338469
+   },
+   {
+    "site": "S11",
+    "group": "forest",
+    "S": 6,
+    "N": 49,
+    "H": 1.4214321381762125,
+    "J": 0.7933163812376051
+   },
+   {
+    "site": "S12",
+    "group": "edge",
+    "S": 8,
+    "N": 38,
+    "H": 1.9364865852449678,
+    "J": 0.931253197760306
+   }
+  ],
+  "species": [
+   "Carabus nemoralis",
+   "Pterostichus niger",
+   "Abax parallelepipedus",
+   "Nebria brevicollis",
+   "Harpalus rufipes",
+   "Poecilus cupreus",
+   "Amara aenea",
+   "Calathus fuscipes"
+  ]
+ },
+ "presence": {
+  "csv": "plot,treatment,Achillea,Bellis,Centaurea,Dactylis,Festuca,Galium,Holcus,Lotus,Plantago,Trifolium\nplot1,ungrazed,0,1,0,0,0,1,0,1,1,0\nplot2,grazed,1,1,1,1,1,0,1,0,0,1\nplot3,ungrazed,0,0,0,0,1,0,0,0,0,1\nplot4,grazed,1,0,1,1,1,0,1,1,1,1\nplot5,ungrazed,1,0,1,0,0,1,0,0,1,1\nplot6,grazed,0,1,1,1,0,1,1,1,0,1\nplot7,ungrazed,0,1,1,0,1,1,1,1,0,0\nplot8,grazed,1,1,0,0,1,1,1,1,1,0\nplot9,ungrazed,0,0,0,0,1,1,0,0,1,0\nplot10,grazed,1,1,1,1,0,1,0,1,1,1\n",
+  "S": [
+   4,
+   7,
+   2,
+   8,
+   5,
+   7,
+   6,
+   7,
+   3,
+   8
+  ]
+ },
+ "incidence": {
+  "csv": "region,group,cases,person_years\nNorth,vaccinated,1,854.0\nNorth,unvaccinated,10,1575.7\nSouth,vaccinated,4,1974.1\nSouth,unvaccinated,10,1249.6\nEast,vaccinated,5,2705.6\nEast,unvaccinated,13,2583.6\nWest,vaccinated,7,2244.1\nWest,unvaccinated,8,2517.3\nCentral,vaccinated,10,2191.0\nCentral,unvaccinated,6,889.6\n",
+  "groups": {
+   "vaccinated": {
+    "cases": 27,
+    "time": 9968.8,
+    "rate": 0.0027084503651392347,
+    "ci": [
+     0.001784885857050475,
+     0.003940653082132467
+    ]
+   },
+   "unvaccinated": {
+    "cases": 47,
+    "time": 8815.8,
+    "rate": 0.005331336917806666,
+    "ci": [
+     0.003917265837140788,
+     0.007089547895896797
+    ]
+   }
+  },
+  "rr": 0.5080246112552014,
+  "ci": [
+   0.3164716172293319,
+   0.8155202286401995
+  ],
+  "p": 0.004932666840109748
+ },
+ "baseline": {
+  "csv": "patient_id,arm,age_years,sex,bmi,smoker,sbp_mmhg\nP001,drug,36,M,25.9,no,124\nP002,placebo,41,F,28.3,no,124\nP003,drug,40,M,26.7,yes,132\nP004,placebo,65,F,30.7,yes,150\nP005,drug,64,F,21.5,yes,133\nP006,placebo,69,F,28.9,no,138\nP007,drug,55,M,21.9,yes,132\nP008,placebo,44,M,20.3,yes,148\nP009,drug,68,M,26.7,no,130\nP010,placebo,48,M,25.6,no,124\nP011,drug,42,M,36.3,no,138\nP012,placebo,68,M,22.6,no,132\nP013,drug,67,F,36.3,no,128\nP014,placebo,47,M,28.2,no,126\nP015,drug,38,F,30.3,no,156\nP016,placebo,74,F,24.0,no,139\nP017,drug,54,F,29.7,no,130\nP018,placebo,62,M,34.9,yes,144\nP019,drug,45,M,29.8,no,158\nP020,placebo,51,F,31.1,no,133\nP021,drug,46,M,27.4,yes,131\nP022,placebo,67,F,23.1,no,127\nP023,drug,70,M,22.0,no,119\nP024,placebo,61,F,28.1,no,115\nP025,drug,51,M,18.6,no,141\nP026,placebo,58,M,24.7,no,129\nP027,drug,37,F,32.8,no,130\nP028,placebo,58,F,28.3,no,133\nP029,drug,46,F,34.2,yes,117\nP030,placebo,73,M,28.9,no,144\nP031,drug,46,F,34.9,no,113\nP032,placebo,45,M,25.3,yes,128\nP033,drug,49,M,27.0,no,154\nP034,placebo,68,F,20.5,no,142\nP035,drug,54,F,29.3,no,149\nP036,placebo,59,M,27.2,no,138\nP037,drug,45,M,22.0,no,138\nP038,placebo,36,M,25.8,yes,124\nP039,drug,45,F,28.9,no,154\nP040,placebo,36,F,29.3,no,118\nP041,drug,58,F,33.7,no,143\nP042,placebo,49,M,29.5,no,135\nP043,drug,65,F,28.7,no,121\nP044,placebo,61,F,27.4,no,144\nP045,drug,58,M,24.9,no,132\nP046,placebo,67,M,31.1,no,145\nP047,drug,68,M,24.3,yes,158\nP048,placebo,68,F,33.6,yes,131\nP049,drug,75,F,32.9,no,135\nP050,placebo,54,M,28.2,yes,120\nP051,drug,53,M,28.4,no,160\nP052,placebo,74,M,29.4,no,145\nP053,drug,48,F,26.7,no,142\nP054,placebo,50,F,25.0,no,132\nP055,drug,62,M,25.2,no,128\nP056,placebo,40,M,20.3,no,156\nP057,drug,47,F,28.3,yes,148\nP058,placebo,43,M,27.7,yes,126\nP059,drug,42,M,27.6,no,137\nP060,placebo,59,F,29.2,no,161\nP061,drug,67,M,24.3,no,143\nP062,placebo,62,M,24.9,yes,123\nP063,drug,65,M,28.0,yes,145\nP064,placebo,66,F,22.1,no,147\nP065,drug,41,F,24.5,no,127\nP066,placebo,59,M,27.1,yes,129\nP067,drug,39,M,28.8,no,131\nP068,placebo,37,M,27.7,no,126\nP069,drug,57,M,27.9,no,117\nP070,placebo,53,M,26.5,yes,153\nP071,drug,71,F,25.9,no,124\nP072,placebo,43,M,20.3,yes,157\nP073,drug,43,M,29.3,no,122\nP074,placebo,67,M,23.2,no,150\nP075,drug,73,M,25.7,yes,143\nP076,placebo,44,M,22.2,no,146\nP077,drug,37,F,19.7,no,135\nP078,placebo,41,F,28.9,no,126\nP079,drug,40,F,37.0,yes,114\nP080,placebo,56,M,32.0,no,153\n",
+  "levels": [
+   "drug",
+   "placebo"
+  ],
+  "n": [
+   40,
+   40,
+   80
+  ],
+  "num": {
+   "age_years": [
+    [
+     52.675,
+     11.72634006338087
+    ],
+    [
+     55.575,
+     11.450870530114113
+    ],
+    [
+     54.125,
+     11.607914148807096
+    ]
+   ],
+   "bmi": [
+    [
+     27.85,
+     4.492044249388193
+    ],
+    [
+     26.8025,
+     3.653483585250152
+    ],
+    [
+     27.326249999999998,
+     4.102291540843477
+    ]
+   ],
+   "sbp_mmhg": [
+    [
+     135.3,
+     12.752475878261484
+    ],
+    [
+     136.525,
+     11.916348390944224
+    ],
+    [
+     135.9125,
+     12.278615505592528
+    ]
+   ]
+  },
+  "cat": {
+   "sex": {
+    "M": [
+     [
+      22,
+      0.55
+     ],
+     [
+      24,
+      0.6
+     ],
+     [
+      46,
+      0.575
+     ]
+    ],
+    "F": [
+     [
+      18,
+      0.45
+     ],
+     [
+      16,
+      0.4
+     ],
+     [
+      34,
+      0.425
+     ]
+    ]
+   },
+   "smoker": {
+    "no": [
+     [
+      30,
+      0.75
+     ],
+     [
+      28,
+      0.7
+     ],
+     [
+      58,
+      0.725
+     ]
+    ],
+    "yes": [
+     [
+      10,
+      0.25
+     ],
+     [
+      12,
+      0.3
+     ],
+     [
+      22,
+      0.275
+     ]
+    ]
+   }
+  }
+ },
+ "casectl": {
+  "csv": "subject,status,exposure\nK042,case,unexposed\nK078,control,unexposed\nK088,control,unexposed\nK060,case,unexposed\nK056,case,exposed\nK083,control,unexposed\nK098,control,unexposed\nK112,control,unexposed\nK057,case,exposed\nK051,case,unexposed\nK044,case,exposed\nK038,case,unexposed\nK034,case,exposed\nK017,case,exposed\nK077,control,exposed\nK085,control,unexposed\nK117,control,exposed\nK008,case,exposed\nK025,case,unexposed\nK082,control,unexposed\nK058,case,exposed\nK120,control,unexposed\nK022,case,exposed\nK006,case,unexposed\nK099,control,unexposed\nK007,case,exposed\nK111,control,exposed\nK011,case,unexposed\nK074,control,unexposed\nK059,case,exposed\nK110,control,exposed\nK010,case,unexposed\nK016,case,exposed\nK043,case,unexposed\nK086,control,exposed\nK071,control,unexposed\nK053,case,exposed\nK028,case,unexposed\nK032,case,unexposed\nK069,control,unexposed\nK066,control,unexposed\nK052,case,exposed\nK015,case,exposed\nK063,control,exposed\nK004,case,exposed\nK018,case,exposed\nK049,case,exposed\nK097,control,exposed\nK045,case,unexposed\nK070,control,exposed\nK041,case,exposed\nK080,control,exposed\nK031,case,unexposed\nK021,case,unexposed\nK118,control,unexposed\nK113,control,exposed\nK012,case,unexposed\nK037,case,unexposed\nK100,control,unexposed\nK013,case,unexposed\nK067,control,exposed\nK102,control,exposed\nK116,control,unexposed\nK029,case,exposed\nK026,case,unexposed\nK005,case,exposed\nK104,control,unexposed\nK075,control,unexposed\nK047,case,exposed\nK002,case,unexposed\nK101,control,exposed\nK114,control,unexposed\nK089,control,unexposed\nK023,case,unexposed\nK079,control,unexposed\nK009,case,exposed\nK001,case,exposed\nK054,case,unexposed\nK064,control,exposed\nK030,case,exposed\nK106,control,exposed\nK055,case,exposed\nK119,control,unexposed\nK092,control,exposed\nK105,control,unexposed\nK095,control,exposed\nK072,control,exposed\nK065,control,unexposed\nK020,case,unexposed\nK019,case,exposed\nK014,case,unexposed\nK036,case,exposed\nK073,control,unexposed\nK062,control,unexposed\nK033,case,exposed\nK024,case,exposed\nK076,control,unexposed\nK087,control,unexposed\nK035,case,unexposed\nK003,case,unexposed\nK090,control,unexposed\nK081,control,unexposed\nK115,control,exposed\nK084,control,unexposed\nK108,control,unexposed\nK107,control,exposed\nK046,case,unexposed\nK109,control,exposed\nK091,control,unexposed\nK094,control,exposed\nK040,case,exposed\nK048,case,exposed\nK039,case,unexposed\nK050,case,exposed\nK103,control,exposed\nK093,control,exposed\nK061,control,unexposed\nK027,case,exposed\nK096,control,unexposed\nK068,control,unexposed\n",
+  "table": [
+   [
+    24,
+    36
+   ],
+   [
+    33,
+    27
+   ]
+  ],
+  "or": 1.8333333333333333,
+  "fisherP": 0.14332064161228755
+ },
+ "cohort": {
+  "csv": "participant,smoker,copd\nC001,no,yes\nC002,no,no\nC003,yes,yes\nC004,yes,no\nC005,yes,yes\nC006,no,no\nC007,yes,no\nC008,no,no\nC009,yes,no\nC010,no,no\nC011,yes,yes\nC012,no,no\nC013,no,no\nC014,no,no\nC015,yes,no\nC016,no,no\nC017,yes,no\nC018,yes,no\nC019,no,no\nC020,yes,no\nC021,no,no\nC022,no,no\nC023,yes,yes\nC024,yes,no\nC025,no,no\nC026,no,no\nC027,no,no\nC028,no,no\nC029,yes,no\nC030,yes,no\nC031,no,no\nC032,yes,no\nC033,yes,yes\nC034,yes,no\nC035,no,yes\nC036,no,yes\nC037,yes,no\nC038,yes,no\nC039,yes,no\nC040,no,yes\nC041,yes,no\nC042,no,no\nC043,no,no\nC044,no,no\nC045,yes,no\nC046,no,no\nC047,yes,no\nC048,no,no\nC049,yes,yes\nC050,yes,no\nC051,yes,no\nC052,no,no\nC053,no,no\nC054,no,no\nC055,no,no\nC056,no,no\nC057,yes,no\nC058,no,no\nC059,no,no\nC060,no,no\nC061,no,no\nC062,yes,yes\nC063,no,no\nC064,yes,no\nC065,no,no\nC066,no,no\nC067,no,no\nC068,yes,no\nC069,no,yes\nC070,no,yes\nC071,no,no\nC072,no,no\nC073,no,no\nC074,yes,no\nC075,yes,yes\nC076,yes,no\nC077,no,no\nC078,yes,no\nC079,yes,no\nC080,no,no\nC081,no,no\nC082,yes,no\nC083,yes,no\nC084,yes,no\nC085,yes,no\nC086,no,no\nC087,yes,no\nC088,no,no\nC089,yes,no\nC090,no,no\nC091,no,no\nC092,no,no\nC093,no,yes\nC094,no,no\nC095,no,no\nC096,no,no\nC097,no,no\nC098,no,no\nC099,no,no\nC100,no,no\nC101,no,no\nC102,yes,no\nC103,yes,no\nC104,yes,yes\nC105,yes,no\nC106,no,no\nC107,no,no\nC108,no,no\nC109,yes,no\nC110,no,no\nC111,yes,no\nC112,yes,no\nC113,no,yes\nC114,no,no\nC115,yes,no\nC116,yes,yes\nC117,yes,no\nC118,no,no\nC119,yes,no\nC120,no,no\nC121,no,no\nC122,yes,yes\nC123,yes,no\nC124,yes,no\nC125,no,no\nC126,no,yes\nC127,no,no\nC128,yes,no\nC129,yes,no\nC130,yes,yes\nC131,no,no\nC132,no,no\nC133,no,no\nC134,yes,no\nC135,no,no\nC136,yes,no\nC137,no,no\nC138,no,yes\nC139,no,yes\nC140,no,no\nC141,no,no\nC142,no,no\nC143,no,no\nC144,no,no\nC145,no,no\nC146,yes,no\nC147,no,no\nC148,no,no\nC149,no,no\nC150,no,no\nC151,no,no\nC152,yes,yes\nC153,no,no\nC154,yes,no\nC155,no,no\nC156,no,no\nC157,no,no\nC158,yes,no\nC159,yes,no\nC160,yes,no\nC161,yes,yes\nC162,no,no\nC163,yes,no\nC164,no,no\nC165,no,no\nC166,no,no\nC167,no,no\nC168,no,no\nC169,no,no\nC170,yes,no\nC171,yes,no\nC172,no,no\nC173,no,no\nC174,no,yes\nC175,yes,no\nC176,yes,no\nC177,no,no\nC178,yes,no\nC179,no,no\nC180,no,no\nC181,yes,no\nC182,no,no\nC183,no,no\nC184,no,no\nC185,no,no\nC186,yes,no\nC187,yes,no\nC188,no,no\nC189,no,no\nC190,no,no\nC191,no,no\nC192,no,no\nC193,no,no\nC194,no,no\nC195,no,no\nC196,yes,no\nC197,yes,no\nC198,yes,no\nC199,no,yes\nC200,no,no\nC201,no,no\nC202,yes,no\nC203,no,no\nC204,yes,no\nC205,yes,yes\nC206,yes,no\nC207,no,no\nC208,no,yes\nC209,yes,no\nC210,yes,no\nC211,yes,no\nC212,no,no\nC213,yes,no\nC214,no,no\nC215,yes,no\nC216,no,no\nC217,no,no\nC218,no,no\nC219,no,no\nC220,yes,no\nC221,yes,yes\nC222,yes,no\nC223,no,no\nC224,no,no\nC225,yes,no\nC226,yes,no\nC227,no,yes\nC228,yes,no\nC229,no,no\nC230,no,no\nC231,no,no\nC232,yes,yes\nC233,yes,no\nC234,no,yes\nC235,yes,no\nC236,no,no\nC237,no,no\nC238,no,no\nC239,no,no\nC240,no,no\nC241,no,no\nC242,no,no\nC243,no,no\nC244,yes,no\nC245,no,no\nC246,yes,no\nC247,yes,no\nC248,no,no\nC249,yes,no\nC250,no,no\nC251,no,no\nC252,no,no\nC253,yes,no\nC254,no,no\nC255,no,no\nC256,no,no\nC257,yes,no\nC258,yes,no\nC259,yes,no\nC260,no,no\nC261,yes,no\nC262,yes,no\nC263,yes,no\nC264,no,no\nC265,yes,no\nC266,no,yes\nC267,no,no\nC268,no,no\nC269,no,no\nC270,yes,no\nC271,no,no\nC272,yes,no\nC273,no,no\nC274,no,no\nC275,no,no\nC276,yes,yes\nC277,no,no\nC278,no,no\nC279,no,no\nC280,no,no\nC281,no,no\nC282,no,yes\nC283,no,no\nC284,no,no\nC285,no,no\nC286,yes,no\nC287,no,no\nC288,no,no\nC289,no,no\nC290,yes,no\nC291,no,no\nC292,yes,no\nC293,yes,no\nC294,yes,no\nC295,yes,no\nC296,no,no\nC297,no,no\nC298,no,no\nC299,yes,yes\nC300,no,no\n",
+  "risk": [
+   0.09944751381215469,
+   0.15966386554621848
+  ],
+  "rr": 1.6055088702147524,
+  "chi2": 2.407787736072781,
+  "p": 0.1207328775352751
+ },
+ "freq": {
+  "csv": "exposure,disease,n\nexposed,yes,42\nexposed,no,158\nunexposed,yes,21\nunexposed,no,279\n",
+  "chi2": 21.35774218154081,
+  "p": 3.810786952680244e-06,
+  "df": 1
+ },
+ "rcbd": {
+  "csv": "block,variety,yield_t_ha\nblock 4,Delta,7.15\nblock 2,Beta,5.83\nblock 3,Gamma,6.54\nblock 2,Alpha,5.1\nblock 3,Alpha,6.89\nblock 5,Beta,7.01\nblock 4,Gamma,5.67\nblock 3,Delta,7.95\nblock 5,Gamma,5.75\nblock 3,Beta,7.54\nblock 4,Alpha,5.65\nblock 1,Alpha,5.83\nblock 1,Beta,6.02\nblock 5,Delta,6.91\nblock 1,Gamma,5.57\nblock 2,Gamma,5.35\nblock 2,Delta,6.09\nblock 1,Delta,6.98\nblock 5,Alpha,6.2\nblock 4,Beta,6.08\n",
+  "F": 27.03492483904138,
+  "p": 1.2678651265644908e-05,
+  "df": [
+   3,
+   12
+  ],
+  "Fblock": 24.67873092799482,
+  "pblock": 1.0294432358256693e-05
+ },
+ "split": {
+  "csv": "block,irrigation,variety,yield_t_ha\nB1,dry,V1,5.46\nB1,dry,V2,5.61\nB1,dry,V3,5.44\nB1,irrigated,V1,5.5\nB1,irrigated,V2,6.03\nB1,irrigated,V3,5.71\nB2,dry,V1,4.89\nB2,dry,V2,5.56\nB2,dry,V3,5.6\nB2,irrigated,V1,6.25\nB2,irrigated,V2,6.76\nB2,irrigated,V3,6.49\nB3,dry,V1,4.89\nB3,dry,V2,5.5\nB3,dry,V3,5.22\nB3,irrigated,V1,5.59\nB3,irrigated,V2,6.61\nB3,irrigated,V3,6.0\nB4,dry,V1,5.63\nB4,dry,V2,6.28\nB4,dry,V3,6.12\nB4,irrigated,V1,5.86\nB4,irrigated,V2,6.54\nB4,irrigated,V3,6.48\n",
+  "t": -2.8530722579019088,
+  "p": 0.0649449877690828
+ },
+ "quadrats": {
+  "csv": "site,quadrat,grazing,plant_cover_pct\nsite1,Q1,ungrazed,63.2\nsite1,Q2,ungrazed,62.0\nsite1,Q3,ungrazed,52.8\nsite1,Q4,ungrazed,73.1\nsite1,Q5,ungrazed,68.0\nsite2,Q1,grazed,43.4\nsite2,Q2,grazed,41.5\nsite2,Q3,grazed,42.7\nsite2,Q4,grazed,54.5\nsite2,Q5,grazed,27.7\nsite3,Q1,ungrazed,56.1\nsite3,Q2,ungrazed,53.7\nsite3,Q3,ungrazed,54.6\nsite3,Q4,ungrazed,49.9\nsite3,Q5,ungrazed,48.2\nsite4,Q1,grazed,22.3\nsite4,Q2,grazed,28.4\nsite4,Q3,grazed,48.9\nsite4,Q4,grazed,41.4\nsite4,Q5,grazed,30.1\nsite5,Q1,ungrazed,69.4\nsite5,Q2,ungrazed,56.1\nsite5,Q3,ungrazed,50.9\nsite5,Q4,ungrazed,48.1\nsite5,Q5,ungrazed,69.1\nsite6,Q1,grazed,44.0\nsite6,Q2,grazed,44.6\nsite6,Q3,grazed,36.6\nsite6,Q4,grazed,47.0\nsite6,Q5,grazed,23.9\nsite7,Q1,ungrazed,63.6\nsite7,Q2,ungrazed,56.6\nsite7,Q3,ungrazed,43.8\nsite7,Q4,ungrazed,37.5\nsite7,Q5,ungrazed,41.6\nsite8,Q1,grazed,41.5\nsite8,Q2,grazed,56.7\nsite8,Q3,grazed,42.4\nsite8,Q4,grazed,42.4\nsite8,Q5,grazed,56.4\n",
+  "p": 0.014573246333495073,
+  "t": 3.4293572426666654
+ },
+ "prepost": {
+  "csv": "student,class,pre_test,post_test\ns01,class A,58.1,62.0\ns02,class A,42.9,47.9\ns03,class A,69.4,70.6\ns04,class A,70.7,82.3\ns05,class A,66.2,67.9\ns06,class A,74.4,84.6\ns07,class A,57.8,65.5\ns08,class A,68.3,69.2\ns09,class A,51.2,53.9\ns10,class A,51.9,58.2\ns11,class B,49.7,45.5\ns12,class B,49.0,60.7\ns13,class B,44.6,53.6\ns14,class B,72.9,64.5\ns15,class B,66.4,64.2\ns16,class B,59.5,66.4\ns17,class B,57.9,56.1\ns18,class B,53.3,60.9\ns19,class B,36.6,39.5\ns20,class B,29.3,38.9\ns21,class C,38.5,42.2\ns22,class C,60.5,63.8\ns23,class C,69.1,83.7\ns24,class C,65.1,74.6\ns25,class C,42.1,48.8\ns26,class C,38.6,40.6\ns27,class C,62.8,67.0\ns28,class C,75.8,75.6\ns29,class C,70.8,74.8\ns30,class C,34.4,35.6\ns31,class D,56.8,70.1\ns32,class D,60.2,76.0\ns33,class D,54.5,49.1\ns34,class D,51.5,46.6\ns35,class D,61.2,61.1\ns36,class D,84.9,82.8\ns37,class D,63.9,69.1\ns38,class D,59.5,70.9\ns39,class D,74.6,82.7\ns40,class D,36.6,42.3\n",
+  "p": 1.482264020753319e-05,
+  "t": 4.946561781235976
+ },
+ "quest": {
+  "csv": "id,group,anx1,anx2,anx3_r,anx4,dep1,dep2_r,dep3,dep4\nid01,waitlist,3,2,4,2,4,3,3,4\nid02,waitlist,2,2,2,2,3,3,3,3\nid03,waitlist,4,3,2,3,3,1,4,4\nid04,waitlist,3,2,2,3,4,4,4,3\nid05,waitlist,4,3,2,3,4,3,4,2\nid06,waitlist,4,3,2,4,5,1,5,4\nid07,waitlist,4,2,3,3,3,3,3,3\nid08,waitlist,3,4,2,4,3,2,4,4\nid09,waitlist,3,4,3,4,4,2,4,5\nid10,waitlist,3,3,4,3,5,3,4,4\nid11,waitlist,3,3,4,2,3,3,3,3\nid12,waitlist,3,5,2,4,3,3,3,3\nid13,waitlist,5,5,2,5,4,3,3,4\nid14,waitlist,4,4,2,5,4,1,5,5\nid15,waitlist,2,3,3,4,3,3,2,4\nid16,waitlist,4,3,2,4,4,3,4,4\nid17,waitlist,3,4,3,4,2,3,1,3\nid18,waitlist,5,5,3,4,4,2,3,3\nid19,waitlist,3,3,3,3,4,1,5,3\nid20,waitlist,4,4,3,4,3,2,3,3\nid21,waitlist,3,4,3,3,4,2,4,4\nid22,waitlist,3,5,3,5,2,4,3,2\nid23,waitlist,3,3,3,4,2,3,2,2\nid24,waitlist,3,3,4,3,3,3,3,4\nid25,waitlist,3,4,3,3,5,2,5,4\nid26,waitlist,5,4,1,4,3,3,3,3\nid27,waitlist,3,3,2,4,2,4,3,3\nid28,waitlist,5,5,1,5,2,4,2,3\nid29,waitlist,2,3,5,2,4,2,4,5\nid30,waitlist,4,3,2,5,3,2,4,3\nid31,therapy,2,3,4,2,3,2,3,4\nid32,therapy,2,3,2,3,3,3,3,3\nid33,therapy,2,4,3,3,3,3,3,3\nid34,therapy,3,3,5,2,4,2,5,3\nid35,therapy,3,4,3,2,4,2,4,4\nid36,therapy,1,2,4,2,3,4,2,2\nid37,therapy,4,5,2,4,4,3,4,3\nid38,therapy,4,3,3,2,1,3,1,1\nid39,therapy,2,3,3,3,2,3,2,3\nid40,therapy,2,2,4,1,2,4,2,2\nid41,therapy,2,2,3,2,3,4,2,2\nid42,therapy,2,3,3,2,3,3,2,2\nid43,therapy,1,2,3,2,2,4,1,1\nid44,therapy,2,3,4,2,3,3,3,2\nid45,therapy,3,4,3,4,3,4,2,3\nid46,therapy,2,2,4,2,3,3,3,3\nid47,therapy,2,1,5,2,2,4,3,4\nid48,therapy,2,3,3,3,3,3,3,4\nid49,therapy,4,4,3,3,4,3,3,2\nid50,therapy,2,2,5,2,3,3,2,3\nid51,therapy,3,4,3,4,2,3,1,2\nid52,therapy,2,2,3,3,5,3,3,3\nid53,therapy,4,2,1,3,4,4,3,2\nid54,therapy,3,1,5,1,2,2,1,2\nid55,therapy,1,1,5,2,2,1,4,3\nid56,therapy,2,3,3,3,3,3,2,2\nid57,therapy,2,2,4,1,3,3,2,3\nid58,therapy,3,4,2,4,4,3,4,3\nid59,therapy,2,3,3,2,4,3,3,2\nid60,therapy,2,3,3,3,3,3,3,2\n",
+  "alpha": {
+   "anx": 0.8572340901108024,
+   "dep": 0.8178752639374745
+  },
+  "score": {
+   "anx": [
+    2.25,
+    2.5,
+    3.5,
+    3.0,
+    3.5,
+    3.75,
+    3.0,
+    3.75,
+    3.5,
+    2.75,
+    2.5,
+    4.0,
+    4.75,
+    4.25,
+    3.0,
+    3.75,
+    3.5,
+    4.25,
+    3.0,
+    3.75,
+    3.25,
+    4.0,
+    3.25,
+    2.75,
+    3.25,
+    4.5,
+    3.5,
+    5.0,
+    2.0,
+    4.0,
+    2.25,
+    3.0,
+    3.0,
+    2.25,
+    3.0,
+    1.75,
+    4.25,
+    3.0,
+    2.75,
+    1.75,
+    2.25,
+    2.5,
+    2.0,
+    2.25,
+    3.5,
+    2.0,
+    1.5,
+    2.75,
+    3.5,
+    1.75,
+    3.5,
+    2.5,
+    3.5,
+    1.5,
+    1.25,
+    2.75,
+    1.75,
+    3.75,
+    2.5,
+    2.75
+   ],
+   "dep": [
+    3.5,
+    3.0,
+    4.0,
+    3.25,
+    3.25,
+    4.75,
+    3.0,
+    3.75,
+    4.25,
+    4.0,
+    3.0,
+    3.0,
+    3.5,
+    4.75,
+    3.0,
+    3.75,
+    2.25,
+    3.5,
+    4.25,
+    3.25,
+    4.0,
+    2.25,
+    2.25,
+    3.25,
+    4.5,
+    3.0,
+    2.5,
+    2.25,
+    4.25,
+    3.5,
+    3.5,
+    3.0,
+    3.0,
+    4.0,
+    4.0,
+    2.25,
+    3.5,
+    1.5,
+    2.5,
+    2.0,
+    2.25,
+    2.5,
+    1.5,
+    2.75,
+    2.5,
+    3.0,
+    2.75,
+    3.25,
+    3.0,
+    2.75,
+    2.0,
+    3.5,
+    2.75,
+    2.25,
+    3.5,
+    2.5,
+    2.75,
+    3.5,
+    3.0,
+    2.75
+   ]
+  }
+ },
+ "stress": {
+  "csv": "strain_pct,stress_mpa\n0.0,0.0\n0.1,16.0\n0.2,40.6\n0.3,57.9\n0.4,80.9\n0.5,101.9\n0.6,119.3\n0.7,141.7\n0.8,160.5\n0.9,179.3\n1.0,200.9\n1.1,222.5\n1.2,237.0\n1.3,260.4\n1.4,278.0\n1.5,299.8\n1.6,302.4\n1.7,304.9\n1.8,307.0\n1.9,307.4\n2.0,313.3\n2.1,313.1\n2.2,317.0\n2.3,319.8\n2.4,324.0\n2.5,322.9\n2.6,330.2\n2.7,328.5\n2.8,331.3\n2.9,336.2\n3.0,342.1\n3.1,340.2\n3.2,339.4\n3.3,343.7\n3.4,348.6\n3.5,350.8\n3.6,354.7\n3.7,354.3\n3.8,359.1\n3.9,361.7\n4.0,362.0\n4.1,362.6\n4.2,366.7\n4.3,367.4\n4.4,370.9\n4.5,372.1\n4.6,375.6\n4.7,382.0\n4.8,383.5\n4.9,387.5\n5.0,384.6\n5.1,391.4\n5.2,393.1\n5.3,400.1\n5.4,397.9\n5.5,400.0\n5.6,404.6\n5.7,403.7\n5.8,407.8\n5.9,413.6\n6.0,415.2\n"
+ },
+ "runs": {
+  "csv": "run,g_m_s2\n1,9.8215\n2,9.8009\n3,9.8018\n4,9.774\n5,9.7895\n6,9.81\n7,9.798\n8,9.8085\n9,9.8056\n10,9.8116\n11,9.7949\n12,9.8154\n13,9.8026\n14,9.7971\n15,9.8208\n",
+  "mean": 9.80348,
+  "sd": 0.012317362890303834
+ },
+ "log": {
+  "csv": "timestamp,temp_inlet_c,temp_outlet_c,pressure_kpa\n2026-03-01 09:00:00,20.94,20.43,101.28\n2026-03-01 09:00:10,20.85,20.44,101.26\n2026-03-01 09:00:20,20.8,20.53,101.24\n2026-03-01 09:00:30,20.75,20.56,101.26\n2026-03-01 09:00:40,20.73,20.51,101.27\n2026-03-01 09:00:50,20.75,20.5,101.26\n2026-03-01 09:01:00,20.75,20.53,101.3\n2026-03-01 09:01:10,20.78,20.51,101.3\n2026-03-01 09:01:20,20.85,20.53,101.34\n2026-03-01 09:01:30,20.83,20.51,101.37\n2026-03-01 09:01:40,20.64,20.45,101.35\n2026-03-01 09:01:50,20.7,20.45,101.34\n2026-03-01 09:02:00,20.7,20.54,101.32\n2026-03-01 09:02:10,20.73,20.55,101.33\n2026-03-01 09:02:20,20.68,20.59,101.33\n2026-03-01 09:02:30,20.64,20.56,101.3\n2026-03-01 09:02:40,20.65,20.5,101.33\n2026-03-01 09:02:50,20.6,20.59,101.3\n2026-03-01 09:03:00,20.63,20.61,101.31\n2026-03-01 09:03:10,20.61,20.66,101.31\n2026-03-01 09:03:20,20.62,20.68,101.28\n2026-03-01 09:03:30,20.61,20.64,101.27\n2026-03-01 09:03:40,20.64,20.6,101.32\n2026-03-01 09:03:50,20.69,20.55,101.34\n2026-03-01 09:04:00,20.68,20.55,101.34\n2026-03-01 09:04:10,20.72,20.56,101.32\n2026-03-01 09:04:20,20.73,20.58,101.31\n2026-03-01 09:04:30,20.72,20.6,101.3\n2026-03-01 09:04:40,20.66,20.59,101.29\n2026-03-01 09:04:50,20.66,20.57,101.28\n2026-03-01 09:05:00,20.59,20.55,101.29\n2026-03-01 09:05:10,20.61,20.55,101.28\n2026-03-01 09:05:20,20.61,20.47,101.31\n2026-03-01 09:05:30,20.53,20.48,101.33\n2026-03-01 09:05:40,20.54,20.45,101.32\n2026-03-01 09:05:50,20.53,20.45,101.33\n2026-03-01 09:06:00,20.63,20.36,101.34\n2026-03-01 09:06:10,20.69,20.41,101.34\n2026-03-01 09:06:20,20.74,20.36,101.34\n2026-03-01 09:06:30,20.76,20.31,101.35\n2026-03-01 09:06:40,20.76,20.43,101.34\n2026-03-01 09:06:50,20.73,20.46,101.35\n2026-03-01 09:07:00,20.68,20.42,101.31\n2026-03-01 09:07:10,20.64,20.43,101.32\n2026-03-01 09:07:20,20.62,20.39,101.31\n2026-03-01 09:07:30,20.6,20.43,101.32\n2026-03-01 09:07:40,20.59,20.48,101.32\n2026-03-01 09:07:50,20.6,20.44,101.35\n2026-03-01 09:08:00,20.68,20.42,101.38\n2026-03-01 09:08:10,20.65,20.39,101.36\n2026-03-01 09:08:20,20.63,20.4,101.33\n2026-03-01 09:08:30,20.6,20.41,101.37\n2026-03-01 09:08:40,20.61,20.47,101.35\n2026-03-01 09:08:50,20.72,20.44,101.36\n2026-03-01 09:09:00,20.7,20.44,101.35\n2026-03-01 09:09:10,20.7,20.45,101.35\n2026-03-01 09:09:20,20.73,20.39,101.33\n2026-03-01 09:09:30,20.67,20.47,101.35\n2026-03-01 09:09:40,20.66,20.41,101.33\n2026-03-01 09:09:50,20.66,20.5,101.34\n2026-03-01 09:10:00,20.63,20.45,101.34\n2026-03-01 09:10:10,20.65,20.55,101.33\n2026-03-01 09:10:20,20.59,20.58,101.33\n2026-03-01 09:10:30,20.69,20.56,101.34\n2026-03-01 09:10:40,20.74,20.51,101.32\n2026-03-01 09:10:50,20.73,20.54,101.34\n2026-03-01 09:11:00,20.83,20.59,101.37\n2026-03-01 09:11:10,20.82,20.56,101.38\n2026-03-01 09:11:20,20.88,20.58,101.38\n2026-03-01 09:11:30,20.92,20.57,101.39\n2026-03-01 09:11:40,20.98,20.58,101.36\n2026-03-01 09:11:50,20.98,20.55,101.39\n2026-03-01 09:12:00,20.92,20.6,101.38\n2026-03-01 09:12:10,20.93,20.57,101.38\n2026-03-01 09:12:20,20.89,20.55,101.36\n2026-03-01 09:12:30,21.01,20.55,101.38\n2026-03-01 09:12:40,21.09,20.61,101.4\n2026-03-01 09:12:50,21.15,20.55,101.39\n2026-03-01 09:13:00,21.1,20.54,101.38\n2026-03-01 09:13:10,21.08,20.55,101.38\n2026-03-01 09:13:20,21.16,20.49,101.38\n2026-03-01 09:13:30,21.24,20.52,101.39\n2026-03-01 09:13:40,21.28,20.53,101.37\n2026-03-01 09:13:50,21.41,20.49,101.37\n2026-03-01 09:14:00,21.52,20.4,101.37\n2026-03-01 09:14:10,21.53,20.44,101.38\n2026-03-01 09:14:20,21.54,20.46,101.34\n2026-03-01 09:14:30,21.57,20.42,101.34\n2026-03-01 09:14:40,21.53,20.4,101.31\n2026-03-01 09:14:50,21.56,20.36,101.31\n2026-03-01 09:15:00,21.57,20.35,101.31\n2026-03-01 09:15:10,21.55,20.42,101.29\n2026-03-01 09:15:20,21.58,20.45,101.29\n2026-03-01 09:15:30,21.52,20.34,101.27\n2026-03-01 09:15:40,21.52,20.41,101.27\n2026-03-01 09:15:50,21.55,20.37,101.26\n2026-03-01 09:16:00,21.66,20.34,101.27\n2026-03-01 09:16:10,21.65,20.35,101.29\n2026-03-01 09:16:20,21.65,20.37,101.24\n2026-03-01 09:16:30,21.65,20.33,101.23\n2026-03-01 09:16:40,21.62,20.34,101.23\n2026-03-01 09:16:50,21.66,20.31,101.2\n2026-03-01 09:17:00,21.72,20.36,101.22\n2026-03-01 09:17:10,21.74,20.37,101.28\n2026-03-01 09:17:20,21.75,20.38,101.24\n2026-03-01 09:17:30,21.68,20.36,101.3\n2026-03-01 09:17:40,21.66,20.45,101.3\n2026-03-01 09:17:50,21.76,20.47,101.28\n2026-03-01 09:18:00,21.76,20.48,101.28\n2026-03-01 09:18:10,21.78,20.42,101.32\n2026-03-01 09:18:20,21.75,20.44,101.35\n2026-03-01 09:18:30,21.65,20.45,101.36\n2026-03-01 09:18:40,21.69,20.54,101.35\n2026-03-01 09:18:50,21.69,20.55,101.35\n2026-03-01 09:19:00,21.68,20.57,101.34\n2026-03-01 09:19:10,21.62,20.67,101.33\n2026-03-01 09:19:20,21.62,20.77,101.31\n2026-03-01 09:19:30,21.73,20.81,101.33\n2026-03-01 09:19:40,21.77,20.82,101.35\n2026-03-01 09:19:50,21.75,20.84,101.35\n2026-03-01 09:20:00,21.69,20.89,101.33\n2026-03-01 09:20:10,21.65,20.98,101.31\n2026-03-01 09:20:20,21.74,20.94,101.29\n2026-03-01 09:20:30,21.68,20.96,101.3\n2026-03-01 09:20:40,21.66,20.9,101.3\n2026-03-01 09:20:50,21.64,20.9,101.35\n2026-03-01 09:21:00,21.61,20.88,101.34\n2026-03-01 09:21:10,21.66,20.9,101.34\n2026-03-01 09:21:20,21.56,20.99,101.28\n2026-03-01 09:21:30,21.53,21.0,101.32\n2026-03-01 09:21:40,21.46,21.03,101.33\n2026-03-01 09:21:50,21.56,21.0,101.32\n2026-03-01 09:22:00,21.61,21.09,101.27\n2026-03-01 09:22:10,21.57,20.99,101.27\n2026-03-01 09:22:20,21.61,21.02,101.23\n2026-03-01 09:22:30,21.65,20.97,101.21\n2026-03-01 09:22:40,21.58,20.91,101.22\n2026-03-01 09:22:50,21.6,20.84,101.23\n2026-03-01 09:23:00,21.61,20.89,101.22\n2026-03-01 09:23:10,21.67,20.92,101.23\n2026-03-01 09:23:20,21.69,20.95,101.2\n2026-03-01 09:23:30,21.7,20.87,101.21\n2026-03-01 09:23:40,21.76,20.92,101.2\n2026-03-01 09:23:50,21.82,20.84,101.2\n2026-03-01 09:24:00,21.82,20.82,101.19\n2026-03-01 09:24:10,21.85,20.87,101.2\n2026-03-01 09:24:20,21.82,20.91,101.21\n2026-03-01 09:24:30,21.87,20.96,101.22\n2026-03-01 09:24:40,21.85,20.96,101.27\n2026-03-01 09:24:50,21.95,21.04,101.26\n2026-03-01 09:25:00,21.96,21.04,101.24\n2026-03-01 09:25:10,22.06,20.93,101.24\n2026-03-01 09:25:20,22.08,20.92,101.22\n2026-03-01 09:25:30,22.06,20.89,101.19\n2026-03-01 09:25:40,22.06,20.81,101.2\n2026-03-01 09:25:50,22.14,20.79,101.21\n2026-03-01 09:26:00,22.05,20.8,101.22\n2026-03-01 09:26:10,21.98,20.84,101.24\n2026-03-01 09:26:20,21.98,20.84,101.24\n2026-03-01 09:26:30,21.96,20.8,101.25\n2026-03-01 09:26:40,21.96,20.84,101.24\n2026-03-01 09:26:50,21.96,20.85,101.24\n2026-03-01 09:27:00,21.91,20.88,101.24\n2026-03-01 09:27:10,21.91,20.92,101.24\n2026-03-01 09:27:20,21.9,20.97,101.24\n2026-03-01 09:27:30,21.91,21.0,101.24\n2026-03-01 09:27:40,21.82,20.98,101.28\n2026-03-01 09:27:50,21.73,20.96,101.31\n2026-03-01 09:28:00,21.58,21.0,101.29\n2026-03-01 09:28:10,21.6,20.95,101.27\n2026-03-01 09:28:20,21.64,20.91,101.28\n2026-03-01 09:28:30,21.7,20.93,101.31\n2026-03-01 09:28:40,21.72,20.81,101.31\n2026-03-01 09:28:50,21.66,20.76,101.34\n2026-03-01 09:29:00,21.64,20.7,101.38\n2026-03-01 09:29:10,21.57,20.68,101.36\n2026-03-01 09:29:20,21.6,20.66,101.39\n2026-03-01 09:29:30,21.68,20.6,101.39\n2026-03-01 09:29:40,21.68,20.61,101.44\n2026-03-01 09:29:50,21.74,20.57,101.43\n",
+  "cols": [
+   "temp_inlet_c",
+   "temp_outlet_c",
+   "pressure_kpa"
+  ],
+  "n": 180
+ },
+ "sessions": {
+  "csv": "athlete,session,sprint_30m_s\nathlete 01,1,4.374\nathlete 01,2,4.431\nathlete 01,3,4.38\nathlete 01,4,4.355\nathlete 01,5,4.367\nathlete 01,6,4.355\nathlete 01,7,4.333\nathlete 01,8,4.388\nathlete 02,1,4.647\nathlete 02,2,4.649\nathlete 02,3,4.627\nathlete 02,4,4.595\nathlete 02,5,4.627\nathlete 02,6,4.597\nathlete 02,7,4.608\nathlete 02,8,4.577\nathlete 03,1,4.469\nathlete 03,2,4.443\nathlete 03,3,4.449\nathlete 03,4,4.397\nathlete 03,5,4.359\nathlete 03,6,4.337\nathlete 03,7,4.369\nathlete 03,8,4.363\nathlete 04,1,4.239\nathlete 04,2,4.13\nathlete 04,3,4.204\nathlete 04,4,4.121\nathlete 04,5,4.045\nathlete 04,6,4.11\nathlete 04,7,4.142\nathlete 04,8,4.127\nathlete 05,1,4.391\nathlete 05,2,4.427\nathlete 05,3,4.413\nathlete 05,4,4.439\nathlete 05,5,4.356\nathlete 05,6,4.414\nathlete 05,7,4.265\nathlete 05,8,4.326\nathlete 06,1,4.542\nathlete 06,2,4.492\nathlete 06,3,4.444\nathlete 06,4,4.503\nathlete 06,5,4.428\nathlete 06,6,4.532\nathlete 06,7,4.372\nathlete 06,8,4.427\nathlete 07,1,4.363\nathlete 07,2,4.418\nathlete 07,3,4.366\nathlete 07,4,4.273\nathlete 07,5,4.352\nathlete 07,6,4.355\nathlete 07,7,4.333\nathlete 07,8,4.31\nathlete 08,1,4.273\nathlete 08,2,4.296\nathlete 08,3,4.269\nathlete 08,4,4.202\nathlete 08,5,4.301\nathlete 08,6,4.255\nathlete 08,7,4.26\nathlete 08,8,4.194\nathlete 09,1,4.646\nathlete 09,2,4.527\nathlete 09,3,4.594\nathlete 09,4,4.58\nathlete 09,5,4.552\nathlete 09,6,4.563\nathlete 09,7,4.492\nathlete 09,8,4.558\nathlete 10,1,4.498\nathlete 10,2,4.377\nathlete 10,3,4.393\nathlete 10,4,4.341\nathlete 10,5,4.397\nathlete 10,6,4.343\nathlete 10,7,4.349\nathlete 10,8,4.292\nathlete 11,1,4.409\nathlete 11,2,4.453\nathlete 11,3,4.47\nathlete 11,4,4.34\nathlete 11,5,4.439\nathlete 11,6,4.362\nathlete 11,7,4.295\nathlete 11,8,4.373\nathlete 12,1,4.418\nathlete 12,2,4.495\nathlete 12,3,4.36\nathlete 12,4,4.427\nathlete 12,5,4.451\nathlete 12,6,4.448\nathlete 12,7,4.353\nathlete 12,8,4.368\n",
+  "Q": 32.41153081510935,
+  "p": 3.406650912079437e-05
+ }
+}

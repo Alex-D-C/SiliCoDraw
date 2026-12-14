@@ -1,0 +1,236 @@
+{
+ "about": "Made by make-ref-social.py (SciPy, statsmodels); made-up data; do not edit by hand.",
+ "software": {
+  "python": "3.14.4",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "statsmodels": "0.15.0"
+ },
+ "agree": {
+  "csv": "respondent,condition,q1_trust,q2_fair,q3_useful,q4_recommend\nR036,intervention,Neither agree nor disagree,Strongly agree,Agree,Strongly agree\nR033,intervention,Neither agree nor disagree,Strongly agree,Agree,Strongly agree\nR047,intervention,Agree,Agree,Neither agree nor disagree,Agree\nR017,control,Disagree,Agree,Neither agree nor disagree,Strongly disagree\nR032,intervention,Agree,Strongly agree,Strongly agree,Agree\nR053,intervention,Neither agree nor disagree,Agree,Agree,Neither agree nor disagree\nR015,control,Agree,Neither agree nor disagree,Neither agree nor disagree,Agree\nR042,intervention,Agree,Strongly agree,Agree,Agree\nR005,control,Disagree,Agree,Strongly agree,Disagree\nR028,control,Agree,Neither agree nor disagree,Neither agree nor disagree,Agree\nR023,control,Strongly agree,Neither agree nor disagree,Disagree,Neither agree nor disagree\nR012,control,Neither agree nor disagree,Agree,Agree,Neither agree nor disagree\nR039,intervention,Disagree,Agree,Agree,Agree\nR041,intervention,Disagree,Neither agree nor disagree,Strongly agree,Agree\nR011,control,Neither agree nor disagree,Disagree,Neither agree nor disagree,Neither agree nor disagree\nR038,intervention,Agree,Neither agree nor disagree,Agree,Strongly agree\nR037,intervention,Agree,Strongly agree,Agree,Neither agree nor disagree\nR004,control,Strongly disagree,Agree,Neither agree nor disagree,Neither agree nor disagree\nR018,control,Neither agree nor disagree,Disagree,Neither agree nor disagree,Neither agree nor disagree\nR016,control,Disagree,Agree,Neither agree nor disagree,Agree\nR003,control,Agree,Disagree,Neither agree nor disagree,Agree\nR054,intervention,Strongly agree,Neither agree nor disagree,Agree,Agree\nR059,intervention,Agree,Strongly agree,Agree,Agree\nR057,intervention,Agree,Neither agree nor disagree,Neither agree nor disagree,Agree\nR043,intervention,Agree,Agree,Agree,Neither agree nor disagree\nR052,intervention,Disagree,Neither agree nor disagree,Agree,Agree\nR024,control,Disagree,Disagree,Strongly disagree,Disagree\nR048,intervention,Neither agree nor disagree,Strongly agree,Neither agree nor disagree,Agree\nR014,control,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree,Neither agree nor disagree\nR027,control,Agree,Neither agree nor disagree,Agree,Agree\nR007,control,Neither agree nor disagree,Agree,Neither agree nor disagree,Neither agree nor disagree\nR022,control,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree\nR008,control,Neither agree nor disagree,Agree,Agree,Strongly agree\nR040,intervention,Agree,Strongly agree,Agree,Neither agree nor disagree\nR031,intervention,Strongly agree,Agree,Strongly agree,Strongly agree\nR025,control,Agree,Agree,Neither agree nor disagree,Disagree\nR050,intervention,Agree,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree\nR020,control,Disagree,Neither agree nor disagree,Disagree,Neither agree nor disagree\nR045,intervention,Agree,Neither agree nor disagree,Strongly agree,Strongly agree\nR009,control,Agree,Neither agree nor disagree,Agree,Agree\nR001,control,Neither agree nor disagree,Strongly agree,Neither agree nor disagree,Agree\nR049,intervention,Agree,Agree,Agree,Agree\nR013,control,Agree,Neither agree nor disagree,Agree,Disagree\nR058,intervention,Disagree,Neither agree nor disagree,Agree,Neither agree nor disagree\nR006,control,Strongly agree,Strongly agree,Strongly agree,Disagree\nR034,intervention,Neither agree nor disagree,Neither agree nor disagree,Agree,Agree\nR035,intervention,Agree,Agree,Agree,Strongly agree\nR044,intervention,Neither agree nor disagree,Disagree,Neither agree nor disagree,Neither agree nor disagree\nR051,intervention,Neither agree nor disagree,Agree,Agree,Strongly agree\nR055,intervention,Agree,Agree,Agree,Strongly agree\nR056,intervention,Agree,Strongly agree,Agree,Strongly agree\nR060,intervention,Strongly agree,Disagree,Disagree,Strongly agree\nR029,control,Neither agree nor disagree,Agree,Agree,Neither agree nor disagree\nR026,control,Neither agree nor disagree,Agree,Neither agree nor disagree,Disagree\nR002,control,Disagree,Neither agree nor disagree,Disagree,Disagree\nR030,control,Disagree,Agree,Neither agree nor disagree,Neither agree nor disagree\nR010,control,Neither agree nor disagree,Disagree,Agree,Neither agree nor disagree\nR019,control,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Agree\nR046,intervention,Neither agree nor disagree,Disagree,Neither agree nor disagree,Strongly agree\nR021,control,Agree,Neither agree nor disagree,Strongly agree,Agree\n",
+  "U": 323.0,
+  "p": 0.048696066712140364,
+  "n": [
+   30,
+   30
+  ]
+ },
+ "yesno": {
+  "csv": "respondent,region,voted\nP001,North,Yes\nP002,North,No\nP003,South,No\nP004,South,Yes\nP005,West,No\nP006,North,Yes\nP007,East,No\nP008,South,Yes\nP009,West,Yes\nP010,North,Yes\nP011,South,No\nP012,South,Yes\nP013,North,Yes\nP014,North,No\nP015,North,Yes\nP016,East,No\nP017,East,No\nP018,West,No\nP019,West,No\nP020,North,No\nP021,South,No\nP022,North,Yes\nP023,East,No\nP024,West,No\nP025,East,No\nP026,North,Yes\nP027,East,Yes\nP028,South,No\nP029,South,Yes\nP030,North,No\nP031,North,Yes\nP032,South,Yes\nP033,South,No\nP034,South,Yes\nP035,West,Yes\nP036,North,Yes\nP037,North,Yes\nP038,East,No\nP039,West,No\nP040,South,No\nP041,South,No\nP042,South,No\nP043,South,Yes\nP044,West,No\nP045,North,No\nP046,West,No\nP047,South,Yes\nP048,North,Yes\nP049,East,No\nP050,North,Yes\nP051,East,Yes\nP052,East,Yes\nP053,West,No\nP054,South,Yes\nP055,South,No\nP056,North,No\nP057,North,Yes\nP058,East,Yes\nP059,North,No\nP060,West,Yes\nP061,North,No\nP062,East,No\nP063,East,Yes\nP064,North,Yes\nP065,North,No\nP066,East,Yes\nP067,East,No\nP068,West,No\nP069,West,No\nP070,North,Yes\nP071,North,Yes\nP072,South,Yes\nP073,East,Yes\nP074,South,Yes\nP075,East,No\nP076,East,No\nP077,South,No\nP078,North,Yes\nP079,West,Yes\nP080,West,No\nP081,West,Yes\nP082,East,Yes\nP083,North,Yes\nP084,East,Yes\nP085,North,Yes\nP086,East,Yes\nP087,South,No\nP088,North,Yes\nP089,East,No\nP090,West,Yes\nP091,North,Yes\nP092,East,No\nP093,East,Yes\nP094,South,Yes\nP095,East,No\nP096,South,Yes\nP097,East,Yes\nP098,West,No\nP099,North,Yes\nP100,South,Yes\nP101,West,Yes\nP102,South,No\nP103,East,Yes\nP104,South,Yes\nP105,East,Yes\nP106,North,Yes\nP107,West,Yes\nP108,South,No\nP109,West,Yes\nP110,East,No\nP111,West,No\nP112,South,No\nP113,West,No\nP114,West,No\nP115,South,No\nP116,West,No\nP117,North,Yes\nP118,North,Yes\nP119,North,Yes\nP120,East,Yes\nP121,East,Yes\nP122,East,Yes\nP123,East,Yes\nP124,East,No\nP125,North,Yes\nP126,West,Yes\nP127,East,Yes\nP128,North,Yes\nP129,North,No\nP130,North,Yes\nP131,East,No\nP132,West,No\nP133,North,No\nP134,North,Yes\nP135,South,Yes\nP136,South,Yes\nP137,South,No\nP138,South,No\nP139,East,Yes\nP140,East,Yes\nP141,North,Yes\nP142,East,No\nP143,North,No\nP144,West,No\nP145,South,No\nP146,West,No\nP147,West,Yes\nP148,North,Yes\nP149,East,No\nP150,West,No\nP151,North,Yes\nP152,East,No\nP153,South,No\nP154,North,Yes\nP155,East,Yes\nP156,East,Yes\nP157,East,No\nP158,North,Yes\nP159,West,Yes\nP160,South,No\nP161,West,Yes\nP162,South,Yes\nP163,South,No\nP164,East,Yes\nP165,North,Yes\nP166,East,No\nP167,South,No\nP168,West,No\nP169,South,No\nP170,West,Yes\nP171,West,No\nP172,North,Yes\nP173,East,Yes\nP174,South,No\nP175,West,Yes\nP176,South,No\nP177,North,Yes\nP178,West,No\nP179,North,No\nP180,East,No\nP181,North,Yes\nP182,North,No\nP183,North,Yes\nP184,West,No\nP185,North,Yes\nP186,West,No\nP187,North,No\nP188,West,No\nP189,North,No\nP190,East,No\nP191,North,Yes\nP192,North,Yes\nP193,North,Yes\nP194,East,No\nP195,South,No\nP196,North,Yes\nP197,South,Yes\nP198,South,No\nP199,South,Yes\nP200,North,Yes\nP201,West,Yes\nP202,North,Yes\nP203,West,Yes\nP204,West,Yes\nP205,North,Yes\nP206,East,No\nP207,West,Yes\nP208,East,Yes\nP209,North,Yes\nP210,South,Yes\nP211,North,Yes\nP212,West,No\nP213,North,No\nP214,East,Yes\nP215,West,No\nP216,East,No\nP217,West,No\n",
+  "chi2": 17.864910011906282,
+  "p": 0.0004689865343036619,
+  "df": 3
+ },
+ "counts": {
+  "csv": "education,Strongly disagree,Disagree,Neither agree nor disagree,Agree,Strongly agree\nHigh school,30,30,31,23,22\nBachelor,19,8,24,37,20\nMaster,35,39,37,33,21\nDoctorate,10,9,24,18,16\n",
+  "chi2": 28.85730991800314,
+  "p": 0.004136748529800909,
+  "df": 12
+ },
+ "waves": {
+  "csv": "respondent,wave,trust_1to7\nID001,2022,6\nID001,2023,5\nID002,2022,2\nID002,2023,2\nID003,2022,4\nID003,2023,4\nID004,2022,5\nID004,2023,3\nID005,2022,3\nID005,2023,2\nID006,2022,2\nID006,2023,2\nID007,2022,4\nID007,2023,6\nID008,2022,3\nID008,2023,5\nID009,2022,5\nID009,2023,5\nID010,2022,3\nID010,2023,3\nID011,2022,7\nID011,2023,7\nID012,2022,3\nID012,2023,3\nID013,2022,2\nID013,2023,3\nID014,2022,3\nID014,2023,3\nID015,2022,5\nID015,2023,5\nID016,2022,4\nID016,2023,4\nID017,2022,3\nID017,2023,4\nID018,2022,6\nID018,2023,7\nID019,2022,5\nID019,2023,5\nID020,2022,1\nID020,2023,1\nID021,2022,4\nID021,2023,5\nID022,2022,6\nID022,2023,6\nID023,2022,6\nID023,2023,5\nID024,2022,1\nID024,2023,1\nID025,2022,4\nID025,2023,5\nID026,2022,6\nID026,2023,7\nID027,2022,4\nID027,2023,4\nID028,2022,4\nID028,2023,5\nID029,2022,3\nID029,2023,5\nID030,2022,2\nID030,2023,3\nID031,2022,4\nID031,2023,5\nID032,2022,1\nID032,2023,3\nID033,2022,6\nID033,2023,5\nID034,2022,3\nID034,2023,4\nID035,2022,3\nID035,2023,3\nID036,2022,4\nID036,2023,4\nID037,2022,3\nID037,2023,3\nID038,2022,4\nID038,2023,4\nID039,2022,4\nID039,2023,6\nID040,2022,3\nID040,2023,4\n",
+  "p": 0.018777163890230663,
+  "W": 50.5
+ },
+ "income": {
+  "csv": "household,region,income_usd\nH0001,Rural,17500\nH0002,Remote,18110\nH0003,Remote,14290\nH0004,Suburban,82010\nH0005,Rural,36310\nH0006,Suburban,72770\nH0007,Urban,67280\nH0008,Suburban,49260\nH0009,Suburban,54340\nH0010,Suburban,129570\nH0011,Rural,40470\nH0012,Rural,25150\nH0013,Remote,29440\nH0014,Rural,15640\nH0015,Urban,85010\nH0016,Suburban,67850\nH0017,Remote,29150\nH0018,Rural,58980\nH0019,Remote,109490\nH0020,Suburban,29990\nH0021,Urban,24290\nH0022,Urban,62880\nH0023,Suburban,87970\nH0024,Suburban,58350\nH0025,Rural,19010\nH0026,Urban,14490\nH0027,Suburban,96010\nH0028,Suburban,81270\nH0029,Urban,95830\nH0030,Remote,60600\nH0031,Remote,108770\nH0032,Urban,150280\nH0033,Remote,25170\nH0034,Remote,274100\nH0035,Rural,44850\nH0036,Urban,24610\nH0037,Suburban,30160\nH0038,Suburban,104140\nH0039,Suburban,37420\nH0040,Remote,26640\nH0041,Suburban,83850\nH0042,Remote,11940\nH0043,Rural,63120\nH0044,Rural,63390\nH0045,Rural,29180\nH0046,Suburban,49720\nH0047,Urban,38870\nH0048,Rural,22080\nH0049,Urban,63580\nH0050,Urban,53710\nH0051,Rural,39310\nH0052,Urban,33370\nH0053,Urban,44780\nH0054,Rural,14540\nH0055,Remote,61400\nH0056,Remote,11410\nH0057,Rural,187360\nH0058,Rural,36060\nH0059,Rural,91450\nH0060,Remote,18110\nH0061,Urban,49590\nH0062,Remote,46580\nH0063,Suburban,69650\nH0064,Remote,140940\nH0065,Suburban,30830\nH0066,Rural,72470\nH0067,Remote,59140\nH0068,Rural,91010\nH0069,Remote,15460\nH0070,Rural,5560\nH0071,Urban,37120\nH0072,Remote,10480\nH0073,Urban,99540\nH0074,Suburban,53800\nH0075,Suburban,170730\nH0076,Rural,34410\nH0077,Suburban,26050\nH0078,Rural,53540\nH0079,Remote,8690\nH0080,Remote,31000\nH0081,Urban,60210\nH0082,Suburban,154660\nH0083,Remote,6620\nH0084,Suburban,203530\nH0085,Urban,29450\nH0086,Suburban,15020\nH0087,Suburban,200800\nH0088,Urban,49620\nH0089,Suburban,90900\nH0090,Suburban,99150\nH0091,Suburban,8310\nH0092,Urban,105860\nH0093,Suburban,21920\nH0094,Remote,63530\nH0095,Suburban,100940\nH0096,Urban,114660\nH0097,Suburban,8050\nH0098,Suburban,50330\nH0099,Rural,45980\nH0100,Remote,27070\nH0101,Urban,15930\nH0102,Suburban,68440\nH0103,Remote,38960\nH0104,Rural,63620\nH0105,Urban,56200\nH0106,Rural,15550\nH0107,Remote,83260\nH0108,Rural,91380\nH0109,Urban,61360\nH0110,Urban,22170\nH0111,Suburban,40680\nH0112,Remote,76980\nH0113,Remote,26980\nH0114,Suburban,15530\nH0115,Suburban,60230\nH0116,Rural,79480\nH0117,Rural,22730\nH0118,Suburban,113710\nH0119,Suburban,132380\nH0120,Remote,13490\nH0121,Suburban,100860\nH0122,Remote,25260\nH0123,Remote,45390\nH0124,Rural,37930\nH0125,Urban,186010\nH0126,Urban,153640\nH0127,Rural,45360\nH0128,Urban,86150\nH0129,Remote,26910\nH0130,Urban,102730\nH0131,Rural,122510\nH0132,Suburban,42890\nH0133,Rural,58040\nH0134,Urban,98140\nH0135,Urban,42400\nH0136,Remote,89680\nH0137,Suburban,88010\nH0138,Rural,22710\nH0139,Remote,20870\nH0140,Remote,32640\nH0141,Remote,25410\nH0142,Remote,194050\nH0143,Rural,35850\nH0144,Rural,82270\nH0145,Remote,18080\nH0146,Suburban,83000\nH0147,Remote,15240\nH0148,Rural,6900\nH0149,Remote,23330\nH0150,Urban,66360\nH0151,Suburban,106330\nH0152,Remote,14130\nH0153,Rural,7460\nH0154,Suburban,95840\nH0155,Remote,80790\nH0156,Remote,37920\nH0157,Remote,54030\nH0158,Suburban,26630\nH0159,Rural,28280\nH0160,Rural,23560\nH0161,Urban,100650\nH0162,Suburban,47620\nH0163,Rural,36650\nH0164,Suburban,682060\nH0165,Rural,42720\nH0166,Rural,13900\nH0167,Remote,15530\nH0168,Suburban,9950\nH0169,Suburban,255090\nH0170,Urban,96550\nH0171,Rural,15450\nH0172,Remote,8280\nH0173,Suburban,31340\nH0174,Remote,17700\nH0175,Rural,198540\nH0176,Suburban,22690\nH0177,Suburban,31040\nH0178,Suburban,26520\nH0179,Rural,41240\nH0180,Rural,75570\nH0181,Urban,72120\nH0182,Suburban,55750\nH0183,Urban,44060\nH0184,Rural,29850\nH0185,Suburban,286600\nH0186,Rural,74890\nH0187,Suburban,180870\nH0188,Urban,29290\nH0189,Remote,11850\nH0190,Rural,11990\nH0191,Suburban,43360\nH0192,Urban,30590\nH0193,Urban,28350\n",
+  "H": 23.197650536336067,
+  "p": 3.672776201634377e-05
+ },
+ "wages": {
+  "csv": "person,hourly_wage_usd,education_years,experience_years,female,sector\nw001,31.51,14,27,1,services\nw002,11.25,13,4,0,services\nw003,35.01,12,33,0,retail\nw004,7.48,9,7,1,retail\nw005,34.7,15,29,0,services\nw006,11.03,10,6,1,industry\nw007,36.83,15,22,0,industry\nw008,32.6,13,39,0,industry\nw009,28.85,13,26,0,services\nw010,37.26,14,15,0,industry\nw011,37.64,16,25,1,industry\nw012,9.93,13,9,1,services\nw013,23.79,13,33,1,services\nw014,9.61,15,3,1,services\nw015,24.51,14,5,0,services\nw016,7.88,15,0,0,retail\nw017,25.29,14,9,1,retail\nw018,15.67,13,32,1,retail\nw019,34.34,16,28,1,industry\nw020,22.57,12,35,0,industry\nw021,33.3,15,32,1,services\nw022,24.03,10,38,0,services\nw023,16.12,10,7,0,industry\nw024,19.28,16,1,0,retail\nw025,14.86,9,37,0,services\nw026,16.8,11,20,0,industry\nw027,15.0,14,7,1,retail\nw028,25.97,13,26,1,retail\nw029,12.14,17,4,1,industry\nw030,39.68,18,32,1,services\nw031,21.67,12,13,1,retail\nw032,17.17,16,26,1,industry\nw033,18.06,13,25,0,retail\nw034,47.98,16,18,0,industry\nw035,14.48,12,0,1,industry\nw036,14.87,13,19,0,retail\nw037,21.21,17,20,0,services\nw038,6.93,11,7,1,industry\nw039,34.16,12,17,0,retail\nw040,11.31,8,14,0,retail\nw041,15.63,8,2,1,retail\nw042,11.76,13,1,1,retail\nw043,9.22,12,23,1,retail\nw044,22.39,14,5,0,industry\nw045,18.82,14,26,1,retail\nw046,27.64,14,23,0,industry\nw047,14.14,8,1,0,services\nw048,30.98,13,33,0,services\nw049,21.43,16,14,1,retail\nw050,5.19,8,0,0,services\nw051,13.55,12,21,1,retail\nw052,16.32,11,0,1,retail\nw053,11.51,12,7,1,services\nw054,15.17,12,11,0,retail\nw055,12.6,14,6,0,services\nw056,4.97,12,7,1,retail\nw057,27.99,10,32,0,industry\nw058,21.24,13,36,1,industry\nw059,22.26,12,13,1,retail\nw060,13.93,10,26,0,industry\nw061,23.53,11,26,0,industry\nw062,24.83,10,25,1,industry\nw063,19.06,10,36,0,retail\nw064,27.38,17,12,1,retail\nw065,11.51,11,3,0,retail\nw066,14.65,11,21,0,retail\nw067,14.57,15,17,1,services\nw068,19.84,16,16,1,services\nw069,24.05,15,14,0,services\nw070,22.82,11,37,0,retail\nw071,15.82,10,19,0,retail\nw072,12.78,11,37,1,services\nw073,20.2,12,10,1,services\nw074,26.79,16,23,1,retail\nw075,22.2,13,37,0,retail\nw076,40.94,14,34,0,services\nw077,13.26,8,3,0,industry\nw078,27.94,17,14,0,industry\nw079,23.12,11,25,0,services\nw080,22.03,13,16,1,industry\nw081,27.18,11,28,0,retail\nw082,8.68,13,10,1,retail\nw083,11.72,10,6,1,services\nw084,22.24,13,17,1,industry\nw085,23.56,16,38,1,retail\nw086,15.54,16,1,1,services\nw087,24.49,15,17,1,services\nw088,35.42,12,19,1,services\nw089,20.38,8,9,0,industry\nw090,13.22,9,21,0,industry\nw091,10.28,15,4,1,retail\nw092,5.62,13,6,1,retail\nw093,46.88,15,27,0,industry\nw094,11.51,9,4,0,services\nw095,32.07,9,32,1,retail\nw096,22.28,13,27,1,retail\nw097,24.02,17,23,0,services\nw098,12.41,9,22,0,services\nw099,20.71,14,6,0,retail\nw100,12.43,13,11,0,retail\nw101,89.17,17,22,0,industry\nw102,9.79,10,36,0,retail\nw103,32.1,13,21,1,industry\nw104,18.12,12,6,0,services\nw105,19.77,12,24,0,services\nw106,25.84,10,12,0,retail\nw107,50.1,18,23,0,services\nw108,18.95,15,26,1,retail\nw109,26.96,12,13,0,industry\nw110,36.77,13,38,0,retail\nw111,11.02,11,16,0,industry\nw112,45.77,16,39,0,retail\nw113,10.54,13,4,0,services\nw114,41.62,19,17,0,services\nw115,45.67,13,38,0,retail\nw116,16.99,10,27,1,services\nw117,32.77,10,26,1,industry\nw118,29.52,11,33,1,retail\nw119,27.56,15,10,0,services\nw120,21.04,12,36,0,retail\nw121,21.36,14,16,0,retail\nw122,24.44,12,26,1,industry\nw123,15.28,11,18,1,services\nw124,28.56,14,13,1,services\nw125,18.98,13,9,0,retail\nw126,26.51,17,26,1,industry\nw127,30.68,13,34,0,services\nw128,14.73,10,5,0,industry\nw129,13.07,11,30,1,retail\nw130,31.45,18,25,0,retail\nw131,33.21,18,30,1,retail\nw132,29.02,15,36,0,industry\nw133,24.0,15,29,0,industry\nw134,22.47,11,38,1,retail\nw135,16.67,13,20,0,retail\nw136,18.64,12,12,1,retail\nw137,32.53,16,16,0,retail\nw138,21.26,14,14,1,services\nw139,20.32,11,8,0,retail\nw140,23.32,14,3,0,services\nw141,43.09,15,37,1,services\nw142,27.62,13,2,0,industry\nw143,17.77,10,33,1,industry\nw144,13.62,11,29,1,industry\nw145,26.93,12,26,0,industry\nw146,23.41,14,34,1,services\nw147,24.98,14,10,1,services\nw148,23.45,16,16,0,retail\nw149,40.08,15,36,0,industry\nw150,16.88,14,23,0,industry\nw151,9.39,10,17,1,retail\nw152,13.38,14,25,1,retail\nw153,16.44,14,16,1,industry\nw154,21.66,11,20,1,industry\nw155,28.69,12,35,1,industry\nw156,11.44,10,21,0,industry\nw157,23.76,16,32,0,industry\nw158,16.71,10,33,1,retail\nw159,20.33,10,21,1,retail\nw160,10.59,12,8,0,industry\n",
+  "levels": [
+   "services",
+   "retail",
+   "industry"
+  ],
+  "raw": {
+   "coef": [
+    {
+     "term": "(intercept)",
+     "b": -8.635036965749709,
+     "se": 3.908197845000247,
+     "t": -2.2094677158671745,
+     "p": 0.02861824530276456,
+     "ci": [
+      -16.35563513776488,
+      -0.9144387937345373
+     ]
+    },
+    {
+     "term": "sector: retail",
+     "b": -1.7155049628324075,
+     "se": 1.628304386434446,
+     "t": -1.0535529948358782,
+     "p": 0.29373781664731424,
+     "ci": [
+      -4.93220083340425,
+      1.5011909077394352
+     ]
+    },
+    {
+     "term": "sector: industry",
+     "b": 2.000659218819723,
+     "se": 1.7176400023152565,
+     "t": 1.164772138587234,
+     "p": 0.2459123624221558,
+     "ci": [
+      -1.392518094099671,
+      5.393836531739117
+     ]
+    },
+    {
+     "term": "education_years",
+     "b": 1.9814545828312031,
+     "se": 0.2723984270171523,
+     "t": 7.274104349752489,
+     "p": 1.657031883805856e-11,
+     "ci": [
+      1.4433347431770003,
+      2.519574422485406
+     ]
+    },
+    {
+     "term": "experience_years",
+     "b": 0.3743373491786195,
+     "se": 0.05861020924163449,
+     "t": 6.386896652003493,
+     "p": 1.901371156106051e-09,
+     "ci": [
+      0.2585535807311546,
+      0.4901211176260844
+     ]
+    },
+    {
+     "term": "female",
+     "b": -3.879335451783012,
+     "se": 1.3366892136682653,
+     "t": -2.9021970194081117,
+     "p": 0.004249464324535635,
+     "ci": [
+      -6.5199490309553205,
+      -1.2387218726107032
+     ]
+    }
+   ],
+   "r2": 0.4320547064736341,
+   "adjR2": 0.41361492421628454,
+   "F": 23.430575287917517,
+   "pF": 1.8298871562750697e-17,
+   "dfR": 154.0,
+   "n": 160
+  },
+  "log": {
+   "coef": [
+    {
+     "term": "(intercept)",
+     "b": 1.6367394206582588,
+     "se": 0.16581226394699192,
+     "t": 9.871039582340567,
+     "p": 4.1211978486175325e-18,
+     "ci": [
+      1.3091792733221759,
+      1.9642995679943418
+     ]
+    },
+    {
+     "term": "sector: retail",
+     "b": -0.08528232873876546,
+     "se": 0.06908371771785163,
+     "t": -1.234477986362451,
+     "p": 0.218905219402124,
+     "ci": [
+      -0.22175638810881346,
+      0.051191730631282545
+     ]
+    },
+    {
+     "term": "sector: industry",
+     "b": 0.07140883414169882,
+     "se": 0.0728739405539975,
+     "t": 0.9798953315662534,
+     "p": 0.3286746604711701,
+     "ci": [
+      -0.07255276517920245,
+      0.2153704334626001
+     ]
+    },
+    {
+     "term": "education_years",
+     "b": 0.08305807273835039,
+     "se": 0.011556989095906585,
+     "t": 7.1868262615017136,
+     "p": 2.6771241481124098e-11,
+     "ci": [
+      0.060227378790242446,
+      0.10588876668645833
+     ]
+    },
+    {
+     "term": "experience_years",
+     "b": 0.019140966939251575,
+     "se": 0.002486642659914191,
+     "t": 7.697514101166466,
+     "p": 1.559478652676292e-12,
+     "ci": [
+      0.014228634059495014,
+      0.024053299819008136
+     ]
+    },
+    {
+     "term": "female",
+     "b": -0.1577029641841855,
+     "se": 0.056711423909974926,
+     "t": -2.7807971183112414,
+     "p": 0.006099754359775121,
+     "ci": [
+      -0.2697357048838064,
+      -0.04567022348456459
+     ]
+    }
+   ],
+   "r2": 0.46814174103409123,
+   "adjR2": 0.45087361574299023,
+   "F": 27.11016587743583,
+   "pF": 1.311862701104293e-19,
+   "dfR": 154.0,
+   "n": 160
+  },
+  "skew": 1.7954462562485416
+ },
+ "monthly": {
+  "csv": "month,cpi_index,unemployment_rate\n2015-01,100.16,4.8\n2015-02,100.47,4.8\n2015-03,100.28,4.9\n2015-04,100.35,5.1\n2015-05,100.52,4.9\n2015-06,100.68,4.9\n2015-07,100.65,4.9\n2015-08,101.08,4.7\n2015-09,101.31,4.8\n2015-10,101.57,4.6\n2015-11,102.0,4.6\n2015-12,102.37,4.5\n2016-01,102.32,4.5\n2016-02,102.44,4.7\n2016-03,102.26,4.9\n2016-04,102.54,5.0\n2016-05,102.78,5.1\n2016-06,103.21,5.4\n2016-07,103.3,5.5\n2016-08,103.29,5.6\n2016-09,103.55,5.7\n2016-10,103.77,5.7\n2016-11,104.04,5.6\n2016-12,104.19,5.4\n2017-01,104.41,5.5\n2017-02,104.48,5.9\n2017-03,104.35,6.0\n2017-04,104.24,6.2\n2017-05,104.31,6.5\n2017-06,104.47,6.4\n2017-07,104.5,6.7\n2017-08,104.62,6.8\n2017-09,104.75,6.8\n2017-10,104.97,6.8\n2017-11,105.35,6.9\n2017-12,105.41,6.8\n2018-01,105.75,6.7\n2018-02,105.91,6.9\n2018-03,106.04,6.8\n2018-04,106.08,6.6\n2018-05,106.37,6.6\n2018-06,106.76,6.5\n2018-07,107.19,6.5\n2018-08,107.38,6.5\n2018-09,107.46,6.4\n2018-10,107.63,6.4\n2018-11,107.7,6.6\n2018-12,107.75,6.8\n2019-01,107.7,6.9\n2019-02,107.87,6.8\n2019-03,108.38,7.2\n2019-04,108.45,7.3\n2019-05,108.39,6.9\n2019-06,108.75,6.7\n2019-07,108.87,7.1\n2019-08,108.74,6.9\n2019-09,108.89,6.7\n2019-10,109.13,6.7\n2019-11,109.29,6.6\n2019-12,109.75,6.6\n",
+  "n": 60,
+  "cols": [
+   "cpi_index",
+   "unemployment_rate"
+  ]
+ },
+ "years": {
+  "csv": "Country Name,Country Code,Indicator Name,Indicator Code,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015\n\"Aland\",ALA,\"GDP per capita (current US$)\",NY.GDP.PCAP.CD,33282.9,33941.0,34037.6,35819.0,36860.6,36780.1,37368.2,39051.5,40887.2,41990.6,42549.6,43671.4,43430.9,44485.5,47404.2,46484.8\n\"Borduria\",BOR,\"GDP per capita (current US$)\",NY.GDP.PCAP.CD,19544.9,20859.9,21718.3,21855.4,22086.0,23038.5,23407.0,23986.7,24906.5,25920.0,25676.9,27069.1,27684.2,27661.7,28509.2,28791.4\n\"Carpania\",CAR,\"GDP per capita (current US$)\",NY.GDP.PCAP.CD,37259.3,38207.5,39907.2,38787.4,40090.8,42013.7,42107.4,42632.1,43260.5,47927.2,47675.5,48985.6,49300.6,51547.1,52695.4,53831.8\n\"Dovania\",DOV,\"GDP per capita (current US$)\",NY.GDP.PCAP.CD,..,..,34247.6,34214.3,35566.0,36239.6,37163.7,37826.9,40100.6,40621.6,40507.3,42288.5,42885.3,46433.8,45145.8,47026.4\n\"Estoria\",EST,\"GDP per capita (current US$)\",NY.GDP.PCAP.CD,6811.3,6951.3,6879.5,7345.2,7736.0,7600.8,7838.8,7810.0,8192.0,8570.8,8610.1,8495.7,8974.2,9517.0,9861.2,9606.2\n\"Freedonia\",FRE,\"GDP per capita (current US$)\",NY.GDP.PCAP.CD,..,..,21073.5,21594.6,21967.8,22807.2,22817.5,24234.4,24754.1,25409.7,25997.2,26378.5,26634.6,28366.6,27500.4,29867.2\n",
+  "countries": [
+   "Aland",
+   "Borduria",
+   "Carpania",
+   "Dovania",
+   "Estoria",
+   "Freedonia"
+  ],
+  "points": 92,
+  "label": "GDP per capita (current US$)"
+ },
+ "multi": {
+  "csv": "respondent,age_group,news_sources\nR001,55+,\"Newspaper; Social media\"\nR002,35-54,\"TV; Newspaper; Social media\"\nR003,35-54,\"TV; Newspaper; Social media\"\nR004,18-34,\"Newspaper; Social media\"\nR005,35-54,\"TV; Social media; Friends and family\"\nR006,35-54,\"Social media; Friends and family\"\nR007,35-54,\"Newspaper; Social media; Friends and family\"\nR008,55+,\"TV; Friends and family\"\nR009,55+,\"Social media\"\nR010,18-34,\"TV\"\nR011,35-54,\"TV; Social media; Friends and family\"\nR012,18-34,\"Friends and family\"\nR013,18-34,\"Social media\"\nR014,18-34,\"TV; Social media\"\nR015,18-34,\"Social media\"\nR016,35-54,\"TV\"\nR017,55+,\"TV; Social media; Friends and family\"\nR018,55+,\"TV\"\nR019,55+,\"Friends and family\"\nR020,18-34,\"TV; Social media; Friends and family\"\nR021,35-54,\"TV\"\nR022,18-34,\"TV\"\nR023,18-34,\"Social media; Friends and family\"\nR024,18-34,\"TV; Social media\"\nR025,35-54,\"Friends and family\"\nR026,55+,\"Social media; Friends and family\"\nR027,18-34,\"TV; Radio\"\nR028,35-54,\"TV\"\nR029,18-34,\"Social media; Friends and family\"\nR030,35-54,\"TV\"\nR031,35-54,\"Social media\"\nR032,55+,\"TV; Newspaper; Social media; Radio; Friends and family\"\nR033,35-54,\"TV\"\nR034,55+,\"TV; Social media\"\nR035,18-34,\"Radio\"\nR036,35-54,\"Newspaper\"\nR037,35-54,\"TV; Social media\"\nR038,55+,\"Social media\"\nR039,18-34,\"Newspaper; Friends and family\"\nR040,55+,\"Newspaper; Social media; Friends and family\"\nR041,18-34,\"TV\"\nR042,55+,\"TV\"\nR043,18-34,\"Friends and family\"\nR044,18-34,\"Radio\"\nR045,35-54,\"Newspaper; Social media; Radio\"\nR046,35-54,\"Newspaper; Social media; Radio; Friends and family\"\nR047,18-34,\"TV; Newspaper; Social media\"\nR048,55+,\"Social media\"\nR049,55+,\"Social media; Radio\"\nR050,35-54,\"TV; Social media; Radio\"\nR051,55+,\"Newspaper\"\nR052,55+,\"TV; Social media; Friends and family\"\nR053,35-54,\"TV; Social media; Radio; Friends and family\"\nR054,35-54,\"TV\"\nR055,35-54,\"Social media; Friends and family\"\nR056,35-54,\"TV; Newspaper; Social media; Friends and family\"\nR057,18-34,\"TV; Newspaper; Friends and family\"\nR058,18-34,\"Social media; Friends and family\"\nR059,55+,\"TV; Social media\"\nR060,55+,\"Social media\"\nR061,18-34,\"TV\"\nR062,35-54,\"Radio; Friends and family\"\nR063,35-54,\"TV\"\nR064,18-34,\"Social media; Friends and family\"\nR065,55+,\"TV\"\nR066,18-34,\"Social media\"\nR067,55+,\"TV; Newspaper; Social media\"\nR068,55+,\"TV\"\nR069,18-34,\"TV; Social media; Radio\"\nR070,18-34,\"Social media\"\nR071,18-34,\"Newspaper; Social media\"\nR072,55+,\"Newspaper; Social media\"\nR073,55+,\"TV; Friends and family\"\nR074,35-54,\"TV; Social media\"\nR075,18-34,\"TV; Radio; Friends and family\"\nR076,35-54,\"Friends and family\"\nR077,55+,\"Social media\"\nR078,55+,\"Social media\"\nR079,18-34,\"TV; Social media\"\nR080,55+,\"TV; Newspaper; Friends and family\"\n",
+  "n": 80,
+  "pct": {
+   "TV": 52.5,
+   "Newspaper": 23.75,
+   "Social media": 60.0,
+   "Radio": 15.0,
+   "Friends and family": 37.5
+  }
+ },
+ "shares": {
+  "csv": "category,share_pct\nHousing,32.5\nFood,14.1\nTransport,16.8\nHealth,8.2\nEducation,3.1\nLeisure,9.6\nOther,15.7\n"
+ }
+}

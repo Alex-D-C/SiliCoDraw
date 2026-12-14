@@ -168,8 +168,8 @@ module.exports = async (page, ctx, t) => {
         !('zone' in two) && !('span' in two) && !('brk' in two) && !('sum' in two) && !('autoSum' in two) && !('auto' in two) && JSON.stringify(two.items) === JSON.stringify([{ el: 't1' }]) && g.rows >= 1 && g.panel && g.mark === 0 && g.made === 0, got: { n: (p.sections || []).length, smart: sm, two, rows: g.rows } };
     });
     // ---------- 8. what this version does not know, and what it knows ----------
-    await step('a file of a newer SiliCoDraw (rev 3) whose poster.smart has a part this version does not know is held: nothing made here is saved over it (the new part is not lost)', async () => {
-      const f = { version: 4, rev: 3, w: 2384, h: 3370, bg: '#ffffff', exportSize: '7.0', exportMm: 841, objects: [{ id: 'b1', type: 'box', x: 500, y: 900, w: 700, h: 400, title: 'Introduction', text: 'Made-up', size: 28 }],
+    await step('a file of a newer SiliCoDraw (rev 99) whose poster.smart has a part this version does not know is held: nothing made here is saved over it (the new part is not lost)', async () => {
+      const f = { version: 4, rev: 99, w: 2384, h: 3370, bg: '#ffffff', exportSize: '7.0', exportMm: 841, objects: [{ id: 'b1', type: 'box', x: 500, y: 900, w: 700, h: 400, title: 'Introduction', text: 'Made-up', size: 28 }],
         poster: { v: 1, cols: 3, sections: [{ id: 'intro', role: 'intro', el: 'b1', col: 0, items: [] }], smart: { on: false, zzLater: 3 } } };
       W('zz-newer-smart.json', f); const t0 = RT('zz-newer-smart.json');
       const held = await ev(t => readFig(t, 'keep').held, t0);

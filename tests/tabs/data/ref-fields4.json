@@ -1,0 +1,208 @@
+{
+ "abtest": {
+  "csv": "variant,device,visitors,conversions\nA,desktop,6876,268\nB,desktop,5884,290\nA,mobile,5659,243\nB,mobile,8331,405\nA,tablet,3143,136\nB,tablet,5477,281\n",
+  "how": "pandas: pooled conversions / visitors per variant",
+  "rate": {
+   "A": 0.04126801887995918,
+   "B": 0.04956327442616291
+  }
+ },
+ "agesex": {
+  "chi2": {
+   "df": 8,
+   "p": 3.346655190847648e-272,
+   "stat": 1285.410308067908
+  },
+  "csv": "age_group,male,female\n0-14,11963,11708\n15-24,9711,11000\n25-34,13218,12262\n35-44,14639,12137\n45-54,9645,12363\n55-64,13295,10627\n65-74,11086,10077\n75-84,7690,9117\n85+,5815,7124\n",
+  "how": "scipy.stats.chi2_contingency(age x sex, correction=False)"
+ },
+ "batches": {
+  "csv": "batch,sample,diameter_mm\n1,1,10.018\n1,2,9.953\n1,3,10.003\n1,4,10.011\n1,5,9.995\n2,1,9.995\n2,2,10.01\n2,3,10.022\n2,4,9.983\n2,5,10.007\n3,1,9.989\n3,2,10\n3,3,9.979\n3,4,10.005\n3,5,9.987\n4,1,9.989\n4,2,10.01\n4,3,9.984\n4,4,10.008\n4,5,10.045\n5,1,9.986\n5,2,10.011\n5,3,9.99\n5,4,9.988\n5,5,10.007\n6,1,10.027\n6,2,9.999\n6,3,9.989\n6,4,9.993\n6,5,9.982\n7,1,9.997\n7,2,10\n7,3,10.003\n7,4,10.039\n7,5,10.025\n8,1,9.988\n8,2,9.999\n8,3,9.992\n8,4,9.994\n8,5,9.967\n9,1,9.978\n9,2,9.993\n9,3,10.016\n9,4,10.006\n9,5,10\n10,1,9.984\n10,2,10.021\n10,3,10.024\n10,4,9.981\n10,5,9.971\n11,1,9.973\n11,2,9.959\n11,3,10\n11,4,10.003\n11,5,9.966\n12,1,10.036\n12,2,9.982\n12,3,9.982\n12,4,10.01\n12,5,10.026\n13,1,10.022\n13,2,9.982\n13,3,9.99\n13,4,10.034\n13,5,9.997\n14,1,9.969\n14,2,9.988\n14,3,10.01\n14,4,9.986\n14,5,10.013\n15,1,10.004\n15,2,10.012\n15,3,10.007\n15,4,9.982\n15,5,10.022\n16,1,10.015\n16,2,10.004\n16,3,10.068\n16,4,10.021\n16,5,10.043\n17,1,10.025\n17,2,10.04\n17,3,10.05\n17,4,10\n17,5,10.029\n18,1,10.072\n18,2,10.013\n18,3,10.039\n18,4,10.036\n18,5,10.029\n19,1,10.038\n19,2,10.026\n19,3,10.038\n19,4,10.032\n19,5,10.015\n20,1,10.035\n20,2,10.07\n20,3,10.031\n20,4,10.046\n20,5,10.055\n"
+ },
+ "benchmark": {
+  "csv": "method,dataset,run,time_s\nbaseline,small,1,0.424\nbaseline,small,2,0.491\nbaseline,small,3,0.461\nbaseline,small,4,0.487\nmethod_a,small,1,0.493\nmethod_a,small,2,0.466\nmethod_a,small,3,0.467\nmethod_a,small,4,0.423\nmethod_b,small,1,0.398\nmethod_b,small,2,0.434\nmethod_b,small,3,0.431\nmethod_b,small,4,0.407\nmethod_c,small,1,0.424\nmethod_c,small,2,0.624\nmethod_c,small,3,0.479\nmethod_c,small,4,0.543\nbaseline,medium,1,1.508\nbaseline,medium,2,1.956\nbaseline,medium,3,2.02\nbaseline,medium,4,1.817\nmethod_a,medium,1,2.111\nmethod_a,medium,2,1.691\nmethod_a,medium,3,1.611\nmethod_a,medium,4,1.507\nmethod_b,medium,1,1.637\nmethod_b,medium,2,1.671\nmethod_b,medium,3,1.641\nmethod_b,medium,4,1.734\nmethod_c,medium,1,1.945\nmethod_c,medium,2,1.845\nmethod_c,medium,3,1.977\nmethod_c,medium,4,1.848\nbaseline,large,1,10.295\nbaseline,large,2,6.893\nbaseline,large,3,8.54\nbaseline,large,4,9.426\nmethod_a,large,1,7.337\nmethod_a,large,2,8.995\nmethod_a,large,3,6.929\nmethod_a,large,4,7.733\nmethod_b,large,1,7.635\nmethod_b,large,2,6.475\nmethod_b,large,3,8.138\nmethod_b,large,4,7.899\nmethod_c,large,1,7.944\nmethod_c,large,2,11.362\nmethod_c,large,3,10.528\nmethod_c,large,4,7.601\nbaseline,sparse,1,3.397\nbaseline,sparse,2,3.149\nbaseline,sparse,3,2.665\nbaseline,sparse,4,2.856\nmethod_a,sparse,1,2.511\nmethod_a,sparse,2,2.457\nmethod_a,sparse,3,2.886\nmethod_a,sparse,4,2.356\nmethod_b,sparse,1,2.538\nmethod_b,sparse,2,2.884\nmethod_b,sparse,3,2.579\nmethod_b,sparse,4,2.312\nmethod_c,sparse,1,2.104\nmethod_c,sparse,2,2.339\nmethod_c,sparse,3,2.365\nmethod_c,sparse,4,3.019\nbaseline,dense,1,5.27\nbaseline,dense,2,5.216\nbaseline,dense,3,5.258\nbaseline,dense,4,5.516\nmethod_a,dense,1,6.581\nmethod_a,dense,2,4.97\nmethod_a,dense,3,5.414\nmethod_a,dense,4,4.228\nmethod_b,dense,1,4.777\nmethod_b,dense,2,5.204\nmethod_b,dense,3,4.849\nmethod_b,dense,4,5.664\nmethod_c,dense,1,5.727\nmethod_c,dense,2,5.416\nmethod_c,dense,3,6.333\nmethod_c,dense,4,5.888\nbaseline,text,1,4.372\nbaseline,text,2,3.714\nbaseline,text,3,3.736\nbaseline,text,4,4.609\nmethod_a,text,1,3.861\nmethod_a,text,2,3.35\nmethod_a,text,3,3.667\nmethod_a,text,4,3.429\nmethod_b,text,1,3.096\nmethod_b,text,2,3.935\nmethod_b,text,3,4.134\nmethod_b,text,4,3.228\nmethod_c,text,1,4.475\nmethod_c,text,2,2.763\nmethod_c,text,3,3.757\nmethod_c,text,4,3.563\n",
+  "friedman": {
+   "p": 0.016940373522533844,
+   "stat": 10.200000000000003
+  },
+  "how": "the mean time of each method on each data set (pandas); scipy.stats.friedmanchisquare; statsmodels AnovaRM on the same means (F, uncorrected p); the Greenhouse-Geisser epsilon (NumPy eigenvalues) and its p (scipy.stats.f.sf)",
+  "rmanova": {
+   "F": 2.732974498143507,
+   "gg": 0.4625852946874338,
+   "p": 0.08048089276453543,
+   "p_gg": 0.1396079840418361
+  }
+ },
+ "confusion": {
+  "acc": 0.8375,
+  "csv": "actual,cat,dog,bird,fish\ncat,82,9,6,3\ndog,11,77,8,4\nbird,5,7,85,3\nfish,2,3,4,91\n",
+  "how": "the matrix expanded to one (true, predicted) pair per case; accuracy = share of pairs that agree, recall and precision per class (NumPy); pandas.crosstab gives the matrix back: True",
+  "n": 400,
+  "precision": [
+   0.82,
+   0.8020833333333334,
+   0.8252427184466019,
+   0.900990099009901
+  ],
+  "recall": [
+   0.82,
+   0.77,
+   0.85,
+   0.91
+  ]
+ },
+ "deaths": {
+  "csv": "region,age_group,deaths,population\nRegion A,0-14,12,40303\nRegion A,15-24,19,27398\nRegion A,25-34,38,42739\nRegion A,35-44,63,44210\nRegion A,45-54,54,22032\nRegion A,55-64,195,51133\nRegion A,65-74,275,48491\nRegion A,75-84,556,59524\nRegion A,85+,836,59041\nRegion B,0-14,13,36257\nRegion B,15-24,27,33470\nRegion B,25-34,55,45395\nRegion B,35-44,58,35493\nRegion B,45-54,127,45997\nRegion B,55-64,189,47422\nRegion B,65-74,196,30394\nRegion B,75-84,501,44229\nRegion B,85+,939,58680\n",
+  "how": "pandas: deaths / population * 100000 per row",
+  "rate": [
+   29.774458477036447,
+   69.34812760055479,
+   88.91176677039707,
+   142.50169644876726,
+   245.09803921568627,
+   381.3584182426222,
+   567.1155472149471,
+   934.0770109535649,
+   1415.9651767415864,
+   35.85514521333812,
+   80.6692560501942,
+   121.15871792047584,
+   163.41250387400333,
+   276.10496336717614,
+   398.54919657542916,
+   644.8641179180102,
+   1132.7409618123856,
+   1600.204498977505
+  ]
+ },
+ "election": {
+  "chi2": {
+   "df": 15,
+   "p": 0.0,
+   "stat": 86275.87779984061
+  },
+  "csv": "district,party,votes\nDistrict 1,Party A,15978\nDistrict 1,Party B,4410\nDistrict 1,Party C,3127\nDistrict 1,Party D,4313\nDistrict 2,Party A,8310\nDistrict 2,Party B,20014\nDistrict 2,Party C,4049\nDistrict 2,Party D,510\nDistrict 3,Party A,7755\nDistrict 3,Party B,9924\nDistrict 3,Party C,1241\nDistrict 3,Party D,7553\nDistrict 4,Party A,11614\nDistrict 4,Party B,12705\nDistrict 4,Party C,24372\nDistrict 4,Party D,3573\nDistrict 5,Party A,7927\nDistrict 5,Party B,23741\nDistrict 5,Party C,787\nDistrict 5,Party D,2005\nDistrict 6,Party A,18059\nDistrict 6,Party B,8794\nDistrict 6,Party C,21028\nDistrict 6,Party D,939\n",
+  "how": "pandas pivot (district x party) and row shares; scipy.stats.chi2_contingency(correction=False)",
+  "share": {
+   "District 1": {
+    "Party A": 0.5741699008193186,
+    "Party B": 0.15847347994825356,
+    "Party C": 0.11236883714244646,
+    "Party D": 0.15498778208998132
+   },
+   "District 2": {
+    "Party A": 0.2527141684152906,
+    "Party B": 0.6086427637381018,
+    "Party C": 0.12313353404494724,
+    "Party D": 0.015509533801660433
+   },
+   "District 3": {
+    "Party A": 0.2929399765799116,
+    "Party B": 0.37487251161560836,
+    "Party C": 0.046877951120009066,
+    "Party D": 0.285309560684471
+   },
+   "District 4": {
+    "Party A": 0.22221797030460738,
+    "Party B": 0.24309275983468545,
+    "Party C": 0.46632481249043317,
+    "Party D": 0.068364457370274
+   },
+   "District 5": {
+    "Party A": 0.23003482298316888,
+    "Party B": 0.688943702843877,
+    "Party C": 0.022838073128264656,
+    "Party D": 0.0581834010446895
+   },
+   "District 6": {
+    "Party A": 0.36990987300286765,
+    "Party B": 0.18013109381401066,
+    "Party C": 0.4307251126587464,
+    "Party D": 0.019233920524375257
+   }
+  }
+ },
+ "gradient": {
+  "csv": "site,latitude,longitude,species_richness\nSite 1,10.121,-8.532,118\nSite 2,29.903,24.871,64\nSite 3,14.407,-42.788,103\nSite 4,20.818,-2.976,99\nSite 5,-4.079,-78.248,116\nSite 6,26.673,2.468,75\nSite 7,37.979,-26.065,64\nSite 8,45.914,-15.898,59\nSite 9,55.678,-16.852,57\nSite 10,21.077,-36.616,95\nSite 11,46.128,-39.938,57\nSite 12,-7.598,-70.083,97\nSite 13,29.93,-19.649,79\nSite 14,43.839,-77.906,47\nSite 15,50.904,-42.494,51\nSite 16,-2.586,29.615,116\nSite 17,55.108,-5.301,23\nSite 18,39.017,19.702,54\nSite 19,58.704,-73.749,41\nSite 20,-8.28,-66.703,123\nSite 21,44.513,-19.275,58\nSite 22,-2.061,-46.351,119\nSite 23,12.944,-60.417,76\nSite 24,6.386,-22.212,94\nSite 25,18.033,-30.67,96\nSite 26,40.766,21.319,55\nSite 27,-8.662,-73.356,103\nSite 28,16.415,-5.219,104\n",
+  "how": "scipy.stats.pearsonr and scipy.stats.linregress(latitude, species_richness): the classic latitudinal gradient",
+  "lin": {
+   "intercept": 109.33428098300766,
+   "p": 7.416244845638507e-12,
+   "slope": -1.1826163454787915
+  },
+  "pearson": {
+   "p": 7.416244845638505e-12,
+   "r": -0.9166471813822652
+  }
+ },
+ "lightcurve": {
+  "csv": "mjd,mag_v,mag_v_err\n60001.5334,12.7,0.045\n60002.0352,12.587,0.042\n60002.1785,12.581,0.037\n60004.3022,12.055,0.022\n60006.0309,12.609,0.038\n60006.2971,12.745,0.043\n60007.7569,12.543,0.046\n60007.7626,12.518,0.046\n60007.8529,12.499,0.037\n60008.2113,12.337,0.049\n60008.8107,12.167,0.033\n60010.1163,12.135,0.022\n60010.3065,12.263,0.031\n60012.052,12.773,0.046\n60012.1836,12.754,0.045\n60013.3881,12.418,0.045\n60013.5886,12.27,0.025\n60014.2298,12.119,0.029\n60014.2791,12.055,0.046\n60014.6559,12.086,0.05\n60014.9475,12.04,0.049\n60015.9562,12.329,0.04\n60016.2053,12.394,0.042\n60016.5293,12.543,0.049\n60019.3171,12.159,0.041\n60021.3835,12.366,0.038\n60021.5329,12.431,0.04\n60023.1421,12.742,0.04\n60027.1771,12.479,0.039\n60027.2901,12.554,0.029\n60029.0726,12.583,0.021\n60029.093,12.582,0.023\n60029.382,12.463,0.031\n60029.8377,12.26,0.044\n60029.9685,12.247,0.045\n60031.8696,12.283,0.032\n60032.2066,12.39,0.033\n60033.1925,12.749,0.041\n60033.3517,12.812,0.038\n60033.8511,12.77,0.038\n60035.1799,12.308,0.021\n60036.5956,12.075,0.033\n60037.4119,12.325,0.035\n60039.2385,12.679,0.045\n60039.3619,12.783,0.037\n60042.0995,12.079,0.03\n60043.0061,12.414,0.045\n60044.4619,12.76,0.032\n60044.573,12.783,0.032\n60045.3065,12.495,0.043\n60045.5824,12.385,0.024\n60046.2088,12.205,0.047\n60046.5004,12.134,0.021\n60046.8669,12.074,0.036\n60047.1846,12.043,0.028\n60047.7957,12.206,0.049\n60048.3549,12.424,0.034\n60048.639,12.49,0.041\n60048.8685,12.6,0.023\n60049.4045,12.746,0.021\n60049.4559,12.726,0.025\n60049.623,12.751,0.039\n60049.7914,12.747,0.042\n60049.8981,12.753,0.05\n60051.0888,12.349,0.038\n60052.0396,12.053,0.024\n60052.2328,12.049,0.043\n60052.7553,12.056,0.044\n60053.8221,12.462,0.047\n60054.1683,12.572,0.033\n60054.1733,12.565,0.023\n60056.4191,12.374,0.028\n60056.6024,12.274,0.022\n60056.9053,12.21,0.048\n60057.2774,12.112,0.041\n60057.5756,12.067,0.037\n60057.9635,12.05,0.032\n60058.7682,12.306,0.034\n60058.8178,12.293,0.036\n60059.5497,12.578,0.025\n"
+ },
+ "poll": {
+  "chi2_unweighted": {
+   "df": 9,
+   "p": 0.06785132049248305,
+   "stat": 15.953863083764181
+  },
+  "csv": "respondent,region,age_group,age,weight,vote_intention\nR0001,West,35-54,78,1.319,Party B\nR0002,East,18-34,42,0.775,Party B\nR0003,West,18-34,19,1.859,Party B\nR0004,West,18-34,52,1.618,Undecided\nR0005,East,35-54,68,2.2,Party A\nR0006,East,18-34,53,1.161,Party A\nR0007,South,35-54,68,1.331,Party B\nR0008,East,18-34,60,0.872,Party C\nR0009,West,35-54,59,1.381,Party B\nR0010,North,35-54,61,0.591,Party B\nR0011,North,55+,21,0.759,Party B\nR0012,East,55+,36,0.42,Party C\nR0013,South,18-34,33,0.553,Party B\nR0014,West,55+,60,2.143,Party B\nR0015,South,35-54,69,1.084,Undecided\nR0016,West,55+,73,0.989,Undecided\nR0017,West,55+,50,1.917,Party A\nR0018,East,35-54,69,0.815,Party A\nR0019,North,18-34,44,2.054,Party C\nR0020,South,55+,32,0.8,Party B\nR0021,North,55+,20,2.019,Party A\nR0022,North,18-34,33,1.109,Party B\nR0023,North,55+,34,2.194,Party B\nR0024,East,18-34,65,2.021,Party C\nR0025,South,35-54,79,1.014,Party C\nR0026,West,35-54,76,2.103,Undecided\nR0027,West,18-34,56,0.546,Undecided\nR0028,South,55+,31,2.034,Party A\nR0029,West,55+,31,2.181,Party A\nR0030,West,18-34,68,2.154,Undecided\nR0031,East,35-54,77,0.732,Party A\nR0032,North,18-34,63,0.717,Undecided\nR0033,South,18-34,78,1.836,Party A\nR0034,South,35-54,22,1.335,Party B\nR0035,South,35-54,80,0.487,Party A\nR0036,North,35-54,49,1.887,Party B\nR0037,North,55+,76,1.963,Party A\nR0038,East,55+,80,1.547,Party A\nR0039,West,35-54,42,2.136,Party A\nR0040,South,35-54,51,1.158,Party A\nR0041,South,35-54,20,1.464,Party B\nR0042,East,35-54,57,1.963,Party A\nR0043,North,55+,77,1.814,Party A\nR0044,South,18-34,24,1.355,Undecided\nR0045,East,55+,79,2.178,Party B\nR0046,West,35-54,72,1.713,Party B\nR0047,South,55+,34,1.381,Party B\nR0048,North,55+,61,1.405,Party A\nR0049,South,18-34,42,1.622,Party B\nR0050,West,55+,64,2.079,Party B\nR0051,East,35-54,65,1.289,Party A\nR0052,South,55+,40,2.157,Party C\nR0053,East,55+,33,1.474,Party C\nR0054,South,18-34,67,1.06,Party B\nR0055,East,55+,35,0.493,Undecided\nR0056,South,55+,79,1.161,Party B\nR0057,North,55+,63,2.076,Party B\nR0058,North,35-54,31,2.041,Party C\nR0059,South,18-34,51,1.588,Party B\nR0060,West,35-54,46,1.616,Party B\nR0061,West,18-34,66,1.61,Party A\nR0062,North,35-54,68,0.422,Party B\nR0063,East,18-34,59,1.039,Party B\nR0064,North,35-54,46,1.946,Party B\nR0065,East,55+,76,0.818,Undecided\nR0066,North,18-34,31,1.413,Party A\nR0067,West,55+,56,1.754,Party B\nR0068,East,35-54,44,0.554,Party A\nR0069,South,18-34,38,2.034,Party B\nR0070,West,55+,75,1.857,Party C\nR0071,North,18-34,32,0.735,Undecided\nR0072,West,35-54,66,1.599,Party A\nR0073,West,18-34,69,0.549,Undecided\nR0074,North,55+,31,0.794,Party A\nR0075,South,55+,75,0.958,Party B\nR0076,North,55+,30,2.196,Party B\nR0077,West,35-54,40,1.057,Party A\nR0078,West,35-54,66,0.589,Undecided\nR0079,West,18-34,68,2.129,Party B\nR0080,North,55+,34,1.938,Party A\nR0081,West,55+,22,0.795,Party B\nR0082,North,18-34,72,2.047,Party B\nR0083,East,55+,73,0.991,Party B\nR0084,East,55+,24,0.624,Party A\nR0085,South,55+,75,1.897,Party A\nR0086,West,18-34,33,1.315,Party A\nR0087,South,18-34,21,1.605,Party C\nR0088,West,55+,35,0.954,Undecided\nR0089,North,35-54,72,1.715,Party B\nR0090,West,55+,33,1.544,Party C\nR0091,North,18-34,42,0.919,Party C\nR0092,South,35-54,40,1.629,Party A\nR0093,South,35-54,70,1.281,Party B\nR0094,West,35-54,76,2.106,Party A\nR0095,South,35-54,77,0.699,Undecided\nR0096,East,55+,70,1.926,Party A\nR0097,West,18-34,52,1.453,Undecided\nR0098,East,55+,72,0.685,Undecided\nR0099,North,35-54,41,1.666,Party B\nR0100,East,35-54,70,0.469,Party C\nR0101,West,55+,69,0.616,Party C\nR0102,East,35-54,51,0.45,Party B\nR0103,East,55+,44,1.531,Party B\nR0104,North,55+,64,1.815,Undecided\nR0105,East,55+,28,0.923,Undecided\nR0106,South,18-34,32,1.845,Undecided\nR0107,West,35-54,56,1.982,Party B\nR0108,South,55+,76,1.102,Party B\nR0109,West,35-54,45,1.81,Party A\nR0110,South,35-54,78,1.846,Undecided\nR0111,South,55+,43,1.38,Party B\nR0112,East,35-54,54,1.437,Party A\nR0113,South,55+,64,1.999,Undecided\nR0114,South,55+,80,1.831,Party A\nR0115,South,18-34,65,2.154,Party C\nR0116,East,55+,68,2.091,Party A\nR0117,East,18-34,59,0.666,Party B\nR0118,East,18-34,26,0.962,Party A\nR0119,East,55+,55,0.404,Party A\nR0120,West,35-54,65,0.924,Undecided\nR0121,East,55+,66,1.786,Party B\nR0122,East,55+,24,1.76,Undecided\nR0123,West,35-54,28,0.939,Party B\nR0124,South,18-34,50,1.898,Party A\nR0125,West,18-34,19,1.99,Undecided\nR0126,East,55+,80,1.924,Party C\nR0127,East,18-34,65,2.095,Party B\nR0128,West,35-54,43,1.892,Undecided\nR0129,North,35-54,71,2.048,Party B\nR0130,West,55+,48,0.479,Party A\nR0131,North,35-54,31,0.949,Party A\nR0132,East,55+,77,1.519,Party A\nR0133,West,35-54,67,1.542,Undecided\nR0134,North,18-34,56,1.281,Party A\nR0135,North,35-54,65,1.905,Party A\nR0136,East,55+,63,1.128,Party A\nR0137,West,18-34,54,1.914,Undecided\nR0138,West,18-34,25,1.137,Party A\nR0139,East,18-34,19,0.93,Party B\nR0140,West,55+,21,1.113,Party B\nR0141,South,55+,35,0.952,Undecided\nR0142,East,18-34,66,0.603,Party C\nR0143,North,55+,36,0.548,Undecided\nR0144,South,55+,70,1.907,Party A\nR0145,East,35-54,51,0.439,Party A\nR0146,East,18-34,68,1.523,Party A\nR0147,South,18-34,75,1.094,Party B\nR0148,West,18-34,25,0.973,Party B\nR0149,East,35-54,44,0.753,Party A\nR0150,South,55+,48,1.344,Party B\nR0151,North,18-34,48,1.301,Party A\nR0152,South,55+,77,0.988,Party B\nR0153,South,35-54,44,0.906,Party A\nR0154,South,35-54,18,1.327,Undecided\nR0155,South,18-34,65,2.078,Party C\nR0156,West,35-54,49,2.023,Party B\nR0157,North,35-54,43,1.739,Party A\nR0158,East,35-54,36,2.157,Party A\nR0159,South,35-54,42,1.75,Party B\nR0160,South,55+,58,1.598,Undecided\nR0161,North,55+,23,0.499,Party B\nR0162,North,18-34,71,0.857,Undecided\nR0163,South,35-54,55,1.857,Party B\nR0164,North,35-54,50,0.854,Party A\nR0165,North,18-34,80,1.096,Party C\nR0166,North,35-54,52,2.039,Party B\nR0167,North,18-34,29,1.872,Party B\nR0168,South,35-54,71,1.504,Undecided\nR0169,West,55+,56,1.586,Party B\nR0170,West,35-54,47,1.688,Party B\nR0171,East,55+,24,2.014,Undecided\nR0172,South,55+,28,0.513,Party A\nR0173,East,55+,23,1.349,Party A\nR0174,North,35-54,30,1.508,Party A\nR0175,South,55+,56,1.374,Party C\nR0176,South,35-54,71,0.884,Party C\nR0177,North,35-54,33,2.131,Party C\nR0178,East,55+,71,1.045,Party A\nR0179,South,55+,46,1.278,Party A\nR0180,West,18-34,50,1.751,Party A\nR0181,West,55+,37,0.769,Party A\nR0182,East,18-34,43,0.841,Party A\nR0183,East,18-34,76,0.678,Party A\nR0184,East,18-34,36,0.547,Undecided\nR0185,South,18-34,18,0.43,Party A\nR0186,West,35-54,21,1.227,Party C\nR0187,West,55+,57,1.523,Party B\nR0188,South,18-34,65,1.362,Party B\nR0189,North,18-34,48,2.084,Party B\nR0190,West,55+,60,0.962,Party B\nR0191,South,55+,45,1.199,Party B\nR0192,South,18-34,28,0.619,Party C\nR0193,East,55+,35,1.169,Party A\nR0194,North,55+,74,1.549,Party A\nR0195,West,18-34,26,1.07,Party B\nR0196,North,55+,52,0.593,Party A\nR0197,West,55+,60,1.485,Party A\nR0198,South,35-54,68,1.337,Party C\n",
+  "how": "pandas groupby sum of weight per region and answer / the region's total weight; scipy.stats.chi2_contingency(unweighted counts, correction=False)",
+  "weighted_share": {
+   "East": {
+    "Party A": 0.5245975419768045,
+    "Party B": 0.21535398996018695,
+    "Party C": 0.13472390514107666,
+    "Undecided": 0.12532456292193178
+   },
+   "North": {
+    "Party A": 0.3649663961450672,
+    "Party B": 0.4303512553892975,
+    "Party C": 0.13062706061374588,
+    "Undecided": 0.07405528785188942
+   },
+   "South": {
+    "Party A": 0.24098864359290192,
+    "Party B": 0.3877150475777962,
+    "Party C": 0.17896831305242358,
+    "Undecided": 0.19232799577687842
+   },
+   "West": {
+    "Party A": 0.2792571279100183,
+    "Party B": 0.4008239602406487,
+    "Party C": 0.06858488098352078,
+    "Undecided": 0.25133403086581213
+   }
+  }
+ },
+ "prices": {
+  "csv": "date,open,high,low,close,volume\n2026-01-05,49.88,50.08,47.76,47.95,331824\n2026-01-06,47.72,47.91,47.14,47.33,137324\n2026-01-07,47.44,47.62,45.49,45.67,335507\n2026-01-08,45.64,45.9,45.45,45.72,292420\n2026-01-09,45.23,45.41,43.71,43.89,350267\n2026-01-12,43.69,44.34,43.51,44.17,317629\n2026-01-13,44.21,44.42,44.03,44.24,138780\n2026-01-14,44.42,44.77,44.25,44.59,268053\n2026-01-15,44.45,44.63,43.94,44.11,139595\n2026-01-16,44.18,44.36,43.85,44.02,376425\n2026-01-19,43.95,44.61,43.78,44.43,134476\n2026-01-20,44.41,45.03,44.24,44.85,330702\n2026-01-21,44.99,45.65,44.81,45.47,118961\n2026-01-22,45.56,45.74,45.31,45.5,144187\n2026-01-23,45.29,45.6,45.11,45.41,394178\n2026-01-26,45.32,45.56,45.14,45.38,225697\n2026-01-27,45.33,46,45.14,45.82,193625\n2026-01-28,45.8,46.15,45.61,45.97,204164\n2026-01-29,46.12,46.94,45.93,46.76,268474\n2026-01-30,46.72,46.9,45.92,46.1,314493\n2026-02-02,46.21,47.84,46.02,47.65,147602\n2026-02-03,47.49,47.68,47.21,47.4,114642\n2026-02-04,47.34,47.58,47.15,47.39,238663\n2026-02-05,47.6,47.99,47.41,47.8,254526\n2026-02-06,47.45,48.2,47.26,48.01,205709\n2026-02-09,48.11,48.31,47.8,47.99,119859\n2026-02-10,47.67,47.86,45.86,46.04,186206\n2026-02-11,46.36,46.78,46.18,46.6,249116\n2026-02-12,46.26,46.55,46.07,46.37,167540\n2026-02-13,46.42,46.61,45.63,45.81,260634\n2026-02-16,45.77,45.95,45.5,45.69,307677\n2026-02-17,45.59,45.77,44.26,44.44,186280\n2026-02-18,44.48,44.79,44.3,44.61,125531\n2026-02-19,44.55,44.8,44.37,44.62,304323\n2026-02-20,44.38,44.55,43.94,44.12,188625\n2026-02-23,43.98,44.15,42.79,42.96,301282\n2026-02-24,42.86,43.47,42.69,43.29,102768\n2026-02-25,43.2,44.09,43.03,43.92,123559\n2026-02-26,44.21,44.42,44.04,44.24,177622\n2026-02-27,44.06,44.73,43.88,44.55,266287\n"
+ },
+ "retention": {
+  "csv": "cohort,users,month_0,month_1,month_2,month_3,month_4,month_5\n2026-01,656,100,75.4,50.2,38.8,32.1,20.2\n2026-02,992,100,62.5,51.2,39.8,27.7,\n2026-03,857,100,78.9,53.1,33.9,,\n2026-04,767,100,68.7,42.1,,,\n2026-05,835,100,77.7,,,,\n2026-06,418,100,,,,,\n",
+  "points": 21
+ },
+ "rtitems": {
+  "csv": "participant,item,prime,rt_ms\nP01,item01,related,591\nP01,item02,unrelated,545\nP01,item03,related,570\nP01,item04,unrelated,587\nP01,item05,related,543\nP01,item06,unrelated,594\nP01,item07,related,588\nP01,item08,unrelated,573\nP01,item09,related,562\nP01,item10,unrelated,585\nP01,item11,related,520\nP01,item12,unrelated,613\nP01,item13,related,585\nP01,item14,unrelated,590\nP01,item15,related,551\nP01,item16,unrelated,529\nP02,item01,unrelated,763\nP02,item02,related,768\nP02,item03,unrelated,809\nP02,item04,related,764\nP02,item05,unrelated,704\nP02,item06,related,698\nP02,item07,unrelated,773\nP02,item08,related,741\nP02,item09,unrelated,782\nP02,item10,related,706\nP02,item11,unrelated,795\nP02,item12,related,751\nP02,item13,unrelated,752\nP02,item14,related,708\nP02,item15,unrelated,790\nP02,item16,related,708\nP03,item01,related,633\nP03,item02,unrelated,683\nP03,item03,related,592\nP03,item04,unrelated,680\nP03,item05,related,590\nP03,item06,unrelated,689\nP03,item07,related,612\nP03,item08,unrelated,640\nP03,item09,related,609\nP03,item10,unrelated,613\nP03,item11,related,560\nP03,item12,unrelated,653\nP03,item13,related,576\nP03,item14,unrelated,610\nP03,item15,related,618\nP03,item16,unrelated,605\nP04,item01,unrelated,848\nP04,item02,related,724\nP04,item03,unrelated,721\nP04,item04,related,761\nP04,item05,unrelated,747\nP04,item06,related,695\nP04,item07,unrelated,718\nP04,item08,related,700\nP04,item09,unrelated,733\nP04,item10,related,743\nP04,item11,unrelated,756\nP04,item12,related,717\nP04,item13,unrelated,740\nP04,item14,related,766\nP04,item15,unrelated,784\nP04,item16,related,726\nP05,item01,related,596\nP05,item02,unrelated,661\nP05,item03,related,655\nP05,item04,unrelated,701\nP05,item05,related,567\nP05,item06,unrelated,640\nP05,item07,related,605\nP05,item08,unrelated,675\nP05,item09,related,606\nP05,item10,unrelated,637\nP05,item11,related,634\nP05,item12,unrelated,686\nP05,item13,related,631\nP05,item14,unrelated,661\nP05,item15,related,617\nP05,item16,unrelated,597\nP06,item01,unrelated,745\nP06,item02,related,686\nP06,item03,unrelated,725\nP06,item04,related,711\nP06,item05,unrelated,760\nP06,item06,related,698\nP06,item07,unrelated,800\nP06,item08,related,733\nP06,item09,unrelated,725\nP06,item10,related,712\nP06,item11,unrelated,768\nP06,item12,related,736\nP06,item13,unrelated,745\nP06,item14,related,716\nP06,item15,unrelated,756\nP06,item16,related,737\nP07,item01,related,807\nP07,item02,unrelated,807\nP07,item03,related,736\nP07,item04,unrelated,772\nP07,item05,related,773\nP07,item06,unrelated,827\nP07,item07,related,753\nP07,item08,unrelated,835\nP07,item09,related,753\nP07,item10,unrelated,844\nP07,item11,related,714\nP07,item12,unrelated,751\nP07,item13,related,752\nP07,item14,unrelated,782\nP07,item15,related,781\nP07,item16,unrelated,797\nP08,item01,unrelated,707\nP08,item02,related,639\nP08,item03,unrelated,687\nP08,item04,related,657\nP08,item05,unrelated,780\nP08,item06,related,714\nP08,item07,unrelated,731\nP08,item08,related,748\nP08,item09,unrelated,669\nP08,item10,related,724\nP08,item11,unrelated,728\nP08,item12,related,655\nP08,item13,unrelated,733\nP08,item14,related,664\nP08,item15,unrelated,715\nP08,item16,related,708\nP09,item01,related,632\nP09,item02,unrelated,582\nP09,item03,related,596\nP09,item04,unrelated,636\nP09,item05,related,601\nP09,item06,unrelated,636\nP09,item07,related,613\nP09,item08,unrelated,676\nP09,item09,related,630\nP09,item10,unrelated,673\nP09,item11,related,613\nP09,item12,unrelated,625\nP09,item13,related,592\nP09,item14,unrelated,653\nP09,item15,related,596\nP09,item16,unrelated,628\nP10,item01,unrelated,781\nP10,item02,related,726\nP10,item03,unrelated,780\nP10,item04,related,762\nP10,item05,unrelated,747\nP10,item06,related,691\nP10,item07,unrelated,782\nP10,item08,related,787\nP10,item09,unrelated,773\nP10,item10,related,733\nP10,item11,unrelated,723\nP10,item12,related,747\nP10,item13,unrelated,745\nP10,item14,related,702\nP10,item15,unrelated,738\nP10,item16,related,715\nP11,item01,related,699\nP11,item02,unrelated,713\nP11,item03,related,689\nP11,item04,unrelated,715\nP11,item05,related,687\nP11,item06,unrelated,697\nP11,item07,related,659\nP11,item08,unrelated,709\nP11,item09,related,701\nP11,item10,unrelated,687\nP11,item11,related,650\nP11,item12,unrelated,700\nP11,item13,related,642\nP11,item14,unrelated,743\nP11,item15,related,610\nP11,item16,unrelated,744\nP12,item01,unrelated,670\nP12,item02,related,618\nP12,item03,unrelated,668\nP12,item04,related,656\nP12,item05,unrelated,626\nP12,item06,related,613\nP12,item07,unrelated,634\nP12,item08,related,609\nP12,item09,unrelated,652\nP12,item10,related,604\nP12,item11,unrelated,669\nP12,item12,related,611\nP12,item13,unrelated,668\nP12,item14,related,577\nP12,item15,unrelated,748\nP12,item16,related,654\n",
+  "how": "pandas mean per participant and prime; scipy.stats.ttest_rel(related, unrelated)",
+  "paired": {
+   "p": 2.0428885546627074e-07,
+   "stat": -11.357961684785662
+  }
+ },
+ "sales": {
+  "csv": "month,product,units_sold\n2025-01,Basic,428\n2025-01,Plus,223\n2025-01,Pro,95\n2025-02,Basic,456\n2025-02,Plus,270\n2025-02,Pro,98\n2025-03,Basic,428\n2025-03,Plus,230\n2025-03,Pro,96\n2025-04,Basic,414\n2025-04,Plus,256\n2025-04,Pro,96\n2025-05,Basic,408\n2025-05,Plus,217\n2025-05,Pro,96\n2025-06,Basic,361\n2025-06,Plus,239\n2025-06,Pro,92\n2025-07,Basic,341\n2025-07,Plus,219\n2025-07,Pro,79\n2025-08,Basic,321\n2025-08,Plus,208\n2025-08,Pro,83\n2025-09,Basic,371\n2025-09,Plus,197\n2025-09,Pro,72\n2025-10,Basic,328\n2025-10,Plus,190\n2025-10,Pro,70\n2025-11,Basic,362\n2025-11,Plus,221\n2025-11,Pro,75\n2025-12,Basic,433\n2025-12,Plus,228\n2025-12,Pro,82\n"
+ },
+ "stations": {
+  "csv": "station,latitude,longitude,elevation_m,rainfall_mm\nST001,49.113,7.8598,889,1180.9\nST002,46.7231,8.3743,1774,1515.4\nST003,47.4096,11.9424,1660,1559.8\nST004,48.8407,8.0677,657,1135.8\nST005,48.9086,9.8574,922,1011.1\nST006,49.0919,5.6517,486,888.7\nST007,48.4718,11.4269,2231,2025.7\nST008,49.2391,13.7208,856,1117.9\nST009,44.3452,10.2702,1617,1750.6\nST010,44.0403,13.7972,2334,2021.7\nST011,47.3004,5.7607,1670,1399.3\nST012,49.3646,8.2304,1937,1596.3\nST013,46.8827,11.2269,223,828.4\nST014,44.3384,10.5203,165,684.7\nST015,47.0207,5.57,2101,1836.3\nST016,46.371,9.6524,2010,1678.4\nST017,44.9372,7.3734,796,1016.8\nST018,46.9372,10.3014,871,1336.8\nST019,48.2532,8.7434,2334,1924.3\nST020,45.3889,13.2434,2362,1885.2\nST021,44.7517,8.1319,1273,1240.4\nST022,45.2716,10.8673,1589,1476\nST023,47.5111,14.069,1485,1420.3\nST024,46.9692,10.5169,827,1007.3\nST025,44.0965,10.0396,1345,1201.5\n",
+  "how": "scipy.stats.pearsonr(elevation_m, rainfall_mm): the two measurements left once latitude and longitude are coordinates",
+  "pearson": {
+   "p": 4.4708681481190085e-14,
+   "r": 0.9589000397813603
+  }
+ },
+ "training": {
+  "csv": "run,epoch,val_accuracy\nseed 1,1,0.5079\nseed 1,2,0.5574\nseed 1,3,0.6245\nseed 1,4,0.6681\nseed 1,5,0.692\nseed 1,6,0.7343\nseed 1,7,0.7602\nseed 1,8,0.7943\nseed 1,9,0.8152\nseed 1,10,0.8234\nseed 1,11,0.8368\nseed 1,12,0.8572\nseed 1,13,0.8593\nseed 1,14,0.8735\nseed 1,15,0.8779\nseed 1,16,0.871\nseed 1,17,0.8927\nseed 1,18,0.8985\nseed 1,19,0.8948\nseed 1,20,0.902\nseed 2,1,0.5011\nseed 2,2,0.5641\nseed 2,3,0.6107\nseed 2,4,0.6638\nseed 2,5,0.6996\nseed 2,6,0.7301\nseed 2,7,0.7517\nseed 2,8,0.7746\nseed 2,9,0.8314\nseed 2,10,0.8355\nseed 2,11,0.8516\nseed 2,12,0.8688\nseed 2,13,0.8507\nseed 2,14,0.8715\nseed 2,15,0.8822\nseed 2,16,0.9029\nseed 2,17,0.8854\nseed 2,18,0.9057\nseed 2,19,0.8976\nseed 2,20,0.9059\nseed 3,1,0.4829\nseed 3,2,0.5514\nseed 3,3,0.6193\nseed 3,4,0.6583\nseed 3,5,0.6954\nseed 3,6,0.7375\nseed 3,7,0.7732\nseed 3,8,0.784\nseed 3,9,0.8068\nseed 3,10,0.8262\nseed 3,11,0.8434\nseed 3,12,0.8601\nseed 3,13,0.8695\nseed 3,14,0.8654\nseed 3,15,0.8842\nseed 3,16,0.8867\nseed 3,17,0.8828\nseed 3,18,0.8904\nseed 3,19,0.8992\nseed 3,20,0.9028\n"
+ },
+ "words": {
+  "csv": "rank,word,frequency\n1,the,57860\n2,of,27904\n3,and,18096\n4,to,13643\n5,in,10552\n6,a,8844\n7,is,7517\n8,that,6746\n9,for,5955\n10,it,5460\n11,as,5075\n12,was,4245\n13,with,4103\n14,be,3678\n15,by,3363\n16,on,3210\n17,not,3125\n18,this,2785\n19,are,2730\n20,or,2539\n"
+ }
+}

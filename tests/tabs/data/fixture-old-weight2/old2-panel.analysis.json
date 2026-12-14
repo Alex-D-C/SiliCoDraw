@@ -1,0 +1,184 @@
+{
+ "format": 1,
+ "id": "b01d3035c130c8c5e7ec9ff448414086",
+ "name": "old2-panel.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old2-panel.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "7cb6f36308e6ddb48cf82aa91744f9703f39ee0634b263c1703d2927ae09759b",
+    "bytes": 1222,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "6664e93107526ac960e9f52b58044e4d5451947e014563c4395d1d4c1d9b5f4d"
+   },
+   "rows": 90,
+   "cols": 4,
+   "kept": "data/old2-panel.import-1.kept"
+  }
+ ],
+ "state": {
+  "joinCase": true,
+  "group": "group",
+  "value": "answer",
+  "subject": "",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "test": "",
+   "compare": "all",
+   "correct": "holm"
+  },
+  "roles": {
+   "op": "roles",
+   "unit": "",
+   "group": "group",
+   "time": "",
+   "value": "answer",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [
+    "id"
+   ],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "",
+   "by": "reading",
+   "asked": [],
+   "summary": null,
+   "props": []
+  },
+  "plots": [
+   {
+    "id": "p1",
+    "name": "",
+    "kind": "stack",
+    "err": "sd",
+    "points": "units",
+    "lines": "units",
+    "test": true,
+    "xlabel": "",
+    "ylabel": "",
+    "legend": "",
+    "x": "",
+    "y": "",
+    "made": "",
+    "base": "3d9c6496fcc3",
+    "old": ""
+   }
+  ],
+  "xt": {
+   "row": "group",
+   "col": "answer",
+   "count": "",
+   "wcols": [],
+   "event": ""
+  }
+ },
+ "committed": {
+  "group": "group",
+  "value": "answer",
+  "subject": ""
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old2-panel.csv (90 rows, 4 columns) opened in the workspace. Fingerprints, SHA-256: stored file 7cb6f36308e6ddb48cf82aa91744f9703f39ee0634b263c1703d2927ae09759b; values 6664e93107526ac960e9f52b58044e4d5451947e014563c4395d1d4c1d9b5f4d. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "6664e93107526ac960e9f52b58044e4d5451947e014563c4395d1d4c1d9b5f4d"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "492daf0bdb0c57b6cd8a624941c6751e7718872b99d6dff2995da3fed9e0948a"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “group”, values from “answer”",
+   "inputs": {
+    "values": "6664e93107526ac960e9f52b58044e4d5451947e014563c4395d1d4c1d9b5f4d"
+   },
+   "setup": {
+    "group": "group",
+    "value": "answer",
+    "subject": ""
+   },
+   "prev": "492daf0bdb0c57b6cd8a624941c6751e7718872b99d6dff2995da3fed9e0948a",
+   "hash": "8b54e24c5a6948a14626a4bb79e0a244dbec164c5f7a7571561624288340f489"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a stacked bar plot of counts by group (plot “Counts”) put into figure old-weight2 (counts: group × answer, each row counted once); it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "6664e93107526ac960e9f52b58044e4d5451947e014563c4395d1d4c1d9b5f4d"
+   },
+   "element": "o24a74dflep",
+   "key": null,
+   "plot": "p1",
+   "prev": "8b54e24c5a6948a14626a4bb79e0a244dbec164c5f7a7571561624288340f489",
+   "hash": "01fc75fb74a4cc2b255db54c9942f8d9b03644baf54ca522841b841dda29d1ee"
+  }
+ ],
+ "head": "01fc75fb74a4cc2b255db54c9942f8d9b03644baf54ca522841b841dda29d1ee",
+ "shown": {},
+ "used": [
+  {
+   "element": "o24a74dflep",
+   "figure": "old-weight2.json",
+   "key": null
+  }
+ ],
+ "testCopies": [],
+ "rev": 2,
+ "undo": [],
+ "redo": [],
+ "plotsFrom": 1,
+ "plotSeq": 1,
+ "placed": [
+  {
+   "plot": "p1",
+   "def": "p1",
+   "sig": "3d9c6496fcc3",
+   "pts": "units",
+   "ln": "units",
+   "element": "o24a74dflep",
+   "figure": "old-weight2.json",
+   "kind": "stack",
+   "test": false,
+   "at": "2026-12-12T00:44Z",
+   "held": null,
+   "mode": "units",
+   "keep": false,
+   "nl": "",
+   "uw": 1
+  }
+ ]
+}

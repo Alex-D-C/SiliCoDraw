@@ -1,0 +1,367 @@
+{
+ "note": "made-up tables; reference numbers from SciPy 1.18.1, statsmodels 0.15 and NumPy (make-ref-survroc.py)",
+ "gehan": {
+  "csv": "weeks,relapse,treatment\n6,1,6-MP\n6,1,6-MP\n6,1,6-MP\n7,1,6-MP\n10,1,6-MP\n13,1,6-MP\n16,1,6-MP\n22,1,6-MP\n23,1,6-MP\n6,0,6-MP\n9,0,6-MP\n10,0,6-MP\n11,0,6-MP\n17,0,6-MP\n19,0,6-MP\n20,0,6-MP\n25,0,6-MP\n32,0,6-MP\n32,0,6-MP\n34,0,6-MP\n35,0,6-MP\n1,1,placebo\n1,1,placebo\n2,1,placebo\n2,1,placebo\n3,1,placebo\n4,1,placebo\n4,1,placebo\n5,1,placebo\n5,1,placebo\n8,1,placebo\n8,1,placebo\n8,1,placebo\n8,1,placebo\n11,1,placebo\n11,1,placebo\n12,1,placebo\n12,1,placebo\n15,1,placebo\n17,1,placebo\n22,1,placebo\n23,1,placebo\n",
+  "order": [
+   "6-MP",
+   "placebo"
+  ],
+  "km": [
+   {
+    "n": 21,
+    "deaths": 9,
+    "censored": 12,
+    "median": 23.0,
+    "lo": 13.0,
+    "hi": null
+   },
+   {
+    "n": 21,
+    "deaths": 21,
+    "censored": 0,
+    "median": 8.0,
+    "lo": 4.0,
+    "hi": 11.0
+   }
+  ],
+  "logrank": {
+   "chi2": 16.792940989216536,
+   "p": 4.168809109334529e-05
+  },
+  "cox": {
+   "ref": "6-MP",
+   "rows": [
+    {
+     "name": "placebo",
+     "beta": 1.5721251488290666,
+     "se": 0.4123967177094555,
+     "hr": 4.816873898279399,
+     "lo": 2.1465082127254607,
+     "hi": 10.80931068158599,
+     "p": 0.00013775376198676457
+    }
+   ],
+   "lr": {
+    "stat": 16.351690838952265,
+    "df": 1,
+    "p": 5.2609205328866794e-05
+   }
+  }
+ },
+ "text": {
+  "csv": "patient_id,arm,time_months,status\nP01,control,4,died\nP02,control,9,died\nP03,control,8,died\nP04,control,5,died\nP05,control,17,died\nP06,control,1,died\nP07,control,34,died\nP08,control,15,died\nP09,control,36,censored\nP10,control,19,died\nP11,control,3,censored\nP12,control,36,censored\nP13,control,9,censored\nP14,control,36,censored\nP15,control,36,censored\nP16,control,17,died\nP17,control,10,censored\nP18,control,6,censored\nP19,control,1,died\nP20,control,25,died\nP21,control,6,died\nP22,control,11,died\nP23,treated,6,died\nP24,treated,18,died\nP25,treated,1,died\nP26,treated,15,censored\nP27,treated,33,died\nP28,treated,8,died\nP29,treated,3,died\nP30,treated,36,censored\nP31,treated,36,censored\nP32,treated,1,died\nP33,treated,5,died\nP34,treated,20,died\nP35,treated,12,died\nP36,treated,1,died\nP37,treated,6,died\nP38,treated,25,died\nP39,treated,13,died\nP40,treated,5,died\nP41,treated,36,censored\nP42,treated,5,died\nP43,treated,9,died\nP44,treated,1,died\n",
+  "order": [
+   "control",
+   "treated"
+  ],
+  "km": [
+   {
+    "n": 22,
+    "deaths": 14,
+    "censored": 8,
+    "median": 17.0,
+    "lo": 8.0,
+    "hi": 34.0
+   },
+   {
+    "n": 22,
+    "deaths": 18,
+    "censored": 4,
+    "median": 8.0,
+    "lo": 5.0,
+    "hi": 20.0
+   }
+  ],
+  "logrank": {
+   "chi2": 1.2214903052329211,
+   "p": 0.2690683772023601
+  },
+  "cox": {
+   "ref": "control",
+   "rows": [
+    {
+     "name": "treated",
+     "beta": 0.39527255297367125,
+     "se": 0.3568551196688009,
+     "hr": 1.484788819385061,
+     "lo": 0.737749731372864,
+     "hi": 2.988273318742374,
+     "p": 0.2680106040534148
+    }
+   ],
+   "lr": {
+    "stat": 1.2392411331737492,
+    "df": 1,
+    "p": 0.26561735609655
+   }
+  }
+ },
+ "dates": {
+  "csv": "id,group,enrollment_date,last_contact_date,died\nS01,placebo,2023-09-04,2024-01-01,no\nS02,placebo,2023-06-03,2024-03-06,yes\nS03,placebo,2023-03-01,2023-03-11,yes\nS04,placebo,2023-04-27,2023-09-05,no\nS05,placebo,2023-01-18,2023-05-27,no\nS06,placebo,2023-06-18,2023-11-11,yes\nS07,placebo,2023-03-23,2023-07-20,yes\nS08,placebo,2023-04-15,2023-05-03,no\nS09,placebo,2023-10-27,2023-11-21,yes\nS10,placebo,2023-07-03,2023-07-08,yes\nS11,placebo,2023-08-26,2023-11-11,yes\nS12,placebo,2023-10-24,2023-11-15,yes\nS13,placebo,2023-10-01,2024-03-16,yes\nS14,placebo,2023-08-17,2024-07-08,yes\nS15,placebo,2024-01-14,2024-04-16,yes\nS16,low,2023-12-20,2024-07-16,yes\nS17,low,2023-10-16,2025-02-19,yes\nS18,low,2023-04-14,2023-05-28,yes\nS19,low,2023-09-24,2024-01-22,yes\nS20,low,2023-08-03,2023-12-01,no\nS21,low,2023-03-16,2023-05-04,no\nS22,low,2023-03-19,2023-11-24,no\nS23,low,2023-01-25,2023-02-11,yes\nS24,low,2023-09-17,2024-10-09,yes\nS25,low,2023-12-02,2024-07-07,no\nS26,low,2023-10-09,2024-11-15,yes\nS27,low,2023-12-28,2024-10-01,yes\nS28,low,2023-04-15,2023-07-04,no\nS29,low,2023-07-29,2023-09-01,yes\nS30,low,2023-12-16,2025-10-31,yes\nS31,high,2023-05-28,2024-01-13,yes\nS32,high,2023-10-08,2026-02-21,yes\nS33,high,2023-08-24,2024-01-14,no\nS34,high,2023-03-05,2025-07-14,yes\nS35,high,2023-05-21,2024-10-27,no\nS36,high,2023-05-22,2025-05-19,yes\nS37,high,2023-05-16,2025-01-19,yes\nS38,high,2023-11-11,2024-03-23,yes\nS39,high,2023-02-06,2023-07-25,yes\nS40,high,2023-07-27,2026-01-12,no\nS41,high,2023-02-03,2024-07-05,yes\nS42,high,2023-06-11,2024-07-10,no\nS43,high,2023-04-13,2025-02-02,no\nS44,high,2023-08-06,2024-04-08,no\nS45,high,2023-12-25,2024-01-23,no\n",
+  "days": [
+   119,
+   277,
+   10,
+   131,
+   129,
+   146,
+   119,
+   18,
+   25,
+   5,
+   77,
+   22,
+   167,
+   326,
+   93,
+   209,
+   492,
+   44,
+   120,
+   120,
+   49,
+   250,
+   17,
+   388,
+   218,
+   403,
+   278,
+   80,
+   34,
+   685,
+   230,
+   867,
+   143,
+   862,
+   525,
+   728,
+   614,
+   133,
+   169,
+   900,
+   518,
+   395,
+   661,
+   246,
+   29
+  ],
+  "order": [
+   "placebo",
+   "low",
+   "high"
+  ],
+  "km": [
+   {
+    "n": 15,
+    "deaths": 11,
+    "censored": 4,
+    "median": 146.0,
+    "lo": 22.0,
+    "hi": 277.0
+   },
+   {
+    "n": 15,
+    "deaths": 10,
+    "censored": 5,
+    "median": 388.0,
+    "lo": 44.0,
+    "hi": 492.0
+   },
+   {
+    "n": 15,
+    "deaths": 8,
+    "censored": 7,
+    "median": 728.0,
+    "lo": 230.0,
+    "hi": 867.0
+   }
+  ],
+  "overall": {
+   "chi2": 21.14093034369937,
+   "df": 2,
+   "p": 2.566287477197228e-05
+  },
+  "pairs": [
+   {
+    "a": "placebo",
+    "b": "low",
+    "chi2": 5.507540978123054,
+    "p": 0.01893464992054167
+   },
+   {
+    "a": "placebo",
+    "b": "high",
+    "chi2": 16.66898894876893,
+    "p": 4.450257601472505e-05
+   },
+   {
+    "a": "low",
+    "b": "high",
+    "chi2": 7.929521597567266,
+    "p": 0.00486346542299084
+   }
+  ],
+  "cox": {
+   "ref": "placebo",
+   "rows": [
+    {
+     "name": "low",
+     "beta": -1.0881892725868199,
+     "se": 0.4854770595409659,
+     "hr": 0.3368258416436674,
+     "lo": 0.130066837685419,
+     "hi": 0.8722565230144231,
+     "p": 0.02499471263285862
+    },
+    {
+     "name": "high",
+     "beta": -2.6136714795897866,
+     "se": 0.6406262771763291,
+     "hr": 0.07326505819458566,
+     "lo": 0.020873478222878005,
+     "hi": 0.2571573695069553,
+     "p": 4.506102983644702e-05
+    }
+   ],
+   "lr": {
+    "stat": 20.184072022711234,
+    "df": 2,
+    "p": 4.140801853961717e-05
+   }
+  }
+ },
+ "censyes": {
+  "csv": "worm,strain,weeks,censored\nw01,N2,4,no\nw02,N2,6,no\nw03,N2,4,yes\nw04,N2,1,no\nw05,N2,8,no\nw06,N2,2,no\nw07,N2,5,yes\nw08,N2,2,no\nw09,N2,2,no\nw10,N2,6,no\nw11,N2,2,no\nw12,N2,1,no\nw13,mutant,7,no\nw14,mutant,6,yes\nw15,mutant,3,no\nw16,mutant,11,no\nw17,mutant,2,no\nw18,mutant,7,no\nw19,mutant,3,no\nw20,mutant,8,no\nw21,mutant,5,yes\nw22,mutant,1,no\nw23,mutant,2,no\nw24,mutant,1,yes\n",
+  "order": [
+   "N2",
+   "mutant"
+  ],
+  "km": [
+   {
+    "n": 12,
+    "deaths": 10,
+    "censored": 2,
+    "median": 2.0,
+    "lo": 1.0,
+    "hi": 6.0
+   },
+   {
+    "n": 12,
+    "deaths": 9,
+    "censored": 3,
+    "median": 7.0,
+    "lo": 2.0,
+    "hi": 8.0
+   }
+  ],
+  "logrank": {
+   "chi2": 1.61230130615747,
+   "p": 0.2041686108833486
+  },
+  "cox": {
+   "ref": "N2",
+   "rows": [
+    {
+     "name": "mutant",
+     "beta": -0.6075267830353123,
+     "se": 0.48583091471888806,
+     "hr": 0.5446963568173883,
+     "lo": 0.21019115961086993,
+     "hi": 1.4115442422954891,
+     "p": 0.21112054405812786
+    }
+   ],
+   "lr": {
+    "stat": 1.5781401630314065,
+    "df": 1,
+    "p": 0.20902879150017128
+   }
+  }
+ },
+ "nodeath": {
+  "csv": "mouse,group,days,dead\nm01,control,3,1\nm02,control,5,1\nm03,control,6,0\nm04,control,8,1\nm05,control,9,1\nm06,control,12,0\nm07,drug,4,0\nm08,drug,7,0\nm09,drug,10,0\nm10,drug,12,0\nm11,drug,12,0\nm12,drug,12,0\n"
+ },
+ "days": [
+  [
+   "2024-02-28",
+   "2024-03-01",
+   2
+  ],
+  [
+   "2023-02-28",
+   "2023-03-01",
+   1
+  ],
+  [
+   "2023-12-31",
+   "2024-01-01",
+   1
+  ],
+  [
+   "2024-03-30",
+   "2024-03-31",
+   1
+  ],
+  [
+   "2024-01-01 06:00",
+   "2024-01-02 18:00",
+   1.5
+  ],
+  [
+   "2025-06-01",
+   "2024-06-01",
+   -365
+  ]
+ ],
+ "roc": {
+  "csv": "id,diagnosis,marker_a,marker_b\nr01,case,5.1,0.66\nr02,control,6.1,0.44\nr03,control,4.6,0.61\nr04,case,7.3,0.43\nr05,control,3.3,0.4\nr06,control,7.5,\nr07,case,6.6,0.63\nr08,case,5.2,0.6\nr09,control,5.1,0.46\nr10,case,5.4,0.26\nr11,control,3.0,0.51\nr12,control,5.2,0.25\nr13,case,5.8,0.84\nr14,control,4.9,0.44\nr15,case,7.5,0.83\nr16,case,7.9,0.19\nr17,control,4.3,0.86\nr18,control,2.0,\nr19,case,5.8,0.78\nr20,control,3.7,0.24\nr21,control,2.6,0.54\nr22,case,5.2,0.31\nr23,control,6.1,0.44\nr24,control,5.2,0.07\nr25,case,6.2,0.84\nr26,control,5.3,0.37\nr27,control,5.6,0.04\nr28,case,4.8,0.62\nr29,case,4.8,0.85\nr30,control,4.0,\nr31,case,5.6,0.56\nr32,control,5.2,0.39\nr33,control,5.3,0.77\nr34,case,6.8,0.59\nr35,control,5.6,0.66\nr36,case,6.8,0.68\nr37,case,5.6,0.38\nr38,control,5.5,0.08\nr39,control,4.0,0.68\nr40,case,4.5,0.73\nr41,control,4.6,0.38\nr42,control,6.0,\nr43,case,6.2,0.88\nr44,control,3.6,0.25\nr45,control,4.3,0.5\nr46,case,5.4,0.88\nr47,control,4.0,0.52\nr48,control,3.7,0.19\nr49,case,5.8,0.9\nr50,case,5.8,0.39\nr51,control,3.6,0.44\nr52,case,6.8,0.79\nr53,control,3.9,0.41\nr54,control,4.8,\nr55,case,5.8,0.91\nr56,control,4.6,0.23\nr57,case,4.6,0.95\nr58,case,6.2,0.93\nr59,control,4.8,0.35\nr60,control,5.7,0.18\nr61,case,5.6,0.83\nr62,control,3.4,0.34\nr63,control,3.4,0.25\nr64,case,5.0,0.87\nr65,control,4.6,0.31\nr66,control,6.8,0.56\nr67,case,4.6,\nr68,control,3.1,0.26\nr69,control,3.2,0.33\nr70,case,4.3,0.34\nr71,case,5.8,0.78\nr72,control,6.2,0.56\n",
+  "a": {
+   "auc": 0.7804878048780488,
+   "delong": {
+    "auc": 0.7804878048780488,
+    "se": 0.05340573628192332,
+    "lo": 0.6758144851976351,
+    "hi": 0.8851611245584625,
+    "n1": 31,
+    "n0": 41
+   },
+   "youden": {
+    "J": 0.4335169158143195,
+    "t": 5.4,
+    "sens": 0.6774193548387096,
+    "spec": 0.7560975609756098
+   }
+  },
+  "b": {
+   "auc": 0.8166666666666667,
+   "delong": {
+    "auc": 0.8166666666666667,
+    "se": 0.055000926056348265,
+    "lo": 0.7088668324798735,
+    "hi": 0.9244665008534598,
+    "n1": 30,
+    "n0": 36
+   },
+   "youden": {
+    "J": 0.5944444444444446,
+    "t": 0.59,
+    "sens": 0.7333333333333333,
+    "spec": 0.8611111111111112
+   }
+  },
+  "cmp": {
+   "auc1": 0.8097222222222222,
+   "auc2": 0.8166666666666667,
+   "diff": -0.00694444444444442,
+   "se": 0.07427152517515541,
+   "z": -0.0935007653076634,
+   "p": 0.9255057417320612,
+   "lo": -0.15251395886460895,
+   "hi": 0.1386250699757201,
+   "r": 0.03623767066245487,
+   "n1": 30,
+   "n0": 36,
+   "n": 66
+  }
+ }
+}

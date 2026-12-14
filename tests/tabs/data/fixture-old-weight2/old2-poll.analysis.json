@@ -1,0 +1,230 @@
+{
+ "format": 1,
+ "id": "ee348b5181f4244d421f755131a2a809",
+ "name": "old2-poll.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old2-poll.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "f5b4036c8d0b74df72501e9cf9ce5605b5d58e79613c4b993c0c4787905ba6ea",
+    "bytes": 2211,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "d9547397e69924b83d9dd85fd86a81fa472b8f68a8e7fdea2593687f6fea0504"
+   },
+   "rows": 120,
+   "cols": 4,
+   "kept": "data/old2-poll.import-1.kept"
+  }
+ ],
+ "state": {
+  "joinCase": true,
+  "group": "region",
+  "value": "answer",
+  "subject": "",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "test": "",
+   "compare": "all",
+   "correct": "holm"
+  },
+  "roles": {
+   "op": "roles",
+   "unit": "",
+   "group": "region",
+   "time": "",
+   "value": "answer",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [
+    "id"
+   ],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "",
+   "by": "reading",
+   "asked": [
+    {
+     "role": "group",
+     "col": "region",
+     "alt": "answer",
+     "q": "Is region or answer the group?"
+    }
+   ],
+   "summary": null,
+   "props": []
+  },
+  "plots": [
+   {
+    "id": "p1",
+    "name": "",
+    "kind": "stack",
+    "err": "sd",
+    "points": "units",
+    "lines": "units",
+    "test": true,
+    "xlabel": "",
+    "ylabel": "",
+    "legend": "",
+    "x": "",
+    "y": "",
+    "made": "",
+    "base": "3d9c6496fcc3",
+    "old": ""
+   }
+  ],
+  "xt": {
+   "row": "region",
+   "col": "answer",
+   "count": "",
+   "wcols": [],
+   "event": ""
+  }
+ },
+ "committed": {
+  "group": "region",
+  "value": "answer",
+  "subject": ""
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old2-poll.csv (120 rows, 4 columns) opened in the workspace. Fingerprints, SHA-256: stored file f5b4036c8d0b74df72501e9cf9ce5605b5d58e79613c4b993c0c4787905ba6ea; values d9547397e69924b83d9dd85fd86a81fa472b8f68a8e7fdea2593687f6fea0504. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "d9547397e69924b83d9dd85fd86a81fa472b8f68a8e7fdea2593687f6fea0504"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "40d5f1dc164af3460ea01483b6dba5f34e691966416efd1a421ea37f5621cbe5"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “region”, values from “answer”",
+   "inputs": {
+    "values": "d9547397e69924b83d9dd85fd86a81fa472b8f68a8e7fdea2593687f6fea0504"
+   },
+   "setup": {
+    "group": "region",
+    "value": "answer",
+    "subject": ""
+   },
+   "prev": "40d5f1dc164af3460ea01483b6dba5f34e691966416efd1a421ea37f5621cbe5",
+   "hash": "0834b609e815712fbf3985c9e5a481ae465d7c59026d4bf7dc38c1364c3932fb"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a stacked bar plot of counts by region (plot “Counts”) put into figure old-weight2 (counts: region × answer, each row counted once); it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "d9547397e69924b83d9dd85fd86a81fa472b8f68a8e7fdea2593687f6fea0504"
+   },
+   "element": "o7vxdbdqvb4",
+   "key": null,
+   "plot": "p1",
+   "prev": "0834b609e815712fbf3985c9e5a481ae465d7c59026d4bf7dc38c1364c3932fb",
+   "hash": "d72245ef44f2f91f6a84e36091a3e0348ddd6b1f20b8ab54cd2166aa4abae572"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a stacked bar plot of counts by region (plot “Counts”) put into figure old-weight2 (counts: region × answer, each row counted once); it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "d9547397e69924b83d9dd85fd86a81fa472b8f68a8e7fdea2593687f6fea0504"
+   },
+   "element": "ozp9z7q547a",
+   "key": null,
+   "plot": "p1",
+   "prev": "d72245ef44f2f91f6a84e36091a3e0348ddd6b1f20b8ab54cd2166aa4abae572",
+   "hash": "ba4920c04c4f971f218b3187a4bc8e058c1cc6e8d4be5b40088bc509acecf0c7"
+  }
+ ],
+ "head": "ba4920c04c4f971f218b3187a4bc8e058c1cc6e8d4be5b40088bc509acecf0c7",
+ "shown": {},
+ "used": [
+  {
+   "element": "o7vxdbdqvb4",
+   "figure": "old-weight2.json",
+   "key": null
+  },
+  {
+   "element": "ozp9z7q547a",
+   "figure": "old-weight2.json",
+   "key": null
+  }
+ ],
+ "testCopies": [],
+ "rev": 3,
+ "undo": [],
+ "redo": [],
+ "plotsFrom": 1,
+ "plotSeq": 1,
+ "placed": [
+  {
+   "plot": "p1",
+   "def": "p1",
+   "sig": "3d9c6496fcc3",
+   "pts": "units",
+   "ln": "units",
+   "element": "o7vxdbdqvb4",
+   "figure": "old-weight2.json",
+   "kind": "stack",
+   "test": false,
+   "at": "2026-12-12T00:44Z",
+   "held": null,
+   "mode": "units",
+   "keep": false,
+   "nl": "",
+   "uw": 1
+  },
+  {
+   "plot": "p1",
+   "def": "p1",
+   "sig": "3d9c6496fcc3",
+   "pts": "units",
+   "ln": "units",
+   "element": "ozp9z7q547a",
+   "figure": "old-weight2.json",
+   "kind": "stack",
+   "test": false,
+   "at": "2026-12-12T00:44Z",
+   "held": null,
+   "mode": "units",
+   "keep": false,
+   "nl": "",
+   "uw": 1
+  }
+ ]
+}

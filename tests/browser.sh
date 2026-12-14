@@ -81,7 +81,8 @@ echo "SiliCoDraw browser tests, folder: $ROOT"
 echo "  figures: $DATA (removed at the end)"
 echo "  browser: $BR"
 echo "  page:    $URL"
-SILICODRAW_NO_CONFIRM=1 "$PY" "$ROOT/serve.py" --test --no-browser --port "$PORT" --data "$DATA" --request-log "$REQLOG" >"$TMP/server.log" 2>&1 &   # --data: the run's own folder, whatever figures folder is chosen; --test: SILICODRAW_NO_CONFIRM counts only then
+mkdir -p "$TMP/config"   # (item 42) a settings folder of the run's own: the server keeps the records of placements there (never in the real one)
+XDG_CONFIG_HOME="$TMP/config" SILICODRAW_NO_CONFIRM=1 "$PY" "$ROOT/serve.py" --test --no-browser --port "$PORT" --data "$DATA" --request-log "$REQLOG" >"$TMP/server.log" 2>&1 &   # --data: the run's own folder, whatever figures folder is chosen; --test: SILICODRAW_NO_CONFIRM counts only then
 SRV=$!
 i=0; until curl -fs --max-time 5 "http://localhost:$PORT/api/files" >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 80 ] && { echo "  FAIL  the server did not start"; cat "$TMP/server.log"; exit 1; }; sleep 0.25; done
 

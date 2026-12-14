@@ -89,11 +89,11 @@ module.exports = async (page, ctx, t) => {
     await step('every citation removed: the reference slides go (in the same step), the other slides stay', async () => { await ev(() => { for (let i = 0; i < 3; i++) { fig.slide(i + 1); const ids = fig.get().objects.filter(o => o.cite).map(o => o.id); if (ids.length) fig.remove(ids); } }); await wait(400); const d = await deck();
       return { pass: d.length === 3 && !d.some(x => x.auto), got: d }; });
     // the presentation's card: the switch for a deck
-    await step('the Presentations card menu: “Reference slide: kept · turn off” (for a deck that keeps one)', async () => {
+    await step('the Presentations card menu: “Turn off the reference slide” (for a deck that keeps one)', async () => {
       const has = await ev(() => SiliCoDrawTabs.has('presentations')); if (!has) return { pass: true, got: 'no Presentations tab in this copy' };
       await ev(() => SiliCoDrawTabs.show('presentations')); await page.waitForSelector('.sdt[data-tab="presentations"] .hmc[data-wall-id="zz-talk.json"]', { timeout: 20000 }); await wait(400);
       await page.locator('.sdt[data-tab="presentations"] .hmc[data-wall-id="zz-talk.json"]').click({ button: 'right' }); await page.waitForSelector('#ctxMenu.open'); const items = await page.$$eval('#ctxMenu.open button', b => b.map(x => x.textContent));
-      await page.locator('#ctxMenu.open button', { hasText: 'Reference slide: kept · turn off' }).click(); await wait(600); const st = await ev(() => fig.refSlide());
-      return { pass: items.includes('Reference slide: kept · turn off') && st.off === true, got: { items, st } }; });
+      await page.locator('#ctxMenu.open button', { hasText: 'Turn off the reference slide' }).click(); await wait(600); const st = await ev(() => fig.refSlide());
+      return { pass: items.includes('Turn off the reference slide') && st.off === true, got: { items, st } }; });
   }
 };

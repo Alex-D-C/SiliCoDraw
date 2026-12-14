@@ -20,6 +20,11 @@ module.exports = async (page, ctx, t) => {
   const go = async f => { await page.goto(`http://localhost:${t.PORT}/?file=${f}&tabdev=1`, { waitUntil: 'load' }); await ready(f); await wait(500); };
   const openTab = async k => { await ev(k => SiliCoDrawTabs.show(k), k); await until(k => SiliCoDrawTabs.log.some(x => x.what === 'mounted' && x.key === k) && document.querySelector('.sdt[data-tab="' + k + '"]').isConnected, k, 20000); await wait(600); };
   const tab = k => page.locator(`.sdt[data-tab="${k}"]`);
+  const allOptions = async () => {   // the Data workspace's toolbar button, as a user reaches the rules; the choice is remembered in this browser
+    const b = tab('workspace').locator('button[data-do="view"]'); await b.waitFor({ timeout: 10000 });
+    if (/All options/.test(await b.textContent())) await b.click();
+    await tab('workspace').locator('select[aria-label="Kind of rule"]').waitFor({ timeout: 10000 });
+  };
   const P = '.sdt[data-tab="posters"]';
   const wall = async () => { await openTab('posters'); if (await page.locator(P + ' [data-wall-back]').count()) await page.click(P + ' [data-wall-back]'); await page.waitForSelector(P + ' [data-wall-of="posters"]'); await wait(900); };
   const cards = () => page.$$eval(P + ' .hmgrid .hmc[data-wall-id]', cs => cs.map(c => ({ id: c.dataset.wallId, name: c.querySelector('.hmnm').textContent, tag: (c.querySelector('.sdw-k') || {}).textContent || '', fresh: c.classList.contains('fresh') })));
@@ -77,7 +82,7 @@ module.exports = async (page, ctx, t) => {
       await pageOnly(); await page.waitForSelector('#posterSec'); await until(() => !/Checking/.test((document.querySelector('#pstSum') || {}).textContent || ''), null, 8000);
       const T = await ev(() => ({ size: document.querySelector('#pstSize').textContent, all: document.querySelector('#props').innerText }));
       await t.shot('posters-panel-1366');
-      return { pass: /A0 portrait, prints 841 × 1189 mm · 3 columns/.test(T.size) && /Poster check/.test(T.all) && /rule of thumb/.test(T.all) && /no source is recorded/.test(T.all) && /14 standard PDF fonts/.test(T.all) && /Export for print \(PDF\)…/.test(T.all) && /Name this version…/.test(T.all), got: T.size };
+      return { pass: /A0 portrait, prints 841 × 1189 mm · 3 columns/.test(T.size) && /Poster check/.test(T.all) && /rule of thumb/.test(T.all) && /no source is recorded/.test(T.all) && /The PDF embeds Arial \/ Helvetica, Times and Courier/.test(T.all) && /Export for print \(PDF\)…/.test(T.all) && /Name this version…/.test(T.all), got: T.size };
     });
     let tiny = '', off = '';
     await step('the check list finds a deliberately tiny text (8 px: under 24 pt) and a box off the page; Show it selects each', async () => {
@@ -131,6 +136,7 @@ module.exports = async (page, ctx, t) => {
     await go('zz-posters.json');
     await step('the sources change while the poster is closed: the analysis excludes a row (a rule), the table file gets another number', async () => {
       await ev(() => sessionStorage.setItem('fig.tab.workspace.want', 'posters-made-up.csv')); await openTab('workspace'); await page.waitForSelector('.dw[data-set="posters-made-up.csv"]');
+      await allOptions();   // the rules sit under All options (the guided view is the default since item 87, round 3)
       await tab('workspace').locator('select[aria-label="Kind of rule"]').selectOption('tukey'); await tab('workspace').locator('button[data-do="rule-apply"]').click(); await wait(1500);
       await ev(async t => { await SiliCoDrawTabs.store.write('tables/posters-t.json', t); }, TBL(73)); await ev(() => fig.home(false)); await wait(800);
       return { pass: RT(vf) === T0, got: 'the named version unchanged on disk: ' + (RT(vf) === T0) };
@@ -182,7 +188,7 @@ module.exports = async (page, ctx, t) => {
     await step('Rename from the wall (the editor\'s rename: the file, the card, the named version\'s working figure follow)', async () => {
       const items = await menuPick('made-up-a0.json', 'Rename'); await page.waitForSelector('#akIn'); await page.fill('#akIn', 'made-up-a0-renamed'); await page.keyboard.press('Enter'); await wait(1200);
       const C = await cards(), of = JSON.parse(RT(vf)).frozen.of;
-      return { pass: JSON.stringify(items) === JSON.stringify(['Open', 'Rename…', 'Duplicate', 'Move to trash']) && EX('made-up-a0-renamed.json') && !EX('made-up-a0.json') && C.some(c => c.id === 'made-up-a0-renamed.json' && c.fresh) && of === 'made-up-a0-renamed.json', got: { items, C, of } };
+      return { pass: JSON.stringify(items) === JSON.stringify(['Open', 'Save layout as a template…', 'Rename…', 'Duplicate', 'Move to trash'])   /* (item 108: Save layout as a template… after Open) */ && EX('made-up-a0-renamed.json') && !EX('made-up-a0.json') && C.some(c => c.id === 'made-up-a0-renamed.json' && c.fresh) && of === 'made-up-a0-renamed.json', got: { items, C, of } };
     });
     await step('Duplicate from the wall makes a copy (the editor\'s Duplicate), shown for a moment', async () => {
       await menuPick('made-up-a0-renamed.json', 'Duplicate'); await wait(1200); const C = await cards();

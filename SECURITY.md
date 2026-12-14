@@ -18,7 +18,8 @@ Five rounds of security reviews went into these:
 
 - **A hostile figure file, picture or pasted copy.** A figure is data and never runs code: every drawing it
   carries is rebuilt from a list of allowed SVG parts, so no script, link or handler gets through, and no drawing
-  can make an exported file fetch something from the internet. A drawing that repeats its shapes millions of times,
+  can make an exported file fetch something from the internet. An item dragged in from another page or window is checked
+  exactly like a pasted copy. A drawing that repeats its shapes millions of times,
   which would hang the editor, loses those repeats, and an SVG picture like that is refused when you insert or import
   it. An animated picture (GIF, animated PNG or WebP) whose size or number of frames would be too much to show safely
   is refused before anything decodes it, and so is a video over 4K or 30 minutes, or one whose structure SiliCoDraw
@@ -72,7 +73,8 @@ Five rounds of security reviews went into these:
   names a file in any but the plain way (a `..` or `.` part, an empty part, a backslash, or a name ending in a dot or a space)
   is refused before it becomes a file name. The Windows server judges the address as it was sent, and also refuses an encoded
   slash, backslash or dot (`%2f`, `%5c`, `%2e`) there, because Windows itself tidies such an address into another file name
-  first.
+  first. Both servers refuse a new file named like a Windows device (`con`, `nul`, `com1`…, also with a type such as `con.json`),
+  on every system, and any address that only looks like the server's own record of placements (Unicode look-alike letters).
 - **Other devices on your network.** The desktop version listens only to this computer, unless you start it with
   `serve.py --host` on purpose (README, "Privacy and network").
 - **A download changed on its way to you.** The installer and the updater fetch only over HTTPS from GitHub, and the

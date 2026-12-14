@@ -202,6 +202,22 @@ async function run(page, ctx, { shot }, R) {
   await page.click('.ics-under button:has-text("Remove picture")'); d = await keep();
   ok('Remove picture takes it out of the draft', !d.trace && !(await ev(() => document.querySelector('.ics-art > g:nth-of-type(2) > image'))), !!d.trace);
 
+  // ---- (round 10, ed2) long names in Start from: two lines, then an ellipsis; the full name as tooltip and accessible name; every cell as high as the others ----
+  await page.click('button:has-text("New blank")'); await wait(300);
+  if (await page.isHidden('.ics-start')) await page.click('.ics-top button[aria-controls="ics-start"]');
+  await page.click('.ics-start [role=tab]:has-text("The library")');
+  await page.fill('.ics-start input', 'junction'); await wait(400);
+  { const o = await ev(() => [...document.querySelectorAll('.ics-found button.ics-ic')].map(b => { const s = b.querySelector('span'), r = b.getBoundingClientRect(), sv = b.querySelector('svg').getBoundingClientRect(), cs = getComputedStyle(s), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.15;
+      return { n: s.textContent.replace(/\u00ad/g, ''), title: b.title, aria: b.getAttribute('aria-label'), h: Math.round(r.height), w: Math.round(r.width), top: Math.round(r.top), sh: s.scrollHeight, ch: s.clientHeight, lines: Math.round(s.clientHeight / lh), clamp: cs.webkitLineClamp || cs.lineClamp, svg: Math.round(sv.width), tl: (() => { const g = document.createRange(); g.selectNodeContents(s); return new Set([...g.getClientRects()].map(q => Math.round(q.top))).size; })() }; }));
+    const long = o.filter(c => c.n.length > 14);
+    ok('Start from: a search with long names lists icons', o.length >= 2 && long.length >= 1, o.map(c => c.n));
+    ok('Start from: the full name is the tooltip and the accessible name of every cell', o.every(c => c.title === c.n && c.aria === c.n), o.filter(c => c.title !== c.n || c.aria !== c.n));
+    ok('Start from: every name has room for two lines and no more, so the cells keep one height', o.every(c => c.lines === 2) && new Set(o.map(c => c.h)).size === 1, o.map(c => [c.n, c.lines, c.h]));
+    ok('Start from: a long name wraps onto a second line (it was cut on one), clamped at two with an ellipsis', long.every(c => String(c.clamp) === '2' && c.tl >= 2), long);
+    ok('Start from: the thumbnails and the cells keep their size (30 px drawing, 64 px cell)', o.every(c => c.svg === 30 && c.w === 64), o.map(c => [c.svg, c.w]));
+    const rows = [...new Set(o.map(c => c.top))]; ok('Start from: the cells of a row line up (one top per row)', rows.length <= Math.ceil(o.length / 2), rows); }
+  await shot('studio-start-long-names');
+
   // ---- pictures: light, dark, 390 px ----
   await page.click('button:has-text("New blank")'); await wait(300);
   if (await page.isHidden('.ics-start')) await page.click('.ics-top button[aria-controls="ics-start"]');
@@ -214,5 +230,7 @@ async function run(page, ctx, { shot }, R) {
   { const o = await ev(() => { const m = document.getElementById('hmMain') || document.scrollingElement; return { sw: m.scrollWidth, cw: m.clientWidth, art: document.querySelector('svg.ics-art').getBoundingClientRect().width }; });
     ok('390 px: no sideways scroll, the drawing area fills the width', o.sw <= o.cw + 1 && o.art > 300, o); }
   await shot('studio-phone');
+  { const o = await ev(async () => { const m = document.getElementById('hmMain') || document.scrollingElement; m.scrollTop = m.scrollHeight; await new Promise(r => setTimeout(r, 200)); const r = document.querySelector('svg.ics-art').getBoundingClientRect(), mt = m === document.scrollingElement ? 0 : m.getBoundingClientRect().top; const o = { top: Math.round(r.top - mt), bottom: Math.round(r.bottom), h: innerHeight, w: Math.round(r.width), scrolled: m.scrollTop }; m.scrollTop = 0; return o; });
+    ok('390 px: scrolled down to the controls, the whole board stays at the top and fits in about half the screen (Alex chose B, 2026-12-08)', o.scrolled > 100 && o.top >= -1 && o.top < 30 && o.bottom <= o.h * 0.62 && o.w > 300, o); }
   await ev(() => fig.prefs({ theme: 'light' })); await page.setViewportSize({ width: 1366, height: 900 }); await wait(200);
 }

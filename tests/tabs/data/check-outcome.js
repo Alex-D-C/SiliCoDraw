@@ -94,7 +94,7 @@ module.exports = async (page, ctx, { shot }) => {
     const S = REF.tte;
     await open(SETS.tte);
     ok('time to event: the time is followup_months, not age_years', /^120 survival times \(followup_months\) in 2 groups/.test(await txt('[data-pan="groups"] .dw-read-s')), await txt('[data-pan="groups"] .dw-read-s'));
-    ok('…age_years and stage are properties the log-rank test does not adjust for', (await note('props')) === 'age_years and stage are properties of each case: the log-rank test does not adjust for them. A stratified log-rank test and Cox regression are not in SiliCoDraw.', await note('props'));
+    ok('…age_years and stage are properties the log-rank test does not adjust for', (await note('props')) === 'age_years and stage are properties of each case: the log-rank test does not adjust for them. A stratified log-rank test and a Cox model that adjusts for them are not in SiliCoDraw.', await note('props'));
     await show('logrank');
     ok('…the log-rank test by arm = scipy.stats.logrank (' + P(S.logrank_p) + ')', (await q('[data-pan="tests"] [data-res]').innerText()).includes(Pc(S.logrank_p)), await q('[data-pan="tests"] [data-res]').innerText());
     await q('[data-pan="groups"] button[data-do="outcome-by-stage"]').click(); await settle(800);

@@ -78,5 +78,19 @@ tabs-check.html?tab=iconstudio in firefox
    checks (`check-walls.js`, `check-place.js`): the wall's own steps (empty state, New icon, cards drawn in each icon's colors, search, sort, open, Rename,
    Duplicate, Move to trash and Put back, markup as text, 200 drafts) and a reload on the wall or on a draft opened from it.
 
+6. **As a person uses it** (`check-use.js`, the studio round of 2026-12-09, Chromium, real mouse and keys, 1366 x 768, a fresh figures folder:
+   `rm -rf iconstudio/data; W=1366 H=768 node shot.js iconstudio tests/tabs/icons/check-use.js`; 11 steps, each failing on the program from
+   before that round). Remove draft… on an empty draft that was never kept says there is nothing to remove (it asked, then said "moved to the
+   trash"); the drawing follows the main color while the color picker moves, and the pick is one undo step; after Save to My icons the five steps
+   are on step 5 at once; Esc after a click on a button of the selection's cards (Mirror left-right) gives the keyboard back to the drawing area
+   (it landed on the Pencil slider, where the next Esc closed Home), Esc on the slider asks for a second Esc, and Delete from the side panel
+   does the same, and after Unjoin (its button goes away) Ctrl+A and Delete reach the drawing (they were typed into the Line width field); the open draft moved to the trash on All my icons leaves a new draft that is not called kept; an icon removed from My icons
+   (the editor's Remove) while its draft is open: the save card offers Save to My icons, not Save over, says the icon is gone, turns Place off,
+   and a save is called "Saved"; two windows changing one draft: the message names All my icons… (not "Drafts", the list removed on
+   2026-12-05) and the Name field shows the new name "… (this window)". Round fumisc (2026-12-10) added steps 8 and 9 (4 assertions, 15 in
+   all): Enter in the Name field saves a new drawing to My icons, then the blue (primary) button is "Save over the icon I saved" and Enter or the
+   blue button save over it (no second icon); "Remove picture" is one undo step (Ctrl+Z brings the picture to trace back, Ctrl+Y removes it again,
+   undoing a later drawing step keeps it).
+
 No statistics are shown by this tab, so no reference values from the reference Python are needed. The color numbers are checked against
 the editor's own functions, the take-apart and Edit points against the editor's own drawing of each icon.

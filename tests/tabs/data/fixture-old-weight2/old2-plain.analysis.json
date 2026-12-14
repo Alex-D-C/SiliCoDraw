@@ -1,0 +1,177 @@
+{
+ "format": 1,
+ "id": "0477523ea3de94ae768400e5a9c3bf3b",
+ "name": "old2-plain.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old2-plain.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "e316f1d63e17451412cfd4c75d5c4fa5c5fd4511f3e195357c0640d5cbf344a9",
+    "bytes": 446,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "b8820fbc3830c7f3dd5ad7987cc0a1cf2318ad9e38551d3494892e7963f2a67a"
+   },
+   "rows": 40,
+   "cols": 3,
+   "kept": "data/old2-plain.import-1.kept"
+  }
+ ],
+ "state": {
+  "joinCase": true,
+  "group": "group",
+  "value": "score",
+  "subject": "",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "test": "",
+   "compare": "all",
+   "correct": "holm"
+  },
+  "roles": {
+   "op": "roles",
+   "unit": "",
+   "group": "group",
+   "time": "",
+   "value": "score",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [
+    "id"
+   ],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "",
+   "by": "reading",
+   "asked": [],
+   "summary": null,
+   "props": []
+  },
+  "plots": [
+   {
+    "id": "p1",
+    "name": "",
+    "kind": "dot",
+    "err": "sd",
+    "points": "units",
+    "lines": "units",
+    "test": true,
+    "xlabel": "",
+    "ylabel": "",
+    "legend": "",
+    "x": "",
+    "y": "",
+    "made": "",
+    "base": "732a0590c5e2",
+    "old": ""
+   }
+  ]
+ },
+ "committed": {
+  "group": "group",
+  "value": "score",
+  "subject": ""
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old2-plain.csv (40 rows, 3 columns) opened in the workspace. Fingerprints, SHA-256: stored file e316f1d63e17451412cfd4c75d5c4fa5c5fd4511f3e195357c0640d5cbf344a9; values b8820fbc3830c7f3dd5ad7987cc0a1cf2318ad9e38551d3494892e7963f2a67a. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "b8820fbc3830c7f3dd5ad7987cc0a1cf2318ad9e38551d3494892e7963f2a67a"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "485eae7fbfc01c6f60cf5e11aa0ba92da128f80e355a6fa1a8e0c14454fb5051"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “group”, values from “score”",
+   "inputs": {
+    "values": "b8820fbc3830c7f3dd5ad7987cc0a1cf2318ad9e38551d3494892e7963f2a67a"
+   },
+   "setup": {
+    "group": "group",
+    "value": "score",
+    "subject": ""
+   },
+   "prev": "485eae7fbfc01c6f60cf5e11aa0ba92da128f80e355a6fa1a8e0c14454fb5051",
+   "hash": "14d72bf2252e963fd5e9e9d86dc445c1dc8ed4adad50fec00d69d71fadd9b66c"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-12T00:44Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a dot plot of score by group (plot “Dots”) put into figure old-weight2 with 40 rows; it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "b8820fbc3830c7f3dd5ad7987cc0a1cf2318ad9e38551d3494892e7963f2a67a"
+   },
+   "element": "oiiqbt38zw6",
+   "key": null,
+   "plot": "p1",
+   "prev": "14d72bf2252e963fd5e9e9d86dc445c1dc8ed4adad50fec00d69d71fadd9b66c",
+   "hash": "9ac67544ecbf49d134a4c27ea2748f222631e54af490f76c92ac0b142b49cde8"
+  }
+ ],
+ "head": "9ac67544ecbf49d134a4c27ea2748f222631e54af490f76c92ac0b142b49cde8",
+ "shown": {},
+ "used": [
+  {
+   "element": "oiiqbt38zw6",
+   "figure": "old-weight2.json",
+   "key": null
+  }
+ ],
+ "testCopies": [],
+ "rev": 3,
+ "undo": [],
+ "redo": [],
+ "plotsFrom": 1,
+ "plotSeq": 1,
+ "placed": [
+  {
+   "plot": "p1",
+   "def": "p1",
+   "sig": "732a0590c5e2",
+   "pts": "units",
+   "ln": "units",
+   "element": "oiiqbt38zw6",
+   "figure": "old-weight2.json",
+   "kind": "dot",
+   "test": false,
+   "at": "2026-12-12T00:44Z",
+   "held": null,
+   "mode": "rows",
+   "keep": false,
+   "nl": "",
+   "uw": 1
+  }
+ ]
+}

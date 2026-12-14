@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "The notice board on Home (Figures): tips, and what the latest big update brought. Software file, replaced by updates; never user data. Text: **bold**, *italic*, `key`; {mod} and {alt} become Ctrl / Alt (Cmd / Option on a Mac). action: one of the names the editor knows (see CLAUDE.md, Home). picture: a path inside notices/ or brand/, or an inline <svg>. icon: a glyph name or an icon key. desk: true = the tip names keys or right-click and is left out on phones and touch screens. since: the release an item came with, as YYYY-MM or YYYY-MM-DD (What's new shows the latest first and the earlier ones under \"Added in the release of ...\"). tab: the Home tab an item is about; it is shown only where that tab is.",
+ "note": "The notice board on Home (Figures): tips, and what the latest big update brought. Software file, replaced by updates; never user data. Text: **bold**, *italic*, `key`; {mod} and {alt} become Ctrl / Alt (Cmd / Option on a Mac). action: one of the names the editor knows (see CLAUDE.md, Home). picture: a path inside notices/ or brand/, or an inline <svg>. icon: a glyph name or an icon key. desk: true = the tip names keys or right-click and is left out on phones and touch screens. since: the release an item came with, as YYYY-MM or YYYY-MM-DD, or next for the coming update that has no date yet (shown without a date; give its items the date when that update is released) (What's new shows the latest first and the earlier ones under \"Added in the release of ...\"). tab: the Home tab an item is about; it is shown only where that tab is.",
  "tips": [
   {
    "id": "t-cite",
@@ -23,7 +23,7 @@
   },
   {
    "id": "t-anim",
-   "text": "`Shift` `A` opens the animation sidebar: select an element, then pick an entrance, an exit or a motion path.",
+   "text": "In a presentation, `Shift` `A` opens the animation sidebar: select an element, then pick an effect.",
    "icon": "anim",
    "action": "anims",
    "desk": true
@@ -65,7 +65,7 @@
   },
   {
    "id": "t-myicons",
-   "text": "Right-click → **Save as icon…** keeps a selection in *My icons* in the Add panel, for every figure.",
+   "text": "Select several, then right-click → Combine or convert → **Save as icon…**: it keeps them in *My icons* in the Add panel, for every figure.",
    "icon": "star",
    "desk": true
   },
@@ -171,108 +171,11 @@
  ],
  "news": [
   {
-   "id": "n-data-guide",
-   "title": "Data that guides you",
-   "text": "Data reads your table, asks when unsure and gives the result in plain words. Experimental.",
-   "picture": "notices/data.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12-06"
-  },
-  {
-   "id": "n-data-models",
-   "title": "Two factors, a baseline, a dose",
-   "text": "New: two-way ANOVA, ANCOVA, one-sample tests and dose–response curves (EC50). Experimental.",
-   "picture": "notices/data.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12-06"
-  },
-  {
-   "id": "n-data-tidy",
-   "title": "Messy exports, tidied",
-   "text": "Messy tables get a tidy copy: title lines, units rows and decimal commas fixed. Experimental.",
-   "picture": "notices/data.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12-06"
-  },
-  {
-   "id": "n-data-shapes",
-   "title": "Plates, growth curves, several outcomes",
-   "text": "96-well plates, growth curves (rate, lag) and many outcomes with one correction. Experimental.",
-   "picture": "notices/data.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12-06"
-  },
-  {
-   "id": "n-figures-follow",
-   "title": "Placed figures follow renames",
-   "text": "Rename a figure and its posters follow. Keep its print size, and place figures on slides too.",
-   "picture": "notices/figures-in-poster.svg",
-   "action": "home:posters",
-   "tab": "posters",
-   "since": "2026-12-05"
-  },
-  {
-   "id": "n-figures-only",
-   "title": "Figures shows figures only",
-   "text": "Home's Figures list no longer mixes in posters and presentations: they are in their own tabs.",
-   "picture": "notices/home.svg",
-   "tab": "posters",
-   "since": "2026-12-05"
-  },
-  {
-   "id": "n-heat-named",
-   "title": "Heat maps from named columns",
-   "text": "A table with row names and named columns of numbers can be drawn as a heat map. Experimental.",
-   "picture": "notices/spectra.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12-05"
-  },
-  {
-   "id": "n-traces",
-   "title": "Traces and calibration lines",
-   "text": "Plot chromatograms and spectra; a calibration line gives LOD and LOQ by ICH Q2. Experimental.",
-   "picture": "notices/traces.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12"
-  },
-  {
-   "id": "n-spectra",
-   "title": "Mass spectra and heat maps",
-   "text": "Stick spectra with a mirror plot, heat maps of a matrix, smoothing of traces. Experimental.",
-   "picture": "notices/spectra.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12"
-  },
-  {
-   "id": "n-figures",
-   "title": "Your figures in a poster",
-   "text": "Place one of your figures in a poster: it follows its file each time you save it.",
-   "picture": "notices/figures-in-poster.svg",
-   "action": "home:posters",
-   "tab": "posters",
-   "since": "2026-12"
-  },
-  {
-   "id": "n-analytical",
-   "title": "Analytical chemistry icons",
-   "text": "154 new icons: chromatography, mass spectrometry, spectroscopy, sample prep and chemometrics.",
-   "picture": "notices/analytical.svg",
-   "action": "analytical",
-   "since": "2026-12"
-  },
-  {
    "id": "n-tabs",
    "title": "New tabs on Home",
-   "text": "Posters, Presentations, Data, References, Icon studio. Very experimental: tell me what works.",
+   "text": "Posters, Presentations, Data, References and Icon studio. Posters, Data and References are experimental: tell me what works.",
    "picture": "notices/home-tabs.svg",
-   "since": "2026-12"
+   "since": "next"
   },
   {
    "id": "n-posters",
@@ -281,16 +184,7 @@
    "picture": "notices/posters.svg",
    "action": "home:posters",
    "tab": "posters",
-   "since": "2026-12"
-  },
-  {
-   "id": "n-data",
-   "title": "Data: plots and tests from your table",
-   "text": "Experimental statistics: not peer-reviewed yet. Do not use them for publications.",
-   "picture": "notices/data.svg",
-   "action": "home:data",
-   "tab": "workspace",
-   "since": "2026-12"
+   "since": "next"
   },
   {
    "id": "n-presentations",
@@ -299,7 +193,16 @@
    "picture": "notices/presentations.svg",
    "action": "home:presentations",
    "tab": "presentations",
-   "since": "2026-12"
+   "since": "next"
+  },
+  {
+   "id": "n-data",
+   "title": "Data: plots and tests from your table",
+   "text": "Data reads many kinds of tables, asks when unsure and explains results plainly. Experimental, not peer-reviewed.",
+   "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "next"
   },
   {
    "id": "n-references",
@@ -308,7 +211,7 @@
    "picture": "notices/references.svg",
    "action": "home:references",
    "tab": "references",
-   "since": "2026-12"
+   "since": "next"
   },
   {
    "id": "n-iconstudio",
@@ -317,7 +220,73 @@
    "picture": "notices/icon-studio.svg",
    "action": "home:iconstudio",
    "tab": "iconstudio",
-   "since": "2026-12"
+   "since": "next"
+  },
+  {
+   "id": "n-figures",
+   "title": "Your figures in a poster",
+   "text": "Place one of your figures in a poster: it follows its file whenever it changes (on the desktop, also outside SiliCoDraw).",
+   "picture": "notices/figures-in-poster.svg",
+   "action": "home:posters",
+   "tab": "posters",
+   "since": "next"
+  },
+  {
+   "id": "n-figures-follow",
+   "title": "Placed figures follow renames",
+   "text": "Rename a figure and its posters follow. Keep its print size, and place figures on slides too.",
+   "picture": "notices/figures-in-poster.svg",
+   "action": "home:posters",
+   "tab": "posters",
+   "since": "next"
+  },
+  {
+   "id": "n-figures-only",
+   "title": "Figures shows figures only",
+   "text": "Home's Figures list no longer mixes in posters and presentations: they are in their own tabs.",
+   "picture": "notices/home.svg",
+   "tab": "posters",
+   "since": "next"
+  },
+  {
+   "id": "n-figkinds",
+   "title": "Slides belong to presentations",
+   "text": "Figures and posters no longer show slides or animations; File ▾ makes a figure a presentation.",
+   "picture": "notices/presentations.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-analytical",
+   "title": "Analytical chemistry icons",
+   "text": "154 new icons: chromatography, mass spectrometry, spectroscopy, sample prep and chemometrics.",
+   "picture": "notices/analytical.svg",
+   "action": "analytical",
+   "since": "next"
+  },
+  {
+   "id": "n-icons-more",
+   "title": "More icons, better search",
+   "text": "About 850 new icons across fields, smarter search, and a green cross on health icons.",
+   "picture": "notices/icon-colors.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-traces",
+   "title": "Traces and calibration lines",
+   "text": "Plot chromatograms and spectra; a calibration line gives LOD and LOQ by ICH Q2. Experimental.",
+   "picture": "notices/traces.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "next"
+  },
+  {
+   "id": "n-spectra",
+   "title": "Mass spectra and heat maps",
+   "text": "Stick spectra with a mirror plot, heat maps of a matrix, smoothing of traces. Experimental.",
+   "picture": "notices/spectra.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "next"
   },
   {
    "id": "n-ian",
@@ -325,7 +294,7 @@
    "text": "2,729 ecology and environment symbols (IAN, CC BY-SA 4.0) under *Import more icons*.",
    "picture": "notices/ian.svg",
    "action": "iconPacks",
-   "since": "2026-12"
+   "since": "next"
   },
   {
    "id": "n-abouticon",
@@ -333,7 +302,116 @@
    "text": "The small **i** on an icon of a library shows who drew it, its license and a link to its page.",
    "picture": "notices/about-icon.svg",
    "action": "addPanel",
-   "since": "2026-12"
+   "since": "next"
+  },
+  {
+   "id": "n-export-selection",
+   "title": "Export only the selection",
+   "text": "Export the selected things alone, at the width and dpi you choose: right-click → *Export selection…*",
+   "since": "next"
+  },
+  {
+   "id": "n-copy-style",
+   "title": "Copy and paste a style",
+   "text": "Copy one thing's look and paste it onto others: right-click, or `{mod}` `{alt}` `C` and `{mod}` `{alt}` `V`.",
+   "since": "next"
+  },
+  {
+   "id": "n-replace-picture",
+   "title": "Replace a picture",
+   "text": "Right-click a picture → *Replace picture…* swaps the image and keeps its place, size and frame.",
+   "since": "next"
+  },
+  {
+   "id": "n-goto",
+   "title": "Go to anything",
+   "text": "Press `{mod}` `K` and type: jump to a section of Home, a figure, a File command or a setting.",
+   "picture": "notices/goto.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-3d-regions",
+   "title": "Regions, labels and Live 3D",
+   "text": "Color parts of a 3D structure as named regions with a legend, and label residues.",
+   "picture": "notices/mol-regions.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-live3d",
+   "title": "Live 3D in the slideshow",
+   "text": "3D steps Load as live 3D and Stop live 3D: a structure moves in 3D in the slideshow.",
+   "picture": "notices/mol-regions.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-pptx-poster",
+   "title": "Posters from PowerPoint templates",
+   "text": "New poster → *From a PowerPoint template…* turns a one-slide template into a smart poster.",
+   "picture": "notices/pptx-poster.svg",
+   "action": "home:posters",
+   "tab": "posters",
+   "since": "next"
+  },
+  {
+   "id": "n-templates",
+   "title": "Templates by field",
+   "text": "32 figure templates at journal widths and 10 starting decks, under Home → Templates.",
+   "since": "next"
+  },
+  {
+   "id": "n-poster-layouts",
+   "title": "Poster templates",
+   "text": "Save a poster's layout as a template, or build one in a form with a live preview. Experimental.",
+   "action": "home:posters",
+   "tab": "posters",
+   "picture": "notices/posters.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-thumb-ink",
+   "title": "Thumbnails match their figure",
+   "text": "Label backgrounds and plot tints in thumbnails and placed figures follow their own page.",
+   "since": "next"
+  },
+  {
+   "id": "n-pdf-fonts",
+   "title": "PDFs with their fonts",
+   "text": "Arial, Times and Courier text is embedded (as the matching Liberation fonts), so vector PDFs look the same in every reader.",
+   "picture": "notices/pdf-fonts.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-presenter",
+   "title": "Presenter view: timers and All slides",
+   "text": "A timer for the slide shown, every slide at a glance, and Turn 3D to turn a structure by hand.",
+   "picture": "notices/presenter-grid.svg",
+   "action": "help:present",
+   "since": "next"
+  },
+  {
+   "id": "n-sheets",
+   "title": "Recording sheets",
+   "text": "Blank sheets to fill in at the bench, as CSV, .xlsx or PDF, also blinded. Experimental.",
+   "picture": "notices/sheets.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "next"
+  },
+  {
+   "id": "n-plot-kinds",
+   "title": "New plot kinds",
+   "text": "Histogram, slope, dumbbell, stacked area and ridgeline plots; reference lines and point labels. Older versions do not show them.",
+   "picture": "notices/plot-kinds.svg",
+   "since": "next"
+  },
+  {
+   "id": "n-data-fields",
+   "title": "Data for many fields",
+   "text": "PCA, ROC, QC charts, omics, ecology, psychology, surveys, economics, lab assays and Stata files. Experimental, not peer-reviewed.",
+   "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "next"
   },
   {
    "id": "n-home",

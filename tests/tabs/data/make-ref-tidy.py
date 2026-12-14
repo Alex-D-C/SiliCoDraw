@@ -5,7 +5,7 @@ them over, the tidy copy each should give (as CSV text, byte for byte: a column 
 two groups, the values a careful person would keep:
   export   two title lines, a blank line, the header, a row of units, the data, a blank line and summary rows (Mean, SD, n)
   euro     semicolons, decimal commas and points between thousands (a German Excel export)
-  limits   percent signs on every value and two values below a limit ("<5"): read as numbers without the %, the two left empty
+  limits   percent signs on every value and two values below a limit ("<5"): read as numbers without the %, which goes into the column name (viability (%)), the two left empty
   blocks   the group named only on the first row of its block, and comment lines (#)
   plain    a clean table: no offer at all
 Every value is made up (fixed seed). SciPy 1.18.1 / NumPy, reference only (never shipped).
@@ -50,7 +50,7 @@ ref['euro'] = {'csv': f, 'tidy': t, 'welch': welch(a, b), 'notes': ['numbers']}
 a, b = vals(60, 8, 10), vals(48, 8, 10)
 cells = [('control', str(v) + '%') for v in a[:9]] + [('control', '<5')] + [('drug', str(v) + '%') for v in b[:9]] + [('drug', '<5')]
 f = 'group,viability\n' + '\n'.join(g + ',' + c for g, c in cells) + '\n'
-t = tidy(['group', 'viability'], [[g, '' if c == '<5' else js(float(c[:-1]))] for g, c in cells])
+t = tidy(['group', 'viability (%)'], [[g, '' if c == '<5' else js(float(c[:-1]))] for g, c in cells])   # (econ19: the % kept in the column's name)
 ref['limits'] = {'csv': f, 'tidy': t, 'welch': welch(a[:9], b[:9]), 'notes': ['numbers', 'stray']}
 
 # labels only on the first row of each block, and comment lines

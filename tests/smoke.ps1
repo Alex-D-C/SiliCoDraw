@@ -14,6 +14,9 @@ $nm = 'zz-smoke-' + (Get-Random -Maximum 999999)   # the run's id: its figure's 
 # (2026-11-20) a figures folder of the run's own, removed at the end (also on failure), as browser.ps1 has: the checks never write into
 # this folder's figures, history, assets or exports (they did with -data set to this folder). The program files still come from $root
 $data = Join-Path ([IO.Path]::GetTempPath()) "silicodraw-data-$nm"
+# (item 42) a settings folder of the run's own, as smoke.sh's home: its servers keep this user's server id and the records of placements in
+# %LOCALAPPDATA%\SiliCoDraw, and a server started without -data makes the one-time move of the record there, which must never use up the real one's
+$laReal = $env:LOCALAPPDATA; $env:LOCALAPPDATA = Join-Path ([IO.Path]::GetTempPath()) "silicodraw-$nm-appdata"; New-Item -ItemType Directory -Force $env:LOCALAPPDATA | Out-Null
 $fail = 0
 function Ok($m) { Write-Host "  ok    $m" }
 function Bad($m) { Write-Host "  FAIL  $m"; $script:fail = 1 }
@@ -48,6 +51,27 @@ try {
   if (Get-ChildItem -LiteralPath "$data\history\$nm" -Filter *.json -ErrorAction SilentlyContinue) { Ok 'history snapshot' } else { Bad 'no history snapshot' }
   $list = try { (Invoke-WebRequest "http://localhost:$Port/api/files" -UseBasicParsing).Content } catch { '' }
   if ($list -match "$nm.json") { Ok 'file list' } else { Bad 'file list' }
+  # (item 109) every name api/files lists opens: a figure file whose name the servers' name rule refuses (a Dropbox conflict copy "fig (Ann's conflicted copy
+  # 2026-12-10).json", "fig (1).json", "fig copy.json") was listed and answered 404. Only api/files?scope=unopenable lists it, with where it is ('', archive, trash),
+  # and Home names it in a note; the rule itself is not widened (the Dropbox name still answers 404). OneDrive's and Syncthing's conflict names are figure names
+  # and open. No folder named x.json, no name starting with a dot in either list. smoke.sh checks serve.py and serve.ps1 (pwsh on Linux) the same way
+  $ar109 = Join-Path $data 'archive'; $arNew109 = -not (Test-Path -LiteralPath $ar109); $dir109 = Join-Path $data 'zz-c-dir.json'
+  New-Item -ItemType Directory -Force $ar109, $dir109 | Out-Null
+  $f109 = @("zz-c (Ann's conflicted copy 2026-12-10).json", 'zz-c-DESKTOP-AB12CD.json', 'zz-c.sync-conflict-20261210-123456-ABCDEFG.json', 'zz-c (1).json', 'zz-c copy.json', '._zz-c.json', "archive\zz-a (Ann's conflicted copy 2026-12-10).json")
+  foreach ($n in $f109) { [IO.File]::WriteAllText((Join-Path $data $n), '{"version":4,"objects":[]}') }
+  function Get-Names109($q) {   # the names of one list that this check made (zz-c..., zz-a..., ._zz-c...), with @where when the list gives it
+    $x = $null; try { $x = (Invoke-WebRequest "http://localhost:$Port/api/files$q" -UseBasicParsing -TimeoutSec 10).Content | ConvertFrom-Json } catch {}
+    (@(foreach ($e in $x) { if ($null -ne $e -and "$($e.name)" -match '^(zz-c|zz-a|\._zz)') { $w = ''; if ($e.PSObject.Properties['where']) { $w = '@' + $e.where }; "$($e.name)$w" } }) -join ',')
+  }
+  $r109 = @((Get-Names109 ''), (Get-Names109 '?scope=archive'), (Get-Names109 '?scope=unopenable')) -join ' | '
+  $x109 = "zz-c-DESKTOP-AB12CD.json,zz-c.sync-conflict-20261210-123456-ABCDEFG.json |  | zz-c (1).json@,zz-c (Ann's conflicted copy 2026-12-10).json@,zz-c copy.json@,zz-a (Ann's conflicted copy 2026-12-10).json@archive"
+  $l109 = $null; try { $l109 = (Invoke-WebRequest "http://localhost:$Port/api/files" -UseBasicParsing -TimeoutSec 10).Content | ConvertFrom-Json } catch {}
+  $o109 = @(foreach ($e in $l109) { if ($null -ne $e) { $c = Code GET ("http://localhost:$Port/" + [Uri]::EscapeDataString("$($e.name)")); if ($c -ne 200) { "$($e.name):$c" } } })
+  $d109 = Code GET ("http://localhost:$Port/" + [Uri]::EscapeDataString("zz-c (Ann's conflicted copy 2026-12-10).json"))
+  if ($r109 -eq $x109 -and @($l109).Count -gt 0 -and $o109.Count -eq 0 -and $d109 -eq 404) { Ok "a sync program's conflict copy: every name api/files lists opens; a name the rule refuses (Dropbox's) is listed only by scope=unopenable, for Home's note; OneDrive's and Syncthing's open (item 109)" }
+  else { Bad "conflict copies (item 109): $r109 / not opened: $($o109 -join ' ') / Dropbox's name: $d109" }
+  foreach ($n in $f109) { Remove-Item -LiteralPath (Join-Path $data $n) -Force -ErrorAction SilentlyContinue }
+  Remove-Item -LiteralPath $dir109 -Force -ErrorAction SilentlyContinue; if ($arNew109) { Remove-Item -LiteralPath $ar109 -Recurse -Force -ErrorAction SilentlyContinue }
   $c = Code POST "http://localhost:$Port/$nm-evil.json" $fig @{ Origin = 'https://evil.example' }; if ($c -eq 403) { Ok 'refuses writes from other websites' } else { Bad "accepted a cross-site write (HTTP $c)" }
   # writes only from the editor's own origin (scheme, name and this port); a tool without Origin as before (the saves above); a foreign Host never
   $c = Code POST "http://localhost:$Port/$nm.json" $fig @{ Origin = "http://localhost:$Port"; 'Sec-Fetch-Site' = 'same-origin' }; if ($c -eq 204) { Ok 'accepts writes from the editor''s own page (same port)' } else { Bad "refused a write from its own page (HTTP $c)" }
@@ -234,6 +258,46 @@ try {
   $tr += @((Code POST "http://localhost:$P4/api/delete?scope=tabs&file=lab/trash/20261127T101010-ab12cd/data--x.csv" 'x'), (Code POST "http://localhost:$P4/api/delete?scope=tabs&file=lab/trash/20261127T101010-ab12cd/data--x.csv" 'x'), (Code POST "http://localhost:$P4/api/delete?scope=tabs&file=assets/tabs__index.json" 'x'), (Code POST "http://localhost:$P4/api/delete?scope=tabs&file=assets/TABS__index.json" 'x'), (Code POST "http://localhost:$P4/api/delete?scope=tabs&file=data/set.csv" 'x'), (Code POST "http://localhost:$P4/api/delete?scope=tabs&file=../x.json" 'x'), (Code POST "http://localhost:$P4/api/delete?scope=tabs&file=assets/tabs__links.json" 'x'), (Code POST "http://localhost:$P4/api/delete?scope=tabs&file=assets/TABS__links.json" 'x'))
   $tr += $(if (-not (Test-Path -LiteralPath "$d4\lab\trash\20261127T101010-ab12cd") -and (Test-Path -LiteralPath "$d4\lab\trash") -and [IO.File]::Exists("$d4\assets\tabs__index.json") -and [IO.File]::Exists("$d4\assets\tabs__links.json") -and [IO.File]::Exists("$d4\data\set.csv")) { 'pruned' } else { 'not-pruned' })
   if (($tr -join ' ') -eq '204 204 204 204 204 204 204 204 204 on-disk served ics listed 204 409 409 409 409 409 409 409 pruned') { Ok 'Home''s files (item 36): lab\, tables\, documents\, data\ extras and exports\*.ics written at their paths, served sandboxed, listed, deleted for good (not the index, the record of placements, a data set)' } else { Bad "Home's files: $($tr -join ' ')" }
+  # (item 42) the record of placements: in the settings folder (%LOCALAPPDATA%\SiliCoDraw\placements\<the folder's key>.json), never the figures folder's own file
+  # (d4\assets\tabs__links.json, written above, stands for one that came with the folder); the key is the same in serve.py (as smoke.sh)
+  $rec = '{"v":1,"links":[{"t":"Ab12Cd34Ef56Gh78","tab":"tables","src":"tables/t.json","file":"f.json","el":"e1","at":""}]}'; $foreign = '{"v":1,"links":[]}'
+  $ast42 = [Management.Automation.Language.Parser]::ParseFile((Join-Path $root 'serve.ps1'), [ref]$null, [ref]$null)
+  . ([ScriptBlock]::Create((@($ast42.FindAll({ param($x) $x -is [Management.Automation.Language.FunctionDefinitionAst] -and @('Get-RealPath', 'Get-FolderKey') -contains $x.Name }, $false) | ForEach-Object { $_.Extent.Text }) -join "`n")))
+  $pl = Join-Path $env:LOCALAPPDATA 'SiliCoDraw\placements'; $k42 = Get-FolderKey $d4
+  $lr = @((Code GET "http://localhost:$P4/assets/tabs__links.json"), (Code POST "http://localhost:$P4/assets/tabs__links.json" $rec), (Code POST "http://localhost:$P4/assets/tabs__links.json" $rec @{ Origin = 'https://evil.example' }))
+  $g42 = try { [Text.Encoding]::UTF8.GetString((Invoke-WebRequest "http://localhost:$P4/assets/TABS__links.json" -UseBasicParsing -TimeoutSec 10).RawContentStream.ToArray()) } catch { '' }
+  $lr += $(if ($g42 -ceq $rec) { 'read' } else { "read: $g42" })
+  $lr += $(if ([IO.File]::Exists("$pl\$k42.json") -and [IO.File]::ReadAllText("$pl\$k42.json") -ceq $rec) { 'kept' } else { "not-kept: $(@(Get-ChildItem -LiteralPath $pl -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }) -join ',')" })
+  $lr += $(if ([IO.File]::ReadAllText("$d4\assets\tabs__links.json") -ceq $foreign) { 'folder-untouched' } else { 'folder-changed' })
+  $lr += $(if ((Get-FolderKey $d4.ToUpperInvariant()) -ceq $k42 -and (Get-FolderKey "$d4\") -ceq $k42) { 'key-ignores-case' } else { 'key-case' })
+  if (($lr -join ' ') -eq '404 204 403 read kept folder-untouched key-ignores-case') { Ok 'record of placements (item 42): kept in the settings folder under the folder''s key (any letter case), never the folder''s own file' } else { Bad "record of placements: $($lr -join ' ')" }
+  $pyx = @('python', 'py') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+  if ($pyx) {
+    $kpy = Join-Path $aD 'key42.py'   # (a file: Windows PowerShell 5.1 passes the double quotes of a -c argument to a program broken)
+    [IO.File]::WriteAllText($kpy, "import importlib.util, sys`nsys.dont_write_bytecode = True`ns = importlib.util.spec_from_file_location('srv', sys.argv[1]); m = importlib.util.module_from_spec(s); d = sys.argv[2]; sys.argv = ['serve.py']; s.loader.exec_module(m)`nprint(m.folder_key(d))`n")
+    $kp = & $pyx $kpy (Join-Path $root 'serve.py') $d4 2>&1; $kpx = $LASTEXITCODE
+    # (2026-12-10, laptop gate) Windows' Store stub answers to python without Python installed (exit 9009, "Python was not found ... Microsoft Store"): no Python here
+    if ($kpx -eq 9009 -or "$kp" -match 'Microsoft Store|Python was not found') { Write-Host '  skip  record of placements: the key in serve.py (no Python here, only the Store stub)' }
+    elseif ("$kp".Trim() -ceq $k42) { Ok 'record of placements: serve.py and serve.ps1 give a folder the same key (the same file)' } else { Bad "record of placements: key serve.py $kp, serve.ps1 $k42" }
+  } else { Write-Host '  skip  record of placements: the key in serve.py (no Python here)' }
+  # the one-time move, in a settings folder where it was not made yet: from the folder the server starts with by its own setting; a folder chosen later keeps its record out
+  $la42 = $env:LOCALAPPDATA; $env:LOCALAPPDATA = Join-Path $aD 'appdata42'; New-Item -ItemType Directory -Force $env:LOCALAPPDATA | Out-Null
+  $a42 = Join-Path $aD 'app42'; $m42 = Join-Path $aD 'mine42'; $t42 = Join-Path $aD 'theirs42'; $s42 = $null
+  try {
+    foreach ($d in @($a42, "$m42\assets", "$t42\assets")) { New-Item -ItemType Directory -Force $d | Out-Null }; Copy-Item (Join-Path $root 'serve.ps1') $a42
+    [IO.File]::WriteAllText("$m42\assets\tabs__links.json", $rec); [IO.File]::WriteAllText("$t42\assets\tabs__links.json", $foreign); [IO.File]::WriteAllText("$a42\.silicodraw-folder", $m42)
+    $P42 = Get-FreePort; $s42 = Start-Srv $a42 $P42 @(); $mv = @()
+    if (Wait-Up $P42) {
+      $g42 = try { [Text.Encoding]::UTF8.GetString((Invoke-WebRequest "http://localhost:$P42/assets/tabs__links.json" -UseBasicParsing -TimeoutSec 10).RawContentStream.ToArray()) } catch { '' }
+      $pl2 = Join-Path $env:LOCALAPPDATA 'SiliCoDraw\placements'; $k2 = Get-FolderKey $m42
+      $mv += $(if ($g42 -ceq $rec -and -not [IO.File]::Exists("$m42\assets\tabs__links.json") -and [IO.File]::Exists("$pl2\$k2.json") -and [IO.File]::Exists("$pl2\moved-from-folder")) { 'moved' } else { "not-moved: $g42" })
+      $mv += @((Code POST "http://localhost:$P42/api/storage?dir=$([Uri]::EscapeDataString($t42))" ''), (Code GET "http://localhost:$P42/assets/tabs__links.json"))
+      $mv += $(if ([IO.File]::ReadAllText("$t42\assets\tabs__links.json") -ceq $foreign -and -not [IO.File]::Exists("$pl2\$(Get-FolderKey $t42).json")) { 'theirs-kept-out' } else { 'theirs-taken' })
+    } else { $mv += 'no server' }
+    if ($s42 -and -not $s42.HasExited) { Stop-Process -Id $s42.Id -Force -ErrorAction SilentlyContinue; [void]$s42.WaitForExit(10000) }
+    $P43 = Get-FreePort; $s42 = Start-Srv $a42 $P43 @(); $mv += $(if (Wait-Up $P43) { Code GET "http://localhost:$P43/assets/tabs__links.json" } else { 'no server' })
+    if (($mv -join ' ') -eq 'moved 200 404 theirs-kept-out 404') { Ok 'record of placements: the one-time move takes an earlier record out of the chosen figures folder, once (a folder chosen later keeps its own out, also at the next start)' } else { Bad "record of placements: one-time move: $($mv -join ' ')" }
+  } finally { if ($s42 -and -not $s42.HasExited) { Stop-Process -Id $s42.Id -Force -ErrorAction SilentlyContinue }; $env:LOCALAPPDATA = $la42 }
   $odd = @('lab/../x.json', 'lab/%2e%2e/x.json', 'lab%5cx.json', 'lab/a..b.json', 'lab/.x.json', 'lab/x.js', 'tables/x.txt', 'lab/x.JSON', 'LAB/x.json', 'lab/x_y.json', 'lab/a/b/c/d.json', 'tables/a/b.json', ('lab/' + ('a' * 81) + '.json'), 'lab/con.json', 'data/x.json', 'docs/x.json')
   $or = @(foreach ($o in $odd) { Raw $P4 "POST /$o HTTP/1.1`r`nHost: localhost:$P4`r`nContent-Length: 2`r`nConnection: close`r`n`r`n{}" })
   $left = @(Get-ChildItem -LiteralPath $d4 -Recurse -Force -File -ErrorAction SilentlyContinue | Where-Object { @('x.json', 'x.js', '.x.json', 'con.json', 'd.json', 'b.json', 'x_y.json', 'a..b.json', 'x.txt') -contains $_.Name -or $_.Name -clike 'x.JSON' })
@@ -247,6 +311,15 @@ try {
   [IO.File]::WriteAllText("$d4\tables\t3.json", 'keep')
   $eb = @((Raw $P4 "POST /tables/t3.json HTTP/1.1`r`nHost: localhost:$P4`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"), (Raw $P4 "POST /lab/new-empty.json HTTP/1.1`r`nHost: localhost:$P4`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"), (Raw $P4 "POST /tables/t3.json HTTP/1.1`r`nHost: localhost:$P4`r`nConnection: close`r`n`r`n"), (Raw $P4 "POST /$nm-nolen.json HTTP/1.1`r`nHost: localhost:$P4`r`nConnection: close`r`n`r`n"))
   if (($eb -join ' ') -eq '400 400 411 411' -and [IO.File]::ReadAllText("$d4\tables\t3.json") -eq 'keep' -and -not (Test-Path -LiteralPath "$d4\lab\new-empty.json")) { Ok "Home's files: an empty body 400 (the file stays), no Content-Length 411 (a tab file and a figure)" } else { Bad "Home's files: empty body / no length: $($eb -join ' ')" }
+  # (bug round 11) names Windows keeps for devices: a new figure, picture or export and a rename to one are refused with a reason (400), as serve.py; and a
+  # Unicode look-alike of the record of placements (a long s, the Kelvin sign), which NTFS may fold to the folder's old record, is refused (404). Nothing written
+  $hd = "Host: localhost:$P4`r`nContent-Length: 2`r`nConnection: close`r`n`r`n{}"
+  $dv = @((Raw $P4 "POST /con.json HTTP/1.1`r`n$hd"), (Raw $P4 "POST /Nul.v2.json HTTP/1.1`r`n$hd"), (Raw $P4 "POST /assets/aux.png HTTP/1.1`r`n$hd"), (Raw $P4 "POST /exports/prn.pdf HTTP/1.1`r`n$hd"),
+    (Raw $P4 "POST /assets/tabs__link%C5%BF.json HTTP/1.1`r`n$hd"), (Raw $P4 "POST /assets/tabs__lin%E2%84%AAs.json HTTP/1.1`r`n$hd"), (Code POST "http://localhost:$P4/zz-dev-ok.json" '{"a":1}'),
+    (Raw $P4 "POST /api/rename?from=zz-dev-ok.json&to=con.json HTTP/1.1`r`nHost: localhost:$P4`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"))
+  $dvLeft = @(Get-ChildItem -LiteralPath $d4 -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { ($_.Name -match '^(con|nul|aux|prn)\.') -or (($_.Name -like 'tabs__lin*s.json') -and ($_.Name -cne 'tabs__links.json')) } | ForEach-Object { $_.Name })
+  if (($dv -join ' ') -eq '400 400 400 400 404 404 204 400' -and -not $dvLeft.Count -and (Test-Path -LiteralPath "$d4\zz-dev-ok.json" -PathType Leaf)) { Ok 'Windows device names refused for new files and renames (400, with a reason); Unicode look-alikes of the record of placements refused (404); nothing written (bug round 11)' } else { Bad "device names and look-alikes: $($dv -join ' ') / left: $($dvLeft -join ',')" }
+  Remove-Item -LiteralPath "$d4\zz-dev-ok.json" -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath "$d4\history\zz-dev-ok" -Recurse -Force -ErrorAction SilentlyContinue
   # (review B8) a ';' in the path before the query, on the routes of Home's files: 404, nothing written or deleted
   $sm = @((Raw $P4 "POST /lab/semi.json;x HTTP/1.1`r`nHost: localhost:$P4`r`nContent-Length: 2`r`nConnection: close`r`n`r`n{}"), (Get-Raw $P4 'tables/t3.json;x'), (Raw $P4 "POST /api/delete;x?scope=tabs&file=tables/t3.json HTTP/1.1`r`nHost: localhost:$P4`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"), (Get-Raw $P4 'api/files;x?scope=tabs'), (Get-Raw $P4 'tables/t3.json?a=;b'))
   if (($sm -join ' ') -eq '404 404 404 404 200' -and -not (Test-Path -LiteralPath "$d4\lab\semi.json") -and [IO.File]::ReadAllText("$d4\tables\t3.json") -eq 'keep') { Ok "Home's files: a ';' in the path is 404 on their routes" } else { Bad "Home's files: ';' in the path: $($sm -join ' ')" }
@@ -420,10 +493,11 @@ try {
   $m = [regex]::Match($ht, "MJ_LOCAL='(lib/[^']+)'.*?MJ_SRI='(sha384-[A-Za-z0-9+/=]+)'"); if ($m.Success) { $pins[$m.Groups[1].Value] = $m.Groups[2].Value }
   foreach ($k in $tab.Keys) { $pins["lib/mathjax/input/tex/extensions/$k.js"] = $tab[$k] }
   $bad = @(); $n = 0; $lr = (Get-Item -LiteralPath (Join-Path $root 'lib')).FullName
-  foreach ($f in @(Get-ChildItem -LiteralPath $lr -Recurse -File -Filter *.js -ErrorAction SilentlyContinue)) { $n++; $rel = 'lib/' + $f.FullName.Substring($lr.Length + 1).Replace('\', '/')
+  foreach ($f in @(Get-ChildItem -LiteralPath $lr -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in '.js', '.ttf' })) {   # (item 106) the PDF export's fonts (PDF_EMB) too (2026-12-13: the next statements stood inside this comment and nothing was checked)
+    $n++; $rel = 'lib/' + $f.FullName.Substring($lr.Length + 1).Replace('\', '/')
     if ($pins[$rel] -cne ('sha384-' + [Convert]::ToBase64String($sha3.ComputeHash([IO.File]::ReadAllBytes($f.FullName))))) { $bad += "$rel $(if ($pins.ContainsKey($rel)) { '(hash)' } else { '(not pinned)' })" } }
   $bad += @($pins.Keys | Where-Object { -not (Test-Path -LiteralPath (Join-Path $root $_) -PathType Leaf) } | ForEach-Object { "$_ (no file)" })
-  if ($pins.ContainsKey('lib/silicodraw/anim-worker.js') -and -not $bad.Count) { Ok "lib: every script in lib/ is pinned by its SHA-384 in the editor, the GIF export's worker included ($n files)" } else { Bad "lib: pins ($($pins.Count)): $(($bad | Select-Object -First 8) -join ', ')" }
+  if ($pins.ContainsKey('lib/silicodraw/anim-worker.js') -and -not $bad.Count) { Ok "lib: every script and font in lib/ is pinned by its SHA-384 in the editor, the GIF export's worker included ($n files)" } else { Bad "lib: pins ($($pins.Count)): $(($bad | Select-Object -First 8) -join ', ')" }
   # S1: an encoded slash or dot, a backslash, a short name, a stream, a trailing dot or space, an empty part (http.sys itself may answer 400 to some)
   $r = @(@('.%2fassets/e.svg', 'x/..%2fassets/e.svg', 'x/%2e%2e/assets/e.svg', 'assets%5Ce.svg', 'ASSETS~1/e.svg', 'assets::$INDEX_ALLOCATION/e.svg', 'assets/e.svg.', 'assets/e.svg%20', 'assets//e.svg') | ForEach-Object { Get-Raw $P4 $_ })
   if (@($r | Where-Object { $_ -ne 404 -and $_ -ne 400 }).Count -eq 0) { Ok "attacks: encoded slash and dots, backslash, ~, :, trailing dot or space, empty part: refused ($($r -join ' '))" } else { Bad "attacks: odd paths answered: $($r -join ' ')" }
@@ -867,5 +941,6 @@ if (Test-Path -LiteralPath $wfd) {
   $r = @(Test-Workflows $wfd)
   if ($r.Count) { Bad "CI: $($r -join '; ')" } elseif (-not $wfN) { Bad 'CI: no workflow in .github\workflows' } else { Ok "CI: every workflow pins its actions to a commit id and has permissions: ($wfN file(s))" }
 } else { Write-Host '  skip  CI workflows (no .github\workflows in this folder)' }
+$la42 = $env:LOCALAPPDATA; $env:LOCALAPPDATA = $laReal; Remove-Item -LiteralPath $la42 -Recurse -Force -ErrorAction SilentlyContinue   # (item 42) the run's settings folder (see above)
 if ($fail) { Write-Host 'Some checks FAILED.' } else { Write-Host 'All checks passed.' }
 exit $fail

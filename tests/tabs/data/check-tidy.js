@@ -9,6 +9,7 @@
 // - percent signs and values below a limit ("<5"): the copy's numbers without %, the two left empty and named; Welch = SciPy
 // - a group named only on the first row of its block, with comment lines: filled down; Welch = SciPy
 // - a header lower in the file (round 7): the calm view reads nothing yet and says so; a header on the first line: read as usual beside the offer
+// - (security round sec21) labels that start like a formula: marked with ' in the copy (CSV injection), read back exactly as they were
 // - a clean table: no offer; All options shows the offer in the Table panel too
 // Returns {pass, passed, of, failed, steps}.
 const fs = require('fs'), path = require('path');
@@ -69,6 +70,19 @@ module.exports = async (page, ctx, { shot }) => {
     ok('a group named once per block, with comment lines: both said', /2 comment lines \(starting with #\) left out; strain: named only on the first row of each block; filled down \(12 cells\)/.test(await q('[data-tidy="what"]').textContent()));
     await copy('blocks', 'blocks');
 
+    // ---------- (security round sec21) labels a spreadsheet would run as formulas ----------
+    { const F = 'made-up-formula.csv', G1 = '=HYPERLINK("http://example.invalid/x","open")', G2 = '-1+1 strain';
+      const rows = []; for (let i = 1; i <= 12; i++) rows.push(['m' + i, i <= 6 ? G1 : G2, (18 + (i * 7 % 9) * 0.9).toFixed(1)]);
+      const cell = v => /[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      fs.writeFileSync(path.join(DATA, 'data', F), 'Made-up export with odd labels\nExported 2026-11-03\n\nmouse,group,weight_g\n' + rows.map(r => r.map(cell).join(',')).join('\n') + '\n');
+      await open(F); await q('[data-do="tidy"]').click(); const T = 'made-up-formula-tidy.csv';
+      await page.waitForSelector('.dw[data-set="' + T + '"]', { timeout: 10000 }).catch(() => {}); await settle(700);
+      const f = path.join(DATA, 'data', T), txt = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+      const cells = txt.split('\n').filter(Boolean).slice(1).map(l => l.startsWith('m') ? l.slice(l.indexOf(',') + 1) : l);
+      ok('labels a spreadsheet would run as formulas (=HYPERLINK(…), -1+1 …) are marked with \' in the tidy copy, as every data set is kept (they were written as live formulas)', txt.includes('"\'=HYPERLINK(""http://example.invalid/x"",""open"")"') && txt.includes(",'-1+1 strain,") && !cells.some(c => /^"?[=@]|^"?-1\+/.test(c)), txt.slice(0, 300));
+      const back = await ev(() => { const X = window.__sdtWorkspace.W(); return X && X.set ? [...new Set(X.set.rows.slice(1).map(r => r[1]))] : null; });
+      ok('…and the copy reads back with the labels exactly as they were (the mark comes off on reading)', JSON.stringify(back) === JSON.stringify([G1, G2]), back); }
+
     // ---------- a clean table; All options ----------
     await open(SETS.plain);
     ok('a clean table: no offer', (await q('[data-tidy]').count()) === 0);
@@ -77,5 +91,5 @@ module.exports = async (page, ctx, { shot }) => {
     await view(null);
   } catch (e) { ok('the run itself', false, String(e && e.stack || e).slice(0, 600)); }
   const failed = steps.filter(s => !s.pass);
-  return { pass: !failed.length && steps.length >= 19, passed: steps.length - failed.length, of: steps.length, failed, steps: steps.length };
+  return { pass: !failed.length && steps.length >= 21, passed: steps.length - failed.length, of: steps.length, failed, steps: steps.length };
 };

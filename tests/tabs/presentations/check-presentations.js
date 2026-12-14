@@ -46,6 +46,9 @@ module.exports = async (page, ctx, t) => {
   return { pass: passed === S.length && S.length > 0, passed, of: S.length, steps: S };
 
   async function flow() {
+    // the plain figure the steps open (zz-presentations.json, no slides): the runner writes zz-<key>.json, which is this file only under the key
+    // "presentations"; under any other key it is written here, the same made-up empty figure, so the check proves the same with every key
+    if (!EX('zz-presentations.json')) W('zz-presentations.json', '{"version":4,"w":1600,"h":900,"bg":"#ffffff","objects":[]}\n');
     await size(1366, 768);
     // ---------- 1. lazy: the tab's file is fetched only when the tab is opened ----------
     await step('the tab\'s file is not fetched before the tab is opened', async () => {
@@ -96,11 +99,11 @@ module.exports = async (page, ctx, t) => {
     // ---------- 6. the card's menu ----------
     await go('zz-presentations.json'); await openTab();
     let items = [];
-    await step('the card\'s menu: Open, Present from the beginning, Presenter view, Export…, Reference slide: kept · turn off, Rename…, Duplicate, Move to trash', async () => {
+    await step('the card\'s menu: Open, Present from the beginning, Presenter view, Export…, Turn off the reference slide, Rename…, Duplicate, Move to trash', async () => {
       await page.locator(P + ' .hmc[data-wall-id="made-up-five.json"]').click({ button: 'right' }); await page.waitForSelector('#ctxMenu.open');
       items = await page.$$eval('#ctxMenu.open button', bs => bs.map(b => b.textContent)); await page.keyboard.press('Escape'); await wait(200);
       const rs = await ev(() => typeof refSlideSet === 'function');   // (item 55) the reference slide's switch is a line of its own, after Export…
-      return { pass: JSON.stringify(items) === JSON.stringify(['Open', 'Present from the beginning', 'Presenter view', 'Export…'].concat(rs ? ['Reference slide: kept · turn off'] : [], ['Rename…', 'Duplicate', 'Move to trash'])), got: items };
+      return { pass: JSON.stringify(items) === JSON.stringify(['Open', 'Present from the beginning', 'Presenter view', 'Export…'].concat(rs ? ['Turn off the reference slide'] : [], ['Rename…', 'Duplicate', 'Move to trash'])), got: items };
     });
     // ---------- 7. whether a page that has just loaded may go full screen or open a window without a click (measured) ----------
     let fresh = null;

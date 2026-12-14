@@ -3,16 +3,16 @@
 **Draw scientific figures in silico, together with your AI assistant.**
 
 A small, local, open editor for scientific figures: poster figures, graphical abstracts, pathway
-diagrams, workflow figures, timelines, teaching material. One HTML file plus a tiny server. Your
+diagrams, workflow figures, timelines, plots from your data, posters, slides and teaching material. One HTML file plus a tiny server. Your
 figures are plain JSON files in this folder, so an AI coding assistant can draw and revise them with
 you, and you can drag things around by hand. Your figures, and everything in them, stay on your computer; the few
 requests that are sent outside your computer are listed under [Privacy and network](#privacy-and-network).
 
-About 1,750 icons are built in, and about 13,400 more come from 16 open libraries (Servier Medical Art,
+About 2,600 icons are built in, and about 13,400 more come from 16 open libraries (Servier Medical Art,
 PhyloPic, the IAN Symbol Library, NIH BioArt Source, Reactome, Health Icons, Bioicons, SciDraw and others) that you import with
 one click; for those that ask to be credited, SiliCoDraw writes the credit line on the page.
 
-![SiliCoDraw: the Add panel on the left with the library list and the Cells category of all imported libraries, the signaling example in the middle with its membrane selected, the membrane's properties on the right](docs/editor.jpg)
+![The SiliCoDraw editor: the Add panel with the icon library on the left, a figure in the middle and the properties of the selected element on the right](docs/editor.jpg)
 
 ## What you can make
 
@@ -39,7 +39,7 @@ one click; for those that ask to be credited, SiliCoDraw writes the credit line 
 </tr>
 </table>
 
-![72 of the ~1,750 built-in icons](docs/example-icons.png)
+![72 of the ~2,600 built-in icons](docs/example-icons.png)
 
 All of these are in `examples/` and open from **File ▾ → New figure → Example: …**, so you can take
 them apart.
@@ -144,7 +144,7 @@ to edit it, press and hold for the menu.
 Phones get a layout of their own (in windows under 700 px wide, and on a phone held sideways): the
 canvas fills the screen, a toolbar at the bottom holds Add, Layers, Select several, Sketch and Page
 (with something selected: Edit, Style, Duplicate, Arrange, Lock, Delete), and the panels open as
-sheets. A tap selects, a drag on a selected element moves it, a drag anywhere else pans (a flick goes
+sheets. Buttons are finger-sized (40 px), in the Home tabs too. A tap selects, a drag on a selected element moves it, a drag anywhere else pans (a flick goes
 on for a moment), two fingers zoom, press and hold for the menu; a stylus works as a finger does, and
 draws in Sketch. At a phone's opening zoom a small element simply moves when dragged (zoom in for its
 ends and points). Export makes a PNG and **Share…** sends it to Photos, Files or a message; several
@@ -252,7 +252,7 @@ format, every element type and the review loop.
 
 ## Features
 
-**A library that covers most fields.** About 1,750 flat, recolorable built-in icons in 26 groups (and many more to import, below): cells &
+**A library that covers most fields.** About 2,600 flat, recolorable built-in icons in 31 groups (and many more to import, below): cells &
 tissues (organelles, cell types, bacteria, viruses, cell processes such as phagocytosis, endocytosis,
 differentiation, migration, angiogenesis and metastasis, the cell cycle and spindle), molecules &
 genetics (receptors, kinases, DNA replication, repair and transcription factors, CRISPR, RNAi,
@@ -266,16 +266,18 @@ organisms (from nematode and killifish to naked mole-rat, bat, whale and Arabido
 matrices and chemometrics), lab equipment, techniques &
 assays (western blot, ELISA, qPCR, patch clamp, optogenetics, nanopore, single-cell droplets,
 behavioral mazes, organ-on-a-chip, xenografts, cohorts and randomization…), medicine & clinical
-(imaging, vaccines, devices, risk factors), mind & behavior, statistics & data (volcano, Manhattan,
+(imaging, vaccines, devices, risk factors, informed consent, placebo, case report forms), mind & behavior, statistics & data (volcano, Manhattan,
 UMAP, ROC, forest and epidemic curves), AI & computing (transformer attention, GPU, qubit, confusion
 matrix…), mathematics, physics (particles, projectile, double slit, fission…), engineering &
-materials (graphene, nanotube, lattice, gears, robot arm…), energy & electronics, transport &
-aerospace, earth & climate (carbon and water cycles, hurricane, global warming…), ecology &
+materials (graphene, nanotube, lattice, gears, robot arm…), energy & electronics (with circuit symbols such as resistor,
+capacitor, diode and transistor), transport &
+aerospace, earth & climate (geology, carbon and water cycles, oceans, hurricane, global warming…), astronomy & space (planets, telescopes, moon phases…), ecology &
 agriculture, environmental microbiology (microbes and their communities, habitats from soil profile to
 hot spring, the nitrogen, sulfur, phosphorus and iron cycles, wastewater treatment, corers, filters,
-microcosms, 16S amplicons and metagenomes), society & economics (scientist, doctor, family, poster, peer review, open access…),
-food, sport & nutrition, history & humanities, symbols. Every icon has a main and an accent color you
-can change. Search all items (about 1,750 built in, over 12,000 with every library imported) by name or keyword (British or American spelling, plurals, common
+microcosms, 16S amplicons and metagenomes), society & economics (scientist, doctor, family, poster, peer review, open access,
+interview, focus group, supply and demand, inflation…), research & teaching, business & management,
+geography & cities, food, sport & nutrition, history & humanities, arts & language, symbols. Every icon has a main and an accent color you
+can change. Search all items (about 2,600 built in, over 12,000 with every library imported) by name or keyword (British or American spelling, plurals, common
 synonyms and abbreviations such as *cardiac* or *ab*, and small typos all find it), jump to a group with the
 chips, collapse groups, star favorites, and the things you used recently stay at the top. Missing something? Ask your assistant to draw it;
 an icon is ten lines of SVG and `AGENTS.md` explains the format.
@@ -296,17 +298,30 @@ an icon is ten lines of SVG and `AGENTS.md` explains the format.
   has a word, and undoes in one step.
 - **Formulas**: a LaTeX element with a builder (Greek letters, operators, fractions, roots, matrices,
   ready-made equations, live preview), typeset into real vector paths that export cleanly.
-- **Data plots with statistics**: paste cells from Excel, Sheets or LibreOffice, or drop a CSV, TSV or `.xlsx`
-  file, and get a plot of every value: dots, bars with points, boxes, a scatter with its fitted line and band, or a
-  time course, with named error bars (SD, SEM, 95 % CI) and colorblind-safe colors. Pick a test (Welch's or Student's
+- **Data plots with statistics**: paste cells from Excel, Sheets or LibreOffice, or drop a CSV, TSV, `.xlsx` or Stata
+  `.dta` file (its value labels are kept), and get a plot of every value: dots, bars with points, boxes, a scatter with
+  its fitted line and band, or a time course, with named error bars (SD, SEM, 95 % CI) and colorblind-safe colors.
+  New plots start with text you can read at print size (6 pt ticks, 7 pt axis titles). Pick a test (Welch's or Student's
   t, Mann–Whitney, paired t, Wilcoxon, one-way ANOVA with Tukey, Welch's ANOVA with Games–Howell, Kruskal–Wallis with
   Dunn, Pearson, Spearman; Holm, Bonferroni or Benjamini–Hochberg for several comparisons): the editor suggests one
   from the design of your experiment, never from the values, and the plot gets brackets with exact p or stars, a
   results table and a methods sentence to copy. With a column of subjects (plates, mice), the tests run on their means.
+  Where a test is not defined (no spread within the groups, every value the same), it gives no p value and says why.
   **Kaplan–Meier** survival plots take one row per animal (time, 1 = died, 0 = censored) or a count table (day, number
   dead, number censored): steps, censor marks, a 95 % band, the number at risk, median survival with its interval and
-  the log-rank test (overall and between pairs, with the corrections). A chart of typed values (box, line, scatter) can
-  be turned into a data plot with *Convert to data plot*.
+  the log-rank test (overall and between pairs, with the corrections), and hazard ratios from a Cox model, which can be
+  written above the curves. A chart of typed values (box, line, scatter) can be turned into a data plot with *Convert to
+  data plot*.
+  **More kinds**: a histogram from a table of bins, a slope chart and a dumbbell plot (two values per item), stacked
+  areas, ridgelines (a density curve per group), stacked shares and a mosaic of counts, a forest plot (pooled rows as
+  diamonds), diverging bars of Likert answers, a dose–response curve (four-parameter logistic, or Michaelis–Menten),
+  traces, a calibration line, a stick spectrum and a heat map. A scatter plot takes reference lines (`x = 1` or `y = 2`,
+  with a label) and point labels that never overlap; a line plot takes shaded periods, each line's name at its end, and
+  small multiples; a paired plot can join the group means with a thick line; a heat map can cluster its rows and columns,
+  with dendrograms. In a line plot, lines after the sixth are dashed, so they stay apart in print. The histogram, slope, dumbbell,
+  stacked area, ridgeline, mosaic, forest and Likert kinds, and the new parts (reference lines, point labels, end labels,
+  small multiples, shaded periods, clustering, the means line), need this version of SiliCoDraw: older versions do not
+  show them.
   **Experimental statistics: not peer-reviewed yet. Do not use them for publications.** (The editor says so wherever it
   shows or copies a result.) Home → **Data** keeps tables as CSV files in `data/`
   beside your figures; a plot keeps its own copy and asks before it takes a changed file. Nothing is uploaded.
@@ -380,14 +395,22 @@ an icon is ten lines of SVG and `AGENTS.md` explains the format.
 panel → Molecules → 3D structure, where you can also type a PDB id (`1CRN`), a UniProt accession (`P69905`, an isoform as `Q9BXM7-2`) or an AlphaFold DB id
 (`AF-Q9BXM7-2-F1`) and press **Look up** (the file comes from RCSB PDB or the AlphaFold Protein Structure Database; see "Privacy and network"; a looked-up
 AlphaFold DB model gets a credit line on the page, CC BY 4.0; for an AlphaFold DB file you dropped, add the credit yourself): it becomes a **3D structure**, a crisp picture of the view you choose. Double-click it
-(or press Rotate) and it turns in 3D right there: drag to turn, Shift+drag to move, the wheel to zoom, a click names the
+(or press **Turn in 3D**) and it turns in 3D right there: drag to turn, Shift+drag to move, the wheel to zoom, a click names the
 atom; Done keeps the view. Looks: cartoon, cartoon and ligands, surface, surface over cartoon, sticks, spheres; colorings:
 by chain, AlphaFold confidence (pLDDT, AlphaFold DB's four bands), secondary structure, rainbow, element, hydrophobicity,
 B-factor or one color; **parts** paint or hide a chain, a residue range, a residue name or the ligands (`A:45-60 | sticks |
-#e11d48`, `HEM | spheres`, `B | hide`); **labels** name residues in 3D, or say your own words (`A:45 | catalytic Lys`); saved
-views; a background or none. PNG, TIFF, PDF and SVG exports get the view rendered at the export's own resolution (print
+#e11d48`, `HEM | spheres`, `B | hide`); **labels** name residues in 3D ("Tyr 72", at print size), or say your own words
+(`A:45 | catalytic Lys`); **regions** give a set of parts a name, a color and a look, and *Add a legend* lists them beside the
+structure; saved views; a background or none. Select parts with a click (Ctrl+click adds one, Shift+click the stretch between
+two, a double-click a chain), by typing (`A:10-40, B, HEM`, or `within 5 of HEM`), with **Find** (a residue by name or number)
+or with **Around: within N Å**; then **Label** or **Color…** them in one step. AlphaFold models come in colored by their
+confidence (pLDDT). A structure is never mirrored: Flip leaves it as it is and says why (turn it in 3D instead).
+**Live 3D** (Shift+L, the right-click menu, or the switch under a structure; off by default, not on phones) keeps up to three
+structures turnable on the canvas while you edit the rest: drag a structure to turn it, drag its edge to move it, and
+Alt+wheel zooms it. PNG, TIFF, PDF and SVG exports get the view rendered at the export's own resolution (print
 quality: soft shadows and outlines); PowerPoint gets a picture of it. **In the slideshow** a structure is live and plays its
-**3D steps** on your clicks (turn, spin, zoom to a part, go to a saved view, set in the Animations sidebar; *Show part*,
+**3D steps** on your clicks (turn, spin, zoom to a part or a region in one smooth move, as close as you choose, go to a saved
+view, back to the first view, set in the Animations sidebar; *Show part*,
 *Hide part*, *Highlight part* and *End highlight* are left out of the menus for now, and figures that have them still play them); you can also turn it by hand with a drag, and R puts it back. For a step that needs a part, *Pick on the structure* turns it live in place: click a residue, Shift+click a second one for the stretch between, double-click for its chain. Where 3D cannot run (no WebGL, the website offline,
 the presenter view) the show uses a still picture of each step, made where 3D runs. In PowerPoint each 3D step becomes a
 picture of where it ends, faded in on its click, so the clicks count the same (a spin stays still there). In a slide exported
@@ -395,6 +418,8 @@ as a video or GIF the structure turns: one slow turn, or as its spin step turns 
 Over 200,000 atoms a structure is shown in a simple look (no surface, less detail) so it stays fast; `fig.check` and Help say so. The viewer is [Mol\*](https://molstar.org/) (MIT), the one behind RCSB PDB and AlphaFold DB, run sealed
 off from your figures with no network (see SECURITY.md). Files up to 100 MB (50 MB on the website; *Allow files over the
 size limits* lifts it) and 500,000 atoms. Without WebGL, and offline on the website, a structure stays a still picture.
+
+![A protein structure with three colored regions, residue labels and a legend beside it](docs/feature-3d-regions.png)
 
 **Arrows for pathways.** Arrow, open, inhibitor ⊣, circle and diamond ends at either end, straight,
 curved or elbow routing (the automatic elbow bends up to twice, for side-to-side steps and loops back),
@@ -418,12 +443,14 @@ colorblind readers. On a dark page, charts draw their labels and axes in light g
 **Editing that stays out of the way.** Smart alignment guides and snapping, groups, align and
 distribute, layers with lock and hide, right-click menu, in-place text editing, text boxes that
 re-wrap when resized, a figure-wide color palette (its swatches under every color field) with "replace a color everywhere", templates,
-resizable side panels, keyboard shortcuts (`?` shows them), undo of the last 300 steps, automatic version history,
+resizable side panels, keyboard shortcuts (`?` shows them), **Copy style** and **Paste style**, **Go to…** (`Ctrl+K`) to
+jump anywhere, undo of the last 300 steps, automatic version history,
 archive and trash for finished or abandoned figures. A light and a dark theme, four interface styles
 and three panel layouts let you make the editor your own.
 **Keyboard and screen readers**: F6 moves between the toolbar, the panels and the canvas; on the canvas
-Tab selects the next element and the arrow keys move it; screen readers hear what is selected, toggle
-states and messages; the toolbar wraps onto a second row at high browser zoom; the High contrast style is
+Tab selects the next element and the arrow keys move it; dialogs keep the keyboard inside them; screen readers hear what
+is selected, toggle states, messages and results; Home's list of sections is one Tab stop (the arrow keys move in it);
+fewer animations, set by the system or in Appearance, are respected; the toolbar wraps onto a second row at high browser zoom; the High contrast style is
 picked automatically when the system asks for more contrast, and Windows contrast themes leave the figure's
 own colors alone.
 
@@ -434,13 +461,14 @@ comment after the reply. **Sketch mode**: draw a rough idea with a pen, add text
 into a real figure. A small page API (`window.fig`) lets the assistant read and change the figure
 while you watch.
 
-**Export for journals, print and slides.** A vector **PDF** whose text stays text (set in Helvetica,
-Times or Courier, the fonts every PDF reader has, at the widths it has on the canvas; Greek letters and
-math signs included; the fonts are not embedded, so for a submission system that requires embedded fonts
-tick "rasterize"), with icons, formulas and charts as vector paths and inserted pictures at their own
+**Export for journals, print and slides.** A vector **PDF** whose text stays text, at the widths it has on
+the canvas, with Greek letters and math signs: Arial/Helvetica, Times and Courier are embedded (as subsets of
+Liberation Sans, Serif and Mono, which have their widths), so the text can be copied and searched; any other
+font is set in the reader's Helvetica, Times or Courier and not embedded (the dialog says so; for a submission system that
+requires embedded fonts, use one of those three or tick "rasterize"), with icons, formulas and charts as vector paths and inserted pictures at their own
 resolution; a **TIFF** (LZW-compressed or uncompressed, with its dpi) for journals that ask for one;
 PNG at any physical width and dpi (tagged so Word and PowerPoint place it at the right size); all
-optionally transparent; SVG; and a PowerPoint slide in which text, shapes, chips, arrows, funnels and
+optionally transparent; SVG (it carries the print size in mm); and a PowerPoint slide in which text, shapes, chips, arrows, funnels and
 legends stay native editable objects (Google Slides opens the same file, equally editable). **Journal
 sizes**: pick Nature, Cell Press, Science, PNAS, PLOS or eLife column widths (or an A0/A1 poster) and
 the dialog sets the print width and a suitable resolution (600 dpi for line art, 300 with photos) and
@@ -459,7 +487,11 @@ start large enough to read (body text about 28 pt). A **Section box** (Add panel
 wrapped text with an optional header: widen it with its side handles and the text re-wraps, type more and it grows downward.
 **Several figures at once**: tick them in
 a list with thumbnails and get one file each, one PDF with a page per figure, or one PowerPoint deck
-with a slide per figure.
+with a slide per figure. **Only the selection**: with elements selected, the Export dialog (or right-click →
+*Export selection…*) exports just them as PNG, PDF, TIFF or SVG, at the width and dpi you choose (also in pixels).
+Tick labels use a true minus sign. **Publishing**: each Export dialog has a short note: SiliCoDraw puts no license or
+condition on your figure, and its built-in icons need no credit; icons under a share-alike license (CC BY-SA) are
+named, with what that means.
 
 ## Working in the editor
 
@@ -474,13 +506,15 @@ with a slide per figure.
   or RGBA, the first page of a stack; 16- and 32-bit pictures get their brightness stretched from the
   darkest to the brightest value, as ImageJ shows them. An iPhone HEIC photo is stored as JPEG where the
   browser can open it (Safari); in Chrome or Firefox export it as JPEG first (Photos or Preview).
+  **Replace picture…** (right-click, or the side panel) swaps in another image and keeps the old picture's place, size,
+  crop, rotation, border and animations, in one undo step.
 - **Crop** (side panel, right-click, Shift+X) shows only a part of any element (pictures, icons, charts, shapes, fused
   elements): drag the handles on the frame inward, Enter applies, Esc cancels, **Remove crop** brings everything back; it is in every export,
   and the part cropped away from a picture is cut out of the exported file (see *What exported files carry*).
 - **Flip** (side panel, right-click, `Shift+H` / `Shift+V`) mirrors the selection left to right or top to
   bottom as one piece (texts in it stay readable), and **Rotate 90°** turns it a quarter. To rotate freely,
   drag the round ↻ button above a selected element (`Shift`: 15° steps).
-- **Copy to other apps**: `Ctrl+Shift+C` (or right-click → *Copy as picture (PNG)*) copies the selection
+- **Copy to other apps**: `Ctrl+Shift+C` (or right-click → *Copy as* → *Copy as picture (PNG)*) copies the selection
   as a crisp picture for Keynote, PowerPoint, Google Slides, Word or Slack; *Copy as SVG* gives
   Illustrator or Inkscape the vector drawing. `Ctrl+C` copies elements for pasting into another figure, also in another
   tab or window of the same browser while one is open (the browser keeps the copy for the session; pasted in another
@@ -495,11 +529,20 @@ with a slide per figure.
   order by themselves. The checks say when the figure is taller than the journal allows. Figures arranged by hand:
   select the panels and press *Make a layout from these panels*; or use *Label panels*, *Grid…* and *Re-letter* as before.
 - Double-click text (or a section box) to edit it in place; double-click a formula for the builder. Right-click for the
-  menu (it also has *Convert to editable parts* for icons and *Fuse into one element* for a
-  selection). `?` shows all shortcuts.
+  menu: Cut, Copy, Paste, Duplicate and Delete come first, the rest is grouped in submenus (Copy as, Combine or convert,
+  Connect, Panels, Flip and rotate, Order) that the arrow keys open. Right-click the gray area around the page for the
+  page's menu, or a row in Layers for that element's menu. `?` opens Help with every shortcut; the field at its top filters
+  the rows (zoom, crop, slide…).
+- **Copy style** and **Paste style** (right-click, or `Ctrl+Alt+C` and `Ctrl+Alt+V`) copy the fill, outline, corners, font
+  and arrow look of one element to the others selected, in one undo step (an icon's own colors are not copied). When a
+  selection mixes kinds of elements, *All selected* in the side panel has one color row that sets each element's main color.
+- **Go to…** (`Ctrl+K`, ⌘K on a Mac, or Home's menu): type a few letters to jump to a section of Home, a figure, a
+  command of the File menu or a setting. Appearance ends with "Settings kept elsewhere", which says where the others are.
 - Text boxes: drag the side handles to set the width; the text re-wraps, the font size stays.
 - `Ctrl+G` groups, `Ctrl+D` duplicates, `Ctrl+S` saves now (it also saves automatically),
-  `Space`+drag pans, `Ctrl`+wheel / pinch zooms, `Shift+1` fits the page.
+  `Space`+drag pans, `Ctrl`+wheel / pinch zooms (also over the side panels: it zooms the figure, never the whole page),
+  `Ctrl+0` sets 100 %, `Shift+1` fits the page. After a reload, or Back and Forward in the browser, the editor comes back
+  at the same zoom, place, slide and sidebar tab.
 - A figure open in two windows or tabs, or edited by your assistant while you work, stays in one piece:
   changes made elsewhere are merged into yours element by element. Where both changed the same property,
   your window keeps its value (*Details* in the message lists them), and `Ctrl+Z` undoes the merge. A
@@ -525,8 +568,10 @@ with a slide per figure.
   "Several figures…" in the Export dialog) exports a selection of figures in one go, as one PDF with a
   page per figure, or as one PowerPoint with a slide per figure.
 - **Slides**: one figure file can hold a whole presentation. **New presentation** on Home (or *Presentation* in
-  **File ▾ → New figure**) starts one in 16 : 9 with a title slide and a content slide. **File ▾ → Add a slide** (or the Page panel) gives
-  any figure a second slide; a strip of thumbnails beside the canvas then switches between slides, and adds,
+  **File ▾ → New figure**) starts one in 16 : 9 with a title slide and a content slide. Slides and animations belong to
+  presentations: a figure or a poster does not show them. In a figure, **File ▾ → Make a presentation from this figure** turns it into a presentation of one slide (and
+  **File ▾ → Turn this presentation back into a figure** turns a presentation of one slide back), and in a presentation
+  **File ▾ → Add a slide** adds one; a strip of thumbnails beside the canvas switches between slides, and adds,
   duplicates, renames, deletes and reorders them (drag a thumbnail; PageUp / PageDown switch; on a phone: the
   Slides button). **File ▾ → Add slides from figures…** brings existing figure files in as slides. Each slide has
   a name and speaker notes (Page panel); the page size, background and palette are the file's. Undo covers all
@@ -537,7 +582,9 @@ with a slide per figure.
 - **Presenting**: the **Present** button (`F5`; `Shift+F5` from the slide shown) plays the slides full screen: click, `Space`,
   `→` or the mouse wheel for the next animation step or slide, `←` (or the wheel up) back, a number and `Enter` to jump, `B` / `W` for a black or white
   screen, `Esc` to end (on a touch screen: tap the right or left half, and the bottom edge for the controls). **Presenter view** opens a second window with the current slide, the next one, your speaker notes,
-  a timer and a clock. **Boards** (Add panel → Shapes & arrows: Whiteboard, Blackboard, Chalkboard, Grid board, Clear board) are areas you
+  a timer for the whole show and one for the slide shown, and a clock. **All slides** (`G`) shows every slide as a small
+  picture: click one, or type its number and press `Enter`, to go there. With a 3D structure on the slide, **Turn 3D** (`T`)
+  lets you turn the audience's structure by hand, and the next turn step goes on from there. **Boards** (Add panel → Shapes & arrows: Whiteboard, Blackboard, Chalkboard, Grid board, Clear board) are areas you
   draw on during the show with the mouse, a pen or a finger, from the projected screen or the presenter view; outside a board a click goes on as
   usual. The show's bar has three colors, a thick line, an eraser, undo, clear, a pen for the whole slide (`Ctrl+P`) and a laser pointer (`Ctrl+L`).
   What you draw stays on the board, in the figure and in every export (PowerPoint gets each stroke as an editable line), until you clear it: this
@@ -549,8 +596,9 @@ with a slide per figure.
   the file, paste a formatted reference, or type a DOI, PMID or arXiv id and press **Look up**. Pick a style (short for
   slides such as "Carlsson et al., *Nat Med* 2025", author–year, numbered, or the full reference) and it lands at the
   bottom left as ordinary text that follows its reference; the file keeps its references, and **Insert reference
-  list…** writes them out, numbered like the citations. A citation copied into another figure brings its reference along.
-- **Animations**: the **Animations** button in the top bar (`Shift+A`) opens a sidebar with everything for them.
+  list…** writes them out, numbered like the citations. Author–year citations that would look the same get letters
+  (2020a, 2020b), in the text and in the list. A citation copied into another figure brings its reference along.
+- **Animations**: in a presentation, the **Animations** button in the top bar (`Shift+A`) opens a sidebar with everything for them.
   Select an element or a group and pick an effect: entrances and exits (Appear, Fade, Fly, Float, Split, Wipe,
   Shape, Wheel) and motion paths (a line, a smooth curve whose points you drag or draw on the canvas, or **Back to
   original position**, a straight line from where the element's earlier path left it back to its place), each
@@ -565,26 +613,73 @@ with a slide per figure.
 - New figures start with a small gray "Made with SiliCoDraw.com" line in the bottom-left corner. It is an
   ordinary text element: move it, edit it, or delete it.
 
-## Home tabs (experimental)
+## Home tabs
 
-**These tabs are very experimental and untested.** I am making them available early to hear what needs to be
-improved and what you would like added: please tell me at https://github.com/Alex-D-C/SiliCoDraw/issues.
-Do not rely on them for real work yet, and keep your own copy of anything you make with them.
-
-Home has more sections, one per tab, each marked as experimental, between Figures and the line above Archive, Trash and Templates:
+Home has more sections, one per tab, between Figures and the line above Archive, Trash and Templates.
+**Most of these tabs are experimental**: each says "Experimental." at its top, and Home's list puts "(experimental)"
+before its name. I am making them available early to hear what needs to be improved and what you would like added:
+please tell me at https://github.com/Alex-D-C/SiliCoDraw/issues. Do not rely on them for real work yet, and keep your own
+copy of anything you make with them. A tab that is not released yet is very experimental and untested, and says so at its
+top. Icon studio is no longer marked experimental. Presentations has no such mark either.
 
 - **Data workspace**: Home → Data opens it on your list of data sets (one entry, Data); open a data set and work on it there (exclusions, computed columns, groups, plots).
+  It also makes blank recording sheets to fill in at the bench (see below).
 - **References**: one library of the references you import into SiliCoDraw; *Cite in…* cites one in the open figure, and the
   citations follow the library when an entry changes.
-- **Icon studio**: draw your own icons, save them to My icons, or export one as an SVG or PNG file to use anywhere.
-- **Posters**: the posters in your figures folder, each drawn at its true size, and a new poster from a size, columns, title and authors.
+- **Icon studio**: draw your own icons (or start from any icon, or trace a picture), save them to My icons, or export one as
+  an SVG or PNG file to use anywhere. After a save, *Save over* is the main button, and Enter saves.
+- **Posters**: the posters in your figures folder, each drawn at its true size, and a new poster from a size, columns, title and authors, or from a
+  PowerPoint poster template (.pptx or .potx: a one-slide template becomes a smart poster that keeps its page, colors,
+  unequal columns, header look, logos and placeholder text; a report says what became what before the poster is made).
   A poster is an ordinary figure: its Page panel gathers the print checks in one list. A **smart layout** fits and stretches
   the boxes to their content; boxes can be added, removed, moved and duplicated; a **My things** pane beside the poster lists
   your plots, the poster's reference list, My icons and your other figures to drop in. A placed figure is live: it shows
-  its own file and follows it each time you save that file (double-click it to open the figure; it is not edited in the
-  poster). Double-click a box's header to edit it in place.
+  its own file and follows it each time that file changes, also when it is changed outside SiliCoDraw (on a poster or a
+  slide; double-click it to open the figure, which then shows "Opened from <poster>" with a Back button; it is not edited in
+  the poster). Double-click a box's header to edit it in place. *Give the page the sheet's shape* keeps the title strip at
+  the top, and a new print size no longer moves the sections.
 - **Presentations**: the presentations in your figures folder (every figure with slides), each shown by its first slide, and a new one with a
-  title slide and a content slide. Each card can open the deck, start the slideshow or the presenter view, and export it to PowerPoint.
+  title slide and a content slide. Each card can open the deck, start the slideshow or the presenter view (with its timers
+  and All slides), and export it to PowerPoint.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/tab-data.png" alt="The Data tab with a data set open: a box plot of plant height for four fertilizers and the test that fits it"><br><sub><b>Data</b>: a data set read, plotted and tested, with the reasons in plain words.</sub></td>
+<td width="50%"><img src="docs/tab-posters.png" alt="A smart-layout poster open in the editor, with a figure and a box plot placed from their files and the Poster panel listing its sections"><br><sub><b>Posters</b>: a smart layout that fits the boxes, your figures and plots placed from their files, or a poster from a PowerPoint template.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/tab-presentations.png" alt="The Presentations tab with a card for each slide deck, shown by its first slide"><br><sub><b>Presentations</b>: every file with slides, ready to open, present or export.</sub></td>
+<td width="50%"><img src="docs/tab-references.png" alt="The References tab with a library of references and the button that cites one"><br><sub><b>References</b>: one library to cite from in any figure, poster or slide.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/tab-iconstudio.png" alt="Icon studio with an icon being drawn and its colors at the side"><br><sub><b>Icon studio</b>: draw an icon, save it to My icons, or export it as SVG or PNG.</sub></td>
+</tr>
+</table>
+
+What else the Data workspace does (experimental):
+
+- **Recording sheets…** (on the list of data sets) makes blank sheets to fill in at the bench, in ten layouts: groups, before
+  and after, time course, survival, counts, two measurements, a well plate, replicates, dose–response and a standard curve.
+  Each comes as CSV, `.xlsx` or a printable PDF, and a filled-in copy is read back with no questions. *Edit the sheet
+  first…* opens a sheet as a figure. A **blinded** sheet has codes in place of the groups and a separate key; *Unblind with
+  the key…* writes a new data set and logs the key's fingerprint, and the blinded data set stays as it was.
+- **More analyses**: PCA and PLS-DA, ROC curves with the AUC and its interval (and two scores compared), a confusion matrix,
+  quality-control charts with Westgard rules, volcano plots, and clustered heat maps with dendrograms.
+- **Panels for many fields**: omics (differential-expression tables from DESeq2, limma, edgeR or Seurat get volcano, MA and
+  p-value histogram plots; count matrices are drawn as log2); ecology (diversity, rarefaction and accumulation curves,
+  ordination, PERMANOVA); epidemiology and trials (rates, a Table 1, odds ratios, field-trial block designs, a forest plot with
+  a meta-analysis); psychology (repeated-measures and mixed ANOVA, effect-size intervals, rater agreement (ICC), item
+  analysis, subscales with reverse-scored items); survival (Cox hazard ratios, event words such as died or censored, days
+  counted from dates, and a count table of deaths and censored per day); surveys (Likert diverging bars, weights, export
+  headers of two or three rows, check-all-that-apply questions, scale scores); economics (index and year-on-year views, wide
+  statistics-office tables saved as long ones, real terms, CAGR, panel data with fixed effects and
+  difference-in-differences); lab assays (enzyme kinetics, a weighted fit with error bars, qPCR ΔΔCt, flow cytometry gates,
+  unknowns read off a standard curve); counts (phi, residuals, Cochran's rule, a mosaic plot, ordered categories with a
+  trend test); and climate and seasons (dates in many formats, base periods, anomalies, seasons, trend tests).
+- **Reading files**: a Stata `.dta` file opens with its value labels, which are kept beside the CSV as
+  `data/<name>.labels.json`; an SPSS `.sav` file gets a plain message. A "What was read" report says what the reader did with
+  European numbers, mixed encodings, every sheet of a workbook, merged headers, an unclosed quote or a cut-off `.zip`.
+  50,000 rows open in a few seconds (about 1.5 s on a fast PC). A placed plot's n row uses the word of the id column ("18 participants").
 
 Experimental statistics: not peer-reviewed yet. Do not use them for publications. The statistics in the Data workspace
 are the editor's own experimental version, as everywhere else in SiliCoDraw. The Data workspace reads how a data set is built: which column
@@ -611,18 +706,23 @@ stay in your browser (or in the folder you linked in Where figures are kept…) 
 
 ## Managing figures: active, archived, trash
 
+![Home: a card with a small picture for each figure, the search box and the notice board above them](docs/home.png)
+
 **Home** shows all your figures with a small picture of each: the house button (or the logo) at the top
 left, **File ▾ → Home**, or Ctrl+O. SiliCoDraw starts where you left off, on Home or in your last figure
 (Appearance → **At start** can make it always one of the two). Click a figure to open it. **New figure**,
 **New presentation** and **Import…** (.json figures, a folder of figures or a .zip; dropping them on Home does the same) are at the top. To tidy up, tick several (or Ctrl / Shift + click, Ctrl+A)
 and choose **Archive**, **Move to trash**, **Duplicate** or **Export…** in the bar that appears; the
 **Archive** and **Trash** sections make figures active again, restore them or delete them for good, and
-**Templates** begins a new figure from a poster, a graphical abstract or an example. A search box, sorting by date or name and a list view
+**Templates** begins a new figure from a poster, a graphical abstract, an example or a schematic (its Analytical
+chemistry group has GC-IMS, LC-MS/MS, data fusion and non-targeted screening), one of 10 starting decks for a talk, or one of 32
+figure templates by field (study design, social science, computing, physical sciences, earth, medicine, life sciences, teaching), each at a journal's column width. A search box, sorting by date or name and a list view
 help with many figures; **⋯** on a card (or a right-click) has Open in a new tab, Rename… and the rest.
 Figures you ticked stay ticked while you search for more (the bar then says how many are not shown); the search treats spaces like - and _ and finds several words in any order, so “poster 2025” finds lab-poster-final-2025. The message after Archive, Move to trash, Restore or Make active has **Undo** (or Ctrl+Z), and Duplicate selects the copies.
 A notice board in the bar shows a tip or something new every few seconds, always in full (click it to try the feature; **What’s new** lists the latest update, every tip, and the earlier updates under their release; **✕** folds it into a **Tips** button).
 Delete moves the card with the focus to the trash; the figure you have open asks first.
-Esc goes back to the figure you were on.
+Esc goes back to the figure you were on. `Ctrl+K` (**Go to…**) jumps to any section or figure, the browser tab names the
+section shown, and Back returns to the section you came from.
 
 Every figure is one `.json` file. The editor sorts them into three places:
 
@@ -646,6 +746,11 @@ Several `.json` files, a folder or a `.zip` dropped on the canvas all come in be
 (see [Moving all your figures to another device by hand](#moving-all-your-figures-to-another-device-by-hand)).
 A copy of an example (`name-example.json`, as the website's example links make) has **File ▾ → Start the
 example over…** to get the original back.
+
+**A damaged figure file** that this browser has no good copy of gets a plain reason and a choice: **Save over it** (the old
+text is kept in its version history), **Move to trash** (while nothing was made yet), or **Show its text**. A file written by a newer SiliCoDraw is never written over: *Save a copy…* is
+offered instead. When a Home tab saves over a file that another window changed meanwhile, or one it cannot read, the
+other version goes to the trash, with *Put it back as a copy*.
 
 ## Keeping figures in Dropbox, OneDrive, Google Drive, iCloud Drive or Box
 
@@ -701,7 +806,7 @@ figure.json, *.json  your figures (one file each)
 examples/            example figures: signalling, immunology, chemistry, pathway, gantt, maths, data, icons, icon-library, workflow, environmental-microbiology, one-health
 docs/                the pictures in this README
 brand/               the app icon: SVG, PNG sizes, icon.ico (Windows), SiliCoDraw.icns (macOS), lockup, social preview
-lib/                 MathJax (formulas), qrcode-generator (QR codes), PptxGenJS (PowerPoint), gifenc (GIF), Mol* (3D structures), so they work offline
+lib/                 MathJax (formulas), qrcode-generator (QR codes), PptxGenJS (PowerPoint), gifenc (GIF), Mol* (3D structures), so they work offline; the Liberation fonts the PDF export embeds
 Add SiliCoDraw to the Start menu.bat, shortcut.ps1   Windows: the Start-menu (and Desktop) shortcut
 SECURITY.md          how to report a security problem, and where official downloads come from
 icon-expansions/     16 icon packs from open repositories (about 13,400 icons: servier, phylopic, ian, nih-bioart, reactome, healthicons, bioicons, scidraw, wmo-weather, ocha, opencrop, electric, biodraws, arcadia, sbol, anatomogram), each under its own license (LICENSE.txt and ATTRIBUTION.md per pack)
@@ -811,14 +916,18 @@ they also run on GitHub for every push, in Chrome, Edge, Firefox and Safari.
 
 All code, the built-in icons and the example figures in this repository were written for it. Two folders
 hold other people's work: `icon-expansions/` (see "Third-party icon packs" below) and `lib/`, unchanged
-copies of five libraries, each with its license in its folder, so these features work without internet:
+copies of five libraries and one font family, each with its license in its folder, so these features work without internet:
 [MathJax](https://www.mathjax.org/) 3.2.2 (Apache 2.0) in `lib/mathjax/`, which typesets formulas,
 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (MIT, Kazuhiko Arase) in
 `lib/qrcode-generator/` for QR codes, and [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 3.12.0
-(MIT, Brent Ely; it includes JSZip, used under its MIT option, and pako, MIT) in `lib/pptxgenjs/` for the
+(MIT, Brent Ely; it includes JSZip, used under its MIT option, pako and four small MIT helpers, listed in
+`lib/pptxgenjs/THIRD-PARTY-NOTICES.txt`) in `lib/pptxgenjs/` for the
 PowerPoint export, and [gifenc](https://github.com/mattdesl/gifenc) 1.0.3 (MIT, Matt DesLauriers) in `lib/gifenc/`
 for the animated GIF export, and [Mol\*](https://molstar.org/) 5.13.1 (MIT, Mol\* contributors; it bundles React and
-Immutable, MIT, and other MIT, BSD 3-Clause, 0BSD and Apache-2.0 code, listed in `lib/molstar/README.txt`) in `lib/molstar/`, the 3D viewer. Without the folder the editor fetches the first three from a CDN, pinned by their
+Immutable, MIT, and other MIT, BSD 3-Clause, 0BSD and Apache-2.0 code, listed in `lib/molstar/README.txt`) in `lib/molstar/`, the 3D viewer, and the [Liberation](https://github.com/liberationfonts/liberation-fonts) fonts 2.1.5 (SIL Open Font
+License 1.1, Red Hat and Google; Sans, Serif and Mono, regular, bold, italic and bold italic) in `lib/fonts/liberation/`, which the PDF
+export embeds, cut to the letters used, for text in Arial/Helvetica, Times and Courier (the license does not cover the PDFs you make with
+them; without that folder the PDF uses the reader's own fonts, as before). Without `lib/` the editor fetches the first three libraries from a CDN, pinned by their
 hashes (`integrity`), so a changed file there is refused (gifenc has no CDN copy: without it there is no GIF export).
 `lib/silicodraw/` is SiliCoDraw's own code (the GIF export's worker, the 3D viewer's sealed frame and the Home tabs; Mol\* has no CDN
 copy either: it runs only from SiliCoDraw's own server or website). A typeset formula is stored as paths in your

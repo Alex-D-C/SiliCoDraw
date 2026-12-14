@@ -57,7 +57,8 @@ module.exports = async (page, ctx, t) => {
     const FX = path.join(__dirname, 'fixture-old-plots');
     for (const f of fs.readdirSync(FX)) {
       if (f === OLD) fs.copyFileSync(path.join(FX, f), path.join(DATA, f));
-      else if (/^tabs__(index|links)\.json$/.test(f)) fs.copyFileSync(path.join(FX, f), path.join(DATA, 'assets', f));
+      else if (f === 'tabs__links.json') { const L = require('../kept.js')(DATA).links(); fs.mkdirSync(path.dirname(L), { recursive: true }); fs.copyFileSync(path.join(FX, f), L); }   // (item 42) the record of placements where the server keeps it
+      else if (f === 'tabs__index.json') fs.copyFileSync(path.join(FX, f), path.join(DATA, 'assets', f));
       else fs.copyFileSync(path.join(FX, f), path.join(DATA, 'data', f));
     }
     await page.setViewportSize({ width: 1366, height: 768 });
@@ -213,8 +214,10 @@ module.exports = async (page, ctx, t) => {
     const oldFig0 = RJ(OLD).objects.filter(o => o.type === 'dplot').map(o => JSON.stringify(o));
     await go(OLD);
     await step('the figure placed by the program of before opens with no question and nothing changed in it (no repair, nothing placed again)', async () => {
-      await wait(1500); const ask = await ev(() => !!document.querySelector('.sdt-ask')), now = await ev(() => fig.get().objects.filter(o => o.type === 'dplot').map(o => JSON.stringify(o)));
-      return { pass: !ask && now.length === 4 && now.every((o, i) => o === oldFig0[i]), got: { ask, n: now.length } };
+      await wait(1500); const ask = await ev(() => !!document.querySelector('.sdt-ask')), now = await ev(() => fig.get().objects.filter(o => o.type === 'dplot').map(o => JSON.stringify(o))), D = await ev(() => DEF.dplot);
+      // (fudata) each field the file holds unchanged; a field it lacks may only be one the editor fills in on reading any figure at its default (healNums: hrText, added since)
+      const same = (a, b) => { const A = JSON.parse(a), B = JSON.parse(b); return Object.keys(A).every(k => JSON.stringify(A[k]) === JSON.stringify(B[k])) && Object.keys(B).every(k => k in A || JSON.stringify(B[k]) === JSON.stringify(D[k])); };
+      return { pass: !ask && now.length === 4 && now.every((o, i) => same(oldFig0[i], o)), got: { ask, n: now.length, added: now.map((o, i) => Object.keys(JSON.parse(o)).filter(k => !(k in JSON.parse(oldFig0[i])))) } };
     });
     await openSet('old-dots-made-up.csv');
     await step('an analysis with the single old plot definition opens as a list of one (“Dots”), and opening it rewrites no file', async () => {

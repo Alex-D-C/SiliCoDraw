@@ -205,8 +205,13 @@ module.exports = async (page, ctx, t) => {
       return { pass: !!fr && fr.frame >= fr.text - 1 && !!s && s.n === 1 && !s.over.length, got: { fr0, fr, s: s && brief([s]) } };
     });
     await step('the Poster check names a placed plot whose text prints under 24 pt, with the box it is in', async () => {
+      // (a new plot starts with text readable at print size since round 10, so one placed plot is given small text here, the sizes plots had before: the check must still name it)
+      const pid = await ev(id => posterOf(scene).sections.find(x => x.el === id).items[0].el, take), h0 = await histN();
+      const R0 = await ev(id => fig.posterCheck().filter(r => r.kind === 'text' && r.id === id).length, pid);
+      await ev(id => { const o = get(id); o.tickSize = 10; o.labelSize = 12; commit(); render(); }, pid); await wait(500);
       const R = await ev(() => fig.posterCheck().filter(r => r.kind === 'text' && r.id && get(r.id) && get(r.id).type === 'dplot'));
-      return { pass: R.length > 0 && R.every(r => /^Plot text prints at [\d.]+ pt, under 24 pt, in “.+”/.test(r.msg) && r.name), got: R.slice(0, 3) };
+      if (await histN() > h0) await undo(); const R1 = await ev(id => fig.posterCheck().filter(r => r.kind === 'text' && r.id === id).length, pid);
+      return { pass: R0 === 0 && R.some(r => r.id === pid) && R.every(r => /^Plot text prints at [\d.]+ pt, under 24 pt, in “.+”/.test(r.msg) && r.name) && R1 === 0, got: { R0, R: R.slice(0, 3), R1 } };
     });
     // ---------- 6. the header typed in place (item 72) ----------
     await show(take);
@@ -230,7 +235,8 @@ module.exports = async (page, ctx, t) => {
       return { pass: !!f && f.part === 'title' && f.a === 0 && f.b === f.value.length && t === 'Take-home message' && h1 === h0 && s0 === s1, got: { f, t, h0, h1, diff, settled: z0 === z1 ? 'nothing laid out again' : JSON.parse(z0).objects.filter((o, i) => JSON.stringify(o) !== JSON.stringify(JSON.parse(z1).objects[i])).slice(0, 2).map(o => [o.id, o.x, o.y, JSON.parse(z1).objects.find(q => q.id === o.id).x, JSON.parse(z1).objects.find(q => q.id === o.id).y]) } };
     });
     await step('a click away ends the title\'s typing and keeps what was typed (one undo step); Enter on the selected box still types its text', async () => {
-      const p = await headPt(take, .02); await page.mouse.dblclick(p.x, p.y); await wait(400); const f = await field(); const h0 = await histN();
+      // (show: selecting the box in the step before scrolls its middle into view; a box holding four plots is taller than the view, so its header lay above it)
+      await show(take); const p = await headPt(take, .02); await page.mouse.dblclick(p.x, p.y); await wait(400); const f = await field(); const h0 = await histN();
       await page.keyboard.press('Home'); await page.keyboard.type('My '); await away(); const t = await ev(id => get(id).title, take), h1 = await histN();
       await undo(); await ev(id => { fig.select([id]); document.querySelector('#stage').focus(); }, take); await wait(300); await page.keyboard.press('Enter'); await wait(400); const g = await field(); await page.keyboard.press('Escape'); await wait(400);
       return { pass: !!f && f.part === 'title' && f.a <= 1 && t === 'My Take-home message' && h1 === h0 + 1 && !!g && g.part === '' && /One sentence|main result/.test(g.value), got: { f, t, h0, h1, g } };

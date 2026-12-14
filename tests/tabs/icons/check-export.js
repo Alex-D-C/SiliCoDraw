@@ -43,7 +43,8 @@ async function run(page, ctx, { shot, OUT }, R) {
 
   await page.waitForSelector('svg.ics-art');
   await ev(() => { try { localStorage.removeItem('fig.tab.iconstudio.smart'); localStorage.setItem('fig.tab.iconstudio.smart', 'off'); } catch (e) { /* none */ } });
-  ok('the notice no longer says there are no icon files to share', await ev(() => { const n = document.querySelector('.sdt[data-tab="iconstudio"] .sdt-exp') || document.querySelector('.sdt-exp'); return !!n && !/no icon files to share/.test(n.textContent); }), await ev(() => (document.querySelector('.sdt-exp') || {}).textContent));
+  // (studio round 2026-12-09) Icon studio is marked tested since 2026-12-08 (no "(experimental)" notice, as check-ux's I-5): an absent notice passes; a notice, if any, must not say it
+  ok('the notice no longer says there are no icon files to share', await ev(() => { const n = document.querySelector('.sdt[data-tab="iconstudio"] .sdt-exp') || document.querySelector('.sdt-exp'), tested = !!((SiliCoDrawTabs.tabs ? SiliCoDrawTabs.tabs() : []).find(t => t.key === 'iconstudio') || {}).tested; return n ? !/no icon files to share/.test(n.textContent) : tested; }), await ev(() => (document.querySelector('.sdt-exp') || {}).textContent || 'no notice (the tab is marked tested)'));
   await page.click('button:has-text("New blank")'); await wait(400);
   ok('an empty box: Export… says there is nothing to export (no dialog)', await (async () => { await page.locator('.ics-save button[data-act="export"]').click(); await wait(200); return ev(() => document.getElementById('modal').hidden && /nothing in the box to export/.test(document.querySelector('.ics-msg').textContent)); })());
 

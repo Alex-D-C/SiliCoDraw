@@ -1,0 +1,2763 @@
+{
+ "about": "Made by make-ref-dta.py (pandas); made-up data; do not edit by hand.",
+ "software": {
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2"
+ },
+ "files": {
+  "survey-118.dta": {
+   "format": 118,
+   "label": "Made-up survey, 14 people (Umfrage)",
+   "n": 14,
+   "vars": [
+    {
+     "name": "id",
+     "label": "Respondent",
+     "fmt": "%12.0g",
+     "vlab": ""
+    },
+    {
+     "name": "age",
+     "label": "Age in years",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "sex",
+     "label": "Sex of the respondent",
+     "fmt": "%8.0g",
+     "vlab": "sex"
+    },
+    {
+     "name": "agree",
+     "label": "I like my work (1-5)",
+     "fmt": "%8.0g",
+     "vlab": "agree"
+    },
+    {
+     "name": "weight",
+     "label": "Survey weight",
+     "fmt": "%9.0g",
+     "vlab": ""
+    },
+    {
+     "name": "score",
+     "label": "Test score",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "city",
+     "label": "City (Ort)",
+     "fmt": "%10s",
+     "vlab": ""
+    },
+    {
+     "name": "note",
+     "label": "Free text: Anmerkung",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "visit",
+     "label": "Date of the visit",
+     "fmt": "%td",
+     "vlab": ""
+    },
+    {
+     "name": "stamp",
+     "label": "When the form was sent",
+     "fmt": "%tc",
+     "vlab": ""
+    },
+    {
+     "name": "month",
+     "label": "Month of the interview",
+     "fmt": "%tm",
+     "vlab": ""
+    },
+    {
+     "name": "quarter",
+     "label": "Quarter",
+     "fmt": "%tq",
+     "vlab": ""
+    }
+   ],
+   "values": {
+    "sex": {
+     "1": "female",
+     "2": "male"
+    },
+    "agree": {
+     "1": "strongly disagree",
+     "2": "disagree",
+     "3": "neither",
+     "4": "agree",
+     "5": "strongly agree"
+    }
+   },
+   "rows": [
+    [
+     "id",
+     "age",
+     "sex",
+     "agree",
+     "weight",
+     "score",
+     "city",
+     "note",
+     "visit",
+     "stamp",
+     "month",
+     "quarter"
+    ],
+    [
+     "1001",
+     "34",
+     "female",
+     "strongly disagree",
+     "1.624",
+     "49.0583",
+     "Zürich",
+     "ok",
+     "2024-01-15",
+     "2024-01-15 08:30:00",
+     "2024-01",
+     "2024 Q1"
+    ],
+    [
+     "1002",
+     "51",
+     "male",
+     "disagree",
+     "0.892",
+     "38.3607",
+     "São Paulo",
+     "Antwort: „gut“ – très bien",
+     "2024-02-29",
+     "2024-02-29 23:59:59",
+     "2024-02",
+     "2024 Q2"
+    ],
+    [
+     "1003",
+     "",
+     "male",
+     "neither",
+     "1.026",
+     "",
+     "東京",
+     "",
+     "1959-12-31",
+     "2024-03-01 00:00:00.250",
+     "2024-03",
+     "2024 Q3"
+    ],
+    [
+     "1004",
+     "45",
+     "female",
+     "agree",
+     "0.786",
+     "51.1177",
+     "Lyon",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "2024-03-01",
+     "2024-03-02 12:00:00",
+     "2023-12",
+     "2024 Q4"
+    ],
+    [
+     "1005",
+     "62",
+     "female",
+     "strongly agree",
+     "1.026",
+     "",
+     "Zürich",
+     "line one; line two",
+     "",
+     "2024-03-03 06:07:08",
+     "1960-01",
+     "1960 Q1"
+    ],
+    [
+     "1006",
+     "38",
+     "male",
+     "9",
+     "0.539",
+     "50.1552",
+     "Lyon",
+     "ok",
+     "2023-12-31",
+     "2024-03-04 09:10:11",
+     "1959-12",
+     "1959 Q4"
+    ],
+    [
+     "1007",
+     "",
+     "female",
+     "disagree",
+     "0.867",
+     "71.2019",
+     "東京",
+     "ok",
+     "2000-01-01",
+     "2024-03-05 13:14:15",
+     "2024-04",
+     "2023 Q1"
+    ],
+    [
+     "1008",
+     "55",
+     "male",
+     "neither",
+     "",
+     "42.1242",
+     "São Paulo",
+     "naïve",
+     "1960-01-01",
+     "2024-03-06 16:17:18",
+     "2024-05",
+     "2023 Q2"
+    ],
+    [
+     "1009",
+     "41",
+     "male",
+     "agree",
+     "1.533",
+     "57.0506",
+     "Lyon",
+     "",
+     "2024-07-04",
+     "2024-03-07 19:20:21",
+     "2024-06",
+     "2023 Q3"
+    ],
+    [
+     "1010",
+     "33",
+     "female",
+     "strongly agree",
+     "0.534",
+     "",
+     "Oslo",
+     "ok",
+     "2024-11-30",
+     "2024-03-08 22:23:24",
+     "2024-07",
+     "2023 Q4"
+    ],
+    [
+     "1011",
+     "48",
+     "female",
+     "strongly disagree",
+     "1.773",
+     "52.9987",
+     "Oslo",
+     "ok",
+     "2025-01-01",
+     "1960-01-01 00:00:00",
+     "2024-08",
+     "2022 Q1"
+    ],
+    [
+     "1012",
+     "70",
+     "male",
+     "neither",
+     "1.754",
+     "68.0722",
+     "Zürich",
+     "ok",
+     "1999-12-31",
+     "1959-12-31 23:59:59",
+     "2024-09",
+     "2022 Q2"
+    ],
+    [
+     "1013",
+     "22",
+     "female",
+     "agree",
+     "1.041",
+     "69.4187",
+     "Lyon",
+     "Ende",
+     "2024-05-05",
+     "2024-03-09 01:02:03",
+     "2024-10",
+     "2022 Q3"
+    ],
+    [
+     "1014",
+     "36",
+     "male",
+     "disagree",
+     "0.613",
+     "46.8078",
+     "",
+     "ok",
+     "2024-06-06",
+     "2024-03-10 04:05:06",
+     "2024-11",
+     "2022 Q4"
+    ]
+   ],
+   "codes": [
+    [
+     "id",
+     "age",
+     "sex",
+     "agree",
+     "weight",
+     "score",
+     "city",
+     "note",
+     "visit",
+     "stamp",
+     "month",
+     "quarter"
+    ],
+    [
+     "1001",
+     "34",
+     "1",
+     "1",
+     "1.624",
+     "49.0583",
+     "Zürich",
+     "ok",
+     "2024-01-15",
+     "2024-01-15 08:30:00",
+     "2024-01",
+     "2024 Q1"
+    ],
+    [
+     "1002",
+     "51",
+     "2",
+     "2",
+     "0.892",
+     "38.3607",
+     "São Paulo",
+     "Antwort: „gut“ – très bien",
+     "2024-02-29",
+     "2024-02-29 23:59:59",
+     "2024-02",
+     "2024 Q2"
+    ],
+    [
+     "1003",
+     "",
+     "2",
+     "3",
+     "1.026",
+     "",
+     "東京",
+     "",
+     "1959-12-31",
+     "2024-03-01 00:00:00.250",
+     "2024-03",
+     "2024 Q3"
+    ],
+    [
+     "1004",
+     "45",
+     "1",
+     "4",
+     "0.786",
+     "51.1177",
+     "Lyon",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "2024-03-01",
+     "2024-03-02 12:00:00",
+     "2023-12",
+     "2024 Q4"
+    ],
+    [
+     "1005",
+     "62",
+     "1",
+     "5",
+     "1.026",
+     "",
+     "Zürich",
+     "line one; line two",
+     "",
+     "2024-03-03 06:07:08",
+     "1960-01",
+     "1960 Q1"
+    ],
+    [
+     "1006",
+     "38",
+     "2",
+     "9",
+     "0.539",
+     "50.1552",
+     "Lyon",
+     "ok",
+     "2023-12-31",
+     "2024-03-04 09:10:11",
+     "1959-12",
+     "1959 Q4"
+    ],
+    [
+     "1007",
+     "",
+     "1",
+     "2",
+     "0.867",
+     "71.2019",
+     "東京",
+     "ok",
+     "2000-01-01",
+     "2024-03-05 13:14:15",
+     "2024-04",
+     "2023 Q1"
+    ],
+    [
+     "1008",
+     "55",
+     "2",
+     "3",
+     "",
+     "42.1242",
+     "São Paulo",
+     "naïve",
+     "1960-01-01",
+     "2024-03-06 16:17:18",
+     "2024-05",
+     "2023 Q2"
+    ],
+    [
+     "1009",
+     "41",
+     "2",
+     "4",
+     "1.533",
+     "57.0506",
+     "Lyon",
+     "",
+     "2024-07-04",
+     "2024-03-07 19:20:21",
+     "2024-06",
+     "2023 Q3"
+    ],
+    [
+     "1010",
+     "33",
+     "1",
+     "5",
+     "0.534",
+     "",
+     "Oslo",
+     "ok",
+     "2024-11-30",
+     "2024-03-08 22:23:24",
+     "2024-07",
+     "2023 Q4"
+    ],
+    [
+     "1011",
+     "48",
+     "1",
+     "1",
+     "1.773",
+     "52.9987",
+     "Oslo",
+     "ok",
+     "2025-01-01",
+     "1960-01-01 00:00:00",
+     "2024-08",
+     "2022 Q1"
+    ],
+    [
+     "1012",
+     "70",
+     "2",
+     "3",
+     "1.754",
+     "68.0722",
+     "Zürich",
+     "ok",
+     "1999-12-31",
+     "1959-12-31 23:59:59",
+     "2024-09",
+     "2022 Q2"
+    ],
+    [
+     "1013",
+     "22",
+     "1",
+     "4",
+     "1.041",
+     "69.4187",
+     "Lyon",
+     "Ende",
+     "2024-05-05",
+     "2024-03-09 01:02:03",
+     "2024-10",
+     "2022 Q3"
+    ],
+    [
+     "1014",
+     "36",
+     "2",
+     "2",
+     "0.613",
+     "46.8078",
+     "",
+     "ok",
+     "2024-06-06",
+     "2024-03-10 04:05:06",
+     "2024-11",
+     "2022 Q4"
+    ]
+   ],
+   "missing": {
+    ".a": 1,
+    ".": 3,
+    ".c": 1,
+    ".b": 1,
+    ".z": 1
+   },
+   "bytes": 11073
+  },
+  "survey-118-msf.dta": {
+   "format": 118,
+   "label": "Made-up survey, 14 people (Umfrage)",
+   "n": 14,
+   "vars": [
+    {
+     "name": "id",
+     "label": "Respondent",
+     "fmt": "%12.0g",
+     "vlab": ""
+    },
+    {
+     "name": "age",
+     "label": "Age in years",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "sex",
+     "label": "Sex of the respondent",
+     "fmt": "%8.0g",
+     "vlab": "sex"
+    },
+    {
+     "name": "agree",
+     "label": "I like my work (1-5)",
+     "fmt": "%8.0g",
+     "vlab": "agree"
+    },
+    {
+     "name": "weight",
+     "label": "Survey weight",
+     "fmt": "%9.0g",
+     "vlab": ""
+    },
+    {
+     "name": "score",
+     "label": "Test score",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "city",
+     "label": "City (Ort)",
+     "fmt": "%10s",
+     "vlab": ""
+    },
+    {
+     "name": "note",
+     "label": "Free text: Anmerkung",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "visit",
+     "label": "Date of the visit",
+     "fmt": "%td",
+     "vlab": ""
+    },
+    {
+     "name": "stamp",
+     "label": "When the form was sent",
+     "fmt": "%tc",
+     "vlab": ""
+    },
+    {
+     "name": "month",
+     "label": "Month of the interview",
+     "fmt": "%tm",
+     "vlab": ""
+    },
+    {
+     "name": "quarter",
+     "label": "Quarter",
+     "fmt": "%tq",
+     "vlab": ""
+    }
+   ],
+   "values": {
+    "sex": {
+     "1": "female",
+     "2": "male"
+    },
+    "agree": {
+     "1": "strongly disagree",
+     "2": "disagree",
+     "3": "neither",
+     "4": "agree",
+     "5": "strongly agree"
+    }
+   },
+   "rows": [
+    [
+     "id",
+     "age",
+     "sex",
+     "agree",
+     "weight",
+     "score",
+     "city",
+     "note",
+     "visit",
+     "stamp",
+     "month",
+     "quarter"
+    ],
+    [
+     "1001",
+     "34",
+     "female",
+     "strongly disagree",
+     "1.624",
+     "49.0583",
+     "Zürich",
+     "ok",
+     "2024-01-15",
+     "2024-01-15 08:30:00",
+     "2024-01",
+     "2024 Q1"
+    ],
+    [
+     "1002",
+     "51",
+     "male",
+     "disagree",
+     "0.892",
+     "38.3607",
+     "São Paulo",
+     "Antwort: „gut“ – très bien",
+     "2024-02-29",
+     "2024-02-29 23:59:59",
+     "2024-02",
+     "2024 Q2"
+    ],
+    [
+     "1003",
+     "",
+     "male",
+     "neither",
+     "1.026",
+     "",
+     "東京",
+     "",
+     "1959-12-31",
+     "2024-03-01 00:00:00.250",
+     "2024-03",
+     "2024 Q3"
+    ],
+    [
+     "1004",
+     "45",
+     "female",
+     "agree",
+     "0.786",
+     "51.1177",
+     "Lyon",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "2024-03-01",
+     "2024-03-02 12:00:00",
+     "2023-12",
+     "2024 Q4"
+    ],
+    [
+     "1005",
+     "62",
+     "female",
+     "strongly agree",
+     "1.026",
+     "",
+     "Zürich",
+     "line one; line two",
+     "",
+     "2024-03-03 06:07:08",
+     "1960-01",
+     "1960 Q1"
+    ],
+    [
+     "1006",
+     "38",
+     "male",
+     "9",
+     "0.539",
+     "50.1552",
+     "Lyon",
+     "ok",
+     "2023-12-31",
+     "2024-03-04 09:10:11",
+     "1959-12",
+     "1959 Q4"
+    ],
+    [
+     "1007",
+     "",
+     "female",
+     "disagree",
+     "0.867",
+     "71.2019",
+     "東京",
+     "ok",
+     "2000-01-01",
+     "2024-03-05 13:14:15",
+     "2024-04",
+     "2023 Q1"
+    ],
+    [
+     "1008",
+     "55",
+     "male",
+     "neither",
+     "",
+     "42.1242",
+     "São Paulo",
+     "naïve",
+     "1960-01-01",
+     "2024-03-06 16:17:18",
+     "2024-05",
+     "2023 Q2"
+    ],
+    [
+     "1009",
+     "41",
+     "male",
+     "agree",
+     "1.533",
+     "57.0506",
+     "Lyon",
+     "",
+     "2024-07-04",
+     "2024-03-07 19:20:21",
+     "2024-06",
+     "2023 Q3"
+    ],
+    [
+     "1010",
+     "33",
+     "female",
+     "strongly agree",
+     "0.534",
+     "",
+     "Oslo",
+     "ok",
+     "2024-11-30",
+     "2024-03-08 22:23:24",
+     "2024-07",
+     "2023 Q4"
+    ],
+    [
+     "1011",
+     "48",
+     "female",
+     "strongly disagree",
+     "1.773",
+     "52.9987",
+     "Oslo",
+     "ok",
+     "2025-01-01",
+     "1960-01-01 00:00:00",
+     "2024-08",
+     "2022 Q1"
+    ],
+    [
+     "1012",
+     "70",
+     "male",
+     "neither",
+     "1.754",
+     "68.0722",
+     "Zürich",
+     "ok",
+     "1999-12-31",
+     "1959-12-31 23:59:59",
+     "2024-09",
+     "2022 Q2"
+    ],
+    [
+     "1013",
+     "22",
+     "female",
+     "agree",
+     "1.041",
+     "69.4187",
+     "Lyon",
+     "Ende",
+     "2024-05-05",
+     "2024-03-09 01:02:03",
+     "2024-10",
+     "2022 Q3"
+    ],
+    [
+     "1014",
+     "36",
+     "male",
+     "disagree",
+     "0.613",
+     "46.8078",
+     "",
+     "ok",
+     "2024-06-06",
+     "2024-03-10 04:05:06",
+     "2024-11",
+     "2022 Q4"
+    ]
+   ],
+   "codes": [
+    [
+     "id",
+     "age",
+     "sex",
+     "agree",
+     "weight",
+     "score",
+     "city",
+     "note",
+     "visit",
+     "stamp",
+     "month",
+     "quarter"
+    ],
+    [
+     "1001",
+     "34",
+     "1",
+     "1",
+     "1.624",
+     "49.0583",
+     "Zürich",
+     "ok",
+     "2024-01-15",
+     "2024-01-15 08:30:00",
+     "2024-01",
+     "2024 Q1"
+    ],
+    [
+     "1002",
+     "51",
+     "2",
+     "2",
+     "0.892",
+     "38.3607",
+     "São Paulo",
+     "Antwort: „gut“ – très bien",
+     "2024-02-29",
+     "2024-02-29 23:59:59",
+     "2024-02",
+     "2024 Q2"
+    ],
+    [
+     "1003",
+     "",
+     "2",
+     "3",
+     "1.026",
+     "",
+     "東京",
+     "",
+     "1959-12-31",
+     "2024-03-01 00:00:00.250",
+     "2024-03",
+     "2024 Q3"
+    ],
+    [
+     "1004",
+     "45",
+     "1",
+     "4",
+     "0.786",
+     "51.1177",
+     "Lyon",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "2024-03-01",
+     "2024-03-02 12:00:00",
+     "2023-12",
+     "2024 Q4"
+    ],
+    [
+     "1005",
+     "62",
+     "1",
+     "5",
+     "1.026",
+     "",
+     "Zürich",
+     "line one; line two",
+     "",
+     "2024-03-03 06:07:08",
+     "1960-01",
+     "1960 Q1"
+    ],
+    [
+     "1006",
+     "38",
+     "2",
+     "9",
+     "0.539",
+     "50.1552",
+     "Lyon",
+     "ok",
+     "2023-12-31",
+     "2024-03-04 09:10:11",
+     "1959-12",
+     "1959 Q4"
+    ],
+    [
+     "1007",
+     "",
+     "1",
+     "2",
+     "0.867",
+     "71.2019",
+     "東京",
+     "ok",
+     "2000-01-01",
+     "2024-03-05 13:14:15",
+     "2024-04",
+     "2023 Q1"
+    ],
+    [
+     "1008",
+     "55",
+     "2",
+     "3",
+     "",
+     "42.1242",
+     "São Paulo",
+     "naïve",
+     "1960-01-01",
+     "2024-03-06 16:17:18",
+     "2024-05",
+     "2023 Q2"
+    ],
+    [
+     "1009",
+     "41",
+     "2",
+     "4",
+     "1.533",
+     "57.0506",
+     "Lyon",
+     "",
+     "2024-07-04",
+     "2024-03-07 19:20:21",
+     "2024-06",
+     "2023 Q3"
+    ],
+    [
+     "1010",
+     "33",
+     "1",
+     "5",
+     "0.534",
+     "",
+     "Oslo",
+     "ok",
+     "2024-11-30",
+     "2024-03-08 22:23:24",
+     "2024-07",
+     "2023 Q4"
+    ],
+    [
+     "1011",
+     "48",
+     "1",
+     "1",
+     "1.773",
+     "52.9987",
+     "Oslo",
+     "ok",
+     "2025-01-01",
+     "1960-01-01 00:00:00",
+     "2024-08",
+     "2022 Q1"
+    ],
+    [
+     "1012",
+     "70",
+     "2",
+     "3",
+     "1.754",
+     "68.0722",
+     "Zürich",
+     "ok",
+     "1999-12-31",
+     "1959-12-31 23:59:59",
+     "2024-09",
+     "2022 Q2"
+    ],
+    [
+     "1013",
+     "22",
+     "1",
+     "4",
+     "1.041",
+     "69.4187",
+     "Lyon",
+     "Ende",
+     "2024-05-05",
+     "2024-03-09 01:02:03",
+     "2024-10",
+     "2022 Q3"
+    ],
+    [
+     "1014",
+     "36",
+     "2",
+     "2",
+     "0.613",
+     "46.8078",
+     "",
+     "ok",
+     "2024-06-06",
+     "2024-03-10 04:05:06",
+     "2024-11",
+     "2022 Q4"
+    ]
+   ],
+   "missing": {
+    ".a": 1,
+    ".": 3,
+    ".c": 1,
+    ".b": 1,
+    ".z": 1
+   },
+   "bytes": 11073
+  },
+  "panel-117.dta": {
+   "format": 117,
+   "label": "Made-up firms (117)",
+   "n": 10,
+   "vars": [
+    {
+     "name": "firm",
+     "label": "Firm number",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "owner",
+     "label": "Owner (Inhaber)",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "memo",
+     "label": "Memo",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "sector",
+     "label": "Sector",
+     "fmt": "%8.0g",
+     "vlab": "sector"
+    },
+    {
+     "name": "sales",
+     "label": "Sales in 1,000",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "founded",
+     "label": "Founded",
+     "fmt": "%td",
+     "vlab": ""
+    },
+    {
+     "name": "week",
+     "label": "Week",
+     "fmt": "%tw",
+     "vlab": ""
+    },
+    {
+     "name": "half",
+     "label": "Half-year",
+     "fmt": "%th",
+     "vlab": ""
+    },
+    {
+     "name": "year",
+     "label": "Year",
+     "fmt": "%ty",
+     "vlab": ""
+    }
+   ],
+   "values": {
+    "sector": {
+     "1": "farming",
+     "2": "industry",
+     "3": "services"
+    }
+   },
+   "rows": [
+    [
+     "firm",
+     "owner",
+     "memo",
+     "sector",
+     "sales",
+     "founded",
+     "week",
+     "half",
+     "year"
+    ],
+    [
+     "1",
+     "Müller",
+     "first",
+     "farming",
+     "856.77",
+     "1990-05-01",
+     "2024 week 1",
+     "2024 H1",
+     "2024"
+    ],
+    [
+     "2",
+     "café Rose",
+     "second",
+     "industry",
+     "810.34",
+     "1985-01-01",
+     "2024 week 2",
+     "2024 H2",
+     "2023"
+    ],
+    [
+     "3",
+     "Smith",
+     "",
+     "services",
+     "1266.07",
+     "2001-09-11",
+     "2024 week 3",
+     "2023 H1",
+     "2022"
+    ],
+    [
+     "4",
+     "Nuñez",
+     "fourth entry",
+     "farming",
+     "",
+     "1970-06-15",
+     "2024 week 52",
+     "2023 H2",
+     "2021"
+    ],
+    [
+     "5",
+     "Ødegaard",
+     "fifth",
+     "industry",
+     "829.3",
+     "1960-01-01",
+     "1960 week 1",
+     "1960 H1",
+     "1960"
+    ],
+    [
+     "6",
+     "Lee",
+     "sixth",
+     "services",
+     "1015.02",
+     "1955-03-03",
+     "2023 week 52",
+     "1959 H2",
+     "1959"
+    ],
+    [
+     "7",
+     "Brown",
+     "seventh",
+     "farming",
+     "960.66",
+     "2010-10-10",
+     "2024 week 6",
+     "2022 H1",
+     "2000"
+    ],
+    [
+     "8",
+     "Dubois",
+     "",
+     "industry",
+     "1360.38",
+     "2020-02-02",
+     "2024 week 10",
+     "2022 H2",
+     "1999"
+    ],
+    [
+     "9",
+     "Weiß",
+     "ninth",
+     "services",
+     "1064.03",
+     "1999-09-09",
+     "2024 week 14",
+     "2021 H1",
+     "1990"
+    ],
+    [
+     "10",
+     "Kim",
+     "tenth",
+     "farming",
+     "863.62",
+     "2005-05-05",
+     "2024 week 19",
+     "2021 H2",
+     "2030"
+    ]
+   ],
+   "codes": [
+    [
+     "firm",
+     "owner",
+     "memo",
+     "sector",
+     "sales",
+     "founded",
+     "week",
+     "half",
+     "year"
+    ],
+    [
+     "1",
+     "Müller",
+     "first",
+     "1",
+     "856.77",
+     "1990-05-01",
+     "2024 week 1",
+     "2024 H1",
+     "2024"
+    ],
+    [
+     "2",
+     "café Rose",
+     "second",
+     "2",
+     "810.34",
+     "1985-01-01",
+     "2024 week 2",
+     "2024 H2",
+     "2023"
+    ],
+    [
+     "3",
+     "Smith",
+     "",
+     "3",
+     "1266.07",
+     "2001-09-11",
+     "2024 week 3",
+     "2023 H1",
+     "2022"
+    ],
+    [
+     "4",
+     "Nuñez",
+     "fourth entry",
+     "1",
+     "",
+     "1970-06-15",
+     "2024 week 52",
+     "2023 H2",
+     "2021"
+    ],
+    [
+     "5",
+     "Ødegaard",
+     "fifth",
+     "2",
+     "829.3",
+     "1960-01-01",
+     "1960 week 1",
+     "1960 H1",
+     "1960"
+    ],
+    [
+     "6",
+     "Lee",
+     "sixth",
+     "3",
+     "1015.02",
+     "1955-03-03",
+     "2023 week 52",
+     "1959 H2",
+     "1959"
+    ],
+    [
+     "7",
+     "Brown",
+     "seventh",
+     "1",
+     "960.66",
+     "2010-10-10",
+     "2024 week 6",
+     "2022 H1",
+     "2000"
+    ],
+    [
+     "8",
+     "Dubois",
+     "",
+     "2",
+     "1360.38",
+     "2020-02-02",
+     "2024 week 10",
+     "2022 H2",
+     "1999"
+    ],
+    [
+     "9",
+     "Weiß",
+     "ninth",
+     "3",
+     "1064.03",
+     "1999-09-09",
+     "2024 week 14",
+     "2021 H1",
+     "1990"
+    ],
+    [
+     "10",
+     "Kim",
+     "tenth",
+     "1",
+     "863.62",
+     "2005-05-05",
+     "2024 week 19",
+     "2021 H2",
+     "2030"
+    ]
+   ],
+   "missing": {
+    ".": 1
+   },
+   "bytes": 3264
+  },
+  "wide-119.dta": {
+   "format": 119,
+   "label": "Wide (119)",
+   "n": 6,
+   "vars": [
+    {
+     "name": "d00",
+     "label": "Variable d00",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i01",
+     "label": "Variable i01",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s02",
+     "label": "Variable s02",
+     "fmt": "%2s",
+     "vlab": ""
+    },
+    {
+     "name": "l03",
+     "label": "Variable l03",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d04",
+     "label": "Variable d04",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i05",
+     "label": "Variable i05",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s06",
+     "label": "Variable s06",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l07",
+     "label": "Variable l07",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d08",
+     "label": "Variable d08",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i09",
+     "label": "Variable i09",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s10",
+     "label": "Variable s10",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l11",
+     "label": "Variable l11",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d12",
+     "label": "Variable d12",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i13",
+     "label": "Variable i13",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s14",
+     "label": "Variable s14",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l15",
+     "label": "Variable l15",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d16",
+     "label": "Variable d16",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i17",
+     "label": "Variable i17",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s18",
+     "label": "Variable s18",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l19",
+     "label": "Variable l19",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d20",
+     "label": "Variable d20",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i21",
+     "label": "Variable i21",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s22",
+     "label": "Variable s22",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l23",
+     "label": "Variable l23",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d24",
+     "label": "Variable d24",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i25",
+     "label": "Variable i25",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s26",
+     "label": "Variable s26",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l27",
+     "label": "Variable l27",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d28",
+     "label": "Variable d28",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i29",
+     "label": "Variable i29",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s30",
+     "label": "Variable s30",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l31",
+     "label": "Variable l31",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d32",
+     "label": "Variable d32",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i33",
+     "label": "Variable i33",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s34",
+     "label": "Variable s34",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l35",
+     "label": "Variable l35",
+     "fmt": "%9s",
+     "vlab": ""
+    },
+    {
+     "name": "d36",
+     "label": "Variable d36",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "i37",
+     "label": "Variable i37",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "s38",
+     "label": "Variable s38",
+     "fmt": "%3s",
+     "vlab": ""
+    },
+    {
+     "name": "l39",
+     "label": "Variable l39",
+     "fmt": "%9s",
+     "vlab": ""
+    }
+   ],
+   "values": {},
+   "rows": [
+    [
+     "d00",
+     "i01",
+     "s02",
+     "l03",
+     "d04",
+     "i05",
+     "s06",
+     "l07",
+     "d08",
+     "i09",
+     "s10",
+     "l11",
+     "d12",
+     "i13",
+     "s14",
+     "l15",
+     "d16",
+     "i17",
+     "s18",
+     "l19",
+     "d20",
+     "i21",
+     "s22",
+     "l23",
+     "d24",
+     "i25",
+     "s26",
+     "l27",
+     "d28",
+     "i29",
+     "s30",
+     "l31",
+     "d32",
+     "i33",
+     "s34",
+     "l35",
+     "d36",
+     "i37",
+     "s38",
+     "l39"
+    ],
+    [
+     "-0.316611",
+     "18446",
+     "a2",
+     "long text 3 — Ünïcode 0",
+     "0.613909",
+     "-6633",
+     "a6",
+     "long text 7 — Ünïcode 0",
+     "-0.034632",
+     "-233",
+     "a10",
+     "long text 11 — Ünïcode 0",
+     "-0.067814",
+     "-24536",
+     "a14",
+     "long text 15 — Ünïcode 0",
+     "0.229501",
+     "16376",
+     "a18",
+     "long text 19 — Ünïcode 0",
+     "-0.558929",
+     "27286",
+     "a22",
+     "long text 23 — Ünïcode 0",
+     "0.818191",
+     "29910",
+     "a26",
+     "long text 27 — Ünïcode 0",
+     "0.642248",
+     "-10104",
+     "a30",
+     "long text 31 — Ünïcode 0",
+     "-0.281128",
+     "-18320",
+     "a34",
+     "long text 35 — Ünïcode 0",
+     "0.080014",
+     "24656",
+     "a38",
+     "long text 39 — Ünïcode 0"
+    ],
+    [
+     "1.771019",
+     "-20636",
+     "a3",
+     "long text 3 — Ünïcode 1",
+     "-1.423198",
+     "-21250",
+     "a7",
+     "long text 7 — Ünïcode 1",
+     "-0.763018",
+     "1818",
+     "a11",
+     "long text 11 — Ünïcode 1",
+     "-0.227908",
+     "-13727",
+     "a15",
+     "long text 15 — Ünïcode 1",
+     "0.874868",
+     "13881",
+     "a19",
+     "long text 19 — Ünïcode 1",
+     "-0.807035",
+     "4141",
+     "a23",
+     "long text 23 — Ünïcode 1",
+     "0.973184",
+     "27941",
+     "a27",
+     "long text 27 — Ünïcode 1",
+     "-0.859615",
+     "10411",
+     "a31",
+     "long text 31 — Ünïcode 1",
+     "1.740206",
+     "6890",
+     "a35",
+     "long text 35 — Ünïcode 1",
+     "0.207385",
+     "-22923",
+     "a39",
+     "long text 39 — Ünïcode 1"
+    ],
+    [
+     "0.96217",
+     "-25473",
+     "a4",
+     "long text 3 — Ünïcode 2",
+     "0.133505",
+     "18422",
+     "a8",
+     "long text 7 — Ünïcode 2",
+     "0.331218",
+     "-8",
+     "a12",
+     "long text 11 — Ünïcode 2",
+     "0.210335",
+     "26290",
+     "a16",
+     "long text 15 — Ünïcode 2",
+     "-0.22229",
+     "22028",
+     "a20",
+     "long text 19 — Ünïcode 2",
+     "-0.12576",
+     "-23954",
+     "a24",
+     "long text 23 — Ünïcode 2",
+     "-1.352586",
+     "16154",
+     "a28",
+     "long text 27 — Ünïcode 2",
+     "-1.082549",
+     "26384",
+     "a32",
+     "long text 31 — Ünïcode 2",
+     "0.305662",
+     "223",
+     "a36",
+     "long text 35 — Ünïcode 2",
+     "0.567871",
+     "-21535",
+     "a40",
+     "long text 39 — Ünïcode 2"
+    ],
+    [
+     "-0.497258",
+     "-8704",
+     "a5",
+     "long text 3 — Ünïcode 3",
+     "0.676015",
+     "26492",
+     "a9",
+     "long text 7 — Ünïcode 3",
+     "0.671834",
+     "28696",
+     "a13",
+     "long text 11 — Ünïcode 3",
+     "-0.183147",
+     "-28216",
+     "a17",
+     "long text 15 — Ünïcode 3",
+     "-2.445374",
+     "7401",
+     "a21",
+     "long text 19 — Ünïcode 3",
+     "0.135068",
+     "8414",
+     "a25",
+     "long text 23 — Ünïcode 3",
+     "-0.041726",
+     "-28196",
+     "a29",
+     "long text 27 — Ünïcode 3",
+     "-0.728345",
+     "-22183",
+     "a33",
+     "long text 31 — Ünïcode 3",
+     "1.251931",
+     "-28914",
+     "a37",
+     "long text 35 — Ünïcode 3",
+     "0.241557",
+     "17020",
+     "a41",
+     "long text 39 — Ünïcode 3"
+    ],
+    [
+     "0.524129",
+     "29685",
+     "a6",
+     "long text 3 — Ünïcode 4",
+     "0.626316",
+     "-15330",
+     "a10",
+     "long text 7 — Ünïcode 4",
+     "0.378314",
+     "1571",
+     "a14",
+     "long text 11 — Ünïcode 4",
+     "-0.73713",
+     "10029",
+     "a18",
+     "long text 15 — Ünïcode 4",
+     "-1.658027",
+     "-9345",
+     "a22",
+     "long text 19 — Ünïcode 4",
+     "-1.026012",
+     "8794",
+     "a26",
+     "long text 23 — Ünïcode 4",
+     "0.917097",
+     "-5690",
+     "a30",
+     "long text 27 — Ünïcode 4",
+     "1.029404",
+     "28513",
+     "a34",
+     "long text 31 — Ünïcode 4",
+     "0.581333",
+     "-5680",
+     "a38",
+     "long text 35 — Ünïcode 4",
+     "-1.583572",
+     "13505",
+     "a42",
+     "long text 39 — Ünïcode 4"
+    ],
+    [
+     "-1.166705",
+     "-3114",
+     "a7",
+     "long text 3 — Ünïcode 5",
+     "0.655375",
+     "7736",
+     "a11",
+     "long text 7 — Ünïcode 5",
+     "0.338028",
+     "8636",
+     "a15",
+     "long text 11 — Ünïcode 5",
+     "1.769422",
+     "-25776",
+     "a19",
+     "long text 15 — Ünïcode 5",
+     "0.649506",
+     "26623",
+     "a23",
+     "long text 19 — Ünïcode 5",
+     "-0.900575",
+     "-24195",
+     "a27",
+     "long text 23 — Ünïcode 5",
+     "-0.079994",
+     "21215",
+     "a31",
+     "long text 27 — Ünïcode 5",
+     "0.415379",
+     "12046",
+     "a35",
+     "long text 31 — Ünïcode 5",
+     "-0.410933",
+     "-6954",
+     "a39",
+     "long text 35 — Ünïcode 5",
+     "-0.181302",
+     "-7010",
+     "a43",
+     "long text 39 — Ünïcode 5"
+    ]
+   ],
+   "codes": [
+    [
+     "d00",
+     "i01",
+     "s02",
+     "l03",
+     "d04",
+     "i05",
+     "s06",
+     "l07",
+     "d08",
+     "i09",
+     "s10",
+     "l11",
+     "d12",
+     "i13",
+     "s14",
+     "l15",
+     "d16",
+     "i17",
+     "s18",
+     "l19",
+     "d20",
+     "i21",
+     "s22",
+     "l23",
+     "d24",
+     "i25",
+     "s26",
+     "l27",
+     "d28",
+     "i29",
+     "s30",
+     "l31",
+     "d32",
+     "i33",
+     "s34",
+     "l35",
+     "d36",
+     "i37",
+     "s38",
+     "l39"
+    ],
+    [
+     "-0.316611",
+     "18446",
+     "a2",
+     "long text 3 — Ünïcode 0",
+     "0.613909",
+     "-6633",
+     "a6",
+     "long text 7 — Ünïcode 0",
+     "-0.034632",
+     "-233",
+     "a10",
+     "long text 11 — Ünïcode 0",
+     "-0.067814",
+     "-24536",
+     "a14",
+     "long text 15 — Ünïcode 0",
+     "0.229501",
+     "16376",
+     "a18",
+     "long text 19 — Ünïcode 0",
+     "-0.558929",
+     "27286",
+     "a22",
+     "long text 23 — Ünïcode 0",
+     "0.818191",
+     "29910",
+     "a26",
+     "long text 27 — Ünïcode 0",
+     "0.642248",
+     "-10104",
+     "a30",
+     "long text 31 — Ünïcode 0",
+     "-0.281128",
+     "-18320",
+     "a34",
+     "long text 35 — Ünïcode 0",
+     "0.080014",
+     "24656",
+     "a38",
+     "long text 39 — Ünïcode 0"
+    ],
+    [
+     "1.771019",
+     "-20636",
+     "a3",
+     "long text 3 — Ünïcode 1",
+     "-1.423198",
+     "-21250",
+     "a7",
+     "long text 7 — Ünïcode 1",
+     "-0.763018",
+     "1818",
+     "a11",
+     "long text 11 — Ünïcode 1",
+     "-0.227908",
+     "-13727",
+     "a15",
+     "long text 15 — Ünïcode 1",
+     "0.874868",
+     "13881",
+     "a19",
+     "long text 19 — Ünïcode 1",
+     "-0.807035",
+     "4141",
+     "a23",
+     "long text 23 — Ünïcode 1",
+     "0.973184",
+     "27941",
+     "a27",
+     "long text 27 — Ünïcode 1",
+     "-0.859615",
+     "10411",
+     "a31",
+     "long text 31 — Ünïcode 1",
+     "1.740206",
+     "6890",
+     "a35",
+     "long text 35 — Ünïcode 1",
+     "0.207385",
+     "-22923",
+     "a39",
+     "long text 39 — Ünïcode 1"
+    ],
+    [
+     "0.96217",
+     "-25473",
+     "a4",
+     "long text 3 — Ünïcode 2",
+     "0.133505",
+     "18422",
+     "a8",
+     "long text 7 — Ünïcode 2",
+     "0.331218",
+     "-8",
+     "a12",
+     "long text 11 — Ünïcode 2",
+     "0.210335",
+     "26290",
+     "a16",
+     "long text 15 — Ünïcode 2",
+     "-0.22229",
+     "22028",
+     "a20",
+     "long text 19 — Ünïcode 2",
+     "-0.12576",
+     "-23954",
+     "a24",
+     "long text 23 — Ünïcode 2",
+     "-1.352586",
+     "16154",
+     "a28",
+     "long text 27 — Ünïcode 2",
+     "-1.082549",
+     "26384",
+     "a32",
+     "long text 31 — Ünïcode 2",
+     "0.305662",
+     "223",
+     "a36",
+     "long text 35 — Ünïcode 2",
+     "0.567871",
+     "-21535",
+     "a40",
+     "long text 39 — Ünïcode 2"
+    ],
+    [
+     "-0.497258",
+     "-8704",
+     "a5",
+     "long text 3 — Ünïcode 3",
+     "0.676015",
+     "26492",
+     "a9",
+     "long text 7 — Ünïcode 3",
+     "0.671834",
+     "28696",
+     "a13",
+     "long text 11 — Ünïcode 3",
+     "-0.183147",
+     "-28216",
+     "a17",
+     "long text 15 — Ünïcode 3",
+     "-2.445374",
+     "7401",
+     "a21",
+     "long text 19 — Ünïcode 3",
+     "0.135068",
+     "8414",
+     "a25",
+     "long text 23 — Ünïcode 3",
+     "-0.041726",
+     "-28196",
+     "a29",
+     "long text 27 — Ünïcode 3",
+     "-0.728345",
+     "-22183",
+     "a33",
+     "long text 31 — Ünïcode 3",
+     "1.251931",
+     "-28914",
+     "a37",
+     "long text 35 — Ünïcode 3",
+     "0.241557",
+     "17020",
+     "a41",
+     "long text 39 — Ünïcode 3"
+    ],
+    [
+     "0.524129",
+     "29685",
+     "a6",
+     "long text 3 — Ünïcode 4",
+     "0.626316",
+     "-15330",
+     "a10",
+     "long text 7 — Ünïcode 4",
+     "0.378314",
+     "1571",
+     "a14",
+     "long text 11 — Ünïcode 4",
+     "-0.73713",
+     "10029",
+     "a18",
+     "long text 15 — Ünïcode 4",
+     "-1.658027",
+     "-9345",
+     "a22",
+     "long text 19 — Ünïcode 4",
+     "-1.026012",
+     "8794",
+     "a26",
+     "long text 23 — Ünïcode 4",
+     "0.917097",
+     "-5690",
+     "a30",
+     "long text 27 — Ünïcode 4",
+     "1.029404",
+     "28513",
+     "a34",
+     "long text 31 — Ünïcode 4",
+     "0.581333",
+     "-5680",
+     "a38",
+     "long text 35 — Ünïcode 4",
+     "-1.583572",
+     "13505",
+     "a42",
+     "long text 39 — Ünïcode 4"
+    ],
+    [
+     "-1.166705",
+     "-3114",
+     "a7",
+     "long text 3 — Ünïcode 5",
+     "0.655375",
+     "7736",
+     "a11",
+     "long text 7 — Ünïcode 5",
+     "0.338028",
+     "8636",
+     "a15",
+     "long text 11 — Ünïcode 5",
+     "1.769422",
+     "-25776",
+     "a19",
+     "long text 15 — Ünïcode 5",
+     "0.649506",
+     "26623",
+     "a23",
+     "long text 19 — Ünïcode 5",
+     "-0.900575",
+     "-24195",
+     "a27",
+     "long text 23 — Ünïcode 5",
+     "-0.079994",
+     "21215",
+     "a31",
+     "long text 27 — Ünïcode 5",
+     "0.415379",
+     "12046",
+     "a35",
+     "long text 31 — Ünïcode 5",
+     "-0.410933",
+     "-6954",
+     "a39",
+     "long text 35 — Ünïcode 5",
+     "-0.181302",
+     "-7010",
+     "a43",
+     "long text 39 — Ünïcode 5"
+    ]
+   ],
+   "missing": {},
+   "bytes": 30431
+  },
+  "old-114.dta": {
+   "format": 114,
+   "label": "Made-up field trial (114)",
+   "n": 8,
+   "vars": [
+    {
+     "name": "plot",
+     "label": "Plot",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "treat",
+     "label": "Treatment",
+     "fmt": "%8.0g",
+     "vlab": "treat"
+    },
+    {
+     "name": "yield_t",
+     "label": "Yield (t/ha)",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "sown",
+     "label": "Sowing date",
+     "fmt": "%td",
+     "vlab": ""
+    },
+    {
+     "name": "farm",
+     "label": "Farm",
+     "fmt": "%8s",
+     "vlab": ""
+    }
+   ],
+   "values": {
+    "treat": {
+     "0": "control",
+     "1": "fertilized"
+    }
+   },
+   "rows": [
+    [
+     "plot",
+     "treat",
+     "yield_t",
+     "sown",
+     "farm"
+    ],
+    [
+     "1",
+     "control",
+     "3.976",
+     "2010-04-01",
+     "Gruyère"
+    ],
+    [
+     "2",
+     "fertilized",
+     "3.816",
+     "2010-04-02",
+     "Hof Weiß"
+    ],
+    [
+     "3",
+     "control",
+     "6.116",
+     "2010-04-03",
+     "Ferme"
+    ],
+    [
+     "4",
+     "fertilized",
+     "4.721",
+     "",
+     "Hof"
+    ],
+    [
+     "5",
+     "control",
+     "4.536",
+     "2010-04-05",
+     "Gård Ås"
+    ],
+    [
+     "6",
+     "fertilized",
+     "",
+     "2010-04-06",
+     "Farm"
+    ],
+    [
+     "7",
+     "control",
+     "5.555",
+     "2010-04-07",
+     "Mas"
+    ],
+    [
+     "8",
+     "fertilized",
+     "4.775",
+     "2010-04-08",
+     "Hoeve"
+    ]
+   ],
+   "codes": [
+    [
+     "plot",
+     "treat",
+     "yield_t",
+     "sown",
+     "farm"
+    ],
+    [
+     "1",
+     "0",
+     "3.976",
+     "2010-04-01",
+     "Gruyère"
+    ],
+    [
+     "2",
+     "1",
+     "3.816",
+     "2010-04-02",
+     "Hof Weiß"
+    ],
+    [
+     "3",
+     "0",
+     "6.116",
+     "2010-04-03",
+     "Ferme"
+    ],
+    [
+     "4",
+     "1",
+     "4.721",
+     "",
+     "Hof"
+    ],
+    [
+     "5",
+     "0",
+     "4.536",
+     "2010-04-05",
+     "Gård Ås"
+    ],
+    [
+     "6",
+     "1",
+     "",
+     "2010-04-06",
+     "Farm"
+    ],
+    [
+     "7",
+     "0",
+     "5.555",
+     "2010-04-07",
+     "Mas"
+    ],
+    [
+     "8",
+     "1",
+     "4.775",
+     "2010-04-08",
+     "Hoeve"
+    ]
+   ],
+   "missing": {
+    ".": 2
+   },
+   "bytes": 1410
+  },
+  "old-115.dta": {
+   "format": 115,
+   "label": "Made-up field trial (114)",
+   "n": 8,
+   "vars": [
+    {
+     "name": "plot",
+     "label": "Plot",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "treat",
+     "label": "Treatment",
+     "fmt": "%8.0g",
+     "vlab": "treat"
+    },
+    {
+     "name": "yield_t",
+     "label": "Yield (t/ha)",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "sown",
+     "label": "Sowing date",
+     "fmt": "%td",
+     "vlab": ""
+    },
+    {
+     "name": "farm",
+     "label": "Farm",
+     "fmt": "%8s",
+     "vlab": ""
+    }
+   ],
+   "values": {
+    "treat": {
+     "0": "control",
+     "1": "fertilized"
+    }
+   },
+   "rows": [
+    [
+     "plot",
+     "treat",
+     "yield_t",
+     "sown",
+     "farm"
+    ],
+    [
+     "1",
+     "control",
+     "3.976",
+     "2010-04-01",
+     "Gruyère"
+    ],
+    [
+     "2",
+     "fertilized",
+     "3.816",
+     "2010-04-02",
+     "Hof Weiß"
+    ],
+    [
+     "3",
+     "control",
+     "6.116",
+     "2010-04-03",
+     "Ferme"
+    ],
+    [
+     "4",
+     "fertilized",
+     "4.721",
+     "",
+     "Hof"
+    ],
+    [
+     "5",
+     "control",
+     "4.536",
+     "2010-04-05",
+     "Gård Ås"
+    ],
+    [
+     "6",
+     "fertilized",
+     "",
+     "2010-04-06",
+     "Farm"
+    ],
+    [
+     "7",
+     "control",
+     "5.555",
+     "2010-04-07",
+     "Mas"
+    ],
+    [
+     "8",
+     "fertilized",
+     "4.775",
+     "2010-04-08",
+     "Hoeve"
+    ]
+   ],
+   "codes": [
+    [
+     "plot",
+     "treat",
+     "yield_t",
+     "sown",
+     "farm"
+    ],
+    [
+     "1",
+     "0",
+     "3.976",
+     "2010-04-01",
+     "Gruyère"
+    ],
+    [
+     "2",
+     "1",
+     "3.816",
+     "2010-04-02",
+     "Hof Weiß"
+    ],
+    [
+     "3",
+     "0",
+     "6.116",
+     "2010-04-03",
+     "Ferme"
+    ],
+    [
+     "4",
+     "1",
+     "4.721",
+     "",
+     "Hof"
+    ],
+    [
+     "5",
+     "0",
+     "4.536",
+     "2010-04-05",
+     "Gård Ås"
+    ],
+    [
+     "6",
+     "1",
+     "",
+     "2010-04-06",
+     "Farm"
+    ],
+    [
+     "7",
+     "0",
+     "5.555",
+     "2010-04-07",
+     "Mas"
+    ],
+    [
+     "8",
+     "1",
+     "4.775",
+     "2010-04-08",
+     "Hoeve"
+    ]
+   ],
+   "missing": {
+    ".": 2
+   },
+   "bytes": 1410
+  },
+  "bytes-118.dta": {
+   "format": 118,
+   "label": "",
+   "n": 3,
+   "vars": [
+    {
+     "name": "a",
+     "label": "",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "b",
+     "label": "",
+     "fmt": "%8.0g",
+     "vlab": ""
+    }
+   ],
+   "values": {},
+   "rows": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "1",
+     "4"
+    ],
+    [
+     "2",
+     "5"
+    ],
+    [
+     "3",
+     "6"
+    ]
+   ],
+   "codes": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "1",
+     "4"
+    ],
+    [
+     "2",
+     "5"
+    ],
+    [
+     "3",
+     "6"
+    ]
+   ],
+   "missing": {},
+   "bytes": 1841
+  },
+  "tiny-118.dta": {
+   "format": 118,
+   "label": "Tiny",
+   "n": 3,
+   "vars": [
+    {
+     "name": "id",
+     "label": "Person",
+     "fmt": "%8.0g",
+     "vlab": ""
+    },
+    {
+     "name": "sex",
+     "label": "Sex",
+     "fmt": "%8.0g",
+     "vlab": "sex"
+    },
+    {
+     "name": "score",
+     "label": "",
+     "fmt": "%10.0g",
+     "vlab": ""
+    },
+    {
+     "name": "visit",
+     "label": "",
+     "fmt": "%td",
+     "vlab": ""
+    },
+    {
+     "name": "name",
+     "label": "",
+     "fmt": "%4s",
+     "vlab": ""
+    },
+    {
+     "name": "note",
+     "label": "",
+     "fmt": "%9s",
+     "vlab": ""
+    }
+   ],
+   "values": {
+    "sex": {
+     "1": "female",
+     "2": "male"
+    }
+   },
+   "rows": [
+    [
+     "id",
+     "sex",
+     "score",
+     "visit",
+     "name",
+     "note"
+    ],
+    [
+     "1",
+     "male",
+     "1.5",
+     "2024-02-29",
+     "Zoë",
+     "a"
+    ],
+    [
+     "2",
+     "female",
+     "",
+     "1959-12-31",
+     "Åsa",
+     ""
+    ],
+    [
+     "3",
+     "male",
+     "",
+     "",
+     "",
+     "ü long"
+    ]
+   ],
+   "codes": [
+    [
+     "id",
+     "sex",
+     "score",
+     "visit",
+     "name",
+     "note"
+    ],
+    [
+     "1",
+     "2",
+     "1.5",
+     "2024-02-29",
+     "Zoë",
+     "a"
+    ],
+    [
+     "2",
+     "1",
+     "",
+     "1959-12-31",
+     "Åsa",
+     ""
+    ],
+    [
+     "3",
+     "2",
+     "",
+     "",
+     "",
+     "ü long"
+    ]
+   ],
+   "missing": {
+    ".": 2,
+    ".a": 1
+   },
+   "bytes": 4722
+  }
+ },
+ "hostile": {
+  "cut-118.dta": "cut short in the middle of its data",
+  "bign-118.dta": "declares 2^40 rows",
+  "bigk-118.dta": "declares 60,000 variables",
+  "badtag-118.dta": "a misspelled <data> tag",
+  "gso-118.dta": "a strL that declares 4 GB",
+  "lbl-118.dta": "a value-label table that declares 2 GB",
+  "old-113.dta": "Stata 8-9 (format 113)",
+  "new-121.dta": "Stata 18 with alias variables (format 121)",
+  "junk.dta": "random bytes after the first tag"
+ }
+}

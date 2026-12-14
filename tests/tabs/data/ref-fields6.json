@@ -1,0 +1,369 @@
+{
+ "one_plain": {
+  "csv": "respondent,approve\nR1,Disapprove\nR2,Unsure\nR3,Disapprove\nR4,Disapprove\nR5,Approve\nR6,\nR7,Approve\nR8,Unsure\nR9,Disapprove\nR10,Disapprove\nR11,Disapprove\nR12,Disapprove\nR13,Unsure\nR14,Disapprove\nR15,Approve\nR16,Unsure\nR17,Unsure\nR18,\nR19,Approve\nR20,Approve\nR21,Disapprove\nR22,Disapprove\nR23,Unsure\nR24,Approve\nR25,Approve\nR26,Approve\nR27,Disapprove\nR28,Disapprove\nR29,Approve\nR30,Disapprove\nR31,Disapprove\nR32,Approve\nR33,Unsure\nR34,Unsure\nR35,Disapprove\nR36,Disapprove\nR37,Disapprove\nR38,Approve\nR39,Disapprove\nR40,Disapprove\nR41,\nR42,Disapprove\nR43,Approve\nR44,Unsure\nR45,Disapprove\nR46,Approve\nR47,Approve\nR48,Approve\nR49,Unsure\nR50,Disapprove\nR51,Disapprove\nR52,Disapprove\nR53,Disapprove\nR54,Approve\nR55,Disapprove\nR56,Approve\nR57,Approve\nR58,Unsure\nR59,Unsure\nR60,Approve\nR61,Approve\nR62,Approve\nR63,Approve\nR64,Disapprove\nR65,Unsure\nR66,Unsure\nR67,Approve\nR68,Disapprove\nR69,Unsure\nR70,Unsure\nR71,Disapprove\nR72,Unsure",
+  "labels": [
+   "Disapprove",
+   "Unsure",
+   "Approve"
+  ],
+  "n": {
+   "Disapprove": 29,
+   "Unsure": 17,
+   "Approve": 23
+  },
+  "N": 69,
+  "share": {
+   "Disapprove": 0.42028985507246375,
+   "Unsure": 0.2463768115942029,
+   "Approve": 0.3333333333333333
+  },
+  "miss": 3,
+  "noW": 0
+ },
+ "one_weight": {
+  "csv": "voter_id,party,weight\nV001,Party D,0.896\nV002,Party A,0.414\nV003,Party B,0.917\nV004,Party A,1.267\nV005,Party A,1.77\nV006,Party C,1.722\nV007,Party C,1.552\nV008,Party B,1.133\nV009,Party C,0.315\nV010,Party D,0.623\nV011,Party B,0.974\nV012,Party C,\nV013,Party B,0.92\nV014,Party A,0.727\nV015,Party C,1.299\nV016,Party C,1.152\nV017,Party A,0.745\nV018,Party B,1.306\nV019,Party C,0.479\nV020,Party D,1.12\nV021,Party A,0.851\nV022,Party B,0.919\nV023,Party B,1.011\nV024,Party B,1.343\nV025,Party A,1.183\nV026,Party B,1.066\nV027,Party B,0.895\nV028,Party B,0.878\nV029,Party B,0.529\nV030,Party B,0.7\nV031,,0.981\nV032,Party C,0.871\nV033,Party C,1.398\nV034,Party D,1.071\nV035,Party A,0.649\nV036,Party A,0.57\nV037,Party A,1.38\nV038,Party A,1.243\nV039,Party B,1.284\nV040,Party D,0.979\nV041,Party A,0.874\nV042,Party B,0.876\nV043,Party C,1.093\nV044,Party B,1.012\nV045,Party A,1.416\nV046,Party A,0.575\nV047,Party A,0.922\nV048,Party A,0.804\nV049,Party A,1.139\nV050,Party B,0.947\nV051,Party A,0.633\nV052,Party D,0.909\nV053,Party A,1.417\nV054,Party A,0.458\nV055,Party B,0.523\nV056,Party C,1.797\nV057,Party A,0.784\nV058,Party B,0.853\nV059,Party A,0.563\nV060,Party A,1.266\nV061,Party A,0.855\nV062,Party A,0.727\nV063,Party C,1.064\nV064,Party C,0.633\nV065,Party A,1.474\nV066,Party A,0.909\nV067,Party B,1.898\nV068,Party B,0.809\nV069,Party C,1.364\nV070,Party A,0.896\nV071,Party B,0.795\nV072,Party A,0.781\nV073,Party C,0.891\nV074,Party D,1.557\nV075,Party B,1.383\nV076,Party B,0.945\nV077,Party C,0.926\nV078,Party C,2.164\nV079,Party A,0.85\nV080,Party B,1.417\nV081,Party A,0.579\nV082,Party A,0.898\nV083,Party A,0.619\nV084,Party C,1.217\nV085,Party A,0.556\nV086,Party A,1.287\nV087,Party B,1.129\nV088,Party A,1.049\nV089,Party B,0.273\nV090,Party A,1.492\nV091,Party B,0.418\nV092,Party A,1.147\nV093,Party C,1.448\nV094,Party B,0.866\nV095,Party C,1.075\nV096,Party A,0.805\nV097,Party D,0.574\nV098,Party A,0.875\nV099,Party B,1.011\nV100,Party A,1.067\nV101,Party C,0.858\nV102,Party B,1.236\nV103,Party B,1.07\nV104,Party B,0.536\nV105,Party B,0.81\nV106,Party A,1.752\nV107,Party C,0.867\nV108,Party B,0.943\nV109,Party B,1.92\nV110,Party B,0.947\nV111,Party C,0.583\nV112,Party A,0.571\nV113,Party C,1.523\nV114,Party A,0.829\nV115,Party D,1.053\nV116,Party A,0.672\nV117,Party D,1.422\nV118,Party A,0.534\nV119,Party B,0.565\nV120,Party B,1.15",
+  "labels": [
+   "Party D",
+   "Party A",
+   "Party B",
+   "Party C"
+  ],
+  "n": {
+   "Party D": 10,
+   "Party A": 46,
+   "Party B": 39,
+   "Party C": 23
+  },
+  "N": 118,
+  "share": {
+   "Party D": 0.0847457627118644,
+   "Party A": 0.3898305084745763,
+   "Party B": 0.3305084745762712,
+   "Party C": 0.19491525423728814
+  },
+  "miss": 1,
+  "noW": 1,
+  "w": {
+   "Party D": 10.204,
+   "Party A": 42.873999999999995,
+   "Party B": 38.20700000000001,
+   "Party C": 26.290999999999997
+  },
+  "wshare": {
+   "Party D": 0.08678641899707423,
+   "Party A": 0.36464924814588007,
+   "Party B": 0.32495577328706543,
+   "Party C": 0.22360855956998021
+  },
+  "WN": 117.57600000000001,
+  "kish": 104.0809257354633,
+  "col_weighted_n": 118.557,
+  "col_kish": 105.06373262161269,
+  "col_rows": 119
+ },
+ "clinic": {
+  "csv": "respondent,clinic,improved,final weight\nR1,Clinic C,yes,0.915\nR2,Clinic D,yes,1.006\nR3,Clinic A,yes,1.318\nR4,Clinic A,yes,0.754\nR5,Clinic B,yes,1.364\nR6,Clinic B,no,1.151\nR7,Clinic D,yes,1.164\nR8,Clinic D,yes,0.794\nR9,Clinic A,yes,0.949\nR10,Clinic A,no,0.714\nR11,Clinic C,no,0.742\nR12,Clinic C,no,0.398\nR13,Clinic D,yes,0.844\nR14,Clinic C,yes,0.783\nR15,Clinic D,yes,1.849\nR16,Clinic A,no,0.76\nR17,Clinic B,yes,0.825\nR18,Clinic A,yes,0.545\nR19,Clinic D,yes,0.802\nR20,Clinic B,yes,0.675\nR21,Clinic C,yes,0.754\nR22,Clinic B,no,1.851\nR23,Clinic A,yes,1.605\nR24,Clinic B,no,1.455\nR25,Clinic C,yes,1.806\nR26,Clinic B,no,1.047\nR27,Clinic D,yes,0.9\nR28,Clinic D,no,1.057\nR29,Clinic A,yes,0.608\nR30,Clinic C,yes,0.899\nR31,Clinic D,no,0.872\nR32,Clinic B,yes,0.749\nR33,Clinic C,no,0.761\nR34,Clinic C,yes,1.286\nR35,Clinic C,yes,1.55\nR36,Clinic D,no,1.138\nR37,Clinic A,yes,0.858\nR38,Clinic D,no,1.321\nR39,Clinic D,no,1.283\nR40,Clinic B,yes,0.514\nR41,Clinic A,yes,0.735\nR42,Clinic D,no,1.141\nR43,Clinic A,yes,0.516\nR44,Clinic C,yes,0.766\nR45,Clinic B,no,0.986\nR46,Clinic A,yes,1.273\nR47,Clinic C,yes,1.246\nR48,Clinic C,yes,0.555\nR49,Clinic C,yes,1.392\nR50,Clinic D,yes,0.547\nR51,Clinic B,yes,0.538\nR52,Clinic B,yes,1.144\nR53,Clinic A,no,0.84\nR54,Clinic A,no,0.934\nR55,Clinic D,yes,0.657\nR56,Clinic D,yes,0.726\nR57,Clinic C,no,0.772\nR58,Clinic D,yes,1.168\nR59,Clinic D,yes,1.021\nR60,Clinic C,yes,1.069\nR61,Clinic C,no,1.003\nR62,Clinic B,yes,0.847\nR63,Clinic A,yes,0.754\nR64,Clinic D,yes,1.125\nR65,Clinic C,no,1.179\nR66,Clinic A,yes,1.311\nR67,Clinic A,yes,0.693\nR68,Clinic A,yes,1.382\nR69,Clinic B,yes,0.839\nR70,Clinic A,no,2.315\nR71,Clinic D,no,0.964\nR72,Clinic A,yes,0.758\nR73,Clinic C,yes,0.464\nR74,Clinic C,no,1.343\nR75,Clinic B,yes,1.156\nR76,Clinic C,no,0.791\nR77,Clinic A,yes,0.667\nR78,Clinic A,no,0.601\nR79,Clinic A,yes,1.654\nR80,Clinic A,no,0.947\nR81,Clinic A,no,0.59\nR82,Clinic A,yes,1.27\nR83,Clinic A,no,0.836\nR84,Clinic D,no,0.751\nR85,Clinic C,yes,0.869\nR86,Clinic D,no,1.04\nR87,Clinic B,yes,0.726\nR88,Clinic D,yes,0.729\nR89,Clinic B,yes,1.501\nR90,Clinic A,yes,1.518\nR91,Clinic A,no,1.194\nR92,Clinic C,no,0.57\nR93,Clinic C,no,0.89\nR94,Clinic C,yes,0.934\nR95,Clinic B,yes,0.905\nR96,Clinic B,yes,0.719\nR97,Clinic D,yes,1.254\nR98,Clinic A,no,0.667\nR99,Clinic C,no,1.421\nR100,Clinic D,no,0.621\nR101,Clinic C,no,1.36\nR102,Clinic D,yes,0.51\nR103,Clinic D,yes,1.453\nR104,Clinic D,no,1.4\nR105,Clinic C,yes,0.921\nR106,Clinic B,yes,0.964\nR107,Clinic C,yes,1.111\nR108,Clinic A,no,1.451\nR109,Clinic A,no,1.243\nR110,Clinic C,yes,0.581\nR111,Clinic A,yes,0.791\nR112,Clinic C,no,0.85\nR113,Clinic B,no,0.929\nR114,Clinic C,yes,1.111\nR115,Clinic C,yes,1.164\nR116,Clinic B,no,1.05\nR117,Clinic C,yes,0.458\nR118,Clinic A,yes,0.937\nR119,Clinic B,no,0.767\nR120,Clinic D,yes,1.047\nR121,Clinic C,yes,0.573\nR122,Clinic C,yes,0.689\nR123,Clinic B,no,0.72\nR124,Clinic D,yes,0.732\nR125,Clinic C,no,2.16\nR126,Clinic C,no,0.942\nR127,Clinic B,yes,0.725\nR128,Clinic A,yes,1.228\nR129,Clinic A,yes,0.917\nR130,Clinic A,no,1.344\nR131,Clinic B,yes,0.697\nR132,Clinic A,yes,1.196\nR133,Clinic A,no,0.439\nR134,Clinic C,no,1.238\nR135,Clinic A,no,1.701\nR136,Clinic D,yes,2.219\nR137,Clinic D,no,0.914\nR138,Clinic B,no,1.021\nR139,Clinic D,yes,0.799\nR140,Clinic A,yes,1.158",
+  "count": {
+   "Clinic C": {
+    "yes": 23,
+    "no": 16
+   },
+   "Clinic D": {
+    "yes": 21,
+    "no": 12
+   },
+   "Clinic A": {
+    "yes": 25,
+    "no": 16
+   },
+   "Clinic B": {
+    "yes": 17,
+    "no": 10
+   }
+  },
+  "weighted": {
+   "Clinic C": {
+    "yes": 21.896,
+    "no": 16.42
+   },
+   "Clinic D": {
+    "yes": 21.346,
+    "no": 12.502
+   },
+   "Clinic A": {
+    "yes": 25.395000000000003,
+    "no": 16.576
+   },
+   "Clinic B": {
+    "yes": 14.887999999999998,
+    "no": 10.977
+   }
+  },
+  "weighted_n": 140.0
+ },
+ "pending": {
+  "csv": "respondent,region,vote,weight\nR1,East,Party C,0.597\nR2,East,Party B,0.645\nR3,East,Party C,1.699\nR4,North,Party A,0.835\nR5,East,Party B,1.005\nR6,West,Party C,0.709\nR7,West,Party A,0.628\nR8,East,Party A,0.837\nR9,North,Party A,1.63\nR10,East,Party B,1.293\nR11,East,Party B,1.162\nR12,West,Party A,0.65\nR13,West,Party C,0.598\nR14,East,Party A,1.36\nR15,East,Party A,0.861\nR16,West,Party C,1.807\nR17,East,Party A,0.785\nR18,North,Party A,1.516\nR19,North,Party A,0.844\nR20,West,Party B,0.962\nR21,East,Party B,1.442\nR22,South,Party A,1.204\nR23,South,Party C,1.231\nR24,South,Party B,0.762\nR25,South,Party A,1.285\nR26,North,Party C,1.302\nR27,West,Party A,1.832\nR28,East,Party B,0.661\nR29,West,Party A,0.577\nR30,South,Party C,0.743\nR31,South,Party A,1.114\nR32,West,Party B,1.153\nR33,West,Party A,1.181\nR34,South,Party A,1.043\nR35,West,Party C,1.898\nR36,East,Party B,1.336\nR37,North,Party B,0.654\nR38,West,Party B,0.627\nR39,West,Party B,1.182\nR40,South,Party C,0.899\nR41,East,Party B,0.558\nR42,North,Party C,0.709\nR43,South,Party C,2.507\nR44,West,Party B,0.876\nR45,North,Party C,1.092\nR46,West,Party A,0.664\nR47,North,Party A,0.881\nR48,North,Party B,1.62\nR49,South,Party A,1.992\nR50,South,Party A,1.118\nR51,West,Party B,0.867\nR52,North,Party A,0.459\nR53,South,Party B,1.677\nR54,West,Party C,0.717\nR55,South,Party A,0.551\nR56,South,Party B,0.661\nR57,East,Party C,0.471\nR58,West,Party B,0.744\nR59,East,Party C,0.988\nR60,South,Party B,1.462\nR61,South,Party A,0.977\nR62,West,Party A,1.219\nR63,South,Party A,1.115\nR64,West,Party A,0.813\nR65,South,Party A,0.799\nR66,East,Party B,0.976\nR67,South,Party B,1.414\nR68,North,Party A,0.992\nR69,West,Party C,0.922\nR70,North,Party B,0.593\nR71,South,Party B,0.759\nR72,North,Party C,1.116\nR73,North,Party B,0.772\nR74,South,Party B,1.144\nR75,West,Party B,1\nR76,South,Party A,0.983\nR77,South,Party C,0.644\nR78,West,Party C,1.413\nR79,South,Party B,0.841\nR80,South,Party A,1.149\nR81,South,Party A,0.98\nR82,South,Party C,0.74\nR83,West,Party C,0.599\nR84,East,Party A,0.692\nR85,East,Party C,0.889\nR86,South,Party A,0.838\nR87,South,Party B,1.644\nR88,West,Party A,0.739\nR89,North,Party C,1.19\nR90,West,Party A,1.377\nR91,East,Party A,0.493\nR92,South,Party C,1.052\nR93,West,Party A,0.563\nR94,East,Party C,1.554\nR95,West,Party C,0.625\nR96,East,Party A,0.483\nR97,South,Party C,1.639\nR98,North,Party A,0.845\nR99,East,Party C,1.882\nR100,South,Party A,0.873\nR101,North,Party C,0.407\nR102,West,Party A,0.837\nR103,East,Party A,1.103\nR104,East,Party C,0.927\nR105,South,Party B,0.977\nR106,South,Party C,1.474\nR107,East,Party A,1.233\nR108,East,Party B,0.949\nR109,South,Party B,0.82\nR110,South,Party B,0.628\nR111,West,Party C,1.338\nR112,North,Party C,1.352\nR113,West,Party C,1.036\nR114,South,Party A,0.72\nR115,North,Party B,0.674\nR116,East,Party B,1.795\nR117,West,Party A,0.71\nR118,West,Party B,0.611\nR119,East,Party B,0.709\nR120,East,Party C,1.315\nR121,West,Party A,0.963\nR122,East,Party C,0.745\nR123,North,Party C,0.517\nR124,West,Party A,0.502\nR125,West,Party A,0.879\nR126,East,Party A,1.142\nR127,South,Party B,1.296\nR128,West,Party C,1.166\nR129,West,Party A,1.492\nR130,East,Party C,1.011\nR131,West,Party A,0.786\nR132,North,Party A,0.804\nR133,West,Party B,1.276\nR134,North,Party A,1.462\nR135,West,Party B,0.709\nR136,North,Party A,0.692\nR137,North,Party A,0.734\nR138,South,Party C,0.573\nR139,West,Party B,1.152\nR140,North,Party B,1.152\nR141,North,Party B,1.014\nR142,West,Party A,1.183\nR143,South,Party C,1.097\nR144,North,Party A,0.438\nR145,East,Party A,0.538\nR146,South,Party B,0.943\nR147,West,Party A,0.548\nR148,East,Party C,0.698\nR149,North,Party C,1.129\nR150,North,Party C,1.245",
+  "count": {
+   "East": {
+    "Party C": 12,
+    "Party B": 12,
+    "Party A": 11
+   },
+   "North": {
+    "Party C": 10,
+    "Party B": 7,
+    "Party A": 13
+   },
+   "West": {
+    "Party C": 12,
+    "Party B": 12,
+    "Party A": 20
+   },
+   "South": {
+    "Party C": 11,
+    "Party B": 14,
+    "Party A": 16
+   }
+  },
+  "weighted": {
+   "East": {
+    "Party C": 12.776,
+    "Party B": 12.530999999999999,
+    "Party A": 9.527
+   },
+   "North": {
+    "Party C": 10.059000000000001,
+    "Party B": 6.479000000000001,
+    "Party A": 12.132
+   },
+   "West": {
+    "Party C": 12.828000000000001,
+    "Party B": 11.158999999999999,
+    "Party A": 18.143
+   },
+   "South": {
+    "Party C": 12.599,
+    "Party B": 15.027999999999999,
+    "Party A": 16.741
+   }
+  },
+  "weighted_n": 150.002,
+  "kish": 131.49755334579064
+ },
+ "scale_one": {
+  "csv": "respondent,group,agreement\nR01,Group A,Agree\nR02,Group A,Strongly disagree\nR03,Group A,Neutral\nR04,Group A,Neutral\nR05,Group A,Agree\nR06,Group A,Disagree\nR07,Group A,Disagree\nR08,Group A,Agree\nR09,Group A,Agree\nR10,Group A,Agree\nR11,Group A,Agree\nR12,Group A,Strongly disagree\nR13,Group A,Disagree\nR14,Group A,Neutral\nR15,Group A,Neutral\nR16,Group A,Disagree\nR17,Group A,Neutral\nR18,Group A,Neutral\nR19,Group A,Disagree\nR20,Group A,Strongly agree\nR21,Group A,Disagree\nR22,Group A,Disagree\nR23,Group A,Agree\nR24,Group A,Neutral\nR25,Group A,Disagree\nR26,Group A,Strongly agree\nR27,Group A,Disagree\nR28,Group A,Agree\nR29,Group A,Disagree\nR30,Group A,Disagree\nR31,Group B,Agree\nR32,Group B,Disagree\nR33,Group B,Disagree\nR34,Group B,Agree\nR35,Group B,Strongly agree\nR36,Group B,Strongly agree\nR37,Group B,Agree\nR38,Group B,Neutral\nR39,Group B,Agree\nR40,Group B,Disagree\nR41,Group B,Neutral\nR42,Group B,Neutral\nR43,Group B,Disagree\nR44,Group B,Agree\nR45,Group B,Agree\nR46,Group B,Disagree\nR47,Group B,Agree\nR48,Group B,Strongly agree\nR49,Group B,Strongly agree\nR50,Group B,Agree\nR51,Group B,Agree\nR52,Group B,Disagree\nR53,Group B,Agree\nR54,Group B,Agree\nR55,Group B,Neutral\nR56,Group B,Disagree\nR57,Group B,Disagree\nR58,Group B,Strongly agree\nR59,Group B,Disagree\nR60,Group B,Strongly disagree",
+  "count": {
+   "Group A": {
+    "Agree": 8,
+    "Strongly disagree": 2,
+    "Neutral": 7,
+    "Disagree": 11,
+    "Strongly agree": 2
+   },
+   "Group B": {
+    "Agree": 11,
+    "Strongly disagree": 1,
+    "Neutral": 4,
+    "Disagree": 9,
+    "Strongly agree": 5
+   }
+  },
+  "weighted": {
+   "Group A": {
+    "Agree": 8.0,
+    "Strongly disagree": 2.0,
+    "Neutral": 7.0,
+    "Disagree": 11.0,
+    "Strongly agree": 2.0
+   },
+   "Group B": {
+    "Agree": 11.0,
+    "Strongly disagree": 1.0,
+    "Neutral": 4.0,
+    "Disagree": 9.0,
+    "Strongly agree": 5.0
+   }
+  },
+  "scale": [
+   "Strongly disagree",
+   "Disagree",
+   "Neutral",
+   "Agree",
+   "Strongly agree"
+  ]
+ },
+ "scale_items": {
+  "csv": "respondent,region,q1,q2,q3,q4,weight\nR1,South,5,4,1,4,0.768\nR2,South,3,2,5,3,0.58\nR3,North,5,2,2,2,0.569\nR4,South,5,1,4,5,0.801\nR5,North,3,5,1,3,1.104\nR6,East,1,3,2,4,1.098\nR7,East,5,3,3,4,1.317\nR8,East,2,4,2,4,0.682\nR9,North,3,4,3,1,0.647\nR10,East,4,4,4,1,0.812\nR11,North,5,4,2,2,0.662\nR12,North,2,5,1,1,1.451\nR13,North,1,1,3,2,1.268\nR14,South,4,3,3,5,1.05\nR15,North,4,3,3,2,1.328\nR16,South,2,4,4,3,1.205\nR17,East,5,4,1,5,1.559\nR18,East,5,2,4,1,1.652\nR19,East,5,3,5,5,1.223\nR20,North,3,1,5,5,0.855\nR21,North,3,2,1,2,0.51\nR22,North,5,2,4,5,1.021\nR23,East,5,5,1,3,0.692\nR24,North,3,2,4,2,0.73\nR25,North,3,5,2,5,1.164\nR26,East,1,1,3,2,0.981\nR27,South,2,1,4,4,0.959\nR28,North,1,5,5,5,1.016\nR29,South,4,2,2,3,0.999\nR30,South,4,2,2,2,0.916\nR31,East,5,5,1,2,1.888\nR32,North,1,2,5,3,0.514\nR33,South,1,4,4,3,2.641\nR34,North,1,3,2,3,1.038\nR35,South,3,1,2,1,1.056\nR36,East,1,4,3,2,0.69\nR37,North,3,2,2,4,1.159\nR38,South,4,3,5,5,0.706\nR39,North,1,1,4,5,1.059\nR40,South,5,3,2,4,0.873\nR41,North,4,1,4,2,1.165\nR42,East,1,1,2,2,0.502\nR43,North,4,4,5,5,0.866\nR44,East,3,4,3,2,0.892\nR45,North,3,5,5,5,0.862\nR46,North,5,4,3,3,1.343\nR47,South,3,1,5,4,0.967\nR48,South,4,2,1,3,0.747\nR49,North,2,5,2,3,0.749\nR50,North,1,3,1,4,1.288\nR51,North,1,2,2,5,0.782\nR52,South,4,4,4,4,1.794\nR53,North,1,1,5,2,1.148\nR54,South,3,2,4,5,1.188\nR55,East,2,1,5,4,0.806\nR56,North,4,2,1,5,1.479\nR57,North,2,3,2,4,0.722\nR58,East,5,5,1,2,1.177\nR59,South,2,1,2,5,1.005\nR60,South,1,2,2,5,1.305\nR61,North,2,1,2,2,1.17\nR62,East,2,2,5,2,0.877\nR63,South,5,4,3,4,0.62\nR64,South,4,3,1,5,0.487\nR65,South,4,2,5,3,1.119\nR66,North,1,5,4,4,0.95\nR67,South,5,2,1,3,0.968\nR68,South,3,2,3,3,0.977\nR69,East,2,3,1,2,1.397\nR70,South,3,3,3,1,1.196\nR71,North,2,3,5,2,1.169\nR72,North,1,5,5,5,1.075\nR73,East,5,2,1,4,0.921\nR74,South,3,2,2,1,0.672\nR75,South,1,2,5,5,0.958\nR76,East,1,2,3,3,1.851\nR77,North,1,2,4,2,0.425\nR78,North,3,4,5,2,1.226\nR79,South,2,1,2,1,0.727\nR80,East,1,1,3,5,0.545\nR81,East,1,1,3,1,0.727\nR82,East,3,2,4,5,1.16\nR83,South,1,4,4,4,0.441\nR84,South,1,3,5,3,1.01\nR85,East,3,5,5,2,0.71\nR86,North,3,3,1,4,0.749\nR87,East,2,4,2,2,1.47\nR88,East,2,1,2,1,0.683\nR89,East,4,3,5,3,0.924\nR90,North,4,1,5,3,0.766"
+ },
+ "clinic_words": {
+  "csv": "respondent,clinic,vote,weight\nR0001,C1,Very satisfied,0.648\nR0002,C1,Neither,0.564\nR0003,C1,Neither,1.878\nR0004,C1,Satisfied,0.607\nR0005,C2,Neither,0.985\nR0006,C2,Neither,1.082\nR0007,C2,Very dissatisfied,0.97\nR0008,C2,Very satisfied,1.064\nR0009,C3,Very dissatisfied,1.617\nR0010,C3,Dissatisfied,1.791\nR0011,C2,Neither,0.846\nR0012,C2,Very dissatisfied,0.843\nR0013,C1,Dissatisfied,0.748\nR0014,C1,Very satisfied,0.689\nR0015,C2,Satisfied,1.384\nR0016,C2,Very dissatisfied,3.996\nR0017,C1,Neither,0.523\nR0018,C1,Neither,0.935\nR0019,C2,Dissatisfied,0.891\nR0020,C3,Satisfied,0.571\nR0021,C2,Very satisfied,1.154\nR0022,C2,Satisfied,1.354\nR0023,C1,Very dissatisfied,0.901\nR0024,C1,Very dissatisfied,0.793\nR0025,C3,Very dissatisfied,1.291\nR0026,C1,Dissatisfied,1.419\nR0027,C1,Satisfied,1.003\nR0028,C3,Neither,0.742\nR0029,C3,Very satisfied,1.159\nR0030,C2,Satisfied,1.4\nR0031,C3,Satisfied,0.868\nR0032,C2,Dissatisfied,1.118\nR0033,C2,Dissatisfied,0.865\nR0034,C3,Satisfied,2.297\nR0035,C3,Very dissatisfied,1.065\nR0036,C1,Dissatisfied,0.576\nR0037,C2,Dissatisfied,0.668\nR0038,C2,Very satisfied,0.698\nR0039,C1,Dissatisfied,0.816\nR0040,C1,Satisfied,0.952\nR0041,C1,Very satisfied,1.138\nR0042,C1,Very satisfied,0.933\nR0043,C3,Very satisfied,0.895\nR0044,C1,Very dissatisfied,1.093\nR0045,C3,Satisfied,1.261\nR0046,C2,Satisfied,0.531\nR0047,C1,Dissatisfied,1.344\nR0048,C1,Satisfied,1.279\nR0049,C1,Neither,0.844\nR0050,C2,Dissatisfied,0.538\nR0051,C3,Neither,1.871\nR0052,C3,Satisfied,1.162\nR0053,C2,Very satisfied,0.764\nR0054,C3,Very dissatisfied,0.547\nR0055,C3,Neither,1.102\nR0056,C3,Dissatisfied,0.814\nR0057,C1,Very satisfied,0.659\nR0058,C2,Satisfied,1.006\nR0059,C3,Dissatisfied,0.97\nR0060,C1,Dissatisfied,1.133\nR0061,C2,Very dissatisfied,1.372\nR0062,C3,Very dissatisfied,1.046\nR0063,C2,Neither,0.935\nR0064,C3,Satisfied,0.873\nR0065,C1,Satisfied,0.735\nR0066,C2,Neither,1.477\nR0067,C3,Dissatisfied,0.974\nR0068,C1,Very satisfied,0.943\nR0069,C2,Very satisfied,0.733\nR0070,C3,Satisfied,0.573\nR0071,C1,Dissatisfied,0.788\nR0072,C1,Very dissatisfied,0.375\nR0073,C2,Satisfied,0.391\nR0074,C1,Dissatisfied,1.265\nR0075,C3,Very dissatisfied,0.544\nR0076,C1,Very dissatisfied,1.08\nR0077,C1,Very dissatisfied,1.234\nR0078,C2,Very satisfied,0.877\nR0079,C2,Very satisfied,1.551\nR0080,C2,Neither,0.773\nR0081,C2,Very dissatisfied,0.979\nR0082,C3,Dissatisfied,0.847\nR0083,C1,Dissatisfied,0.71\nR0084,C3,Satisfied,1.004\nR0085,C1,Dissatisfied,1.161\nR0086,C2,Satisfied,0.881\nR0087,C1,Very satisfied,0.415\nR0088,C2,Very dissatisfied,1\nR0089,C3,Neither,0.91\nR0090,C3,Very dissatisfied,0.773\nR0091,C1,Very dissatisfied,0.794\nR0092,C1,Dissatisfied,1.327\nR0093,C1,Very satisfied,0.515\nR0094,C3,Very dissatisfied,1.008\nR0095,C2,Neither,1.785\nR0096,C2,Very satisfied,0.968\nR0097,C2,Very satisfied,0.989\nR0098,C3,Dissatisfied,1.119\nR0099,C2,Very satisfied,1.535\nR0100,C2,Very dissatisfied,0.738\nR0101,C2,Very dissatisfied,0.615\nR0102,C3,Neither,0.797\nR0103,C1,Neither,0.768\nR0104,C2,Neither,1.639\nR0105,C1,Very satisfied,0.648\nR0106,C3,Neither,0.677\nR0107,C2,Very dissatisfied,0.816\nR0108,C2,Very satisfied,0.891\nR0109,C1,Satisfied,0.972\nR0110,C1,Very dissatisfied,0.682\nR0111,C2,Very satisfied,0.773\nR0112,C2,Dissatisfied,2.699\nR0113,C3,Very satisfied,0.391\nR0114,C1,Very satisfied,0.589\nR0115,C3,Dissatisfied,0.866\nR0116,C2,Neither,0.78\nR0117,C3,Very dissatisfied,1.102\nR0118,C3,Very satisfied,0.685\nR0119,C3,Satisfied,0.834\nR0120,C1,Dissatisfied,1.074\nR0121,C1,Dissatisfied,1.07\nR0122,C3,Dissatisfied,0.983\nR0123,C2,Dissatisfied,0.922\nR0124,C3,Neither,0.529\nR0125,C3,Very satisfied,0.942\nR0126,C2,Very dissatisfied,0.748\nR0127,C3,Very dissatisfied,0.882\nR0128,C2,Satisfied,1.373\nR0129,C3,Satisfied,1.028\nR0130,C1,Dissatisfied,1.579",
+  "count": {
+   "C1": {
+    "Very satisfied": 10,
+    "Neither": 6,
+    "Satisfied": 6,
+    "Very dissatisfied": 8,
+    "Dissatisfied": 14
+   },
+   "C2": {
+    "Very satisfied": 12,
+    "Neither": 9,
+    "Satisfied": 8,
+    "Very dissatisfied": 10,
+    "Dissatisfied": 7
+   },
+   "C3": {
+    "Very satisfied": 5,
+    "Neither": 7,
+    "Satisfied": 10,
+    "Very dissatisfied": 10,
+    "Dissatisfied": 8
+   }
+  },
+  "weighted": {
+   "C1": {
+    "Very satisfied": 7.177,
+    "Neither": 5.512,
+    "Satisfied": 5.548,
+    "Very dissatisfied": 6.952,
+    "Dissatisfied": 15.01
+   },
+   "C2": {
+    "Very satisfied": 11.997,
+    "Neither": 10.302,
+    "Satisfied": 8.32,
+    "Very dissatisfied": 12.077,
+    "Dissatisfied": 7.7010000000000005
+   },
+   "C3": {
+    "Very satisfied": 4.072,
+    "Neither": 6.628,
+    "Satisfied": 10.471,
+    "Very dissatisfied": 9.875,
+    "Dissatisfied": 8.363999999999999
+   }
+  },
+  "scale": [
+   "Very dissatisfied",
+   "Dissatisfied",
+   "Neither",
+   "Satisfied",
+   "Very satisfied"
+  ]
+ },
+ "lik_weight": {
+  "csv": "resp_id,store,q1,survey_weight\n1000,S2,Very satisfied,0.858\n1001,S2,Dissatisfied,0.748\n1002,S3,Satisfied,0.923\n1003,S3,Dissatisfied,1.085\n1004,S3,Neither,1.12\n1005,S2,Neither,1.007\n1006,S3,Very dissatisfied,1.041\n1007,S3,Neither,1.825\n1008,S2,Very satisfied,1.386\n1009,S2,Dissatisfied,1.139\n1010,S3,Very dissatisfied,1.136\n1011,S3,Dissatisfied,0.774\n1012,S2,Dissatisfied,1.116\n1013,S2,Satisfied,1.665\n1014,S2,Satisfied,0.568\n1015,S2,Satisfied,0.557\n1016,S3,Neither,0.794\n1017,S3,Satisfied,1.456\n1018,S3,Very satisfied,2.084\n1019,S3,Dissatisfied,0.824\n1020,S1,Very satisfied,0.907\n1021,S2,Dissatisfied,0.884\n1022,S1,Satisfied,0.662\n1023,S2,Very satisfied,0.606\n1024,S1,Very satisfied,1.314\n1025,S1,Dissatisfied,1.16\n1026,S2,Neither,0.617\n1027,S3,Very dissatisfied,0.987\n1028,S2,Dissatisfied,0.852\n1029,S1,Neither,1.251\n1030,S3,Very dissatisfied,1.123\n1031,S1,Very satisfied,1.621\n1032,S3,Neither,0.49\n1033,S3,Satisfied,0.81\n1034,S3,Very satisfied,0.776\n1035,S2,Satisfied,1.186\n1036,S1,Dissatisfied,0.997\n1037,S1,Very satisfied,0.984\n1038,S2,Very satisfied,0.667\n1039,S3,Satisfied,0.771\n1040,S3,Dissatisfied,1.022\n1041,S2,Dissatisfied,0.877\n1042,S3,Neither,0.888\n1043,S1,Satisfied,1.106\n1044,S2,Satisfied,1.73\n1045,S1,Neither,1.843\n1046,S1,Neither,0.652\n1047,S3,Very satisfied,1.372\n1048,S2,Very satisfied,1.164\n1049,S2,Very satisfied,1.057\n1050,S3,Neither,1.051\n1051,S1,Satisfied,2.072\n1052,S2,Very satisfied,1.674\n1053,S1,Satisfied,1.18\n1054,S1,Dissatisfied,0.685\n1055,S3,Satisfied,1.06\n1056,S3,Neither,1.178\n1057,S1,Very dissatisfied,0.511\n1058,S1,Neither,1.458\n1059,S3,Very dissatisfied,1.419\n1060,S1,Very dissatisfied,0.705\n1061,S3,Very dissatisfied,0.672\n1062,S1,Satisfied,0.801\n1063,S3,Satisfied,0.751\n1064,S2,Dissatisfied,0.766\n1065,S3,Neither,0.978\n1066,S3,Satisfied,1.244\n1067,S1,Very dissatisfied,0.632\n1068,S1,Very satisfied,0.689\n1069,S3,Dissatisfied,0.624\n1070,S1,Neither,0.62\n1071,S3,Very satisfied,1.603\n1072,S1,Satisfied,0.616\n1073,S2,Dissatisfied,1.3\n1074,S3,Satisfied,0.769\n1075,S3,Very satisfied,0.954\n1076,S1,Very dissatisfied,0.557\n1077,S3,Satisfied,0.756\n1078,S3,Very dissatisfied,0.443\n1079,S3,Neither,0.677\n1080,S2,Very satisfied,1.545\n1081,S1,Satisfied,1.132\n1082,S2,Very satisfied,0.8\n1083,S1,Neither,1.1\n1084,S2,Very satisfied,1.311\n1085,S3,Very satisfied,0.667\n1086,S2,Very satisfied,0.947\n1087,S2,Very dissatisfied,0.772\n1088,S3,Very satisfied,0.375\n1089,S2,Dissatisfied,0.816\n1090,S3,Dissatisfied,0.309\n1091,S2,Dissatisfied,0.953\n1092,S3,Dissatisfied,1.55\n1093,S1,Dissatisfied,0.893\n1094,S2,Very satisfied,0.877\n1095,S1,Very satisfied,1.42\n1096,S3,Satisfied,1.824\n1097,S2,Satisfied,0.573\n1098,S1,Satisfied,0.514\n1099,S3,Very dissatisfied,0.991\n1100,S2,Satisfied,1.104\n1101,S2,Very satisfied,1.288\n1102,S1,Very satisfied,1.427\n1103,S2,Very satisfied,1.364\n1104,S2,Dissatisfied,0.524\n1105,S2,Very dissatisfied,1.224\n1106,S3,Neither,0.804\n1107,S1,Dissatisfied,0.806\n1108,S3,Very satisfied,0.823\n1109,S2,Satisfied,1.231\n1110,S2,Very dissatisfied,0.708\n1111,S1,Very satisfied,1.196\n1112,S3,Dissatisfied,0.896\n1113,S2,Neither,0.6\n1114,S3,Neither,0.722\n1115,S2,Neither,0.696\n1116,S1,Dissatisfied,0.518\n1117,S2,Satisfied,0.695\n1118,S1,Neither,0.922\n1119,S2,Satisfied,0.829\n1120,S1,Very dissatisfied,0.97\n1121,S3,Dissatisfied,1.025\n1122,S2,Neither,1.65\n1123,S1,Very satisfied,0.573\n1124,S2,Satisfied,0.983\n1125,S2,Satisfied,1.04\n1126,S2,Satisfied,0.996\n1127,S1,Neither,0.596\n1128,S3,Neither,0.799\n1129,S1,Very dissatisfied,0.993\n1130,S3,Neither,1.123\n1131,S3,Dissatisfied,0.746\n1132,S3,Satisfied,0.896\n1133,S3,Very satisfied,0.941\n1134,S3,Very dissatisfied,1.014\n1135,S2,Very dissatisfied,1.02\n1136,S2,Very satisfied,1.034\n1137,S1,Satisfied,1.004\n1138,S2,Satisfied,0.559\n1139,S1,Neither,0.932\n1140,S3,Neither,0.787\n1141,S3,Very dissatisfied,0.962\n1142,S1,Very dissatisfied,1.039\n1143,S2,Very dissatisfied,1.103\n1144,S1,Very satisfied,0.864\n1145,S1,Satisfied,0.623\n1146,S2,Very satisfied,0.752\n1147,S3,Very satisfied,2.205\n1148,S1,Satisfied,1.001\n1149,S3,Neither,0.94\n1150,S1,Satisfied,1.012\n1151,S2,Neither,0.807\n1152,S3,Neither,0.591\n1153,S2,Neither,0.8\n1154,S1,Dissatisfied,1.07\n1155,S3,Very satisfied,0.668\n1156,S2,Very satisfied,0.493\n1157,S1,Neither,1.21\n1158,S3,Dissatisfied,0.942\n1159,S2,Very satisfied,1.074\n1160,S2,Very dissatisfied,1.342\n1161,S3,Neither,0.93\n1162,S3,Dissatisfied,0.937\n1163,S1,Satisfied,1.112\n1164,S2,Satisfied,0.753\n1165,S2,Very dissatisfied,1.071\n1166,S1,Very satisfied,0.733\n1167,S1,Very satisfied,0.988\n1168,S3,Neither,1.768\n1169,S3,Neither,0.793\n1170,S2,Very satisfied,2.05\n1171,S3,Very satisfied,1.315\n1172,S1,Very satisfied,0.651\n1173,S2,Dissatisfied,1.337\n1174,S3,Very dissatisfied,1.217\n1175,S3,Very dissatisfied,0.83\n1176,S1,Dissatisfied,1.456\n1177,S1,Very satisfied,0.715\n1178,S1,Neither,1.021\n1179,S1,Satisfied,1.148\n1180,S3,Dissatisfied,0.922\n1181,S2,Very dissatisfied,2.39\n1182,S1,Satisfied,0.588\n1183,S2,Neither,1.073\n1184,S2,Satisfied,0.298\n1185,S2,Satisfied,0.946\n1186,S2,Very satisfied,0.884\n1187,S1,Neither,1.526\n1188,S1,Dissatisfied,1.192\n1189,S1,Satisfied,0.812\n1190,S1,Very satisfied,0.936\n1191,S1,Very satisfied,0.527\n1192,S1,Dissatisfied,0.982\n1193,S2,Satisfied,0.773\n1194,S2,Very satisfied,0.912\n1195,S1,Very satisfied,1.397\n1196,S1,Satisfied,1.322\n1197,S2,Dissatisfied,1.048\n1198,S1,Neither,1.091\n1199,S2,Satisfied,1.006\n1200,S2,Very satisfied,0.857\n1201,S2,Very dissatisfied,1.035\n1202,S2,Very dissatisfied,0.918\n1203,S1,Dissatisfied,0.83\n1204,S1,Very satisfied,1.62\n1205,S2,Very satisfied,0.538\n1206,S2,Very satisfied,0.822\n1207,S3,Dissatisfied,1.519\n1208,S3,Very dissatisfied,1.076\n1209,S3,Very satisfied,0.883\n1210,S1,Neither,0.792\n1211,S2,Satisfied,0.639\n1212,S1,Neither,1.533\n1213,S3,Satisfied,1.03\n1214,S1,Very dissatisfied,0.992\n1215,S1,Very satisfied,0.775\n1216,S1,Satisfied,0.887\n1217,S3,Neither,1.031\n1218,S1,Very dissatisfied,0.726\n1219,S3,Very dissatisfied,0.636\n1220,S3,Dissatisfied,0.366\n1221,S3,Very dissatisfied,1.384\n1222,S3,Dissatisfied,0.725\n1223,S3,Very dissatisfied,0.735\n1224,S2,Satisfied,0.874\n1225,S1,Very satisfied,1.113\n1226,S3,Very satisfied,1.448\n1227,S2,Dissatisfied,0.766\n1228,S3,Very dissatisfied,0.755\n1229,S2,Very dissatisfied,0.646\n1230,S2,Very dissatisfied,1.383\n1231,S1,Neither,1.25\n1232,S2,Satisfied,0.612\n1233,S1,Satisfied,0.496\n1234,S2,Dissatisfied,0.991\n1235,S3,Neither,1.272\n1236,S3,Very satisfied,1.526\n1237,S1,Neither,1.872\n1238,S2,Satisfied,1.977\n1239,S1,Very dissatisfied,1.367",
+  "count": {
+   "S2": {
+    "Very satisfied": 24,
+    "Dissatisfied": 15,
+    "Satisfied": 23,
+    "Neither": 8,
+    "Very dissatisfied": 12
+   },
+   "S3": {
+    "Very satisfied": 15,
+    "Dissatisfied": 16,
+    "Satisfied": 12,
+    "Neither": 21,
+    "Very dissatisfied": 17
+   },
+   "S1": {
+    "Very satisfied": 20,
+    "Dissatisfied": 11,
+    "Satisfied": 19,
+    "Neither": 17,
+    "Very dissatisfied": 10
+   }
+  },
+  "weighted": {
+   "S2": {
+    "Very satisfied": 24.96,
+    "Dissatisfied": 14.117,
+    "Satisfied": 21.593999999999998,
+    "Neither": 7.25,
+    "Very dissatisfied": 13.612000000000002
+   },
+   "S3": {
+    "Very satisfied": 17.64,
+    "Dissatisfied": 14.266,
+    "Satisfied": 12.29,
+    "Neither": 20.560999999999996,
+    "Very dissatisfied": 16.421
+   },
+   "S1": {
+    "Very satisfied": 20.45,
+    "Dissatisfied": 10.588999999999999,
+    "Satisfied": 18.087999999999997,
+    "Neither": 19.669,
+    "Very dissatisfied": 8.492
+   }
+  },
+  "scale": [
+   "Very dissatisfied",
+   "Dissatisfied",
+   "Neither",
+   "Satisfied",
+   "Very satisfied"
+  ]
+ },
+ "site_sorted": {
+  "csv": "respondent_id,site,q5,final weight\n2000,Site A,Strongly agree,0.875\n2001,Site A,Strongly disagree,0.882\n2002,Site B,Agree,1.411\n2003,Site B,Agree,1.563\n2004,Site C,Agree,0.71\n2005,Site C,Neutral,0.564\n2006,Site A,Strongly agree,1.391\n2007,Site A,Neutral,0.694\n2008,Site B,Strongly disagree,0.695\n2009,Site B,Strongly agree,1.133\n2010,Site C,Strongly agree,0.865\n2011,Site C,Strongly agree,1.696\n2012,Site A,Strongly disagree,1.592\n2013,Site A,Agree,0.406\n2014,Site B,Strongly agree,1.216\n2015,Site B,Neutral,0.937\n2016,Site C,Agree,1.432\n2017,Site C,Neutral,0.587\n2018,Site A,Strongly disagree,0.898\n2019,Site A,Neutral,0.969\n2020,Site B,Strongly agree,0.933\n2021,Site B,Agree,0.599\n2022,Site C,Strongly agree,0.948\n2023,Site C,Strongly agree,0.666\n2024,Site A,Neutral,0.497\n2025,Site A,Agree,0.827\n2026,Site B,Agree,1.364\n2027,Site B,Strongly agree,0.706\n2028,Site C,Strongly agree,1.625\n2029,Site C,Neutral,0.509\n2030,Site A,Neutral,1.587\n2031,Site A,Disagree,0.675\n2032,Site B,Agree,1.007\n2033,Site B,Strongly disagree,0.887\n2034,Site C,Strongly disagree,0.903\n2035,Site C,Strongly disagree,0.698\n2036,Site A,Neutral,1.065\n2037,Site A,Neutral,0.764\n2038,Site B,Disagree,0.516\n2039,Site B,Agree,0.825\n2040,Site C,Strongly agree,0.445\n2041,Site C,Disagree,1.21\n2042,Site A,Strongly disagree,0.878\n2043,Site A,Agree,1.051\n2044,Site B,Strongly agree,0.466\n2045,Site B,Neutral,1.567\n2046,Site C,Disagree,0.902\n2047,Site C,Agree,0.828\n2048,Site A,Strongly disagree,0.498\n2049,Site A,Strongly agree,1.291\n2050,Site B,Agree,1.124\n2051,Site B,Agree,0.55\n2052,Site C,Neutral,1.82\n2053,Site C,Disagree,1.263\n2054,Site A,Strongly agree,0.98\n2055,Site A,Agree,0.782\n2056,Site B,Agree,0.923\n2057,Site B,Agree,0.798\n2058,Site C,Strongly agree,0.663\n2059,Site C,Strongly disagree,0.789\n2060,Site A,Agree,0.81\n2061,Site A,Agree,0.627\n2062,Site B,Strongly disagree,2.075\n2063,Site B,Disagree,0.84\n2064,Site C,Strongly disagree,0.957\n2065,Site C,Strongly agree,0.406\n2066,Site A,Agree,0.764\n2067,Site A,Agree,1.025\n2068,Site B,Neutral,1.885\n2069,Site B,Agree,0.625\n2070,Site C,Strongly agree,1.552\n2071,Site C,Agree,1.864\n2072,Site A,Strongly disagree,1.208\n2073,Site A,Strongly disagree,0.866\n2074,Site B,Agree,0.78\n2075,Site B,Neutral,1.158\n2076,Site C,Strongly agree,1.066\n2077,Site C,Agree,1\n2078,Site A,Disagree,0.538\n2079,Site A,Neutral,0.725\n2080,Site B,Strongly disagree,1.44\n2081,Site B,Strongly agree,0.695\n2082,Site C,Strongly agree,1.158\n2083,Site C,Agree,0.695\n2084,Site A,Strongly agree,0.831\n2085,Site A,Strongly agree,1.246\n2086,Site B,Disagree,1.074\n2087,Site B,Strongly agree,0.661\n2088,Site C,Disagree,2.106\n2089,Site C,Agree,0.919\n2090,Site A,Strongly agree,1.46\n2091,Site A,Agree,0.993\n2092,Site B,Neutral,1.403\n2093,Site B,Agree,0.793\n2094,Site C,Neutral,1.116\n2095,Site C,Strongly agree,0.6\n2096,Site A,Strongly agree,1.045\n2097,Site A,Disagree,0.622\n2098,Site B,Disagree,0.9\n2099,Site B,Neutral,1.025\n2100,Site C,Neutral,0.6\n2101,Site C,Strongly disagree,2.058\n2102,Site A,Agree,0.881\n2103,Site A,Neutral,0.815\n2104,Site B,Strongly disagree,1.195\n2105,Site B,Strongly disagree,1.065\n2106,Site C,Agree,0.777\n2107,Site C,Strongly disagree,0.961\n2108,Site A,Agree,1.239\n2109,Site A,Disagree,0.753\n2110,Site B,Neutral,1.244\n2111,Site B,Agree,0.656\n2112,Site C,Strongly agree,0.83\n2113,Site C,Agree,1.184\n2114,Site A,Disagree,1.217\n2115,Site A,Neutral,0.728\n2116,Site B,Agree,0.777\n2117,Site B,Strongly disagree,1.149\n2118,Site C,Agree,0.87\n2119,Site C,Strongly agree,0.765\n2120,Site A,Strongly agree,0.723\n2121,Site A,Disagree,0.897\n2122,Site B,Agree,1.266\n2123,Site B,Strongly agree,1.973\n2124,Site C,Strongly disagree,0.477\n2125,Site C,Strongly agree,0.794\n2126,Site A,Neutral,0.749\n2127,Site A,Disagree,0.622\n2128,Site B,Disagree,1.135\n2129,Site B,Agree,1.853\n2130,Site C,Neutral,1.852\n2131,Site C,Disagree,0.847\n2132,Site A,Strongly agree,1.134\n2133,Site A,Strongly agree,1.106\n2134,Site B,Disagree,0.683\n2135,Site B,Agree,1.056\n2136,Site C,Disagree,1.143\n2137,Site C,Strongly disagree,1.23\n2138,Site A,Agree,1.188\n2139,Site A,Disagree,0.44\n2140,Site B,Agree,0.752\n2141,Site B,Disagree,2.106\n2142,Site C,Strongly disagree,1.107\n2143,Site C,Agree,1.344\n2144,Site A,Strongly agree,0.579\n2145,Site A,Disagree,0.914\n2146,Site B,Strongly disagree,0.958\n2147,Site B,Strongly agree,0.944\n2148,Site C,Strongly disagree,0.873\n2149,Site C,Strongly agree,0.993",
+  "count": {
+   "Site A": {
+    "Strongly agree": 12,
+    "Strongly disagree": 7,
+    "Agree": 12,
+    "Neutral": 10,
+    "Disagree": 9
+   },
+   "Site B": {
+    "Strongly agree": 9,
+    "Strongly disagree": 8,
+    "Agree": 19,
+    "Neutral": 7,
+    "Disagree": 7
+   },
+   "Site C": {
+    "Strongly agree": 16,
+    "Strongly disagree": 10,
+    "Agree": 11,
+    "Neutral": 7,
+    "Disagree": 6
+   }
+  },
+  "weighted": {
+   "Site A": {
+    "Strongly agree": 12.661000000000001,
+    "Strongly disagree": 6.822,
+    "Agree": 10.593000000000002,
+    "Neutral": 8.593,
+    "Disagree": 6.678
+   },
+   "Site B": {
+    "Strongly agree": 8.727,
+    "Strongly disagree": 9.463999999999999,
+    "Agree": 18.722,
+    "Neutral": 9.219000000000001,
+    "Disagree": 7.254
+   },
+   "Site C": {
+    "Strongly agree": 15.072,
+    "Strongly disagree": 10.052999999999997,
+    "Agree": 11.622999999999998,
+    "Neutral": 7.048,
+    "Disagree": 7.470999999999999
+   }
+  },
+  "scale": [
+   "Strongly disagree",
+   "Disagree",
+   "Neutral",
+   "Agree",
+   "Strongly agree"
+  ]
+ },
+ "id_value": {
+  "csv": "respondent,region,pweight\n1,South,0.855\n2,South,0.972\n3,South,1.491\n4,South,1.212\n5,South,1.392\n6,North,0.776\n7,South,0.746\n8,South,0.74\n9,South,1.165\n10,North,1.491\n11,North,1.466\n12,North,0.827\n13,South,0.902\n14,South,1.029\n15,South,1.246\n16,South,1.124\n17,North,0.807\n18,South,1.11\n19,South,1.219\n20,North,0.799\n21,South,0.825\n22,South,0.912\n23,North,1.341\n24,South,0.977\n25,South,1.277\n26,South,0.753\n27,North,0.994\n28,South,0.847\n29,North,1.006\n30,South,0.514\n31,North,1.443\n32,North,1.625\n33,South,0.766\n34,North,0.887\n35,North,0.626\n36,South,0.767\n37,South,0.983\n38,South,0.681\n39,South,0.932\n40,South,0.951\n41,North,0.608\n42,North,1.206\n43,South,0.771\n44,South,0.718\n45,North,1.485\n46,North,1.015\n47,North,0.793\n48,South,1.003\n49,North,1.017\n50,South,1.076\n51,North,0.773\n52,North,1.436\n53,South,1.568\n54,South,0.95\n55,North,0.866\n56,North,0.835\n57,North,0.703\n58,North,1.105\n59,South,0.957\n60,North,0.6\n61,South,1.409\n62,North,1.702\n63,North,2.126\n64,South,1.225\n65,North,2.269\n66,South,0.437\n67,South,0.626\n68,South,0.761\n69,North,1.21\n70,South,0.915\n71,South,1.127\n72,North,0.866\n73,South,1.146\n74,North,1.876\n75,South,0.526\n76,South,1.36\n77,North,0.614\n78,North,1.1\n79,South,0.645\n80,South,0.874"
+ }
+}

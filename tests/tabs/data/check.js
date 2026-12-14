@@ -177,7 +177,7 @@ module.exports = async (page, ctx, { OUT, shot }) => {
   await shot('ws-4b-copy-in-tables');
   // the other way: a sheet made in Tables (its own "New sheet from this data set"), with an edit in Tables' form, opened in the workspace
   await t('button[data-act="back"]').first().click().catch(() => {});
-  await t('select[aria-label="Data set for a new sheet"]').selectOption(SET);
+  await t('select[aria-label="Data set for a new sheet or a summary table"]').selectOption(SET);
   await t('button[data-act="new-test"]').click();
   await page.waitForSelector('.sdt[data-tab="tables"] table.tb-grid', { timeout: 10000 }).catch(() => {});
   await t('button[data-act="back"]').first().click().catch(() => {});
@@ -247,8 +247,16 @@ module.exports = async (page, ctx, { OUT, shot }) => {
   await W2.evaluate(() => SiliCoDrawTabs.open('workspace'));
   await W2.waitForSelector('.dw[data-set="' + SET + '"]', { timeout: 20000 });
   const q2 = s => W2.locator('.sdt[data-tab="workspace"] ' + s);
+  // (round wrap) window 2's opening may log its first result, which window 1 then takes in and redraws: a click in window 1 during that
+  // redraw lands on a row that is being replaced. Before each window's click: the file and both windows hold the same log, two looks in a row.
+  const logQuiet = async () => { let last = '', same = 0; for (let i = 0; i < 60 && same < 2; i++) { await page.waitForTimeout(250);
+    let f = -1; try { f = JSON.parse(fs.readFileSync(anFile, 'utf8')).log.length; } catch (e) { /* being written */ }
+    const now = [f, await logLen(), await W2.evaluate(() => window.__sdtWorkspace.A().log.length)], key = now.join();
+    same = key === last && now.every(x => x === now[0]) ? same + 1 : 0; last = key; } return same >= 2; };
+  await logQuiet();
   await q('tr[data-row="5"] button[data-do="exclude"]').click(); await q('.dw-form input').fill('made-up: window 1'); await q('button[data-do="exclude-ok"]').click();
   ok('window 2 takes in window 1’s exclusion of row 5', await W2.waitForFunction(() => (window.__sdtWorkspace.A().state.hand || []).some(h => h.row === 5), null, { timeout: 8000 }).then(() => true, () => false));
+  await logQuiet();
   await q2('tr[data-row="7"] button[data-do="exclude"]').click(); await q2('.dw-form input').fill('made-up: window 2'); await q2('button[data-do="exclude-ok"]').click();
   await page.waitForFunction(() => (window.__sdtWorkspace.A().state.hand || []).some(h => h.row === 7), null, { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(400);

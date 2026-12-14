@@ -1,0 +1,1421 @@
+# Icon search queries: what a scientist types in the Add panel, and the built-in icon(s) that should come first.
+# One query per line:  query | key key …  (any of the keys counts as right; "@Name" is an Add panel item that is not an icon,
+# such as @Arrow or @DNA helix: it counts only when the panel's items are ranked too, never for fig.findIcon).
+# Used by the editor test "icons: search words find the right icon" (a fixed sample) and by dev/icon-search/measure.js (all of it).
+# Every query here has at least one fitting built-in icon; a word with no icon belongs in the "no icon" list at the end.
+
+## cells and tissues
+cell | cell
+cells | cells cell
+neuron | neuron
+neurons | neuron
+nerve cell | neuron
+neurone | neuron
+mitochondria | mito
+mitochondrion | mito
+powerhouse of the cell | mito
+nucleus | nucleus
+cell nucleus | nucleus
+red blood cell | rbc
+red blood cells | rbc
+erythrocyte | rbc
+rbc | rbc
+white blood cell | neutrophil macrophage tcell bcell monocyte
+leukocyte | neutrophil macrophage tcell bcell monocyte
+leucocyte | neutrophil macrophage tcell bcell monocyte
+lymphocyte | tcell bcell nkcell
+t cell | tcell
+t-cell | tcell
+t lymphocyte | tcell
+b cell | bcell
+macrophage | macrophage
+macrophages | macrophage
+platelets | platelet
+thrombocyte | platelet
+stem cell | stemcell
+stem cells | stemcell
+ipsc | ipsc
+induced pluripotent stem cells | ipsc
+bacteria | bacterium
+bacterium | bacterium
+bacterial cell | bacterium
+e coli | bacterium
+e. coli | bacterium
+virus | virus
+viruses | virus
+virion | virus
+bacteriophage | phage
+phage | phage
+yeast | yeast
+budding yeast | yeast
+saccharomyces | yeast
+fungus | mushroom hyphae mould
+fungi | mushroom hyphae mould
+endoplasmic reticulum | er
+golgi | golgi
+lysosome | lysosome
+ribosome | ribosome
+ribosomes | ribosome
+cytoskeleton | actin microtubule
+microtubules | microtubule
+actin | actin
+synapse | synapse
+synaptic cleft | synapse
+astrocyte | astrocyte
+glia | astrocyte microglia oligodendrocyte schwann
+glial cell | astrocyte microglia oligodendrocyte schwann
+microglia | microglia
+apoptosis | apoptosis
+programmed cell death | apoptosis
+cell death | apoptosis necrosis
+mitosis | mitosis
+cell division | mitosis
+cell cycle | cellcycle
+tumor | tumour
+tumour | tumour
+tumors | tumour
+cancer | cancercell tumour
+cancer cell | cancercell
+metastasis | metastasis
+organoid | organoid
+organoids | organoid
+spheroid | spheroid
+sperm | sperm
+spermatozoa | sperm
+egg cell | oocyte
+oocyte | oocyte
+embryo | embryo blastocyst zygote
+blastocyst | blastocyst
+zygote | zygote
+fat cell | adipocyte
+adipocyte | adipocyte
+cardiomyocyte | cardiomyocyte
+heart muscle cell | cardiomyocyte
+hepatocyte | hepatocyte
+liver cell | hepatocyte
+epithelial cells | epithelium
+endothelial cell | endothelial
+fibroblasts | fibroblast
+senescence | senescent
+senescent cell | senescent
+autophagy | autophagy
+mitophagy | mitophagy
+cilia | cilia
+exosomes | exosome
+extracellular vesicles | exosome vesicle
+vesicle | vesicle
+chloroplast | chloroplast
+plant cell | plantcell
+biofilm | biofilm
+amoeba | amoeba
+ameba | amoeba
+paramecium | paramecium
+cyanobacteria | cyanobacteria
+blue-green algae | cyanobacteria
+archaea | archaea
+receptor | receptor
+ion channel | channel
+cell membrane | membrane @Membrane (bendable)
+lipid bilayer | membrane
+phospholipid bilayer | membrane
+neutrophil | neutrophil
+dendritic cell | dendriticcell
+osteoclast | osteoclast
+
+## molecules and genetics
+dna | @DNA helix
+double helix | @DNA helix
+rna | rna
+mrna | rna
+protein | protein
+proteins | protein
+enzyme | enzyme
+antibody | antibody
+antibodies | antibody
+igg | antibody
+immunoglobulin | antibody
+monoclonal antibody | antibody
+chromosome | chromosome
+chromosomes | chromosome
+plasmid | plasmid
+gene | gene
+genes | gene
+crispr | crispr
+cas9 | crispr
+crispr-cas9 | crispr
+gene editing | crispr baseeditor
+dna methylation | methylation
+histone | nucleosome histonetail
+nucleosome | nucleosome
+chromatin | chromatin
+transcription | transcription
+translation | translation
+splicing | splicing
+dna replication | replication
+mutation | mutation
+snp | snp
+sirna | rnai
+rnai | rnai
+knockdown | rnai
+microrna | mirna
+mirna | mirna
+knockout | knockout
+knockout mouse | knockout
+gfp | gfp
+green fluorescent protein | gfp
+luciferase | luciferase
+atp | atp
+glucose | glucose @Glucose
+insulin | insulin
+cholesterol | cholesterol
+fatty acid | fattyacid
+lipid | fattyacid phospholipid membrane lipiddroplet
+amino acid | aminoacid @Amino acid
+peptide | peptide
+cytokine | cytokine
+cytokines | cytokine
+interleukin | cytokine
+hormone | hormone steroid
+ros | ros
+reactive oxygen species | ros
+oxidative stress | ros
+telomere | telomere
+telomeres | telomere
+telomerase | telomerase
+dna damage | dnadamage
+double-strand break | dnadamage
+dna repair | dnarepair
+ubiquitin | ubiquitin
+proteasome | proteasome
+phosphorylation | kinase
+kinase | kinase
+gpcr | gpcr
+g protein-coupled receptor | gpcr
+collagen | collagen
+hemoglobin | hemoglobin
+haemoglobin | hemoglobin
+nad+ | nad
+transcription factor | tfbinding
+karyotype | karyotype
+pedigree | pedigree
+amyloid beta | amyloid
+tau | tangle
+alpha-synuclein | lewybody
+prion | prion
+dopamine | dopamine
+serotonin | neurotransmitter
+neurotransmitter | neurotransmitter
+viral vector | aav lentivirus
+aav | aav
+lentivirus | lentivirus
+lipid nanoparticle | lnp
+cre-lox | crelox
+alpha helix | alphahelix
+beta sheet | betasheet
+protein folding | proteinfold
+molecular docking | docking
+molecular dynamics | mdsim
+mtor | mtor
+nf-kb | nfkb
+sirtuins | sirtuin
+
+## anatomy
+brain | brain
+heart | heart
+lung | lungs
+lungs | lungs
+liver | liver
+hepatic | liver
+kidney | kidney
+kidneys | kidney
+renal | kidney
+intestine | intestine
+gut | intestine
+small intestine | intestine
+large intestine | colon
+colon | colon
+stomach | stomach
+eye | eye
+eyes | eye
+retina | retina
+bone | bone
+bones | bone
+skeleton | bone skull spine ribcage
+muscle | muscle
+skeletal muscle | muscle
+blood vessel | vessel
+blood vessels | vessel
+artery | artery
+vein | vessel
+capillary | capillary
+blood | drop
+blood drop | drop
+ear | ear
+hand | hand
+skull | skull
+pancreas | pancreas
+bladder | bladder
+skin | skin
+tooth | tooth
+teeth | tooth
+spine | spine
+backbone | spine
+thyroid | thyroid
+uterus | uterus
+womb | uterus
+oesophagus | oesophagus
+esophagus | oesophagus
+gallbladder | gallbladder
+adrenal gland | adrenal
+pituitary | pituitary
+prostate | prostate
+testis | testis
+testes | testis
+ovary | ovary
+ovaries | ovary
+breast | breast
+placenta | placenta
+nose | nose
+tongue | tongue
+knee | knee
+foot | foot
+feet | foot
+hippocampus | hippocampus
+nerve | nerve
+spinal cord | spinalcord
+cochlea | cochlea
+inner ear | cochlea vestibular
+windpipe | trachea
+cerebellum | cerebellum
+cortex | cortex
+blood clot | thrombus
+hemorrhage | haemorrhage
+haemorrhage | haemorrhage
+bleeding | haemorrhage
+lymph node | lymphnode
+lymph nodes | lymphnode
+spleen | spleen
+thymus | thymus
+bone marrow | bonemarrow
+wound | wound
+broken bone | hipfracture vertebralfx cast
+
+## organisms
+mouse | mouse
+mice | mouse
+rat | rat
+rats | rat
+rodent | mouse rat
+zebrafish | fish
+zebra fish | fish
+fish | fish medaka killifish
+drosophila | fly
+fruit fly | fly
+fruitfly | fly
+c elegans | nematode @C. elegans
+c. elegans | nematode @C. elegans
+worm | nematode @C. elegans
+nematode | nematode
+roundworm | nematode
+earthworm | earthworm
+human | human
+person | human
+patient | patientbed human
+monkey | monkey
+macaque | monkey
+primate | monkey marmoset
+rhesus monkey | monkey
+pig | pig
+swine | pig
+cow | cow
+cattle | cow
+sheep | sheep
+goat | goat
+horse | horse
+dog | dog
+cat | cat
+rabbit | rabbit
+hamster | hamster
+guinea pig | guineapig
+chicken | chicken
+hen | chicken
+chick embryo | chickegg
+bird | bird
+frog | frog
+xenopus | frog
+tadpole | tadpole
+axolotl | axolotl
+salamander | axolotl
+plant | plant
+plants | plant
+arabidopsis | arabidopsis
+thale cress | arabidopsis
+tobacco plant | benthamiana
+leaf | leaf
+leaves | leaf
+tree | tree
+trees | tree
+flower | flower
+seed | seed
+seeds | seed
+roots | roots
+mushroom | mushroom
+bee | bee
+honeybee | bee beecaste
+butterfly | butterfly
+mosquito | mosquito
+tick | tick
+spider | spider
+ants | ant
+beetle | beetle
+snail | snail
+octopus | octopus
+squid | squid
+crab | crab
+shrimp | shrimp
+jellyfish | jellyfish
+starfish | starfish
+sea star | starfish
+sea urchin | seaurchin
+coral | coral
+algae | algae
+seaweed | kelp algae
+plankton | plankton
+diatom | diatom
+whale | whale
+dolphin | dolphin
+bat | bat
+turtle | turtle
+snake | snake
+lizard | lizard
+tardigrade | tardigrade
+water bear | tardigrade
+hydra | hydra
+planaria | planarian
+daphnia | daphnia
+water flea | daphnia
+slime mold | slimemould
+slime mould | slimemould
+moss | moss
+fern | fern
+rice | rice
+maize | maize
+corn | maize
+wheat | wheat
+tomato | tomato
+pine tree | pine
+lichen | lichen
+naked mole rat | nakedmolerat
+killifish | killifish
+
+## lab equipment
+test tube | tube
+test tubes | tube
+erlenmeyer flask | flask
+conical flask | flask
+flask | flask
+round bottom flask | rbflask
+beaker | beaker
+beakers | beaker
+pipette | pipette
+pipet | pipette
+micropipette | pipette
+pipettor | pipette
+multichannel pipette | multipipette
+serological pipette | serological
+syringe | syringe
+needle | syringe
+microscope | microscope
+light microscope | microscope
+eppi | eppendorf
+eppendorf | eppendorf
+eppendorf tube | eppendorf
+microcentrifuge tube | eppendorf
+microtube | eppendorf
+1.5 ml tube | eppendorf
+falcon tube | acconicaltube
+falcon | acconicaltube
+conical tube | acconicaltube
+50 ml tube | acconicaltube
+15 ml tube | acconicaltube
+well plate | wellplate
+96 well plate | wellplate
+96-well plate | wellplate
+microplate | wellplate
+petri dish | colonies culturedish @Petri dish + worms
+agar plate | colonies
+cell culture | culturedish tflask
+culture flask | tflask
+t75 flask | tflask
+reagent bottle | bottle
+tube rack | rack
+freezer | freezer
+-80 freezer | freezer
+fridge | freezer
+biohazard | biohazard
+safety goggles | goggles
+safety glasses | goggles
+gloves | glove
+nitrile gloves | glove
+lab notebook | notebook
+stopwatch | stopwatch
+timer | stopwatch
+incubator | incubator
+co2 incubator | incubator
+bioreactor | bioreactor
+liquid nitrogen | dewar
+laminar flow hood | biosafety fumehood
+tissue culture hood | biosafety fumehood
+fume hood | lqfumehood
+biosafety cabinet | fumehood biosafety
+autoclave | autoclave
+magnetic stirrer | stirrer
+stir plate | stirrer
+hot plate | stirrer
+cuvette | cuvette axcuvette
+spectrophotometer | spectrophotometer cuvette
+nanodrop | microvolume
+centrifuge | centrifuge
+microcentrifuge | acmicrocentrifuge centrifuge
+ultracentrifuge | centrifuge
+vortex | vortex
+vortexer | vortex
+shaker | shaker rocker
+orbital shaker | shaker
+water bath | waterbath
+gel imager | geldoc
+transilluminator | geldoc
+ph meter | phmeter
+ph paper | ph
+litmus paper | ph
+inoculation loop | inoculationloop
+syringe filter | syringefilter
+spin column | spincolumn
+graduated cylinder | cylinder
+measuring cylinder | cylinder
+funnel | labfunnel
+wash bottle | washbottle
+squirt bottle | washbottle
+mouse cage | mousecage
+cryovial | cryovial
+cryotube | cryovial
+freezer box | cryobox
+tip box | tipbox
+pipette tips | tipbox
+ice bucket | icebucket
+lab coat | labcoat
+plate reader | platereader
+microplate reader | platereader
+sequencer | sequencer
+confocal microscope | confocal
+electron microscope | cryoem tem
+cryo-em | cryoem
+two-photon microscope | twophoton
+light sheet | lightsheet
+dissecting microscope | stereomicroscope
+microtome | microtome
+cryostat | cryostat
+homogenizer | homogenizer
+homogeniser | homogenizer
+cell strainer | cellstrainer
+cell scraper | cellscraper
+hemocytometer | hemocytometer
+haemocytometer | hemocytometer
+cell counter | cellcounter hemocytometer
+magnetic rack | magrack
+power supply | powersupply
+tube rotator | tuberotator
+desiccator | desiccator
+stereotaxic frame | stereotax
+ultrapure water | waterpurifier
+liquid handler | liquidhandler
+pipetting robot | liquidhandler
+thermometer | thermometer
+balance | balance acanalyticalbalance
+analytical balance | acanalyticalbalance balance
+weighing scale | balance weightscale acanalyticalbalance
+bunsen burner | burner
+mortar and pestle | mortar
+rotary evaporator | rotovap
+rotavap | rotovap
+glove box | glovebox
+schlenk line | schlenkline
+geiger counter | geiger
+multimeter | multimeter
+oscilloscope | oscilloscope
+thermocycler | pcr
+thermal cycler | pcr
+pcr machine | pcr
+pcr | pcr qpcr
+freeze dryer | acfreezedryer
+lyophilizer | acfreezedryer
+speedvac | acvacuumconcentrator
+drying oven | acdryingoven
+oven | acdryingoven
+sonicator | lqsonicator
+ultrasonic bath | acultrasonicbath
+heat block | acthermomixer
+thermomixer | acthermomixer
+volumetric flask | acvolumetricflask
+separatory funnel | acseparatoryfunnel
+sep funnel | acseparatoryfunnel
+hplc vial | acautosamplervial
+autosampler vial | acautosamplervial
+headspace vial | acheadspacevial
+gas cylinder | axcylinder
+
+## analytical chemistry and instruments
+hplc | hplc achplccolumn
+hplc column | achplccolumn
+gas chromatography | acgcsystem msgcms
+gas chromatograph | acgcsystem
+gc | acgcsystem msgcms
+gc-ms | msgcms
+gcms | msgcms
+lc-ms | mslcms
+lcms | mslcms
+lc-ms/ms | mslcms mstriplequad
+mass spectrometer | mslcms msqtof mstriplequad massspec
+mass spectrometry | massspec mslcms
+mass spec | massspec mslcms
+mass spectrum | massspec
+maldi-tof | msmalditof
+maldi | msmalditof msmaldiplate
+icp-ms | msicpms
+nmr | nmr axlowfieldnmr
+nmr spectroscopy | nmr axnmrspectrum
+nmr spectrum | axnmrspectrum
+nmr tube | axnmrtube
+ftir | ftir axatrftir
+infrared spectroscopy | ftir axatrftir
+raman | axraman
+raman spectroscopy | axraman
+x-ray diffraction | xrd
+xrd | xrd
+dynamic light scattering | dls
+uv-vis | spectrophotometer axabsorbance
+absorbance spectrum | axabsorbance
+chromatography | column
+column chromatography | column
+chromatogram | actic msextractedion chromatogram
+tlc | tlc
+thin layer chromatography | tlc
+fplc | acfplc
+solid phase extraction | acspecartridge
+electrospray | mse2spray
+potentiostat | axpotentiostat
+cyclic voltammetry | voltammogram
+calibration curve | axcalibrators
+limit of detection | axdetectionlimit
+internal standard | axinternalstandard
+electronic nose | axenose
+
+## medicine and clinical
+stethoscope | stethoscope
+pill | tablet
+pills | tablet
+tablet | tablet
+capsule | tablet axpharma @Drug capsule
+medicine | tablet pillbottle
+drug | tablet pillbottle @Drug capsule
+pill bottle | pillbottle
+injection | syringe
+vaccine | vaccine
+vaccination | vaccine
+ecg | ecg
+ekg | ecg
+electrocardiogram | ecg
+heartbeat | ecg
+heart rate | heartrate ecg
+scalpel | scalpel
+surgery | operatingtable
+operation | operatingtable
+bandage | bandage
+plaster | bandage cast
+iv bag | ivbag
+iv drip | ivbag
+hospital | hospital
+vial | vial
+ambulance | ambulance
+doctor | doctor
+physician | doctor
+nurse | nurse
+hospital bed | patientbed
+wheelchair | wheelchair
+x-ray | xray
+xray | xray
+chest x-ray | xray
+mri | mri
+mri scanner | mri
+ultrasound | ultrasound
+pet scan | petscan
+blood pressure | bloodpressure bpcuff
+blood pressure cuff | bpcuff
+sphygmomanometer | bpcuff
+inhaler | inhaler
+asthma | inhaler
+diabetes | diabetes
+glucose meter | glucometer
+glucometer | glucometer
+insulin pen | insulinpen
+pacemaker | pacemaker
+stent | stent
+prosthesis | prosthesis
+crutches | crutch
+defibrillator | defibrillator
+ventilator | ventilator
+dialysis | dialysis
+blood transfusion | transfusion
+stitches | suture
+suture | suture
+plaster cast | cast
+prescription | prescription
+radiotherapy | radiotherapy
+radiation therapy | radiotherapy
+chemotherapy | chemo
+chemo | chemo
+obesity | obesity
+overweight | obesity
+first aid | firstaid
+pain | pain
+clinical trial | trial
+randomized controlled trial | trial randomise
+rct | trial randomise
+randomisation | randomise
+randomization | randomise
+placebo | placebo
+informed consent | consent
+ethics approval | ethics
+kaplan-meier | kmcurve @Data plot: Kaplan–Meier survival
+kaplan meier | kmcurve @Data plot: Kaplan–Meier survival
+survival curve | kmcurve @Survival curves @Data plot: Kaplan–Meier survival
+forest plot | forestplot
+roc curve | roc
+dose response | doseresponse
+dose-response curve | doseresponse
+half-life | halflife
+toxicity | toxic
+pregnancy | pregnant
+pregnant | pregnant
+pulse oximeter | pulseoximeter
+spirometry | spirometer
+otoscope | otoscope
+urine test | urinetest
+bmi | bmi
+epidemic | epicurve pandemic
+pandemic | pandemic
+covid | coronavirus
+covid-19 | coronavirus
+sars-cov-2 | coronavirus
+coronavirus | coronavirus
+flu | influenza
+influenza | influenza
+hiv | hiv
+malaria | plasmodium
+tuberculosis | mycobacterium
+antibiotic | antibiotic
+antibiotics | antibiotic
+antibiotic resistance | amr drugresistance
+antimicrobial resistance | amr
+face mask | facemask
+mask | facemask
+hand washing | handwash
+fever | fever
+sepsis | sepsis
+allergy | allergy
+transplant | transplant
+stroke | stroke
+alzheimer's | neurodegeneration tangle amyloid
+alzheimer | neurodegeneration tangle amyloid
+dementia | neurodegeneration
+parkinson's | neurodegeneration lewybody
+heart attack | coronary heart
+heart failure | heartfailure
+atherosclerosis | plaque
+anemia | anaemia
+anaemia | anaemia
+cataract | cataract
+glaucoma | glaucoma
+osteoporosis | osteoporosis
+sarcopenia | sarcopenia
+frailty | frailty
+elderly | elder
+old person | elder
+older adult | elder
+ageing | elder lifespan bioage ageclock
+aging | elder lifespan bioage ageclock
+smoking | smoking
+cigarette | smoking
+alcohol | alcohol
+biopsy | biopsy
+blood draw | blooddraw
+blood test | bloodtube blooddraw crp
+
+## statistics and data
+bar chart | chart @Bar chart (your data)
+bar graph | chart @Bar chart (your data)
+bar plot | chart barerr @Data plot: bar with points
+barplot | chart barerr @Data plot: bar with points
+column chart | chart
+scatter plot | scatter @Scatter (your data) @Data plot: scatter with fit
+scatterplot | scatter @Scatter (your data) @Data plot: scatter with fit
+line graph | lineplot @Line chart (your data)
+line chart | lineplot @Line chart (your data)
+error bars | barerr
+box plot | boxplot @Box plot (your data)
+boxplot | boxplot @Box plot (your data)
+box and whisker plot | boxplot @Box plot (your data)
+histogram | histogram
+pie chart | pie @Pie (your data)
+donut chart | donut
+doughnut chart | donut
+violin plot | violin
+heatmap | heatmap
+heat map | heatmap
+normal distribution | bell
+bell curve | bell
+gaussian | bell
+significance | stars
+p value | pvalue
+p-value | pvalue
+asterisks | stars
+regression | regression
+linear regression | regression
+table | table
+database | database
+venn diagram | venn
+network | graph @Interaction network (STRING-like) @Module network
+edge | graph
+dendrogram | dendrogram
+clustering | dendrogram umap
+confusion matrix | confusionmatrix
+pca | pca
+principal component analysis | pca
+sankey diagram | sankey
+upset plot | upset
+qq plot | qqplot
+time series | timeseries
+stacked bar chart | stackedbar
+bubble chart | bubble
+radar chart | radar
+spider chart | radar
+bayesian | bayes
+meta-analysis | metaanalysis
+systematic review | systematicreview
+cross-validation | crossvalidation
+correlation matrix | corrmatrix
+power analysis | power
+sample size | power fgsamplesize
+volcano plot | volcanoplot
+manhattan plot | manhattan
+gwas | manhattan
+umap | umap
+t-sne | umap
+tsne | umap
+survival analysis | kmcurve @Survival curves
+likert scale | likert
+lorenz curve | lorenzcurve
+gini | lorenzcurve
+flowchart | flowchart
+flow chart | flowchart
+
+## physics
+magnet | magnet
+light bulb | bulb
+lightbulb | bulb
+idea | bulb
+battery | battery
+wave | wave
+sine wave | wave
+prism | prism
+laser | laser
+pendulum | pendulum
+planet | orbit
+telescope | telescope
+spring | spring
+electric circuit | circuit
+radioactive | radioactive
+radiation | radioactive
+lens | lens
+galaxy | galaxy
+comet | comet
+black hole | blackhole
+inclined plane | incline
+pulley | pulley
+lever | lever
+double slit | doubleslit
+photon | photon
+electron | electron
+proton | proton
+neutron | neutron
+atomic nucleus | atomicnucleus
+nuclear fission | fission
+nuclear fusion | nuclearfusion
+lightning | lightning
+aurora | aurora
+eclipse | eclipse
+resistor | resistor
+capacitor | capacitor capsymbol
+inductor | inductor
+diode | diode
+transistor | transistor
+voltmeter | voltmeter
+ammeter | ammeter
+tuning fork | tuningfork
+doppler effect | doppler
+free body diagram | freebody
+newton's cradle | newtonscradle
+buoyancy | buoyancy
+electromagnetic spectrum | emspectrum
+optical fiber | opticalfiber
+optical fibre | opticalfiber
+polariser | polarizer
+polarizer | polarizer
+interferometer | interferometer
+solenoid | solenoid
+electric field | efield
+magnetic field | barmagnet
+standing wave | standingwave
+feynman diagram | feynman
+particle accelerator | synchrotron
+synchrotron | synchrotron
+hysteresis | hysteresis
+
+## chemistry
+molecule | molecule
+molecules | molecule
+atom | atom
+chemical reaction | reaction
+crystal | crystal
+titration | titration
+distillation | distillation
+electrolysis | electrolysis
+atomic orbital | orbital
+phase diagram | phasediagram
+redox | redox
+catalyst | catalyst
+isotope | isotope
+chirality | chirality
+enantiomer | chirality
+benzene | benzene @Benzene ring
+benzene ring | benzene @Benzene ring
+water molecule | h2o
+h2o | h2o
+oxygen | o2 oxygen
+co2 | co2 co2mol
+carbon dioxide | co2 co2mol
+polymer | polymer
+nanoparticle | nanoparticle
+nanoparticles | nanoparticle
+micelle | micelle
+crystal lattice | lattice
+periodic table | periodictable @Element tile
+bohr model | bohratom
+hydrogen bond | hbond
+covalent bond | covalentbond
+ionic bond | ionicbond
+fullerene | fullerene
+buckyball | fullerene
+graphene | graphene
+carbon nanotube | nanotube
+quantum dots | quantumdot
+energy diagram | energydiagram
+ic50 | ic50
+ec50 | ic50
+ld50 | ld50
+galvanic cell | galvanic
+fuel cell | fuelcell
+lithium-ion battery | liion
+reflux | reflux
+jablonski diagram | jablonski
+chemical structure | @Structure (draw / SMILES) molecule
+caffeine | @Caffeine
+
+## computing and ai
+computer | laptop monitor
+laptop | laptop
+pc | laptop monitor
+gear | gear
+settings | gear
+cog | gear gears
+neural network | neuralnet
+deep learning | neuralnet
+ai | sparkle chip neuralnet
+artificial intelligence | sparkle chip neuralnet
+machine learning | neuralnet
+robot | robot
+server | server
+code | code
+programming | code
+decision tree | dtree
+terminal | terminal
+command line | terminal
+document | file
+file | file
+camera | camera
+binary | binary
+bug | bug
+keyboard | keyboard
+smartphone | smartphone
+phone | smartphone
+mobile phone | smartphone
+monitor | monitor
+screen | monitor
+usb stick | usb
+git | gitbranch repository
+github | repository gitbranch
+gpu | gpu
+graphics card | gpu
+qubit | qubit
+quantum computing | qubit
+transformer | attention
+dataset | dataset
+reinforcement learning | reinforcement
+random forest | axrandomforest
+support vector machine | axsvm
+convolutional neural network | axcnn
+cnn | axcnn
+
+## earth and climate
+sun | sun
+moon | moon
+earth | globe
+globe | globe
+world | globe
+water | water
+fire | fire
+flame | fire
+recycling | recycle
+snowflake | snowflake
+snow | snowflake
+mountain | mountain
+volcano | volcano
+rock layers | strata
+fossil | fossil
+fossils | fossil
+earthquake | earthquake
+iceberg | iceberg
+map | map
+tornado | tornado
+climate change | globalwarming
+global warming | globalwarming
+deforestation | deforestation
+carbon cycle | carboncycle
+water cycle | watercycle
+hurricane | hurricane
+rainbow | rainbow
+wind | wind
+wildfire | wildfire
+forest fire | wildfire
+drought | drought
+flood | flood
+glacier | glacier
+biodiversity | biodiversity
+microplastics | microplastics
+plastic pollution | microplastics
+ocean acidification | oceanacid
+permafrost | permafrost
+wetland | wetland
+rainforest | rainforest
+desert | desert
+river | river
+tsunami | tsunami
+soil | soilprofile soilcore
+lake | lake
+ocean | openocean
+sea | openocean
+cave | cave
+nitrogen cycle | nitrogencycle
+sulphur cycle | sulfurcycle
+sulfur cycle | sulfurcycle
+greenhouse gas | ghgflux co2
+air pollution | pollution airquality
+
+## society and economics
+people | people
+crowd | people
+population | people pyramid
+survey | survey
+questionnaire | survey
+coin | coin
+money | coin banknote moneybag
+cash | banknote
+bank | bank
+handshake | handshake
+voting | ballot
+election | ballot
+population pyramid | pyramid
+city | city
+house | house
+home | house
+education | gradcap school
+graduation | gradcap
+law | gavel
+megaphone | megaphone
+newspaper | newspaper
+scientist | scientist
+researcher | scientist fgresearcher
+student | student
+family | family
+presentation | presentation
+poster | poster
+peer review | peerreview
+open access | openaccess
+email | email
+e-mail | email
+deadline | deadline
+checklist | checklist
+to-do list | checklist
+contract | contract
+certificate | certificate
+grant | grant
+funding | grant
+conference | conference
+journal article | journal
+paper | journal file
+citation | citation
+thesis | thesis
+dissertation | thesis
+lab meeting | labmeeting
+collaboration | collaboration
+teamwork | collaboration
+mentor | mentor
+preprint | preprint
+patent | patent
+factory | factory
+industry | factory
+school | school
+microphone | microphone
+shop | shop
+inflation | inflation
+unemployment | unemployment
+price | pricetag
+credit card | creditcard
+gdp | gdpgrowth
+stock market | stockchart
+supply and demand | supplydemand
+economy | gdpgrowth stockchart supplydemand
+migration | humanmigration birdmigration
+
+## engineering, energy and transport
+wrench | wrench
+spanner | wrench
+hammer | hammer
+screw | nutbolt
+nut and bolt | nutbolt
+caliper | caliper
+blueprint | blueprint
+bridge | bridge
+valve | valve
+3d printer | printer3d
+3d printing | printer3d
+conveyor belt | conveyor
+hard hat | helmet
+turbine | turbine
+electric motor | motor
+gears | gears
+circuit board | pcb
+pcb | pcb
+solar panel | solarpanel
+solar energy | solarpanel
+wind turbine | windturbine
+plug | plug
+led | led
+antenna | antenna
+wifi | wifi
+dam | dam
+power line | powertower
+electricity | plug powertower lightning
+car | car
+truck | truck
+lorry | truck
+bicycle | bicycle
+bike | bicycle
+airplane | airplane
+aeroplane | airplane
+plane | airplane
+ship | ship
+boat | ship
+train | train
+rocket | rocket
+satellite | satellite
+drone | drone
+
+## ecology, agriculture and field work
+tractor | tractor
+farm | barn tractor cropfield
+greenhouse | greenhouse
+seedling | sprout
+food web | foodweb
+food chain | foodweb
+paw print | pawprint
+feather | feather
+nest | nest
+pollination | pollination
+predator prey | predatorprey
+irrigation | irrigation
+pesticide | pesticide
+crop field | cropfield
+camera trap | cameratrap
+quadrat | quadrat
+transect | transect
+compost | compost
+eutrophication | eutrophication
+algal bloom | algalbloom
+
+## mind, food and sport
+mind | headmind
+psychology | headmind
+eeg | eeg
+happy | happy
+smiley | happy
+sad | sad
+sleep | bed
+interview | interview
+meditation | meditation
+mindfulness | meditation
+fatigue | fatigue
+tired | fatigue
+apple | apple
+food | forkknife apple
+meal | forkknife
+diet | forkknife mediterraneandiet ketogenic
+coffee | coffee
+water bottle | waterbottle
+dumbbell | dumbbell
+weights | dumbbell
+exercise | runner dumbbell treadmill
+running | runner
+jogging | runner
+body weight | weightscale
+carrot | carrot
+vegetables | broccoli carrot
+bread | bread
+milk | milk
+egg | egg
+eggs | egg
+meat | meat
+sugar | sugar
+salt | salt
+calories | calories
+swimming | swimming
+keto diet | ketogenic
+dietary fibre | fibre
+dietary fiber | fibre
+fasting | fasting timerestricted
+
+## symbols, generic shapes and arrows
+clock | clock
+time | clock hourglass stopwatch
+magnifying glass | magnifier
+search | magnifier
+target | target
+bullseye | target
+question mark | question
+warning | warning
+caution | warning
+info | info
+information | info
+help | info
+shield | shield
+lock | lock
+padlock | lock
+key | key
+calendar | calendar
+date | calendar
+location | pin
+map pin | pin
+flag | flag
+star | star
+puzzle | puzzle
+trophy | trophy
+award | trophy
+cycle | loop cycle3
+trend | trend
+increase | trend scaleup fgincrease
+decrease | decline fgdecrease
+timeline | timeline
+link | link
+filter | filter
+layers | layers
+shuffle | shuffle
+share | share
+thumbs up | thumbsup
+like | thumbsup
+thumbs down | thumbsdown
+bookmark | bookmark
+notification | bellicon
+comparison | compare
+versus | compare
+black box | blackbox
+decision | decision
+speech bubble | speechbubble chat
+cube | cube
+sphere | sphere
+dice | dice
+ruler | ruler
+compass | compass compassrose
+calculator | calculator
+arrow | @Arrow
+arrows | @Arrow
+two-way arrow | @Two-way arrow
+inhibition | @Inhibition ⊣
+circle | @Circle
+rectangle | @Rectangle
+square | @Rectangle
+triangle | @Triangle
+hexagon | benzene @Hexagon
+
+## mathematics
+sum | sigma
+sigma | sigma
+integral | integral
+pi | pi
+infinity | infinity
+function plot | func @Function plot
+matrix | matrix
+vectors | vector
+3d axes | axes
+coordinate system | axes @Coordinate grid
+derivative | derivative
+area under the curve | integralarea
+auc | integralarea roc
+fractal | fractal
+
+## misspellings
+mitocondria | mito
+microscpe | microscope
+centrifudge | centrifuge
+pipete | pipette
+erlenmayer flask | flask
+chromotography | column
+antibdy | antibody
+eppendorff | eppendorf
+thermometre | thermometer
+cytomtery | flowcytometer
+astrocite | astrocyte
+ribosme | ribosome
+seqeuncing | sequencer reads
+spectrometr | massspec mslcms
+bacterias | bacterium
+zebrafsih | fish
+hemocytomter | hemocytometer
+neutrofil | neutrophil
+glucose meeter | glucometer
+stethescope | stethoscope
+
+## more techniques and assays
+western blot | westernblot
+western | westernblot
+immunoblot | westernblot
+elisa | elisa
+gel electrophoresis | gel
+agarose gel | gel
+sds-page | gel westernblot
+sequencing | sequencer reads nanopore
+ngs | sequencer reads
+rna-seq | reads sequencer
+single cell sequencing | singlecell
+scrna-seq | singlecell
+chip-seq | chipseq
+atac-seq | atacseq
+flow cytometry | flowcytometer
+facs | flowcytometer
+qpcr | qpcr
+rt-qpcr | qpcr
+real-time pcr | qpcr
+patch clamp | patchclamp
+optogenetics | optogenetics
+transfection | transfection
+wound healing assay | woundassay
+scratch assay | woundassay
+calcium imaging | calciumimaging
+spatial transcriptomics | spatialomics
+microarray | microarray
+x-ray crystallography | crystallography
+immunohistochemistry | ihc
+ihc | ihc
+immunofluorescence | immunofluorescence
+fish probe | fishprobe
+morris water maze | watermaze
+elevated plus maze | plusmaze
+rotarod | rotarod
+open field | openfield
+serial dilution | serialdilution
+growth curve | growthcurve
+streak plate | streakplate
+colony counting | colonycounter colonies
+cell counting | hemocytometer cellcounter
+cell viability | viability
+mtt assay | viability
+phylogenetic tree | phylotree
+16s rrna sequencing | amplicon16s
+metagenomics | metagenome
+seahorse | mitostress
+image segmentation | cellsegment
+organ on a chip | organchip
+fmri | fmri
+pet | petscan
+electroporation | electroporation
+microinjection | microinjection
+gram stain | gramstain
+h&e | hestain
+h&e staining | hestain
+tunel | tunel
+brdu | edu
+ki67 | ki67
+beta-gal staining | sabgal
+
+## more lab slang, earth science, social science, economics and computing
+pipette tip | tipbox
+tips | tipbox
+-20 freezer | freezer
+stir bar | stirrer
+gel box | geltank
+power pack | powersupply
+tlc plate | tlc
+sediment core | sedimentcorer
+rock | strata
+lava | volcano
+magma | volcano
+groundwater | aquifer
+well water | aquifer
+tide pool | tidepool
+seismic | seismograph earthquake
+opinion poll | opinionpoll
+poll | opinionpoll
+census | household
+qualitative research | qualcoding interview
+gender | sexsymbols
+male and female | sexsymbols
+rural | village
+urban | city
+inequality | lorenzcurve
+exchange rate | currencyexchange
+savings | piggybank
+loan | gqloan bank
+labour market | unemployment
+labor market | unemployment
+shopping | cart
+retail | shop marketstall
+algorithm | flowchart
+cloud computing | axcloudcompute cloud
+data storage | database server
+big data | database dataset
+cpu | chip
+processor | chip
+internet | wifi globe
+wireless | wifi
+encryption | lock
+password | key lock
+debugging | bug
+version control | gitbranch repository
+spreadsheet | table gqspreadsheet
+markov chain | markov
+sorting algorithm | sorting
+quantum computer | qubit
+chatbot | gqchatbot chat robot
+large language model | attention
+
+## no icon (kept out of the counts; listed so later rounds can draw them)
+# buchner funnel, ct scan, centrifuge tube rack (no separate icon), dna gel ladder, pipette tip (single), forceps, tweezers, meiosis, chloroform, weather, rain

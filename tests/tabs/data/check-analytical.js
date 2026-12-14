@@ -50,6 +50,9 @@ module.exports = async (page, ctx, { shot }) => {
   page.setDefaultTimeout(10000);
   const open = async name => { await ev(() => window.__sdtWorkspace.list()); await settle(500); await q('[data-n="' + name + '"] button[data-do="open"]').click(); await page.waitForSelector('.dw[data-set="' + name + '"]', { timeout: 10000 }); await settle(500); };
   const placedObj = i => ev(i => { const A = window.__sdtWorkspace.A(), p = A.placed[i]; return p ? fig.get().objects.find(x => x.id === p.element) || null : null; }, i);
+  // (round wrap) a panel that is redrawn a moment later (a placed plot that follows logs a step, which redraws the panel) detaches the element
+  // being scrolled to on a busy machine: scroll to the new one (3 more tries); any other error still ends the check
+  const see = async s => { for (let i = 0; ; i++) { try { await q(s).scrollIntoViewIfNeeded({ timeout: 5000 }); return; } catch (e) { if (i >= 3 || !/not attached|detached/i.test(String(e))) throw e; await settle(300); } } };
   const prom = async v => { const f = q('input[data-trace="prom"]'); await f.fill(String(v)); await f.press('Tab'); await settle(600); };
   try {
     await page.evaluate(() => { try { localStorage.setItem('fig.tab.workspace.view', 'all'); } catch (e) { /* none */ } });   // (item 87, round 3) these steps are on All options; check-calm.js covers the guided view
@@ -61,7 +64,7 @@ module.exports = async (page, ctx, { shot }) => {
     const rd = await q('[data-trace-read]').textContent().catch(() => '');
     ok('a chromatogram read as a trace, in one sentence', rd === 'A trace: 3 samples (sample_a, sample_b, sample_c) over retention_time_min, with B_pct as a second axis (a gradient).', rd);
     ok('…not asked (the x is told by its name); no Two measurements panel; the plot suggested first is the trace; the jump bar names Trace', (await q('[data-ask="trace"]').count()) === 0 && (await q('[data-pan="xy"]').count()) === 0 && (await q('[data-sug="best"] li').first().getAttribute('data-kind')) === 'trace' && (await q('.dw-jump [data-jump="trace"]').count()) === 1);
-    ok('…the panel lists what is not there yet (the SD of y-intercepts, PCA, DIN 32645 …)', /LOD and LOQ from the standard deviation of y-intercepts;.*; PCA;.*limits by DIN 32645 or by signal-to-noise\.$/.test(await q('[data-trace="not-yet"] p').textContent()));
+    ok('…the panel lists what is not there yet (the SD of y-intercepts, a library match score for spectra, DIN 32645 …)', /LOD and LOQ from the standard deviation of y-intercepts;.*; a library match score for spectra;.*limits by DIN 32645 or by signal-to-noise\.$/.test(await q('[data-trace="not-yet"] p').textContent()));
     await prom(REF.chromatogram.prominence);
     const rows = await q('[data-trace-peaks] tbody tr').evaluateAll(t => t.map(r => [...r.children].map(c => c.textContent)));
     const want = []; for (const [nm, L] of Object.entries(REF.chromatogram.samples)) for (const p of L) want.push([nm, N(p.x), N(p.height), N(p.prom)]);
@@ -86,7 +89,7 @@ module.exports = async (page, ctx, { shot }) => {
     const o2 = await placedObj(0), cap = await q('[data-caption="trace"]').textContent();
     ok('the placed trace follows: stacked, peaks at 200', o2.layout === 'stack' && o2.peakProm === '200', { layout: o2.layout, p: o2.peakProm });
     ok('…its legend text says the offset and the peak rule', /^Lines: 3 traces \(sample_a, sample_b, sample_c\) over retention_time_min; stacked: each trace drawn [0-9.]+ higher than the one before \(the y axis reads true for the first only\); labels: the retention_time_min of each local maximum with a prominence of at least 200 \(the rule of SciPy’s find_peaks\); dashed: B_pct on the right axis\.$/.test(cap), cap);
-    await q('[data-relplot="trace"]').scrollIntoViewIfNeeded(); await shot('trace-lc');
+    await see('[data-relplot="trace"]'); await shot('trace-lc');
 
     // ---------- (slice 3) a processing step on the chromatogram ----------
     await prom(50);
@@ -116,14 +119,14 @@ module.exports = async (page, ctx, { shot }) => {
     const r2 = await q('[data-trace-peaks] tbody tr').evaluateAll(t => t.map(r => r.children[1].textContent)), w2 = []; for (const L of Object.values(REF.ftir.samples)) for (const p of L) w2.push(N(p.x));
     ok('its peaks at a prominence of 0.05 = scipy.signal.find_peaks (14)', JSON.stringify(r2) === JSON.stringify(w2), { r2, w2 });
 
-    await q('[data-relplot="trace"]').scrollIntoViewIfNeeded(); await shot('trace-ir');
+    await see('[data-relplot="trace"]'); await shot('trace-ir');
 
     // ---------- the long form ----------
     await open(SETS.lo);
     const rd3 = await q('[data-trace-read]').textContent();
     ok('the long form (time_s, intensity, run) read with its 2 samples', rd3 === 'A trace: intensity of 2 samples (run_1, run_2, in run) over time_s.', rd3);
-    await q('[data-relplot="trace"]').scrollIntoViewIfNeeded(); await shot('trace-long');
-    await open(SETS.lc); await q('[data-pan="trace"]').scrollIntoViewIfNeeded(); await narrow('the trace panel');
+    await see('[data-relplot="trace"]'); await shot('trace-long');
+    await open(SETS.lc); await see('[data-pan="trace"]'); await narrow('the trace panel');
 
     // ---------- (slice 2) a calibration curve with LOD and LOQ ----------
     await open(CAL);
@@ -159,8 +162,8 @@ module.exports = async (page, ctx, { shot }) => {
     await page.waitForFunction(i => { const A = window.__sdtWorkspace.A(), o = fig.get().objects.find(x => x.id === A.placed[i].element); return o && o.lim === 'resid'; }, pi, { timeout: 8000 }).catch(() => {});
     ok('Undo goes back to the residual SD, and the placed plot with it', ((await A()).state.cal || {}).sig === 'resid' && (await placedObj(pi)).lim === 'resid');
     ok('…the file in data/ is unchanged byte for byte', fs.readFileSync(path.join(DATA, 'data', CAL)).equals(fs.readFileSync(path.join(__dirname, RC.madeUp.set))));
-    await q('[data-relplot="calib"]').scrollIntoViewIfNeeded(); await shot('calibration');
-    await q('[data-pan="cal"]').scrollIntoViewIfNeeded(); await narrow('the calibration panel');
+    await see('[data-relplot="calib"]'); await shot('calibration');
+    await see('[data-pan="cal"]'); await narrow('the calibration panel');
 
     // ---------- (slice 3) a mass spectrum: sticks, the mirror plot ----------
     await open(MS);
@@ -195,8 +198,8 @@ module.exports = async (page, ctx, { shot }) => {
     await page.waitForFunction(i => { const A = window.__sdtWorkspace.A(), o = fig.get().objects.find(x => x.id === A.placed[i].element); return o && o.mirror === true && o.yrel === 'rel'; }, si, { timeout: 8000 }).catch(() => {});
     ok('Undo twice: the mirror plot, relative, in the panel and in the figure', (await placedObj(si)).mirror === true && (await placedObj(si)).yrel === 'rel' && (await q('select[aria-label="Spectrum drawn below"]').count()) === 1);
     ok('…the file in data/ is unchanged byte for byte', fs.readFileSync(path.join(DATA, 'data', MS)).equals(fs.readFileSync(path.join(__dirname, RS.msWide.set))));
-    await q('[data-relplot="stick"]').scrollIntoViewIfNeeded(); await shot('spectrum-mirror');
-    await q('[data-pan="spec"]').scrollIntoViewIfNeeded(); await narrow('the mass spectrum panel');
+    await see('[data-relplot="stick"]'); await shot('spectrum-mirror');
+    await see('[data-pan="spec"]'); await narrow('the mass spectrum panel');
 
     // ---------- (slice 3) a matrix: the heat map ----------
     await open(GC);
@@ -220,8 +223,8 @@ module.exports = async (page, ctx, { shot }) => {
     await q('input[data-mat="trans"]').check(); await settle(600); await follow(hi, 'o.htrans === true');
     ok('rows along x: the placed plot follows, the axis labels swap', (await placedObj(hi)).htrans === true && (await placedObj(hi)).xlabel === 'retention time (s)' && (await placedObj(hi)).ylabel === 'drift time (ms)');
     ok('…the file in data/ is unchanged byte for byte', fs.readFileSync(path.join(DATA, 'data', GC)).equals(fs.readFileSync(path.join(__dirname, RS.gcims.set))));
-    await q('[data-relplot="heat"]').scrollIntoViewIfNeeded(); await shot('heatmap');
-    await q('[data-pan="mat"]').scrollIntoViewIfNeeded(); await narrow('the matrix panel');
+    await see('[data-relplot="heat"]'); await shot('heatmap');
+    await see('[data-pan="mat"]'); await narrow('the matrix panel');
 
     // ---------- (D24, 2026-12-05) a matrix whose column headers are names: a quiet button, never automatic ----------
     const NM = 'made-up-named-matrix.csv', NMT = 'gene,ctrl_1,ctrl_2,treated_1,treated_2\nmadeup_a,1.2,1.4,3.1,2.9\nmadeup_b,0.4,0.5,0.6,\nmadeup_c,2.2,2.0,0.9,1.1\nmadeup_d,1.0,1.1,1.0,0.9\nmadeup_e,3.3,3.0,4.2,4.4\nmadeup_f,0.1,0.2,0.1,0.3\n';
@@ -239,7 +242,7 @@ module.exports = async (page, ctx, { shot }) => {
     ok('D24: "Not a heat map" takes it back to the offer', (await q('[data-pan="mat"]').count()) === 0 && (await q('button[data-do="mat-on"]').count()) === 1);
     await q('button[data-do="undo"]').click(); await settle(600);
     ok('D24: Undo: the heat map again; the file in data/ is unchanged byte for byte', (await q('[data-pan="mat"]').count()) === 1 && fs.readFileSync(path.join(DATA, 'data', NM), 'utf8') === NMT);
-    await q('[data-pan="mat"]').scrollIntoViewIfNeeded(); await shot('heatmap-named');
+    await see('[data-pan="mat"]'); await shot('heatmap-named');
   } catch (e) { ok('the steps ran to the end', false, String(e && e.stack || e).slice(0, 600)); }
   const failed = steps.filter(s => !s.pass).map(s => s.name);
   return { pass: !failed.length, passed: steps.length - failed.length, of: steps.length, failed, steps };

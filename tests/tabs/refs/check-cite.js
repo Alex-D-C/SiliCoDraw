@@ -53,8 +53,8 @@ module.exports = async (page, ctx, t) => {
     // 2. the ▾ menu: the poster this window worked in before, not open now: opened, then cited there
     await step('the ▾ menu lists the poster as “Open “zz-poster” and cite there”, then “Open a figure or document…”', async () => { const m = await menu(); return { pass: m.includes('Open “zz-poster” and cite there') && m[m.length - 1] === 'Open a figure or document…' && !m.some(x => /zz-deck/.test(x)), got: m }; });
     await step('…it opens the poster and places the citation once it is read (with Undo)', async () => {
-      await pick('Open “zz-poster” and cite there'); await ready(page, 'zz-poster.json'); await until(page, () => fig.list().some(o => o.type === 'text' && /Quillfeather/.test(o.text || '')), null, 15000); await wait(400);
-      const c = await cites(), tx = await toast(); return { pass: c.length === 1 && /Cited in “zz-poster”/.test(tx) && /Undo/.test(tx), got: { c, tx } }; });
+      await pick('Open “zz-poster” and cite there'); await ready(page, 'zz-poster.json'); await until(page, () => scene.objects.some(o => o.type === 'text' && Array.isArray(o.cite) && o.cite.length), null, 15000); await wait(400);
+      const c = await cites(), tx = await toast(); return { pass: c.length === 1 && c[0].text === '[1]' && /Cited in “zz-poster”/.test(tx) && /Undo/.test(tx), got: { c, tx } }; });   // (item 116) on a poster in the poster's style: Numbered [1] for one without citations
     // 3. a poster open: the button says poster
     await openRefs();
     await step('the poster open: “Cite in the poster “zz-poster””, and a second citation is placed', async () => { const b = await btn('Brandt'), tx = await b.innerText(); await b.click(); await wait(700); const c = await cites(); return { pass: tx === 'Cite in the poster “zz-poster”' && c.length === 2, got: { tx, c } }; });

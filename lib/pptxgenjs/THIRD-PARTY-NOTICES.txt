@@ -1,0 +1,45 @@
+Third-party notices for lib/pptxgenjs/pptxgen.bundle.js
+
+pptxgen.bundle.js (PptxGenJS 3.12.0, MIT, see LICENSE in this folder) bundles JSZip 3.5.0 (see LICENSE-jszip.md) and pako 1.0 (see
+LICENSE-pako). JSZip's browser build brings four more small packages along, which carry no license comment inside the file. They were found
+in the file itself on 2026-12-09: core-js by its own version and copyright string ("2.6.11", "© 2019 Denis Pushkarev (zloirock.ru)"), lie
+and immediate by their module names and code (JSZip requires "lie", and lie requires "immediate"), set-immediate-shim by its module name and
+its one line of code. All four are MIT licensed. The versions in brackets are the ones JSZip 3.5.0's declared ranges give.
+Written on 2026-12-09 on a computer without network access, from the file and from what is known of these packages, not copied from their
+published LICENSE files. Checked on 2026-12-10, still offline, against the copies this computer has: core-js's holder matches the string in
+the file and the copyright file of the Debian package of core-js 3.33.2 ("2014-2022, Denis Pushkarev"; the years of 2.6.11 itself could not be
+seen); set-immediate-shim's line matches the copyright file of the Debian package of set-immediate-shim 2.0.0 word for word (1.0.1 itself is
+not here). On 2026-12-10 the lines of lie 3.3.0, immediate 3.0.6 and core-js 2.6.11 were compared with those package versions' license files
+on the npm registry: all three match word for word (core-js: "2014-2019 Denis Pushkarev").
+
+core-js 2.6.11 (https://github.com/zloirock/core-js), MIT:
+  Copyright (c) 2014-2019 Denis Pushkarev
+
+lie 3.3.0 (https://github.com/calvinmetcalf/lie), MIT:
+  Copyright (c) 2014-2018 Calvin Metcalf, Jordan Harband
+
+immediate 3.0.6 (https://github.com/calvinmetcalf/immediate), MIT:
+  Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, Domenic Denicola, Brian Cavalier
+
+set-immediate-shim 1.0.1 (https://github.com/sindresorhus/set-immediate-shim), MIT:
+  Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+
+The MIT License, under which each of the four is published:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

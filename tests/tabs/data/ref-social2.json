@@ -1,0 +1,1786 @@
+{
+ "about": "Made by make-ref-social2.py (pandas, NumPy, SciPy); made-up data; do not edit by hand.",
+ "software": {
+  "python": "3.14.4",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2"
+ },
+ "likert": {
+  "csv": "respondent,arm,weight,trust_local_news,trust_scientists,trust_parliament,trust_neighbors,trust_social_media\nP001,control,1.967,Neither agree nor disagree,Agree,Disagree,Agree,Disagree\nP002,program,2.596,Agree,Disagree,Disagree,Strongly agree,Neither agree nor disagree\nP003,control,2.283,Neither agree nor disagree,Agree,Disagree,Neither agree nor disagree,Disagree\nP004,program,2.122,Agree,Strongly agree,Disagree,Strongly agree,Neither agree nor disagree\nP005,control,1.221,Agree,Agree,Agree,Neither agree nor disagree,Disagree\nP006,program,0.835,Strongly disagree,Neither agree nor disagree,Strongly disagree,Agree,Neither agree nor disagree\nP007,control,0.435,Neither agree nor disagree,Strongly agree,Disagree,Neither agree nor disagree,Strongly disagree\nP008,program,1.203,Agree,Strongly agree,,Disagree,Neither agree nor disagree\nP009,control,1.652,Disagree,Neither agree nor disagree,Disagree,Neither agree nor disagree,Strongly disagree\nP010,program,2.486,Strongly agree,Agree,Agree,Agree,Strongly disagree\nP011,control,0.601,Neither agree nor disagree,Agree,Disagree,Disagree,Neither agree nor disagree\nP012,program,1.673,Agree,Neither agree nor disagree,Disagree,Neither agree nor disagree,Disagree\nP013,control,1.581,Neither agree nor disagree,Disagree,Agree,Disagree,Disagree\nP014,program,0.371,Neither agree nor disagree,Strongly agree,Disagree,Strongly agree,Disagree\nP015,control,0.831,Disagree,Agree,Neither agree nor disagree,Disagree,Neither agree nor disagree\nP016,program,0.888,Neither agree nor disagree,Neither agree nor disagree,Disagree,Agree,Strongly disagree\nP017,control,1.208,Disagree,Strongly agree,Disagree,Neither agree nor disagree,Strongly disagree\nP018,program,0.542,Agree,Strongly agree,Disagree,Strongly agree,Neither agree nor disagree\nP019,control,2.152,Strongly agree,Agree,Disagree,Neither agree nor disagree,Disagree\nP020,program,0.801,Agree,Agree,Agree,Strongly agree,Disagree\nP021,control,0.887,Disagree,Neither agree nor disagree,Disagree,Strongly agree,Strongly disagree\nP022,program,1.646,Disagree,Agree,Neither agree nor disagree,Agree,Agree\nP023,control,0.969,Disagree,Strongly agree,Strongly disagree,Agree,Strongly disagree\nP024,program,0.476,Disagree,Neither agree nor disagree,Disagree,Agree,Disagree\nP025,control,2.026,Strongly disagree,Strongly agree,Strongly disagree,Strongly agree,Strongly disagree\nP026,program,1.637,Agree,Agree,Neither agree nor disagree,Agree,Neither agree nor disagree\nP027,control,1.787,Strongly disagree,Strongly agree,Strongly disagree,Neither agree nor disagree,Disagree\nP028,program,1.784,Neither agree nor disagree,Agree,Neither agree nor disagree,Neither agree nor disagree,Disagree\nP029,control,1.092,Disagree,Strongly agree,Agree,Agree,Disagree\nP030,program,1.691,Strongly agree,Strongly agree,Strongly disagree,Strongly agree,Neither agree nor disagree\nP031,control,1.712,Neither agree nor disagree,Strongly agree,Strongly disagree,Agree,Neither agree nor disagree\nP032,program,2.118,Agree,Neither agree nor disagree,Strongly agree,Strongly agree,Disagree\nP033,control,2.296,Strongly agree,Strongly agree,Neither agree nor disagree,Neither agree nor disagree,Disagree\nP034,program,1.805,Strongly disagree,Strongly agree,Disagree,Agree,Disagree\nP035,control,0.523,Neither agree nor disagree,Agree,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree\nP036,program,1.815,Neither agree nor disagree,Agree,Strongly disagree,Strongly agree,Neither agree nor disagree\nP037,control,2.37,Strongly disagree,Agree,Strongly disagree,Strongly agree,Neither agree nor disagree\nP038,program,2.005,Agree,Neither agree nor disagree,Disagree,Neither agree nor disagree,Disagree\nP039,control,1.139,Strongly disagree,Disagree,Strongly agree,Neither agree nor disagree,Neither agree nor disagree\nP040,program,0.53,Neither agree nor disagree,Strongly agree,Neither agree nor disagree,Disagree,Disagree\nP041,control,1.067,Neither agree nor disagree,Strongly agree,,Strongly agree,Neither agree nor disagree\nP042,program,1.981,Agree,Agree,Disagree,Disagree,Disagree\nP043,control,1.289,Neither agree nor disagree,Strongly agree,Strongly disagree,Disagree,Disagree\nP044,program,0.763,Disagree,Strongly agree,Neither agree nor disagree,Agree,Disagree\nP045,control,1.467,Neither agree nor disagree,Strongly agree,Strongly disagree,Agree,Strongly disagree\nP046,program,2.558,Agree,Agree,Disagree,Agree,Neither agree nor disagree\nP047,control,0.389,Neither agree nor disagree,Strongly agree,Disagree,Disagree,Disagree\nP048,program,1.887,Neither agree nor disagree,Disagree,Strongly disagree,Neither agree nor disagree,Disagree\nP049,control,1.163,Disagree,Strongly agree,Neither agree nor disagree,Agree,Neither agree nor disagree\nP050,program,2.413,Neither agree nor disagree,Agree,Disagree,Agree,Strongly disagree\nP051,control,0.643,Agree,Agree,Strongly disagree,Strongly agree,Disagree\nP052,program,0.318,Agree,Neither agree nor disagree,Disagree,Neither agree nor disagree,Agree\nP053,control,0.953,Disagree,Strongly disagree,Neither agree nor disagree,Agree,Neither agree nor disagree\nP054,program,0.463,Agree,Strongly agree,Neither agree nor disagree,Neither agree nor disagree,Disagree\nP055,control,1.291,Disagree,Strongly agree,Disagree,Strongly agree,Strongly disagree\nP056,program,0.619,Neither agree nor disagree,Strongly agree,Disagree,Neither agree nor disagree,Strongly disagree\nP057,control,1.101,Agree,Strongly agree,Strongly disagree,Agree,Disagree\nP058,program,1.2,Strongly agree,Agree,Neither agree nor disagree,Strongly agree,Neither agree nor disagree\nP059,control,1.425,Neither agree nor disagree,Strongly agree,Disagree,Strongly agree,Strongly disagree\nP060,program,0.998,Strongly agree,Strongly agree,Agree,Agree,Disagree\nP061,control,2.419,Neither agree nor disagree,Strongly agree,Agree,Agree,Neither agree nor disagree\nP062,program,0.386,Agree,Neither agree nor disagree,Disagree,Neither agree nor disagree,Neither agree nor disagree\nP063,control,0.427,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree,Agree,Strongly disagree\nP064,program,1.924,Strongly agree,Neither agree nor disagree,Strongly agree,Neither agree nor disagree,Disagree\nP065,control,0.387,Neither agree nor disagree,Neither agree nor disagree,Disagree,Disagree,Strongly disagree\nP066,program,0.503,Neither agree nor disagree,Strongly disagree,Neither agree nor disagree,Strongly agree,Disagree\nP067,control,0.799,Neither agree nor disagree,Strongly agree,Strongly disagree,Strongly agree,Disagree\nP068,program,1.428,Neither agree nor disagree,Agree,Neither agree nor disagree,Strongly agree,Disagree\nP069,control,2.181,Strongly agree,Agree,Strongly disagree,Neither agree nor disagree,Neither agree nor disagree\nP070,program,2.561,Agree,Neither agree nor disagree,Disagree,Agree,Strongly disagree\nP071,control,2.157,Strongly disagree,Agree,Neither agree nor disagree,Disagree,Disagree\nP072,program,2.118,Strongly disagree,Strongly agree,Neither agree nor disagree,Agree,Strongly disagree\nP073,control,2.37,Agree,Agree,Disagree,Neither agree nor disagree,Disagree\nP074,program,1.621,Agree,Strongly disagree,Disagree,Disagree,Neither agree nor disagree\nP075,control,1.545,Agree,Strongly agree,Neither agree nor disagree,Disagree,Agree\nP076,program,1.578,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Agree,Strongly disagree\nP077,control,1.935,Neither agree nor disagree,Agree,Strongly disagree,Strongly agree,Strongly disagree\nP078,program,1.597,Disagree,Strongly agree,Agree,Strongly agree,Disagree\nP079,control,2.181,Agree,Strongly agree,Disagree,Disagree,Strongly disagree\nP080,program,1.554,Neither agree nor disagree,Neither agree nor disagree,Disagree,Strongly agree,Neither agree nor disagree\nP081,control,1.202,Strongly disagree,Agree,Disagree,Disagree,Strongly disagree\nP082,program,0.772,Disagree,Agree,Agree,Neither agree nor disagree,Strongly disagree\nP083,control,2.34,Neither agree nor disagree,Neither agree nor disagree,Disagree,Neither agree nor disagree,Strongly disagree\nP084,program,2.111,Agree,Strongly agree,Agree,Neither agree nor disagree,Strongly disagree\nP085,control,0.999,Disagree,Disagree,Agree,Neither agree nor disagree,Disagree\nP086,program,2.361,Disagree,Neither agree nor disagree,Agree,Neither agree nor disagree,Strongly disagree\nP087,control,1.16,Disagree,Agree,Agree,Neither agree nor disagree,Strongly disagree\nP088,program,0.683,Neither agree nor disagree,Agree,Neither agree nor disagree,Strongly agree,Neither agree nor disagree\nP089,control,0.465,Neither agree nor disagree,Strongly agree,Neither agree nor disagree,Agree,Agree\nP090,program,2.407,Disagree,Strongly agree,Strongly disagree,Disagree,Strongly disagree\nP091,control,1.257,Disagree,Agree,Disagree,Agree,Disagree\nP092,program,1.404,Agree,Strongly agree,Strongly disagree,Strongly agree,Strongly disagree\nP093,control,2.054,Disagree,Agree,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree\nP094,program,1.339,Agree,Neither agree nor disagree,Agree,Agree,Agree\nP095,control,1.436,Agree,Strongly agree,Strongly disagree,Strongly agree,Disagree\nP096,program,0.349,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree\nP097,control,0.97,Disagree,Strongly agree,Strongly disagree,Agree,Agree\nP098,program,0.493,Agree,Strongly agree,Agree,Disagree,Disagree\nP099,control,2.133,Neither agree nor disagree,Strongly agree,Strongly disagree,Strongly agree,Disagree\nP100,program,1.867,Disagree,Strongly agree,Neither agree nor disagree,Strongly agree,Disagree\nP101,control,1.417,Neither agree nor disagree,Strongly agree,Strongly disagree,Strongly disagree,Agree\nP102,program,2.203,Neither agree nor disagree,Strongly agree,Disagree,Neither agree nor disagree,Neither agree nor disagree\nP103,control,2.113,Agree,Strongly agree,Disagree,Neither agree nor disagree,Disagree\nP104,program,1.914,Agree,Strongly agree,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree\nP105,control,0.569,Disagree,Neither agree nor disagree,Disagree,Neither agree nor disagree,Disagree\nP106,program,1.063,Neither agree nor disagree,Strongly agree,Disagree,Agree,Disagree\nP107,control,1.36,Strongly disagree,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree\nP108,program,2.389,Agree,Agree,Neither agree nor disagree,Agree,Strongly disagree\nP109,control,1.241,Neither agree nor disagree,Neither agree nor disagree,Disagree,Agree,Disagree\nP110,program,2.576,Strongly disagree,Disagree,Strongly agree,Agree,Disagree\nP111,control,1.914,Disagree,Strongly agree,Disagree,Agree,Strongly disagree\nP112,program,1.609,Neither agree nor disagree,Agree,Neither agree nor disagree,Strongly agree,Strongly disagree\nP113,control,0.563,Agree,Agree,Strongly disagree,Agree,Disagree\nP114,program,2.316,Agree,Agree,Neither agree nor disagree,Agree,Agree\nP115,control,2.168,Neither agree nor disagree,Agree,Disagree,Strongly disagree,Strongly disagree\nP116,program,0.514,Agree,Agree,Agree,Disagree,Disagree\nP117,control,2.252,Agree,Agree,Disagree,Neither agree nor disagree,Neither agree nor disagree\nP118,program,2.011,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree,Agree,Disagree\nP119,control,2.251,Disagree,Strongly agree,Strongly disagree,Neither agree nor disagree,Neither agree nor disagree\nP120,program,2.021,Neither agree nor disagree,Neither agree nor disagree,Disagree,Strongly agree,Neither agree nor disagree\nP121,control,2.176,Agree,Agree,Disagree,Strongly disagree,Neither agree nor disagree\nP122,program,2.209,Disagree,Strongly agree,Neither agree nor disagree,Agree,Strongly disagree\nP123,control,2.57,Strongly disagree,Neither agree nor disagree,Neither agree nor disagree,Strongly agree,Strongly disagree\nP124,program,1.645,Agree,Neither agree nor disagree,Disagree,Agree,Disagree\nP125,control,0.768,Disagree,Strongly agree,Agree,Neither agree nor disagree,Agree\nP126,program,1.67,Disagree,Neither agree nor disagree,Strongly agree,Agree,Disagree\nP127,control,0.932,Neither agree nor disagree,Disagree,Neither agree nor disagree,Disagree,Neither agree nor disagree\nP128,program,0.556,Disagree,Strongly agree,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree\nP129,control,1.216,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree\nP130,program,1.287,Agree,Agree,Disagree,Disagree,Disagree\nP131,control,0.513,Neither agree nor disagree,Disagree,Strongly disagree,Neither agree nor disagree,Disagree\nP132,program,1.073,Disagree,Agree,Neither agree nor disagree,Disagree,Neither agree nor disagree\nP133,control,1.423,Agree,Neither agree nor disagree,Neither agree nor disagree,Agree,Strongly disagree\nP134,program,0.963,Disagree,Neither agree nor disagree,Neither agree nor disagree,Agree,Neither agree nor disagree\nP135,control,1.699,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree,Disagree,Strongly disagree\nP136,program,0.498,Neither agree nor disagree,Agree,Neither agree nor disagree,Neither agree nor disagree,Strongly disagree\nP137,control,0.936,Agree,Agree,Neither agree nor disagree,Strongly agree,Disagree\nP138,program,1.261,Disagree,Agree,Neither agree nor disagree,Neither agree nor disagree,Disagree\nP139,control,0.943,Agree,Agree,Strongly disagree,Neither agree nor disagree,Disagree\nP140,program,1.788,Agree,Agree,Neither agree nor disagree,Agree,Disagree\nP141,control,1.727,Disagree,Agree,Neither agree nor disagree,Disagree,Strongly disagree\nP142,program,2.462,Disagree,Neither agree nor disagree,Neither agree nor disagree,Agree,Neither agree nor disagree\nP143,control,2.329,Disagree,Strongly agree,Agree,Strongly agree,Neither agree nor disagree\nP144,program,0.622,Agree,Disagree,Agree,Agree,Disagree\nP145,control,0.704,Disagree,Agree,Neither agree nor disagree,Strongly agree,Neither agree nor disagree\nP146,program,0.672,Agree,Strongly agree,Neither agree nor disagree,Strongly agree,Neither agree nor disagree\nP147,control,0.528,Agree,Strongly agree,Neither agree nor disagree,Agree,Neither agree nor disagree\nP148,program,1.031,Agree,Agree,Disagree,Neither agree nor disagree,Disagree\nP149,control,1.122,Disagree,Agree,Strongly disagree,Agree,Disagree\nP150,program,1.691,Disagree,Strongly agree,Neither agree nor disagree,Agree,Disagree\n",
+  "levels": [
+   "Strongly disagree",
+   "Disagree",
+   "Neither agree nor disagree",
+   "Agree",
+   "Strongly agree"
+  ],
+  "statements": [
+   "trust_local_news",
+   "trust_scientists",
+   "trust_parliament",
+   "trust_neighbors",
+   "trust_social_media"
+  ],
+  "arms": [
+   "control",
+   "program"
+  ],
+  "n": {
+   "control|trust_local_news": [
+    8,
+    22,
+    27,
+    15,
+    3
+   ],
+   "control|trust_scientists": [
+    1,
+    5,
+    12,
+    26,
+    31
+   ],
+   "control|trust_parliament": [
+    23,
+    24,
+    18,
+    8,
+    1
+   ],
+   "control|trust_neighbors": [
+    3,
+    13,
+    25,
+    19,
+    15
+   ],
+   "control|trust_social_media": [
+    26,
+    27,
+    17,
+    5,
+    0
+   ],
+   "program|trust_local_news": [
+    4,
+    16,
+    20,
+    30,
+    5
+   ],
+   "program|trust_scientists": [
+    2,
+    4,
+    21,
+    23,
+    25
+   ],
+   "program|trust_parliament": [
+    7,
+    24,
+    28,
+    11,
+    4
+   ],
+   "program|trust_neighbors": [
+    0,
+    9,
+    19,
+    28,
+    19
+   ],
+   "program|trust_social_media": [
+    17,
+    32,
+    22,
+    4,
+    0
+   ]
+  },
+  "w": {
+   "control|trust_local_news": [
+    14.611,
+    27.870000000000005,
+    34.83,
+    21.431,
+    6.6290000000000004
+   ],
+   "control|trust_scientists": [
+    0.953,
+    5.164,
+    15.770999999999999,
+    39.498,
+    43.98500000000001
+   ],
+   "control|trust_parliament": [
+    31.753000000000004,
+    36.46,
+    23.383,
+    11.569,
+    1.139
+   ],
+   "control|trust_neighbors": [
+    5.761,
+    16.520999999999997,
+    37.785,
+    22.753,
+    22.551000000000002
+   ],
+   "control|trust_social_media": [
+    37.645999999999994,
+    36.95199999999999,
+    25.608,
+    5.164999999999999,
+    0.0
+   ],
+   "program|trust_local_news": [
+    7.334,
+    23.773999999999997,
+    25.807000000000002,
+    44.10999999999999,
+    8.299000000000001
+   ],
+   "program|trust_scientists": [
+    2.124,
+    7.681000000000001,
+    31.137000000000004,
+    34.96999999999999,
+    33.412
+   ],
+   "program|trust_parliament": [
+    12.05,
+    35.739,
+    37.95,
+    14.094,
+    8.288
+   ],
+   "program|trust_neighbors": [
+    0.0,
+    11.109000000000002,
+    24.115000000000002,
+    47.506,
+    26.594000000000005
+   ],
+   "program|trust_social_media": [
+    28.979000000000003,
+    42.626000000000005,
+    32.1,
+    5.619,
+    0.0
+   ]
+  },
+  "pctW": {
+   "control|trust_local_news": [
+    13.866244032988204,
+    26.44940258704957,
+    33.054635525903706,
+    20.338613090888384,
+    6.291104763170132
+   ],
+   "control|trust_scientists": [
+    0.9044234182080457,
+    4.900779151759022,
+    14.967116189463892,
+    37.48469692799726,
+    41.74298431257178
+   ],
+   "control|trust_parliament": [
+    30.442744285933426,
+    34.95551464948612,
+    22.418123945390395,
+    11.09161681239454,
+    1.0920003067955208
+   ],
+   "control|trust_neighbors": [
+    5.467348701255564,
+    15.678886980288691,
+    35.85901244175342,
+    21.593227738182236,
+    21.40152413852009
+   ],
+   "control|trust_social_media": [
+    35.727097588520564,
+    35.06847235007734,
+    24.302701881921976,
+    4.901728179480123,
+    0.0
+   ],
+   "program|trust_local_news": [
+    6.708499506055395,
+    21.746368592440817,
+    23.605978559145296,
+    40.34795653287475,
+    7.591196809483737
+   ],
+   "program|trust_scientists": [
+    1.9428487797738831,
+    7.025904650396987,
+    28.481394753210644,
+    31.987486736672636,
+    30.56236507994585
+   ],
+   "program|trust_parliament": [
+    11.144920968174546,
+    33.054633234986724,
+    35.09956437694805,
+    13.035395529083155,
+    7.665485890807522
+   ],
+   "program|trust_neighbors": [
+    0.0,
+    10.161538180088543,
+    22.058285463393215,
+    43.454319271157296,
+    24.325857085360948
+   ],
+   "program|trust_social_media": [
+    26.507445757564668,
+    38.99052358128133,
+    29.362262632175913,
+    5.139768028978082,
+    0.0
+   ]
+  },
+  "pctN": {
+   "control|trust_local_news": [
+    10.666666666666666,
+    29.333333333333332,
+    36.0,
+    20.0,
+    4.0
+   ],
+   "control|trust_scientists": [
+    1.3333333333333333,
+    6.666666666666667,
+    16.0,
+    34.666666666666664,
+    41.333333333333336
+   ],
+   "control|trust_parliament": [
+    31.08108108108108,
+    32.432432432432435,
+    24.324324324324323,
+    10.81081081081081,
+    1.3513513513513513
+   ],
+   "control|trust_neighbors": [
+    4.0,
+    17.333333333333332,
+    33.333333333333336,
+    25.333333333333332,
+    20.0
+   ],
+   "control|trust_social_media": [
+    34.666666666666664,
+    36.0,
+    22.666666666666668,
+    6.666666666666667,
+    0.0
+   ],
+   "program|trust_local_news": [
+    5.333333333333333,
+    21.333333333333332,
+    26.666666666666668,
+    40.0,
+    6.666666666666667
+   ],
+   "program|trust_scientists": [
+    2.6666666666666665,
+    5.333333333333333,
+    28.0,
+    30.666666666666668,
+    33.333333333333336
+   ],
+   "program|trust_parliament": [
+    9.45945945945946,
+    32.432432432432435,
+    37.83783783783784,
+    14.864864864864865,
+    5.405405405405405
+   ],
+   "program|trust_neighbors": [
+    0.0,
+    12.0,
+    25.333333333333332,
+    37.333333333333336,
+    25.333333333333332
+   ],
+   "program|trust_social_media": [
+    22.666666666666668,
+    42.666666666666664,
+    29.333333333333332,
+    5.333333333333333,
+    0.0
+   ]
+  },
+  "orderW": [
+   "trust_scientists",
+   "trust_neighbors",
+   "trust_local_news",
+   "trust_parliament",
+   "trust_social_media"
+  ],
+  "orderN": [
+   "trust_scientists",
+   "trust_neighbors",
+   "trust_local_news",
+   "trust_parliament",
+   "trust_social_media"
+  ],
+  "mw": {
+   "U": 2132.5,
+   "p": 0.007929225633982101
+  },
+  "kish": 123.63201544930577
+ },
+ "wcross": {
+  "csv": "respondent,region,employment,wt\nR001,South,Employed,1.087\nR002,East,Employed,1.293\nR003,West,Employed,1.241\nR004,South,Not in labor force,0.791\nR005,East,Employed,1.825\nR006,South,Unemployed,0.974\nR007,East,Not in labor force,1.221\nR008,South,Employed,2.026\nR009,North,Employed,1.318\nR010,West,Not in labor force,1.818\nR011,West,Employed,0.545\nR012,North,Employed,1.978\nR013,East,Not in labor force,1.84\nR014,North,Not in labor force,0.576\nR015,West,Not in labor force,0.924\nR016,West,Employed,1.118\nR017,South,Employed,1.758\nR018,West,Employed,1.715\nR019,South,Employed,0.412\nR020,South,Not in labor force,0.563\nR021,West,Not in labor force,1.213\nR022,North,Employed,1.544\nR023,South,Unemployed,1.494\nR024,East,Not in labor force,1.704\nR025,East,Not in labor force,1.907\nR026,South,Not in labor force,0.649\nR027,West,Employed,1.132\nR028,South,Employed,0.926\nR029,East,Employed,1.062\nR030,South,Not in labor force,1.73\nR031,West,Unemployed,0.778\nR032,South,Not in labor force,1.01\nR033,North,Unemployed,1.104\nR034,East,Employed,2.062\nR035,East,Employed,0.858\nR036,South,Employed,1.941\nR037,East,Not in labor force,0.936\nR038,East,Unemployed,1.377\nR039,North,Not in labor force,1.333\nR040,North,Not in labor force,1.094\nR041,East,Employed,2.167\nR042,South,Not in labor force,0.564\nR043,West,Employed,1.353\nR044,South,Unemployed,1.606\nR045,North,Not in labor force,0.622\nR046,South,Employed,0.648\nR047,South,Not in labor force,0.829\nR048,North,Employed,1.007\nR049,West,Not in labor force,1.077\nR050,West,Employed,1.417\nR051,South,Employed,1.49\nR052,East,Employed,0.434\nR053,East,Employed,1.793\nR054,North,Employed,1.211\nR055,South,Not in labor force,1.551\nR056,East,Employed,1.668\nR057,North,Employed,0.471\nR058,East,Employed,0.568\nR059,South,Employed,1.186\nR060,North,Not in labor force,0.535\nR061,West,Not in labor force,2.107\nR062,North,Employed,1.849\nR063,West,Employed,1.525\nR064,South,Unemployed,1.05\nR065,South,Employed,1.488\nR066,West,Employed,2.028\nR067,North,Employed,1.902\nR068,North,Employed,0.597\nR069,West,Not in labor force,1.207\nR070,East,Not in labor force,1.229\nR071,West,Not in labor force,1.108\nR072,West,Employed,0.597\nR073,North,Employed,1.513\nR074,East,Employed,1.317\nR075,East,Employed,2.192\nR076,East,Unemployed,1.668\nR077,North,Not in labor force,0.81\nR078,East,Employed,0.811\nR079,East,Employed,0.899\nR080,South,Not in labor force,1.023\nR081,West,Not in labor force,1.853\nR082,North,Not in labor force,1.913\nR083,South,Employed,0.977\nR084,West,Not in labor force,1.998\nR085,East,Not in labor force,1.166\nR086,North,Employed,1.177\nR087,West,Employed,1.335\nR088,West,Not in labor force,1.273\nR089,West,Not in labor force,1.774\nR090,East,Employed,0.833\nR091,East,Employed,1.133\nR092,North,Employed,1.813\nR093,South,Employed,1.839\nR094,East,Not in labor force,2.195\nR095,North,Employed,0.976\nR096,North,Employed,1.601\nR097,South,Unemployed,0.774\nR098,West,Employed,1.967\nR099,South,Unemployed,1.542\nR100,West,Employed,1.891\nR101,West,Employed,0.952\nR102,South,Employed,1.179\nR103,South,Not in labor force,1.757\nR104,South,Employed,1.687\nR105,West,Not in labor force,2.046\nR106,West,Not in labor force,1.865\nR107,North,Employed,2.111\nR108,East,Employed,1.911\nR109,South,Not in labor force,0.422\nR110,South,Employed,2.095\nR111,East,Employed,2.11\nR112,East,Employed,1.509\nR113,South,Employed,1.529\nR114,South,Employed,2.158\nR115,South,Employed,1.423\nR116,West,Not in labor force,2.179\nR117,North,Unemployed,1.564\nR118,East,Employed,0.593\nR119,North,Not in labor force,1.56\nR120,East,Not in labor force,1.035\nR121,East,Employed,1.331\nR122,South,Employed,1.373\nR123,South,Employed,1.774\nR124,West,Not in labor force,0.436\nR125,South,Unemployed,2.196\nR126,East,Employed,0.59\nR127,West,Not in labor force,1.6\nR128,East,Not in labor force,1.536\nR129,West,Employed,1.742\nR130,South,Employed,2.162\nR131,East,Employed,1.248\nR132,South,Unemployed,0.562\nR133,South,Not in labor force,1.087\nR134,North,Not in labor force,0.647\nR135,West,Employed,1.294\nR136,North,Employed,2.032\nR137,West,Employed,0.625\nR138,East,Not in labor force,0.824\nR139,North,Employed,0.562\nR140,West,Not in labor force,1.448\nR141,East,Employed,1.835\nR142,South,Not in labor force,1.251\nR143,West,Employed,1.873\nR144,North,Not in labor force,0.765\nR145,East,Unemployed,0.852\nR146,South,Employed,0.707\nR147,East,Not in labor force,1.899\nR148,North,Employed,1.301\nR149,West,Unemployed,0.517\nR150,North,Unemployed,0.875\nR151,South,Employed,1.309\nR152,East,Employed,1.016\nR153,South,Not in labor force,0.52\nR154,West,Employed,1.179\nR155,South,Employed,2.126\nR156,West,Unemployed,2.179\nR157,West,Employed,0.538\nR158,East,Unemployed,0.428\nR159,South,Not in labor force,2.075\nR160,South,Employed,0.744\nR161,East,Not in labor force,0.929\nR162,East,Not in labor force,1.512\nR163,East,Employed,1.884\nR164,North,Not in labor force,1.198\nR165,North,Unemployed,0.865\nR166,North,Not in labor force,1.914\nR167,West,Not in labor force,0.76\nR168,West,Employed,0.436\nR169,West,Employed,1.697\nR170,West,Employed,1.46\nR171,West,Not in labor force,0.416\nR172,South,Not in labor force,1.391\nR173,North,Not in labor force,2.029\nR174,East,Not in labor force,1.62\nR175,North,Employed,1.253\nR176,North,Employed,1.093\nR177,East,Employed,1.513\nR178,North,Employed,1.558\nR179,West,Employed,0.435\nR180,East,Unemployed,2.14\nR181,North,Employed,1.715\nR182,East,Employed,1.0\nR183,South,Not in labor force,2.002\nR184,East,Not in labor force,0.585\nR185,North,Employed,0.486\nR186,West,Not in labor force,2.046\nR187,West,Employed,1.974\nR188,East,Employed,1.976\nR189,South,Not in labor force,1.115\nR190,South,Employed,1.758\nR191,East,Not in labor force,1.128\nR192,West,Employed,1.533\nR193,West,Employed,1.155\nR194,East,Not in labor force,0.84\nR195,North,Employed,1.602\nR196,South,Employed,1.357\nR197,North,Employed,0.921\nR198,South,Employed,1.437\nR199,North,Employed,0.673\nR200,West,Not in labor force,0.783\nR201,South,Employed,1.958\nR202,East,Not in labor force,2.179\nR203,South,Not in labor force,0.804\nR204,East,Employed,1.449\nR205,West,Not in labor force,0.868\nR206,North,Employed,1.042\nR207,South,Employed,0.601\nR208,East,Employed,1.271\nR209,East,Unemployed,0.692\nR210,North,Employed,0.662\nR211,East,Not in labor force,1.818\nR212,West,Unemployed,1.605\nR213,West,Employed,1.599\nR214,West,Not in labor force,2.035\nR215,East,Employed,1.309\nR216,North,Not in labor force,2.065\nR217,North,Not in labor force,1.959\nR218,East,Not in labor force,0.944\nR219,West,Not in labor force,0.981\nR220,South,Employed,1.568\nR221,West,Unemployed,1.456\nR222,West,Unemployed,0.596\nR223,North,Not in labor force,1.685\nR224,South,Not in labor force,2.199\nR225,West,Unemployed,1.336\nR226,North,Not in labor force,1.899\nR227,East,Unemployed,1.81\nR228,West,Employed,2.067\nR229,North,Unemployed,0.934\nR230,North,Employed,2.167\nR231,North,Unemployed,0.605\nR232,West,Employed,1.365\nR233,East,Employed,0.754\nR234,North,Employed,0.732\nR235,West,Employed,0.909\nR236,North,Unemployed,1.564\nR237,West,Unemployed,0.509\nR238,South,Not in labor force,1.148\nR239,South,Employed,1.322\nR240,East,Employed,1.378\n",
+  "rows": [
+   "South",
+   "East",
+   "West",
+   "North"
+  ],
+  "cols": [
+   "Employed",
+   "Not in labor force",
+   "Unemployed"
+  ],
+  "counts": [
+   [
+    32,
+    21,
+    8
+   ],
+   [
+    34,
+    21,
+    7
+   ],
+   [
+    31,
+    24,
+    8
+   ],
+   [
+    30,
+    17,
+    7
+   ]
+  ],
+  "chi2": 0.7673691055470777,
+  "p": 0.9929201838392258,
+  "df": 6,
+  "pctN_row": [
+   [
+    52.459016393442624,
+    34.42622950819672,
+    13.114754098360656
+   ],
+   [
+    54.83870967741935,
+    33.87096774193548,
+    11.29032258064516
+   ],
+   [
+    49.2063492063492,
+    38.095238095238095,
+    12.698412698412698
+   ],
+   [
+    55.55555555555556,
+    31.48148148148148,
+    12.962962962962962
+   ]
+  ],
+  "pctN_col": [
+   [
+    25.196850393700785,
+    25.301204819277107,
+    26.666666666666668
+   ],
+   [
+    26.77165354330709,
+    25.301204819277107,
+    23.333333333333332
+   ],
+   [
+    24.409448818897637,
+    28.915662650602407,
+    26.666666666666668
+   ],
+   [
+    23.62204724409449,
+    20.481927710843372,
+    23.333333333333332
+   ]
+  ],
+  "pctN_all": [
+   [
+    13.333333333333334,
+    8.75,
+    3.3333333333333335
+   ],
+   [
+    14.166666666666666,
+    8.75,
+    2.9166666666666665
+   ],
+   [
+    12.916666666666668,
+    10.0,
+    3.3333333333333335
+   ],
+   [
+    12.5,
+    7.083333333333333,
+    2.9166666666666665
+   ]
+  ],
+  "pctW_row": [
+   [
+    57.04003765918439,
+    30.326792527624995,
+    12.633169813190626
+   ],
+   [
+    54.53197138961319,
+    34.74272181422386,
+    10.725306796162956
+   ],
+   [
+    48.74592755845152,
+    40.50282675354542,
+    10.751245688003065
+   ],
+   [
+    56.34368385955756,
+    32.767968455539126,
+    10.888347684903309
+   ]
+  ],
+  "pctW_col": [
+   [
+    26.895286826595637,
+    22.266182797165907,
+    28.604285874565242
+   ],
+   [
+    26.630685568425417,
+    26.419092835638992,
+    25.151464153483676
+   ],
+   [
+    23.771473297469058,
+    30.755727759738782,
+    25.176708179064285
+   ],
+   [
+    22.70255430750988,
+    20.55899660745632,
+    21.067541792886793
+   ]
+  ],
+  "pctW_all": [
+   [
+    14.53440656565657,
+    7.727588383838384,
+    3.219065656565657
+   ],
+   [
+    14.391414141414144,
+    9.168876262626265,
+    2.8304924242424248
+   ],
+   [
+    12.846275252525254,
+    10.673926767676768,
+    2.8333333333333335
+   ],
+   [
+    12.268623737373737,
+    7.135101010101011,
+    2.370896464646465
+   ]
+  ]
+ },
+ "wincome": {
+  "csv": "household,region,pweight,income\nH0001,North,2.486,24590\nH0002,South,1.014,29320\nH0003,East,1.658,23730\nH0004,West,2.923,21920\nH0005,North,1.897,43600\nH0006,South,1.467,21540\nH0007,East,2.473,17580\nH0008,West,3.777,65680\nH0009,North,1.656,51320\nH0010,South,1.899,50980\nH0011,East,0.768,29350\nH0012,West,1.187,63670\nH0013,North,1.154,23520\nH0014,South,2.983,27300\nH0015,East,2.827,37340\nH0016,West,4.774,47360\nH0017,North,2.965,47970\nH0018,South,2.748,72400\nH0019,East,2.756,103330\nH0020,West,0.532,9770\nH0021,North,1.069,25290\nH0022,South,0.628,38610\nH0023,East,0.746,22170\nH0024,West,4.487,62460\nH0025,North,2.514,30810\nH0026,South,2.558,16650\nH0027,East,2.453,41020\nH0028,West,4.434,65970\nH0029,North,0.576,56390\nH0030,South,1.884,46760\nH0031,East,2.317,26960\nH0032,West,4.109,63440\nH0033,North,1.581,40830\nH0034,South,0.322,28900\nH0035,East,1.595,16050\nH0036,West,0.89,20040\nH0037,North,0.603,74510\nH0038,South,1.46,22470\nH0039,East,1.942,43020\nH0040,West,2.545,10870\nH0041,North,0.604,15780\nH0042,South,1.08,20790\nH0043,East,1.951,51320\nH0044,West,1.728,38810\nH0045,North,0.664,21400\nH0046,South,0.903,46520\nH0047,East,1.645,28550\nH0048,West,1.715,17820\nH0049,North,2.092,27390\nH0050,South,0.213,25500\nH0051,East,1.685,25590\nH0052,West,3.402,80760\nH0053,North,1.284,92450\nH0054,South,0.866,28910\nH0055,East,0.359,30390\nH0056,West,4.44,26000\nH0057,North,2.854,72370\nH0058,South,0.426,61270\nH0059,East,0.653,19140\nH0060,West,3.507,30920\nH0061,North,1.37,18320\nH0062,South,2.28,23710\nH0063,East,1.277,24420\nH0064,West,1.647,11740\nH0065,North,2.721,73620\nH0066,South,2.089,29360\nH0067,East,1.046,35090\nH0068,West,3.325,18110\nH0069,North,1.642,27270\nH0070,South,2.457,29210\nH0071,East,2.647,56120\nH0072,West,3.45,35910\nH0073,North,0.373,41820\nH0074,South,2.675,50380\nH0075,East,1.176,45400\nH0076,West,2.477,82890\nH0077,North,2.928,23430\nH0078,South,2.579,29930\nH0079,East,0.564,124170\nH0080,West,2.756,91200\nH0081,North,1.852,11510\nH0082,South,0.808,37110\nH0083,East,1.139,20200\nH0084,West,1.941,13760\nH0085,North,0.863,8750\nH0086,South,1.887,62690\nH0087,East,0.242,50450\nH0088,West,2.637,41330\nH0089,North,2.338,43420\nH0090,South,2.591,37730\nH0091,East,2.465,41170\nH0092,West,1.604,22760\nH0093,North,0.601,31380\nH0094,South,1.795,61770\nH0095,East,1.154,42200\nH0096,West,1.181,24880\nH0097,North,2.777,74440\nH0098,South,0.505,41620\nH0099,East,1.12,50510\nH0100,West,2.71,72180\nH0101,North,1.978,39110\nH0102,South,1.951,41030\nH0103,East,0.712,27990\nH0104,West,0.382,29160\nH0105,North,0.518,27690\nH0106,South,0.383,24240\nH0107,East,0.324,35990\nH0108,West,4.359,32360\nH0109,North,1.02,44680\nH0110,South,2.833,51540\nH0111,East,1.594,27170\nH0112,West,1.159,24280\nH0113,North,1.693,87080\nH0114,South,2.267,21280\nH0115,East,2.002,53340\nH0116,West,1.805,48670\nH0117,North,2.268,29930\nH0118,South,0.214,12370\nH0119,East,1.832,53820\nH0120,West,1.585,42830\nH0121,North,0.405,36060\nH0122,South,0.709,24860\nH0123,East,2.77,13620\nH0124,West,2.999,34570\nH0125,North,1.303,16250\nH0126,South,2.995,30550\nH0127,East,2.673,37750\nH0128,West,2.645,31630\nH0129,North,0.832,33530\nH0130,South,2.045,29290\nH0131,East,1.466,53570\nH0132,West,2.905,31490\nH0133,North,1.661,20860\nH0134,South,1.626,21350\nH0135,East,0.256,31770\nH0136,West,3.289,75250\nH0137,North,0.732,56620\nH0138,South,1.577,12770\nH0139,East,2.228,33730\nH0140,West,3.275,49160\nH0141,North,1.339,72570\nH0142,South,1.074,22300\nH0143,East,0.979,37550\nH0144,West,1.461,26670\nH0145,North,1.424,17440\nH0146,South,1.447,36160\nH0147,East,1.394,20020\nH0148,West,2.696,22760\nH0149,North,1.241,41980\nH0150,South,0.379,28390\nH0151,East,1.038,44810\nH0152,West,2.394,27320\nH0153,North,1.169,85310\nH0154,South,1.217,27850\nH0155,East,2.602,33770\nH0156,West,4.236,35450\nH0157,North,2.147,23510\nH0158,South,2.864,22140\nH0159,East,1.819,18510\nH0160,West,4.213,58000\nH0161,North,1.701,19470\nH0162,South,0.883,16840\nH0163,East,1.734,25670\nH0164,West,2.544,24790\nH0165,North,2.706,38770\nH0166,South,2.034,29960\nH0167,East,1.801,40740\nH0168,West,3.131,43490\nH0169,North,1.733,43260\nH0170,South,1.646,40340\nH0171,East,2.428,56520\nH0172,West,3.523,10170\nH0173,North,2.122,47470\nH0174,South,1.854,31780\nH0175,East,0.881,93180\nH0176,West,2.361,22590\nH0177,North,2.074,81170\nH0178,South,2.413,22580\nH0179,East,2.306,70990\nH0180,West,0.731,20280\nH0181,North,2.747,69040\nH0182,South,2.534,38530\nH0183,East,1.413,18990\nH0184,West,3.889,40210\nH0185,North,2.362,57420\nH0186,South,1.121,12590\nH0187,East,2.789,41610\nH0188,West,3.644,40780\nH0189,North,1.515,17000\nH0190,South,1.782,16040\nH0191,East,0.504,32990\nH0192,West,3.422,40190\nH0193,North,0.523,59990\nH0194,South,2.429,81150\nH0195,East,0.707,28330\nH0196,West,0.349,9260\nH0197,North,1.692,61320\nH0198,South,2.473,35140\nH0199,East,0.772,20820\nH0200,West,0.472,22360\n",
+  "groups": {
+   "North": {
+    "n": 50,
+    "wmean": 44124.020580074415,
+    "mean": 42594.2,
+    "kish": 40.96424553734177
+   },
+   "South": {
+    "n": 50,
+    "wmean": 35093.14455694064,
+    "mean": 33450.0,
+    "kish": 40.03891796599695
+   },
+   "East": {
+    "n": 50,
+    "wmean": 39776.21598311063,
+    "mean": 39170.4,
+    "kish": 40.071450203007004
+   },
+   "West": {
+    "n": 50,
+    "wmean": 41737.80443154801,
+    "mean": 37679.4,
+    "kish": 41.21503511064492
+   }
+  }
+ },
+ "panel": {
+  "csv": "country,year,gdp_per_capita\nAland,2000,13131.9\nAland,2001,12910.4\nAland,2002,13667.9\nAland,2003,14093.2\nAland,2004,14027.2\nAland,2005,14203.2\nAland,2006,14351.2\nAland,2007,14572.6\nAland,2008,15460.6\nAland,2009,15539.2\nAland,2010,15312.9\nAland,2011,15397.6\nAland,2012,15896.5\nAland,2013,16348.1\nAland,2014,16762.5\nAland,2015,17423.8\nAland,2016,17985.7\nAland,2017,18600.0\nAland,2018,19438.5\nAland,2019,19960.8\nAland,2020,20857.0\nBorduria,2000,21949.9\nBorduria,2001,22491.7\nBorduria,2002,23585.1\nBorduria,2003,24485.2\nBorduria,2004,25444.7\nBorduria,2005,25718.5\nBorduria,2006,27001.0\nBorduria,2007,26591.4\nBorduria,2008,27083.7\nBorduria,2009,27650.7\nBorduria,2010,28283.4\nBorduria,2011,28357.1\nBorduria,2012,29011.6\nBorduria,2013,29861.3\nBorduria,2014,31112.6\nBorduria,2015,30918.7\nBorduria,2016,32074.3\nBorduria,2017,32414.9\nBorduria,2018,32818.2\nBorduria,2019,34380.1\nBorduria,2020,34573.4\nCarpania,2000,27610.6\nCarpania,2001,28326.9\nCarpania,2002,29155.5\nCarpania,2003,29777.4\nCarpania,2004,30162.8\nCarpania,2005,31018.4\nCarpania,2006,32736.9\nCarpania,2007,32389.8\nCarpania,2008,33146.1\nCarpania,2009,34395.7\nCarpania,2010,36551.5\nCarpania,2011,37532.0\nCarpania,2012,39099.7\nCarpania,2013,39547.2\nCarpania,2014,40725.5\nCarpania,2015,41495.1\nCarpania,2016,42725.4\nCarpania,2017,45724.3\nCarpania,2018,45836.9\nCarpania,2019,46960.9\nCarpania,2020,49110.5\nDovania,2000,6892.5\nDovania,2001,7111.8\nDovania,2002,7393.0\nDovania,2003,7752.2\nDovania,2004,7942.7\nDovania,2005,8202.3\nDovania,2006,8533.2\nDovania,2007,8769.9\nDovania,2008,8927.2\nDovania,2009,9097.3\nDovania,2011,9582.4\nDovania,2012,9151.3\nDovania,2013,9511.7\nDovania,2014,9471.1\nDovania,2015,9899.0\nDovania,2016,10054.5\nDovania,2017,10280.5\nDovania,2018,10467.3\nDovania,2019,10600.2\nDovania,2020,11051.9\nEstoria,2000,45616.5\nEstoria,2001,47529.7\nEstoria,2002,48770.5\nEstoria,2003,50331.8\nEstoria,2004,51136.1\nEstoria,2005,52856.4\nEstoria,2006,55759.5\nEstoria,2007,57722.0\nEstoria,2008,58611.7\nEstoria,2009,62409.7\nEstoria,2010,65379.5\nEstoria,2011,66105.8\nEstoria,2012,67959.0\nEstoria,2013,67078.2\nEstoria,2014,68545.1\nEstoria,2015,68876.2\nEstoria,2016,71912.1\nEstoria,2017,76280.7\nEstoria,2018,77699.3\nEstoria,2019,80105.3\nEstoria,2020,82631.8\nFreedonia,2000,28748.8\nFreedonia,2001,28337.6\nFreedonia,2002,29202.8\nFreedonia,2003,30370.5\nFreedonia,2004,31596.2\nFreedonia,2005,32379.4\nFreedonia,2006,33816.7\nFreedonia,2007,34368.6\nFreedonia,2008,35214.7\nFreedonia,2009,35855.5\nFreedonia,2010,35943.3\nFreedonia,2011,37288.4\nFreedonia,2012,38256.1\nFreedonia,2013,38590.6\nFreedonia,2014,38749.2\nFreedonia,2015,39212.8\nFreedonia,2016,40197.4\nFreedonia,2017,42087.1\nFreedonia,2018,44239.2\nFreedonia,2019,45457.8\nFreedonia,2020,46062.3\nGondal,2000,32939.0\nGondal,2001,34499.0\nGondal,2002,34826.7\nGondal,2003,35479.3\nGondal,2004,38150.3\nGondal,2005,39479.2\nGondal,2006,40091.3\nGondal,2007,40621.1\nGondal,2008,43134.3\nGondal,2009,43012.6\nGondal,2010,44454.8\nGondal,2011,45830.0\nGondal,2012,46967.8\nGondal,2013,47742.2\nGondal,2014,50408.8\nGondal,2015,50842.0\nGondal,2016,53744.1\nGondal,2017,55597.3\nGondal,2018,56207.9\nGondal,2019,55312.5\nGondal,2020,58161.3\nHyrcania,2000,18211.8\nHyrcania,2001,18703.1\nHyrcania,2002,19357.9\nHyrcania,2003,19878.5\nHyrcania,2004,20015.3\nHyrcania,2005,20227.6\nHyrcania,2006,21152.2\nHyrcania,2007,21880.2\nHyrcania,2008,22642.2\nHyrcania,2009,23315.1\nHyrcania,2010,22728.4\nHyrcania,2011,23052.0\nHyrcania,2012,24635.7\nHyrcania,2013,25789.5\nHyrcania,2014,25924.4\nHyrcania,2015,26701.0\nHyrcania,2016,27793.8\nHyrcania,2017,28860.0\nHyrcania,2018,29889.9\nHyrcania,2019,30453.6\nHyrcania,2020,31249.8\nIlyria,2000,35910.8\nIlyria,2001,37652.6\nIlyria,2002,37631.3\nIlyria,2003,38459.6\nIlyria,2004,38316.0\nIlyria,2005,38510.0\nIlyria,2006,39423.7\nIlyria,2007,40444.9\nIlyria,2008,42535.9\nIlyria,2009,43413.4\nIlyria,2010,43656.1\nIlyria,2011,43829.0\nIlyria,2012,44153.2\nIlyria,2013,44759.3\nIlyria,2014,45881.7\nIlyria,2015,45677.6\nIlyria,2016,46569.1\nIlyria,2017,48290.0\nIlyria,2018,49849.9\nIlyria,2019,51161.0\nIlyria,2020,53235.5\nJotunheim,2000,38003.7\nJotunheim,2001,39159.9\nJotunheim,2002,38454.8\nJotunheim,2003,39862.3\nJotunheim,2004,42800.6\nJotunheim,2005,44954.2\nJotunheim,2006,45727.2\nJotunheim,2007,47579.0\nJotunheim,2008,49470.3\nJotunheim,2009,52805.5\nJotunheim,2010,56170.6\nJotunheim,2011,56935.2\nJotunheim,2012,58067.9\nJotunheim,2013,59514.5\nJotunheim,2014,60364.0\nJotunheim,2015,61574.1\nJotunheim,2016,62953.6\nJotunheim,2017,65276.9\nJotunheim,2018,65525.4\nJotunheim,2019,67507.9\nJotunheim,2020,70822.8\n",
+  "countries": [
+   "Aland",
+   "Borduria",
+   "Carpania",
+   "Dovania",
+   "Estoria",
+   "Freedonia",
+   "Gondal",
+   "Hyrcania",
+   "Ilyria",
+   "Jotunheim"
+  ],
+  "index2005": {
+   "Aland": {
+    "2000": 92.45733355863467,
+    "2001": 90.89782584206375,
+    "2002": 96.23113101272952,
+    "2003": 99.22552664188352,
+    "2004": 98.76084262701363,
+    "2005": 100.0,
+    "2006": 101.04201870001125,
+    "2007": 102.60082234989298,
+    "2008": 108.85293454996057,
+    "2009": 109.40633096766925,
+    "2010": 107.8130280500169,
+    "2011": 108.4093725357666,
+    "2012": 111.92196124816942,
+    "2013": 115.10152641658217,
+    "2014": 118.01917877661371,
+    "2015": 122.67517179227214,
+    "2016": 126.631322518869,
+    "2017": 130.95640419060493,
+    "2018": 136.86000337952012,
+    "2019": 140.53734369719498,
+    "2020": 146.84718936577673
+   },
+   "Borduria": {
+    "2000": 85.34673484067889,
+    "2001": 87.45338958337385,
+    "2002": 91.70480393491066,
+    "2003": 95.2046192429574,
+    "2004": 98.93539669887436,
+    "2005": 100.0,
+    "2006": 104.98668273810681,
+    "2007": 103.39405486323075,
+    "2008": 105.30824114936719,
+    "2009": 107.51287983358284,
+    "2010": 109.97297665104885,
+    "2011": 110.25954079748041,
+    "2012": 112.80440150086513,
+    "2013": 116.10824892587048,
+    "2014": 120.97361821257071,
+    "2015": 120.21968621809205,
+    "2016": 124.71294982211248,
+    "2017": 126.03728833330095,
+    "2018": 127.60542022279682,
+    "2019": 133.6784804712561,
+    "2020": 134.43007951474618
+   },
+   "Carpania": {
+    "2000": 89.01361772367368,
+    "2001": 91.32289221881206,
+    "2002": 93.99420988832435,
+    "2003": 95.9991488922704,
+    "2004": 97.24163722177803,
+    "2005": 100.0,
+    "2006": 105.54025997472468,
+    "2007": 104.42124674386815,
+    "2008": 106.85947695561345,
+    "2009": 110.88805354241352,
+    "2010": 117.83812188894333,
+    "2011": 120.9991488922704,
+    "2012": 126.05324581538697,
+    "2013": 127.49593789492685,
+    "2014": 131.29465091687513,
+    "2015": 133.7757589043922,
+    "2016": 137.7421143579295,
+    "2017": 147.4102468212416,
+    "2018": 147.77325716349006,
+    "2019": 151.39691280014443,
+    "2020": 158.32699301060015
+   },
+   "Dovania": {
+    "2000": 84.03130829157675,
+    "2001": 86.7049486119747,
+    "2002": 90.13325530643844,
+    "2003": 94.51251478243908,
+    "2004": 96.83503407580801,
+    "2005": 100.0,
+    "2006": 104.03423430013534,
+    "2007": 106.92001024102996,
+    "2008": 108.83776501712936,
+    "2009": 110.91157358301939,
+    "2011": 116.8257683820392,
+    "2012": 111.56992550869877,
+    "2013": 115.96381502749232,
+    "2014": 115.46883191300003,
+    "2015": 120.68566133889276,
+    "2016": 122.58147105080283,
+    "2017": 125.33679577679433,
+    "2018": 127.6142057715519,
+    "2019": 129.23448301086282,
+    "2020": 134.74147495214757
+   },
+   "Estoria": {
+    "2000": 86.30269938928872,
+    "2001": 89.92231782716945,
+    "2002": 92.26981027841472,
+    "2003": 95.22366260282578,
+    "2004": 96.74533263710732,
+    "2005": 100.0,
+    "2006": 105.49242854223897,
+    "2007": 109.20531856123384,
+    "2008": 110.88855843379419,
+    "2009": 118.07406482469483,
+    "2010": 123.69268432961759,
+    "2011": 125.0667847223799,
+    "2012": 128.57288805139964,
+    "2013": 126.90648625332031,
+    "2014": 129.68174147312342,
+    "2015": 130.30815568218796,
+    "2016": 136.05183099870592,
+    "2017": 144.31686607487455,
+    "2018": 147.00074163204454,
+    "2019": 151.55269749737025,
+    "2020": 156.3326295396584
+   },
+   "Freedonia": {
+    "2000": 88.78731539188496,
+    "2001": 87.51737215637102,
+    "2002": 90.18944143498643,
+    "2003": 93.79574667844369,
+    "2004": 97.58117815648221,
+    "2005": 100.0,
+    "2006": 104.43893339592456,
+    "2007": 106.14341216946576,
+    "2008": 108.75649332600356,
+    "2009": 110.73552937979085,
+    "2010": 111.00668943834661,
+    "2011": 115.16087388895409,
+    "2012": 118.14950246144151,
+    "2013": 119.18256669363853,
+    "2014": 119.6723842937176,
+    "2015": 121.10415881702565,
+    "2016": 124.14498106821003,
+    "2017": 129.98109909386832,
+    "2018": 136.627608911839,
+    "2019": 140.3911128680581,
+    "2020": 142.25804060606436
+   },
+   "Gondal": {
+    "2000": 83.43380818253662,
+    "2001": 87.38525603355691,
+    "2002": 88.21531338021033,
+    "2003": 89.86833573122051,
+    "2004": 96.63392368639691,
+    "2005": 100.0,
+    "2006": 101.55043668564714,
+    "2007": 102.89240916735902,
+    "2008": 109.25829297452839,
+    "2009": 108.95002938256096,
+    "2010": 112.60309226124139,
+    "2011": 116.08644552067926,
+    "2012": 118.96846947253239,
+    "2013": 120.9300087134491,
+    "2014": 127.68445155930212,
+    "2015": 128.78173823177775,
+    "2016": 136.1326977243713,
+    "2017": 140.8268151330321,
+    "2018": 142.3734523495917,
+    "2019": 140.10542260228172,
+    "2020": 147.32137429329876
+   },
+   "Hyrcania": {
+    "2000": 90.03440843204335,
+    "2001": 92.46326801004568,
+    "2002": 95.70042911665251,
+    "2003": 98.27414028357295,
+    "2004": 98.9504439478732,
+    "2005": 100.0,
+    "2006": 104.57098222231012,
+    "2007": 108.17002511420041,
+    "2008": 111.93715517411856,
+    "2009": 115.263797978999,
+    "2010": 112.3633055824715,
+    "2011": 113.96309992287766,
+    "2012": 121.79250133480988,
+    "2013": 127.49658881923709,
+    "2014": 128.16349937708875,
+    "2015": 132.00280804445413,
+    "2016": 137.40532737447845,
+    "2017": 142.67634321422216,
+    "2018": 147.767901283395,
+    "2019": 150.5546876544919,
+    "2020": 154.4908936304851
+   },
+   "Ilyria": {
+    "2000": 93.25058426382759,
+    "2001": 97.77356530771227,
+    "2002": 97.71825499870165,
+    "2003": 99.8691249026227,
+    "2004": 99.49623474422228,
+    "2005": 100.0,
+    "2006": 102.37263048558816,
+    "2007": 105.02440924435213,
+    "2008": 110.45416774863672,
+    "2009": 112.732796676188,
+    "2010": 113.36302259153466,
+    "2011": 113.81199688392624,
+    "2012": 114.653856141262,
+    "2013": 116.22773305634901,
+    "2014": 119.14230070111658,
+    "2015": 118.61230849130095,
+    "2016": 120.92729161256817,
+    "2017": 125.39600103869124,
+    "2018": 129.44663723708126,
+    "2019": 132.85120747857698,
+    "2020": 138.23811996883927
+   },
+   "Jotunheim": {
+    "2000": 84.5387082853215,
+    "2001": 87.11065929323624,
+    "2002": 85.54217403490665,
+    "2003": 88.6731384386776,
+    "2004": 95.20934640144858,
+    "2005": 100.0,
+    "2006": 101.71952787503726,
+    "2007": 105.83883152186004,
+    "2008": 110.04600237575133,
+    "2009": 117.4651089330919,
+    "2010": 124.95072762945398,
+    "2011": 126.6515698199501,
+    "2012": 129.17124540087468,
+    "2013": 132.3891872172122,
+    "2014": 134.27888829074925,
+    "2015": 136.97073910780307,
+    "2016": 140.03941789643682,
+    "2017": 145.2075668124447,
+    "2018": 145.76035164678717,
+    "2019": 150.17039564712528,
+    "2020": 157.54434513349142
+   }
+  },
+  "pct": {
+   "Aland": {
+    "2001": -1.686732308348371,
+    "2002": 5.867362746313054,
+    "2003": 3.111670410231282,
+    "2004": -0.46831095847642557,
+    "2005": 1.2547051442910906,
+    "2006": 1.0420187000112602,
+    "2007": 1.5427281342326848,
+    "2008": 6.093627767179499,
+    "2009": 0.5083890664010493,
+    "2010": -1.4563169275123578,
+    "2011": 0.5531284080742438,
+    "2012": 3.2401153426508067,
+    "2013": 2.8408769225930275,
+    "2014": 2.534851144781358,
+    "2015": 3.9451155853840403,
+    "2016": 3.2248992757033523,
+    "2017": 3.4154911957833045,
+    "2018": 4.50806451612904,
+    "2019": 2.686935720348793,
+    "2020": 4.48980000801571
+   },
+   "Borduria": {
+    "2001": 2.4683483751634316,
+    "2002": 4.8613488531324744,
+    "2003": 3.816392552925363,
+    "2004": 3.918693741525492,
+    "2005": 1.0760590614155463,
+    "2006": 4.986682738106807,
+    "2007": -1.5169808525610118,
+    "2008": 1.851350436607313,
+    "2009": 2.093510118632236,
+    "2010": 2.2881880024737233,
+    "2011": 0.2605768754817106,
+    "2012": 2.308063941658345,
+    "2013": 2.9288284686125543,
+    "2014": 4.190373493451394,
+    "2015": -0.6232201744630683,
+    "2016": 3.737543945896804,
+    "2017": 1.061909379160264,
+    "2018": 1.2441809168005857,
+    "2019": 4.759249440859037,
+    "2020": 0.5622438561842635
+   },
+   "Carpania": {
+    "2001": 2.5942934959761965,
+    "2002": 2.9251347658938887,
+    "2003": 2.1330452230282404,
+    "2004": 1.2942701511884813,
+    "2005": 2.8366066810773694,
+    "2006": 5.540259974724671,
+    "2007": -1.0602714368190047,
+    "2008": 2.3349943500731607,
+    "2009": 3.7699759549388867,
+    "2010": 6.267643920606369,
+    "2011": 2.682516449393324,
+    "2012": 4.1769689864648685,
+    "2013": 1.1445100601794822,
+    "2014": 2.9794776874216167,
+    "2015": 1.889725110802809,
+    "2016": 2.964928389135113,
+    "2017": 7.019009769364359,
+    "2018": 0.24625855398552332,
+    "2019": 2.452172812733844,
+    "2020": 4.5774250493495705
+   },
+   "Dovania": {
+    "2001": 3.1817192600652966,
+    "2002": 3.953991957029168,
+    "2003": 4.858650074394699,
+    "2004": 2.4573669409973853,
+    "2005": 3.268409986528509,
+    "2006": 4.034234300135342,
+    "2007": 2.773871466741662,
+    "2008": 1.793635047149933,
+    "2009": 1.9054126713863084,
+    "2012": -4.498872933711806,
+    "2013": 3.9382382830854823,
+    "2014": -0.4268427305318734,
+    "2015": 4.517954619843523,
+    "2016": 1.570865744014549,
+    "2017": 2.2477497637873656,
+    "2018": 1.8170322455133503,
+    "2019": 1.2696683958614008,
+    "2020": 4.261240353955564
+   },
+   "Estoria": {
+    "2001": 4.194096434404204,
+    "2002": 2.6105782279290723,
+    "2003": 3.20132047036632,
+    "2004": 1.597995700531274,
+    "2005": 3.3641595663337798,
+    "2006": 5.49242854223897,
+    "2007": 3.5195796232032173,
+    "2008": 1.5413533834586435,
+    "2009": 6.479934893545147,
+    "2010": 4.758555160495881,
+    "2011": 1.1108986761905637,
+    "2012": 2.8033848769699388,
+    "2013": -1.2960755749790387,
+    "2014": 2.186850571422627,
+    "2015": 0.48303963375937453,
+    "2016": 4.407763494501737,
+    "2017": 6.074916460512192,
+    "2018": 1.8597102543631783,
+    "2019": 3.0965529933989044,
+    "2020": 3.1539735822723403
+   },
+   "Freedonia": {
+    "2001": -1.430320569902055,
+    "2002": 3.05318728473829,
+    "2003": 3.9985891763803405,
+    "2004": 4.035824237335572,
+    "2005": 2.478779093688477,
+    "2006": 4.43893339592456,
+    "2007": 1.6320338767532139,
+    "2008": 2.4618401680603696,
+    "2009": 1.819694616168821,
+    "2010": 0.24487177699377138,
+    "2011": 3.7422829845896066,
+    "2012": 2.5951770523809037,
+    "2013": 0.8743703618507848,
+    "2014": 0.4109809124501762,
+    "2015": 1.196411796888719,
+    "2016": 2.5109148033295225,
+    "2017": 4.70105031668715,
+    "2018": 5.113443311608545,
+    "2019": 2.7545706070634335,
+    "2020": 1.3298047859773288
+   },
+   "Gondal": {
+    "2001": 4.736027201797266,
+    "2002": 0.9498826052928955,
+    "2003": 1.8738496613230904,
+    "2004": 7.528333422587252,
+    "2005": 3.4833277851025857,
+    "2006": 1.5504366856471385,
+    "2007": 1.3214837134240875,
+    "2008": 6.18693240704955,
+    "2009": -0.2821420540034314,
+    "2010": 3.352970989895998,
+    "2011": 3.093479219341888,
+    "2012": 2.4826532838752025,
+    "2013": 1.6487891704529467,
+    "2014": 5.585414999727711,
+    "2015": 0.8593737601371165,
+    "2016": 5.708076000157347,
+    "2017": 3.448192452752963,
+    "2018": 1.0982547713648039,
+    "2019": -1.5930145050784716,
+    "2020": 5.150372881355936
+   },
+   "Hyrcania": {
+    "2001": 2.6977014902425767,
+    "2002": 3.5010238944346295,
+    "2003": 2.6893413025173007,
+    "2004": 0.6881806977387495,
+    "2005": 1.060688573241464,
+    "2006": 4.570982222310116,
+    "2007": 3.441722374032019,
+    "2008": 3.4826007074889587,
+    "2009": 2.971884357527088,
+    "2010": -2.516394954342882,
+    "2011": 1.4237693810386975,
+    "2012": 6.870119729307644,
+    "2013": 4.683447192488943,
+    "2014": 0.5230810988968493,
+    "2015": 2.9956334572834864,
+    "2016": 4.092730609340478,
+    "2017": 3.836107333290162,
+    "2018": 3.568607068607066,
+    "2019": 1.8859213312858003,
+    "2020": 2.614469225313276
+   },
+   "Ilyria": {
+    "2001": 4.85035142631185,
+    "2002": -0.05656979863275513,
+    "2003": 2.201093238872942,
+    "2004": -0.3733788182924358,
+    "2005": 0.5063158993631856,
+    "2006": 2.3726304855881564,
+    "2007": 2.5903200359174816,
+    "2008": 5.1699967115754975,
+    "2009": 2.0629632851309143,
+    "2010": 0.5590439818120574,
+    "2011": 0.3960500365355557,
+    "2012": 0.7396928973967043,
+    "2013": 1.3727204370238333,
+    "2014": 2.5076352847341,
+    "2015": -0.44483966374393447,
+    "2016": 1.9517225073121258,
+    "2017": 3.695368817520639,
+    "2018": 3.2302754193414884,
+    "2019": 2.630095546831579,
+    "2020": 4.05484646508083
+   },
+   "Jotunheim": {
+    "2001": 3.04233535155789,
+    "2002": -1.800566395726233,
+    "2003": 3.660141256748184,
+    "2004": 7.371125098150366,
+    "2005": 5.031705163011724,
+    "2006": 1.7195278750372633,
+    "2007": 4.049668468657619,
+    "2008": 3.9750730364236375,
+    "2009": 6.741822871500669,
+    "2010": 6.372631638749748,
+    "2011": 1.3612103128682884,
+    "2012": 1.9894546783009615,
+    "2013": 2.491221483814643,
+    "2014": 1.4273832427391664,
+    "2015": 2.0046716586044733,
+    "2016": 2.2403900341214866,
+    "2017": 3.690495857266307,
+    "2018": 0.38068597007516747,
+    "2019": 3.0255442927475285,
+    "2020": 4.910388265669652
+   }
+  }
+ },
+ "panelind": {
+  "csv": "country,indicator,year,value\n\"Aland\",\"GDP growth (annual %)\",2010,3.37\n\"Aland\",\"GDP growth (annual %)\",2011,2.3\n\"Aland\",\"GDP growth (annual %)\",2012,3.15\n\"Aland\",\"GDP growth (annual %)\",2013,1.72\n\"Aland\",\"GDP growth (annual %)\",2014,1.27\n\"Aland\",\"GDP growth (annual %)\",2015,3.86\n\"Aland\",\"GDP growth (annual %)\",2016,3.37\n\"Aland\",\"GDP growth (annual %)\",2017,3.29\n\"Aland\",\"GDP growth (annual %)\",2018,-0.8\n\"Aland\",\"GDP growth (annual %)\",2019,1.35\n\"Aland\",\"GDP growth (annual %)\",2020,1.08\n\"Aland\",\"Inflation, consumer prices (annual %)\",2010,2.69\n\"Aland\",\"Inflation, consumer prices (annual %)\",2011,6.31\n\"Aland\",\"Inflation, consumer prices (annual %)\",2012,2.6\n\"Aland\",\"Inflation, consumer prices (annual %)\",2013,1.24\n\"Aland\",\"Inflation, consumer prices (annual %)\",2014,2.59\n\"Aland\",\"Inflation, consumer prices (annual %)\",2015,1.43\n\"Aland\",\"Inflation, consumer prices (annual %)\",2016,1.23\n\"Aland\",\"Inflation, consumer prices (annual %)\",2017,3.67\n\"Aland\",\"Inflation, consumer prices (annual %)\",2018,1.58\n\"Aland\",\"Inflation, consumer prices (annual %)\",2019,5.42\n\"Aland\",\"Inflation, consumer prices (annual %)\",2020,2.16\n\"Borduria\",\"GDP growth (annual %)\",2010,6.45\n\"Borduria\",\"GDP growth (annual %)\",2011,2.37\n\"Borduria\",\"GDP growth (annual %)\",2012,2.41\n\"Borduria\",\"GDP growth (annual %)\",2013,0.56\n\"Borduria\",\"GDP growth (annual %)\",2014,2.64\n\"Borduria\",\"GDP growth (annual %)\",2015,2.7\n\"Borduria\",\"GDP growth (annual %)\",2016,0.13\n\"Borduria\",\"GDP growth (annual %)\",2017,2.41\n\"Borduria\",\"GDP growth (annual %)\",2018,1.4\n\"Borduria\",\"GDP growth (annual %)\",2019,2.51\n\"Borduria\",\"GDP growth (annual %)\",2020,1.45\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2010,5.08\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2011,2.08\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2012,4.31\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2013,3.33\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2014,2.56\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2015,4.4\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2016,0.27\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2017,4.79\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2018,-1.16\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2019,4.34\n\"Borduria\",\"Inflation, consumer prices (annual %)\",2020,-0.39\n\"Carpania\",\"GDP growth (annual %)\",2010,2.04\n\"Carpania\",\"GDP growth (annual %)\",2011,4.53\n\"Carpania\",\"GDP growth (annual %)\",2012,2.13\n\"Carpania\",\"GDP growth (annual %)\",2013,0.3\n\"Carpania\",\"GDP growth (annual %)\",2014,2.89\n\"Carpania\",\"GDP growth (annual %)\",2015,2.18\n\"Carpania\",\"GDP growth (annual %)\",2016,0.73\n\"Carpania\",\"GDP growth (annual %)\",2017,2.29\n\"Carpania\",\"GDP growth (annual %)\",2018,3.1\n\"Carpania\",\"GDP growth (annual %)\",2019,1.58\n\"Carpania\",\"GDP growth (annual %)\",2020,0.82\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2010,3.71\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2011,4.04\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2012,2.71\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2013,4.83\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2014,3.74\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2015,4.01\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2016,4.37\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2017,2.89\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2018,3.2\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2019,1.93\n\"Carpania\",\"Inflation, consumer prices (annual %)\",2020,5.73\n\"Dovania\",\"GDP growth (annual %)\",2010,2.34\n\"Dovania\",\"GDP growth (annual %)\",2011,0.71\n\"Dovania\",\"GDP growth (annual %)\",2012,0.69\n\"Dovania\",\"GDP growth (annual %)\",2013,1.86\n\"Dovania\",\"GDP growth (annual %)\",2014,3.1\n\"Dovania\",\"GDP growth (annual %)\",2015,-0.44\n\"Dovania\",\"GDP growth (annual %)\",2016,1.95\n\"Dovania\",\"GDP growth (annual %)\",2017,2.52\n\"Dovania\",\"GDP growth (annual %)\",2018,1.98\n\"Dovania\",\"GDP growth (annual %)\",2019,2.5\n\"Dovania\",\"GDP growth (annual %)\",2020,2.44\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2010,3.08\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2011,3.64\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2012,1.28\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2013,2.39\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2014,0.43\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2015,2.72\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2016,3.42\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2017,4.31\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2018,1.05\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2019,4.12\n\"Dovania\",\"Inflation, consumer prices (annual %)\",2020,3.21\n",
+  "inds": [
+   "GDP growth (annual %)",
+   "Inflation, consumer prices (annual %)"
+  ],
+  "second": {
+   "Aland|2010": 2.69,
+   "Aland|2011": 6.31,
+   "Aland|2012": 2.6,
+   "Aland|2013": 1.24,
+   "Aland|2014": 2.59,
+   "Aland|2015": 1.43,
+   "Aland|2016": 1.23,
+   "Aland|2017": 3.67,
+   "Aland|2018": 1.58,
+   "Aland|2019": 5.42,
+   "Aland|2020": 2.16,
+   "Borduria|2010": 5.08,
+   "Borduria|2011": 2.08,
+   "Borduria|2012": 4.31,
+   "Borduria|2013": 3.33,
+   "Borduria|2014": 2.56,
+   "Borduria|2015": 4.4,
+   "Borduria|2016": 0.27,
+   "Borduria|2017": 4.79,
+   "Borduria|2018": -1.16,
+   "Borduria|2019": 4.34,
+   "Borduria|2020": -0.39,
+   "Carpania|2010": 3.71,
+   "Carpania|2011": 4.04,
+   "Carpania|2012": 2.71,
+   "Carpania|2013": 4.83,
+   "Carpania|2014": 3.74,
+   "Carpania|2015": 4.01,
+   "Carpania|2016": 4.37,
+   "Carpania|2017": 2.89,
+   "Carpania|2018": 3.2,
+   "Carpania|2019": 1.93,
+   "Carpania|2020": 5.73,
+   "Dovania|2010": 3.08,
+   "Dovania|2011": 3.64,
+   "Dovania|2012": 1.28,
+   "Dovania|2013": 2.39,
+   "Dovania|2014": 0.43,
+   "Dovania|2015": 2.72,
+   "Dovania|2016": 3.42,
+   "Dovania|2017": 4.31,
+   "Dovania|2018": 1.05,
+   "Dovania|2019": 4.12,
+   "Dovania|2020": 3.21
+  }
+ },
+ "quarters": {
+  "csv": "quarter,gdp_musd,unemployment\n2015Q1,\"11,979.7\",5.5%\n2015Q2,\"12,062.4\",5.5%\n2015Q3,\"12,157.4\",5.5%\n2015Q4,\"12,234.6\",5.2%\n2016Q1,\"12,256.6\",5.0%\n2016Q2,\"12,283.8\",5.1%\n2016Q3,\"12,371.9\",5.2%\n2016Q4,\"12,519.8\",5.1%\n2017Q1,\"12,637.0\",5.1%\n2017Q2,\"12,608.2\",4.9%\n2017Q3,\"12,685.0\",5.2%\n2017Q4,\"12,809.3\",5.6%\n2018Q1,\"12,800.8\",5.9%\n2018Q2,\"12,852.4\",5.9%\n2018Q3,\"12,989.2\",5.9%\n2018Q4,\"13,023.4\",5.6%\n2019Q1,\"13,001.3\",5.4%\n2019Q2,\"13,131.6\",5.4%\n2019Q3,\"13,233.4\",5.4%\n2019Q4,\"13,226.8\",5.8%\n2020Q1,\"13,384.0\",6.1%\n2020Q2,\"13,436.7\",6.2%\n2020Q3,\"13,534.7\",5.6%\n2020Q4,\"13,652.8\",5.8%\n",
+  "tidy": [
+   [
+    "2015Q1",
+    11979.7,
+    5.5
+   ],
+   [
+    "2015Q2",
+    12062.4,
+    5.5
+   ],
+   [
+    "2015Q3",
+    12157.4,
+    5.5
+   ],
+   [
+    "2015Q4",
+    12234.6,
+    5.2
+   ],
+   [
+    "2016Q1",
+    12256.6,
+    5.0
+   ],
+   [
+    "2016Q2",
+    12283.8,
+    5.1
+   ],
+   [
+    "2016Q3",
+    12371.9,
+    5.2
+   ],
+   [
+    "2016Q4",
+    12519.8,
+    5.1
+   ],
+   [
+    "2017Q1",
+    12637.0,
+    5.1
+   ],
+   [
+    "2017Q2",
+    12608.2,
+    4.9
+   ],
+   [
+    "2017Q3",
+    12685.0,
+    5.2
+   ],
+   [
+    "2017Q4",
+    12809.3,
+    5.6
+   ],
+   [
+    "2018Q1",
+    12800.8,
+    5.9
+   ],
+   [
+    "2018Q2",
+    12852.4,
+    5.9
+   ],
+   [
+    "2018Q3",
+    12989.2,
+    5.9
+   ],
+   [
+    "2018Q4",
+    13023.4,
+    5.6
+   ],
+   [
+    "2019Q1",
+    13001.3,
+    5.4
+   ],
+   [
+    "2019Q2",
+    13131.6,
+    5.4
+   ],
+   [
+    "2019Q3",
+    13233.4,
+    5.4
+   ],
+   [
+    "2019Q4",
+    13226.8,
+    5.8
+   ],
+   [
+    "2020Q1",
+    13384.0,
+    6.1
+   ],
+   [
+    "2020Q2",
+    13436.7,
+    6.2
+   ],
+   [
+    "2020Q3",
+    13534.7,
+    5.6
+   ],
+   [
+    "2020Q4",
+    13652.8,
+    5.8
+   ]
+  ],
+  "dec": {
+   "2015Q1": 2015.0,
+   "2015Q2": 2015.25,
+   "2015Q3": 2015.5,
+   "2015Q4": 2015.75,
+   "2016Q1": 2016.0,
+   "2016Q2": 2016.25,
+   "2016Q3": 2016.5,
+   "2016Q4": 2016.75,
+   "2017Q1": 2017.0,
+   "2017Q2": 2017.25,
+   "2017Q3": 2017.5,
+   "2017Q4": 2017.75,
+   "2018Q1": 2018.0,
+   "2018Q2": 2018.25,
+   "2018Q3": 2018.5,
+   "2018Q4": 2018.75,
+   "2019Q1": 2019.0,
+   "2019Q2": 2019.25,
+   "2019Q3": 2019.5,
+   "2019Q4": 2019.75,
+   "2020Q1": 2020.0,
+   "2020Q2": 2020.25,
+   "2020Q3": 2020.5,
+   "2020Q4": 2020.75
+  },
+  "yoy": {
+   "2016Q1": 2.311410135479175,
+   "2016Q2": 1.8354556307202508,
+   "2016Q3": 1.7643575106519593,
+   "2016Q4": 2.331093783204996,
+   "2017Q1": 3.1036339604784358,
+   "2017Q2": 2.6408766017030683,
+   "2017Q3": 2.5307349719929872,
+   "2017Q4": 2.312337257783681,
+   "2018Q1": 1.296193716863181,
+   "2018Q2": 1.9368347583318624,
+   "2018Q3": 2.398108001576671,
+   "2018Q4": 1.6714418430359146,
+   "2019Q1": 1.5663083557277746,
+   "2019Q2": 2.1723569138837995,
+   "2019Q3": 1.8800234040587505,
+   "2019Q4": 1.5618041371684876,
+   "2020Q1": 2.9435517986662996,
+   "2020Q2": 2.323403088732534,
+   "2020Q3": 2.2768147263741767,
+   "2020Q4": 3.220733661959052
+  }
+ },
+ "fiscal": {
+  "csv": "fiscal_year,revenue,balance\n2010/11,\"$15,096\",\"($293)\"\n2011/12,\"$14,278\",\"($1,485)\"\n2012/13,..,\"($1,250)\"\n2013/14,\"$11,470\",\"$1,368\"\n2014/15,\"$14,379\",\"($58)\"\n2015/16,\"$19,605\",\"$412\"\n2016/17,\"$16,074\",\"($27)\"\n2017/18,\"$17,877\",\"($1,384)\"\n2018/19,\"$19,898\",\"($1,027)\"\n2019/20,\"$9,971\",\"($1,467)\"\n2020/21,\"$13,536\",\"$2,305\"\n2021/22,\"$12,688\",\"($187)\"\n",
+  "tidy": [
+   [
+    "2010/11",
+    15096,
+    -293
+   ],
+   [
+    "2011/12",
+    14278,
+    -1485
+   ],
+   [
+    "2012/13",
+    null,
+    -1250
+   ],
+   [
+    "2013/14",
+    11470,
+    1368
+   ],
+   [
+    "2014/15",
+    14379,
+    -58
+   ],
+   [
+    "2015/16",
+    19605,
+    412
+   ],
+   [
+    "2016/17",
+    16074,
+    -27
+   ],
+   [
+    "2017/18",
+    17877,
+    -1384
+   ],
+   [
+    "2018/19",
+    19898,
+    -1027
+   ],
+   [
+    "2019/20",
+    9971,
+    -1467
+   ],
+   [
+    "2020/21",
+    13536,
+    2305
+   ],
+   [
+    "2021/22",
+    12688,
+    -187
+   ]
+  ]
+ },
+ "coded": {
+  "csv": "id,sex,educ,income,satisfied\n\"\",\"1=male 2=female\",\"1=primary 2=secondary 3=tertiary\",\"monthly, EUR\",\"1=very dissatisfied ... 5=very satisfied\"\n1,2,3,1663,5\n2,2,1,NA,5\n3,1,1,2601,3\n4,1,3,2378,4\n5,1,1,4491,4\n6,1,1,4672,3\n7,1,2,1459,3\n8,1,2,4505,3\n9,2,3,4869,1\n10,1,2,2550,4\n11,1,3,1078,2\n12,2,2,2454,1\n13,2,3,NA,5\n14,2,1,NA,5\n15,1,3,2837,4\n16,2,1,-,5\n17,1,3,3216,3\n18,2,2,3764,3\n19,2,1,3660,3\n20,1,3,NA,3\n21,1,1,NA,4\n22,2,1,2913,5\n23,2,1,NA,4\n24,2,2,4497,-99\n25,1,-9,3566,1\n26,1,2,1901,2\n27,1,1,-,2\n28,2,3,NA,4\n29,1,1,NA,3\n30,1,2,NA,3\n31,1,-9,-,4\n32,1,1,2518,3\n33,2,2,2489,3\n34,2,3,2550,3\n35,1,2,NA,2\n36,1,1,3213,3\n37,1,1,-,3\n38,2,1,2402,4\n39,2,1,1730,4\n40,1,2,4226,3\n41,2,2,1426,5\n42,2,2,2636,3\n43,2,1,4753,2\n44,2,2,4322,3\n45,2,3,2745,1\n46,2,1,2182,2\n47,1,1,1951,4\n48,2,1,907,-99\n49,2,3,2684,2\n50,2,3,3475,2\n51,1,-9,4633,3\n52,2,-9,4835,2\n53,1,2,3767,2\n54,2,2,872,3\n55,2,2,-,4\n56,2,2,4106,3\n57,1,2,2416,3\n58,1,3,2282,1\n59,2,-9,NA,3\n60,2,3,3859,3\n",
+  "tidy": [
+   [
+    "1",
+    "female",
+    "tertiary",
+    "1663",
+    "5"
+   ],
+   [
+    "2",
+    "female",
+    "primary",
+    "NA",
+    "5"
+   ],
+   [
+    "3",
+    "male",
+    "primary",
+    "2601",
+    "3"
+   ],
+   [
+    "4",
+    "male",
+    "tertiary",
+    "2378",
+    "4"
+   ],
+   [
+    "5",
+    "male",
+    "primary",
+    "4491",
+    "4"
+   ],
+   [
+    "6",
+    "male",
+    "primary",
+    "4672",
+    "3"
+   ],
+   [
+    "7",
+    "male",
+    "secondary",
+    "1459",
+    "3"
+   ],
+   [
+    "8",
+    "male",
+    "secondary",
+    "4505",
+    "3"
+   ],
+   [
+    "9",
+    "female",
+    "tertiary",
+    "4869",
+    "1"
+   ],
+   [
+    "10",
+    "male",
+    "secondary",
+    "2550",
+    "4"
+   ],
+   [
+    "11",
+    "male",
+    "tertiary",
+    "1078",
+    "2"
+   ],
+   [
+    "12",
+    "female",
+    "secondary",
+    "2454",
+    "1"
+   ],
+   [
+    "13",
+    "female",
+    "tertiary",
+    "NA",
+    "5"
+   ],
+   [
+    "14",
+    "female",
+    "primary",
+    "NA",
+    "5"
+   ],
+   [
+    "15",
+    "male",
+    "tertiary",
+    "2837",
+    "4"
+   ],
+   [
+    "16",
+    "female",
+    "primary",
+    "-",
+    "5"
+   ],
+   [
+    "17",
+    "male",
+    "tertiary",
+    "3216",
+    "3"
+   ],
+   [
+    "18",
+    "female",
+    "secondary",
+    "3764",
+    "3"
+   ],
+   [
+    "19",
+    "female",
+    "primary",
+    "3660",
+    "3"
+   ],
+   [
+    "20",
+    "male",
+    "tertiary",
+    "NA",
+    "3"
+   ],
+   [
+    "21",
+    "male",
+    "primary",
+    "NA",
+    "4"
+   ],
+   [
+    "22",
+    "female",
+    "primary",
+    "2913",
+    "5"
+   ],
+   [
+    "23",
+    "female",
+    "primary",
+    "NA",
+    "4"
+   ],
+   [
+    "24",
+    "female",
+    "secondary",
+    "4497",
+    ""
+   ],
+   [
+    "25",
+    "male",
+    "",
+    "3566",
+    "1"
+   ],
+   [
+    "26",
+    "male",
+    "secondary",
+    "1901",
+    "2"
+   ],
+   [
+    "27",
+    "male",
+    "primary",
+    "-",
+    "2"
+   ],
+   [
+    "28",
+    "female",
+    "tertiary",
+    "NA",
+    "4"
+   ],
+   [
+    "29",
+    "male",
+    "primary",
+    "NA",
+    "3"
+   ],
+   [
+    "30",
+    "male",
+    "secondary",
+    "NA",
+    "3"
+   ],
+   [
+    "31",
+    "male",
+    "",
+    "-",
+    "4"
+   ],
+   [
+    "32",
+    "male",
+    "primary",
+    "2518",
+    "3"
+   ],
+   [
+    "33",
+    "female",
+    "secondary",
+    "2489",
+    "3"
+   ],
+   [
+    "34",
+    "female",
+    "tertiary",
+    "2550",
+    "3"
+   ],
+   [
+    "35",
+    "male",
+    "secondary",
+    "NA",
+    "2"
+   ],
+   [
+    "36",
+    "male",
+    "primary",
+    "3213",
+    "3"
+   ],
+   [
+    "37",
+    "male",
+    "primary",
+    "-",
+    "3"
+   ],
+   [
+    "38",
+    "female",
+    "primary",
+    "2402",
+    "4"
+   ],
+   [
+    "39",
+    "female",
+    "primary",
+    "1730",
+    "4"
+   ],
+   [
+    "40",
+    "male",
+    "secondary",
+    "4226",
+    "3"
+   ],
+   [
+    "41",
+    "female",
+    "secondary",
+    "1426",
+    "5"
+   ],
+   [
+    "42",
+    "female",
+    "secondary",
+    "2636",
+    "3"
+   ],
+   [
+    "43",
+    "female",
+    "primary",
+    "4753",
+    "2"
+   ],
+   [
+    "44",
+    "female",
+    "secondary",
+    "4322",
+    "3"
+   ],
+   [
+    "45",
+    "female",
+    "tertiary",
+    "2745",
+    "1"
+   ],
+   [
+    "46",
+    "female",
+    "primary",
+    "2182",
+    "2"
+   ],
+   [
+    "47",
+    "male",
+    "primary",
+    "1951",
+    "4"
+   ],
+   [
+    "48",
+    "female",
+    "primary",
+    "907",
+    ""
+   ],
+   [
+    "49",
+    "female",
+    "tertiary",
+    "2684",
+    "2"
+   ],
+   [
+    "50",
+    "female",
+    "tertiary",
+    "3475",
+    "2"
+   ],
+   [
+    "51",
+    "male",
+    "",
+    "4633",
+    "3"
+   ],
+   [
+    "52",
+    "female",
+    "",
+    "4835",
+    "2"
+   ],
+   [
+    "53",
+    "male",
+    "secondary",
+    "3767",
+    "2"
+   ],
+   [
+    "54",
+    "female",
+    "secondary",
+    "872",
+    "3"
+   ],
+   [
+    "55",
+    "female",
+    "secondary",
+    "-",
+    "4"
+   ],
+   [
+    "56",
+    "female",
+    "secondary",
+    "4106",
+    "3"
+   ],
+   [
+    "57",
+    "male",
+    "secondary",
+    "2416",
+    "3"
+   ],
+   [
+    "58",
+    "male",
+    "tertiary",
+    "2282",
+    "1"
+   ],
+   [
+    "59",
+    "female",
+    "",
+    "NA",
+    "3"
+   ],
+   [
+    "60",
+    "female",
+    "tertiary",
+    "3859",
+    "3"
+   ]
+  ],
+  "nMissEduc": 5,
+  "nMissSat": 2
+ },
+ "monthly": {
+  "csv": "month,price_index\n2015-01,99.89\n2015-02,100.61\n2015-03,100.82\n2015-04,101.49\n2015-05,101.66\n2015-06,101.71\n2015-07,101.98\n2015-08,101.89\n2015-09,102.0\n2015-10,102.04\n2015-11,102.42\n2015-12,102.6\n2016-01,102.35\n2016-02,102.53\n2016-03,102.92\n2016-04,103.04\n2016-05,103.08\n2016-06,102.98\n2016-07,103.13\n2016-08,103.22\n2016-09,103.61\n2016-10,104.61\n2016-11,104.52\n2016-12,104.68\n2017-01,105.47\n2017-02,105.87\n2017-03,106.35\n2017-04,107.32\n2017-05,107.67\n2017-06,107.48\n2017-07,108.37\n2017-08,108.33\n2017-09,108.15\n2017-10,108.5\n2017-11,108.49\n2017-12,108.88\n2018-01,108.56\n2018-02,108.98\n2018-03,109.85\n2018-04,109.67\n2018-05,109.61\n2018-06,109.57\n2018-07,110.27\n2018-08,110.79\n2018-09,111.68\n2018-10,112.37\n2018-11,112.26\n2018-12,112.64\n2019-01,112.76\n2019-02,112.83\n2019-03,113.28\n2019-04,113.62\n2019-05,113.63\n2019-06,113.69\n2019-07,114.23\n2019-08,114.61\n2019-09,114.56\n2019-10,114.41\n2019-11,115.11\n2019-12,115.51\n",
+  "dec": {
+   "2015-01": 2015.0,
+   "2015-02": 2015.0849315068492,
+   "2015-03": 2015.1616438356164,
+   "2015-04": 2015.2465753424658,
+   "2015-05": 2015.3287671232877,
+   "2015-06": 2015.4136986301369,
+   "2015-07": 2015.495890410959,
+   "2015-08": 2015.5808219178082,
+   "2015-09": 2015.6657534246576,
+   "2015-10": 2015.7479452054795,
+   "2015-11": 2015.8328767123287,
+   "2015-12": 2015.9150684931508,
+   "2016-01": 2016.0,
+   "2016-02": 2016.0846994535518,
+   "2016-03": 2016.1639344262296,
+   "2016-04": 2016.2486338797814,
+   "2016-05": 2016.3306010928961,
+   "2016-06": 2016.4153005464482,
+   "2016-07": 2016.4972677595629,
+   "2016-08": 2016.5819672131147,
+   "2016-09": 2016.6666666666667,
+   "2016-10": 2016.7486338797814,
+   "2016-11": 2016.8333333333333,
+   "2016-12": 2016.9153005464482,
+   "2017-01": 2017.0,
+   "2017-02": 2017.0849315068492,
+   "2017-03": 2017.1616438356164,
+   "2017-04": 2017.2465753424658,
+   "2017-05": 2017.3287671232877,
+   "2017-06": 2017.4136986301369,
+   "2017-07": 2017.495890410959,
+   "2017-08": 2017.5808219178082,
+   "2017-09": 2017.6657534246576,
+   "2017-10": 2017.7479452054795,
+   "2017-11": 2017.8328767123287,
+   "2017-12": 2017.9150684931508,
+   "2018-01": 2018.0,
+   "2018-02": 2018.0849315068492,
+   "2018-03": 2018.1616438356164,
+   "2018-04": 2018.2465753424658,
+   "2018-05": 2018.3287671232877,
+   "2018-06": 2018.4136986301369,
+   "2018-07": 2018.495890410959,
+   "2018-08": 2018.5808219178082,
+   "2018-09": 2018.6657534246576,
+   "2018-10": 2018.7479452054795,
+   "2018-11": 2018.8328767123287,
+   "2018-12": 2018.9150684931508,
+   "2019-01": 2019.0,
+   "2019-02": 2019.0849315068492,
+   "2019-03": 2019.1616438356164,
+   "2019-04": 2019.2465753424658,
+   "2019-05": 2019.3287671232877,
+   "2019-06": 2019.4136986301369,
+   "2019-07": 2019.495890410959,
+   "2019-08": 2019.5808219178082,
+   "2019-09": 2019.6657534246576,
+   "2019-10": 2019.7479452054795,
+   "2019-11": 2019.8328767123287,
+   "2019-12": 2019.9150684931508
+  }
+ }
+}

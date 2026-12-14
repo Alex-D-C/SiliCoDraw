@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "files": {
+  "data/old2-poll.import-1.kept": {
+   "size": 2211,
+   "at": "2026-12-12T00:44:07.787Z",
+   "by": "workspace"
+  },
+  "data/old2-poll.analysis.json": {
+   "size": 5471,
+   "at": "2026-12-12T00:44:10.001Z",
+   "by": "workspace"
+  },
+  "data/old2-panel.import-1.kept": {
+   "size": 1222,
+   "at": "2026-12-12T00:44:11.677Z",
+   "by": "workspace"
+  },
+  "data/old2-panel.analysis.json": {
+   "size": 4261,
+   "at": "2026-12-12T00:44:13.014Z",
+   "by": "workspace"
+  },
+  "data/old2-plain.import-1.kept": {
+   "size": 446,
+   "at": "2026-12-12T00:44:14.695Z",
+   "by": "workspace"
+  },
+  "data/old2-plain.analysis.json": {
+   "size": 4102,
+   "at": "2026-12-12T00:44:16.821Z",
+   "by": "workspace"
+  }
+ },
+ "trash": []
+}

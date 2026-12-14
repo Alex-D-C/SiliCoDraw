@@ -1,0 +1,598 @@
+{
+ "about": "Made by make-ref-fields2.py (SciPy, statsmodels, pandas); made-up data; do not edit by hand.",
+ "software": {
+  "python": "3.14.4",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "statsmodels": "0.15.0"
+ },
+ "subgroups": {
+  "csv": "subgroup,level,n,hr,lower,upper\nOverall,All patients,1480,0.81,0.7,0.94\nAge,under 65,790,0.76,0.62,0.93\nAge,65 or older,690,0.87,0.7,1.08\nSex,female,610,0.73,0.57,0.94\nSex,male,870,0.86,0.71,1.04\nDiabetes,yes,420,0.95,0.72,1.25\nDiabetes,no,1060,0.76,0.64,0.9\n",
+  "rows": [
+   "Overall",
+   "Age",
+   "under 65",
+   "65 or older",
+   "Sex",
+   "female",
+   "male",
+   "Diabetes",
+   "yes",
+   "no"
+  ],
+  "heads": [
+   "Age",
+   "Sex",
+   "Diabetes"
+  ],
+  "pool": [
+   "Overall"
+  ]
+ },
+ "meta": {
+  "csv": "study,or,lower_95,upper_95\nAbara 2014,0.62,0.41,0.94\nBrandt 2016,0.91,0.66,1.25\nCastro 2017,0.55,0.33,0.92\nDubois 2019,1.08,0.71,1.64\nEriksen 2021,0.74,0.58,0.94\nFujita 2022,0.69,0.47,1.01\n",
+  "studies": [
+   "Abara 2014",
+   "Brandt 2016",
+   "Castro 2017",
+   "Dubois 2019",
+   "Eriksen 2021",
+   "Fujita 2022"
+  ],
+  "fixed": {
+   "est": 0.7637273827865343,
+   "lo": 0.662175244315018,
+   "hi": 0.8808537018343814,
+   "p": 0.0002133547152776623
+  },
+  "random": {
+   "est": 0.7616350986629001,
+   "lo": 0.6423770661773205,
+   "hi": 0.9030335204325604,
+   "p": 0.0017251455853684256
+  },
+  "Q": 6.670952108438209,
+  "df": 5,
+  "pQ": 0.24628441378430735,
+  "I2": 0.2504818024888219,
+  "tau2": 0.01127621550649659,
+  "wRandom": [
+   13.461354804609204,
+   19.959881375148896,
+   9.473293793825974,
+   13.269763004997392,
+   28.541713357453997,
+   15.29399366396453
+  ]
+ },
+ "md": {
+  "csv": "study,estimate,ci_low,ci_high\nAbara 2014,-0.32,-0.61,-0.03\nBrandt 2016,-0.1,-0.42,0.22\nCastro 2017,-0.45,-0.7,-0.2\nDubois 2019,0.05,-0.3,0.4\nEriksen 2021,-0.28,-0.5,-0.06\n",
+  "fixed": {
+   "est": -0.2611062959929379,
+   "lo": -0.38375200529536113,
+   "hi": -0.13846058669051464,
+   "p": 3.0106305931788396e-05
+  },
+  "random": {
+   "est": -0.24765960596937686,
+   "lo": -0.40560571482323243,
+   "hi": -0.08971349711552129,
+   "p": 0.00211758860262973
+  },
+  "Q": 6.388649789014234,
+  "df": 4,
+  "pQ": 0.17194295768737583,
+  "I2": 0.37388961171759616,
+  "tau2": 0.01204001541705241,
+  "wRandom": [
+   19.138273233317946,
+   16.782218623743084,
+   22.939487498500604,
+   14.783284408685986,
+   26.356736235752376
+  ]
+ },
+ "rates": {
+  "csv": "region,year,cases,population\nNorth,2014,369,1250000\nNorth,2015,379,1254000\nNorth,2016,428,1258000\nNorth,2017,434,1262000\nNorth,2018,435,1266000\nNorth,2019,466,1270000\nNorth,2020,435,1274000\nNorth,2021,480,1278000\nNorth,2022,454,1282000\nNorth,2023,457,1286000\nSouth,2014,365,830000\nSouth,2015,394,834000\nSouth,2016,416,838000\nSouth,2017,400,842000\nSouth,2018,431,846000\nSouth,2019,469,850000\nSouth,2020,442,854000\nSouth,2021,476,858000\nSouth,2022,484,862000\nSouth,2023,494,866000\nEast,2014,77,410000\nEast,2015,100,414000\nEast,2016,103,418000\nEast,2017,88,422000\nEast,2018,129,426000\nEast,2019,113,430000\nEast,2020,128,434000\nEast,2021,112,438000\nEast,2022,118,442000\nEast,2023,125,446000\nWest,2014,761,2100000\nWest,2015,821,2104000\nWest,2016,883,2108000\nWest,2017,935,2112000\nWest,2018,930,2116000\nWest,2019,934,2120000\nWest,2020,960,2124000\nWest,2021,970,2128000\nWest,2022,1030,2132000\nWest,2023,1069,2136000\n",
+  "groups": {
+   "North": {
+    "cases": 4337,
+    "pt": 12680000,
+    "rows": [
+     29.520000000000003,
+     30.22328548644338,
+     34.02225755166932,
+     34.389857369255154,
+     34.360189573459714,
+     36.69291338582677,
+     34.14442700156986,
+     37.55868544600939,
+     35.413416536661465,
+     35.53654743390358
+    ],
+    "rate": 34.20347003154574,
+    "ci": [
+     33.193016953112135,
+     35.23686596977082
+    ]
+   },
+   "South": {
+    "cases": 4371,
+    "pt": 8480000,
+    "rows": [
+     43.975903614457835,
+     47.24220623501199,
+     49.6420047732697,
+     47.50593824228029,
+     50.945626477541374,
+     55.1764705882353,
+     51.75644028103044,
+     55.477855477855485,
+     56.14849187935035,
+     57.043879907621246
+    ],
+    "rate": 51.54481132075471,
+    "ci": [
+     50.02794320161923,
+     53.095984827676176
+    ]
+   },
+   "East": {
+    "cases": 1093,
+    "pt": 4280000,
+    "rows": [
+     18.78048780487805,
+     24.154589371980677,
+     24.64114832535885,
+     20.85308056872038,
+     30.281690140845072,
+     26.27906976744186,
+     29.493087557603687,
+     25.570776255707763,
+     26.69683257918552,
+     28.026905829596412
+    ],
+    "rate": 25.537383177570092,
+    "ci": [
+     24.04567296202645,
+     27.097406919300756
+    ]
+   },
+   "West": {
+    "cases": 9293,
+    "pt": 21180000,
+    "rows": [
+     36.23809523809524,
+     39.02091254752852,
+     41.888045540796966,
+     44.27083333333333,
+     43.95085066162571,
+     44.056603773584904,
+     45.19774011299435,
+     45.5827067669173,
+     48.311444652908065,
+     50.046816479400746
+    ],
+    "rate": 43.876298394711995,
+    "ci": [
+     42.988706301537206,
+     44.77760369286088
+    ]
+   }
+  }
+ },
+ "weeks": {
+  "csv": "region,week,cases,population\nA,2023-W01,4,250000\nA,2023-W02,6,250000\nA,2023-W03,6,250000\nA,2023-W04,6,250000\nA,2023-W05,13,250000\nA,2023-W06,10,250000\nA,2023-W07,20,250000\nA,2023-W08,26,250000\nA,2023-W09,42,250000\nA,2023-W10,56,250000\nA,2023-W11,88,250000\nA,2023-W12,63,250000\nA,2023-W13,83,250000\nA,2023-W14,61,250000\nA,2023-W15,50,250000\nA,2023-W16,39,250000\nA,2023-W17,24,250000\nA,2023-W18,14,250000\nA,2023-W19,7,250000\nA,2023-W20,5,250000\nA,2023-W21,5,250000\nA,2023-W22,7,250000\nA,2023-W23,7,250000\nA,2023-W24,9,250000\nA,2023-W25,7,250000\nA,2023-W26,5,250000\nB,2023-W01,5,90000\nB,2023-W02,6,90000\nB,2023-W03,5,90000\nB,2023-W04,3,90000\nB,2023-W05,4,90000\nB,2023-W06,5,90000\nB,2023-W07,15,90000\nB,2023-W08,18,90000\nB,2023-W09,28,90000\nB,2023-W10,19,90000\nB,2023-W11,33,90000\nB,2023-W12,30,90000\nB,2023-W13,26,90000\nB,2023-W14,31,90000\nB,2023-W15,14,90000\nB,2023-W16,7,90000\nB,2023-W17,7,90000\nB,2023-W18,9,90000\nB,2023-W19,7,90000\nB,2023-W20,7,90000\nB,2023-W21,4,90000\nB,2023-W22,2,90000\nB,2023-W23,1,90000\nB,2023-W24,1,90000\nB,2023-W25,5,90000\nB,2023-W26,7,90000\n",
+  "groups": {
+   "A": {
+    "cases": 663,
+    "pt": 6500000,
+    "rate": 10.2,
+    "ci": [
+     9.438262040740115,
+     11.006847967392211
+    ]
+   },
+   "B": {
+    "cases": 299,
+    "pt": 2340000,
+    "rate": 12.777777777777779,
+    "ci": [
+     11.370338356494543,
+     14.311306671290836
+    ]
+   }
+  }
+ },
+ "rt": {
+  "csv": "subject,condition,trial,rt_ms,correct\nS01,congruent,1,949.8,1\nS01,incongruent,1,639.3,1\nS01,congruent,2,540.3,1\nS01,incongruent,2,764.4,1\nS01,congruent,3,497.2,1\nS01,incongruent,3,419.9,0\nS01,congruent,4,522.2,1\nS01,incongruent,4,628.2,1\nS01,congruent,5,424.4,1\nS01,incongruent,5,816.1,1\nS01,congruent,6,521.6,1\nS01,incongruent,6,748.4,1\nS01,congruent,7,711.7,1\nS01,incongruent,7,399.5,1\nS01,congruent,8,666.2,1\nS01,incongruent,8,770.7,1\nS01,congruent,9,521.9,1\nS01,incongruent,9,769.9,1\nS01,congruent,10,1264.9,1\nS01,incongruent,10,759.4,1\nS01,congruent,11,709.6,1\nS01,incongruent,11,556.8,1\nS01,congruent,12,565.4,1\nS01,incongruent,12,568.0,1\nS01,congruent,13,495.7,1\nS01,incongruent,13,670.0,1\nS01,congruent,14,670.7,1\nS01,incongruent,14,425.5,1\nS01,congruent,15,615.5,1\nS01,incongruent,15,612.2,1\nS01,congruent,16,699.9,1\nS01,incongruent,16,810.2,1\nS01,congruent,17,499.6,1\nS01,incongruent,17,921.9,1\nS01,congruent,18,683.3,1\nS01,incongruent,18,450.4,1\nS01,congruent,19,725.6,1\nS01,incongruent,19,576.9,1\nS01,congruent,20,769.0,1\nS01,incongruent,20,587.8,1\nS01,congruent,21,561.6,1\nS01,incongruent,21,537.5,1\nS01,congruent,22,435.6,1\nS01,incongruent,22,491.5,1\nS01,congruent,23,370.7,1\nS01,incongruent,23,573.0,1\nS01,congruent,24,582.7,1\nS01,incongruent,24,377.3,0\nS01,congruent,25,663.9,1\nS01,incongruent,25,538.8,0\nS01,congruent,26,651.6,1\nS01,incongruent,26,741.3,1\nS01,congruent,27,865.5,1\nS01,incongruent,27,503.3,1\nS01,congruent,28,663.4,1\nS01,incongruent,28,659.5,1\nS01,congruent,29,595.4,1\nS01,incongruent,29,430.3,1\nS01,congruent,30,390.2,1\nS01,incongruent,30,901.7,1\nS01,congruent,31,569.8,1\nS01,incongruent,31,651.9,1\nS01,congruent,32,343.3,1\nS01,incongruent,32,499.7,1\nS01,congruent,33,758.9,1\nS01,incongruent,33,496.7,1\nS01,congruent,34,439.5,1\nS01,incongruent,34,503.9,1\nS01,congruent,35,775.8,1\nS01,incongruent,35,526.9,1\nS01,congruent,36,529.7,1\nS01,incongruent,36,483.3,1\nS01,congruent,37,617.4,1\nS01,incongruent,37,530.8,1\nS01,congruent,38,461.2,1\nS01,incongruent,38,831.0,1\nS01,congruent,39,611.5,1\nS01,incongruent,39,396.8,1\nS01,congruent,40,332.8,1\nS01,incongruent,40,329.5,1\nS02,congruent,1,1308.9,1\nS02,incongruent,1,599.9,1\nS02,congruent,2,560.2,1\nS02,incongruent,2,430.9,1\nS02,congruent,3,448.0,0\nS02,incongruent,3,606.2,1\nS02,congruent,4,433.1,1\nS02,incongruent,4,911.8,1\nS02,congruent,5,777.4,1\nS02,incongruent,5,372.5,1\nS02,congruent,6,377.3,1\nS02,incongruent,6,533.1,0\nS02,congruent,7,710.3,1\nS02,incongruent,7,619.1,1\nS02,congruent,8,774.8,1\nS02,incongruent,8,825.7,1\nS02,congruent,9,439.1,1\nS02,incongruent,9,784.7,1\nS02,congruent,10,519.7,1\nS02,incongruent,10,516.6,1\nS02,congruent,11,800.4,1\nS02,incongruent,11,717.6,1\nS02,congruent,12,434.9,1\nS02,incongruent,12,931.7,1\nS02,congruent,13,389.6,1\nS02,incongruent,13,591.8,0\nS02,congruent,14,597.7,1\nS02,incongruent,14,747.8,1\nS02,congruent,15,856.9,1\nS02,incongruent,15,297.8,1\nS02,congruent,16,577.1,0\nS02,incongruent,16,389.4,1\nS02,congruent,17,411.9,1\nS02,incongruent,17,468.1,1\nS02,congruent,18,523.2,1\nS02,incongruent,18,577.6,1\nS02,congruent,19,663.3,1\nS02,incongruent,19,436.0,1\nS02,congruent,20,607.0,1\nS02,incongruent,20,448.2,1\nS02,congruent,21,423.7,0\nS02,incongruent,21,339.4,1\nS02,congruent,22,690.6,1\nS02,incongruent,22,431.6,1\nS02,congruent,23,721.5,1\nS02,incongruent,23,450.0,0\nS02,congruent,24,1233.0,1\nS02,incongruent,24,590.8,1\nS02,congruent,25,519.8,1\nS02,incongruent,25,1069.4,1\nS02,congruent,26,421.8,1\nS02,incongruent,26,616.2,1\nS02,congruent,27,536.5,1\nS02,incongruent,27,972.5,1\nS02,congruent,28,377.9,1\nS02,incongruent,28,624.8,0\nS02,congruent,29,647.2,1\nS02,incongruent,29,738.7,1\nS02,congruent,30,453.8,1\nS02,incongruent,30,744.4,1\nS02,congruent,31,500.4,1\nS02,incongruent,31,428.6,1\nS02,congruent,32,830.3,1\nS02,incongruent,32,836.5,1\nS02,congruent,33,441.0,1\nS02,incongruent,33,733.2,1\nS02,congruent,34,427.8,1\nS02,incongruent,34,575.7,1\nS02,congruent,35,758.7,1\nS02,incongruent,35,897.9,1\nS02,congruent,36,348.5,1\nS02,incongruent,36,686.5,1\nS02,congruent,37,1259.1,0\nS02,incongruent,37,582.4,1\nS02,congruent,38,403.7,1\nS02,incongruent,38,517.7,1\nS02,congruent,39,1049.5,1\nS02,incongruent,39,788.4,1\nS02,congruent,40,758.5,1\nS02,incongruent,40,434.0,1\nS03,congruent,1,704.9,1\nS03,incongruent,1,1730.7,1\nS03,congruent,2,657.0,1\nS03,incongruent,2,549.2,1\nS03,congruent,3,553.7,1\nS03,incongruent,3,451.9,1\nS03,congruent,4,1052.5,1\nS03,incongruent,4,771.0,1\nS03,congruent,5,899.5,1\nS03,incongruent,5,847.0,0\nS03,congruent,6,888.6,1\nS03,incongruent,6,527.3,1\nS03,congruent,7,579.8,1\nS03,incongruent,7,499.5,1\nS03,congruent,8,716.1,1\nS03,incongruent,8,602.5,1\nS03,congruent,9,947.1,1\nS03,incongruent,9,755.2,1\nS03,congruent,10,811.6,1\nS03,incongruent,10,625.6,1\nS03,congruent,11,681.4,1\nS03,incongruent,11,620.9,1\nS03,congruent,12,714.6,1\nS03,incongruent,12,762.3,1\nS03,congruent,13,481.1,1\nS03,incongruent,13,362.0,1\nS03,congruent,14,607.7,1\nS03,incongruent,14,885.5,1\nS03,congruent,15,642.9,1\nS03,incongruent,15,719.7,1\nS03,congruent,16,428.5,1\nS03,incongruent,16,736.2,1\nS03,congruent,17,780.4,1\nS03,incongruent,17,1158.7,1\nS03,congruent,18,749.6,1\nS03,incongruent,18,1031.9,1\nS03,congruent,19,831.6,1\nS03,incongruent,19,585.2,1\nS03,congruent,20,352.6,1\nS03,incongruent,20,1051.2,0\nS03,congruent,21,562.5,1\nS03,incongruent,21,701.8,1\nS03,congruent,22,634.2,1\nS03,incongruent,22,729.4,1\nS03,congruent,23,537.2,1\nS03,incongruent,23,523.7,1\nS03,congruent,24,781.1,1\nS03,incongruent,24,1087.3,1\nS03,congruent,25,694.4,1\nS03,incongruent,25,821.8,1\nS03,congruent,26,766.3,1\nS03,incongruent,26,761.1,1\nS03,congruent,27,492.6,1\nS03,incongruent,27,542.9,1\nS03,congruent,28,645.4,1\nS03,incongruent,28,713.8,0\nS03,congruent,29,609.9,1\nS03,incongruent,29,806.8,1\nS03,congruent,30,859.2,1\nS03,incongruent,30,783.9,0\nS03,congruent,31,965.7,1\nS03,incongruent,31,664.1,0\nS03,congruent,32,808.3,1\nS03,incongruent,32,625.7,1\nS03,congruent,33,540.0,1\nS03,incongruent,33,1048.8,1\nS03,congruent,34,736.3,1\nS03,incongruent,34,569.4,1\nS03,congruent,35,780.1,1\nS03,incongruent,35,708.3,1\nS03,congruent,36,356.2,1\nS03,incongruent,36,590.4,1\nS03,congruent,37,990.4,1\nS03,incongruent,37,602.0,1\nS03,congruent,38,937.3,1\nS03,incongruent,38,695.7,0\nS03,congruent,39,865.9,1\nS03,incongruent,39,515.4,1\nS03,congruent,40,865.2,1\nS03,incongruent,40,508.0,1\nS04,congruent,1,984.1,1\nS04,incongruent,1,484.4,1\nS04,congruent,2,608.2,0\nS04,incongruent,2,395.9,1\nS04,congruent,3,417.6,1\nS04,incongruent,3,428.2,1\nS04,congruent,4,401.0,1\nS04,incongruent,4,418.1,1\nS04,congruent,5,512.1,1\nS04,incongruent,5,602.5,1\nS04,congruent,6,824.3,1\nS04,incongruent,6,417.9,1\nS04,congruent,7,727.8,1\nS04,incongruent,7,490.3,1\nS04,congruent,8,456.7,1\nS04,incongruent,8,700.3,1\nS04,congruent,9,574.7,1\nS04,incongruent,9,412.5,1\nS04,congruent,10,876.7,1\nS04,incongruent,10,569.6,1\nS04,congruent,11,587.1,1\nS04,incongruent,11,627.3,1\nS04,congruent,12,391.5,1\nS04,incongruent,12,481.2,1\nS04,congruent,13,529.2,1\nS04,incongruent,13,534.4,1\nS04,congruent,14,569.8,1\nS04,incongruent,14,726.1,1\nS04,congruent,15,375.1,1\nS04,incongruent,15,341.9,1\nS04,congruent,16,479.6,1\nS04,incongruent,16,528.6,1\nS04,congruent,17,608.3,1\nS04,incongruent,17,713.0,1\nS04,congruent,18,489.7,1\nS04,incongruent,18,359.2,1\nS04,congruent,19,459.3,1\nS04,incongruent,19,696.4,1\nS04,congruent,20,318.3,1\nS04,incongruent,20,319.1,1\nS04,congruent,21,387.7,1\nS04,incongruent,21,401.7,1\nS04,congruent,22,536.2,1\nS04,incongruent,22,398.3,1\nS04,congruent,23,328.2,1\nS04,incongruent,23,474.6,1\nS04,congruent,24,438.2,1\nS04,incongruent,24,415.6,1\nS04,congruent,25,324.5,1\nS04,incongruent,25,619.7,1\nS04,congruent,26,505.2,1\nS04,incongruent,26,621.1,1\nS04,congruent,27,293.8,1\nS04,incongruent,27,328.3,0\nS04,congruent,28,579.5,1\nS04,incongruent,28,805.5,1\nS04,congruent,29,430.9,1\nS04,incongruent,29,455.8,1\nS04,congruent,30,470.0,1\nS04,incongruent,30,543.9,1\nS04,congruent,31,436.2,1\nS04,incongruent,31,650.0,1\nS04,congruent,32,292.3,1\nS04,incongruent,32,546.3,1\nS04,congruent,33,880.9,1\nS04,incongruent,33,748.2,1\nS04,congruent,34,596.5,0\nS04,incongruent,34,541.4,1\nS04,congruent,35,647.3,1\nS04,incongruent,35,553.4,1\nS04,congruent,36,445.1,1\nS04,incongruent,36,892.3,1\nS04,congruent,37,362.5,1\nS04,incongruent,37,512.6,1\nS04,congruent,38,540.8,1\nS04,incongruent,38,695.7,0\nS04,congruent,39,507.6,1\nS04,incongruent,39,432.7,1\nS04,congruent,40,612.8,1\nS04,incongruent,40,436.1,1\nS05,congruent,1,645.5,1\nS05,incongruent,1,509.1,1\nS05,congruent,2,547.1,1\nS05,incongruent,2,496.6,1\nS05,congruent,3,491.9,1\nS05,incongruent,3,881.9,1\nS05,congruent,4,420.7,1\nS05,incongruent,4,846.4,1\nS05,congruent,5,795.7,1\nS05,incongruent,5,537.7,1\nS05,congruent,6,504.3,1\nS05,incongruent,6,810.8,1\nS05,congruent,7,682.7,1\nS05,incongruent,7,843.6,1\nS05,congruent,8,515.9,1\nS05,incongruent,8,732.1,1\nS05,congruent,9,881.1,1\nS05,incongruent,9,947.8,1\nS05,congruent,10,558.9,1\nS05,incongruent,10,590.5,1\nS05,congruent,11,631.6,1\nS05,incongruent,11,1118.7,0\nS05,congruent,12,538.8,1\nS05,incongruent,12,467.6,0\nS05,congruent,13,553.9,1\nS05,incongruent,13,980.0,1\nS05,congruent,14,745.6,1\nS05,incongruent,14,737.1,1\nS05,congruent,15,277.1,1\nS05,incongruent,15,729.1,1\nS05,congruent,16,274.5,1\nS05,incongruent,16,561.1,1\nS05,congruent,17,566.2,1\nS05,incongruent,17,911.9,1\nS05,congruent,18,588.4,1\nS05,incongruent,18,614.3,1\nS05,congruent,19,587.1,1\nS05,incongruent,19,367.6,1\nS05,congruent,20,852.7,1\nS05,incongruent,20,1141.4,1\nS05,congruent,21,748.6,1\nS05,incongruent,21,708.1,1\nS05,congruent,22,738.6,1\nS05,incongruent,22,577.9,1\nS05,congruent,23,1187.5,1\nS05,incongruent,23,676.4,1\nS05,congruent,24,650.5,1\nS05,incongruent,24,908.2,1\nS05,congruent,25,548.2,1\nS05,incongruent,25,701.8,1\nS05,congruent,26,580.9,1\nS05,incongruent,26,1200.2,1\nS05,congruent,27,505.5,1\nS05,incongruent,27,698.8,1\nS05,congruent,28,786.1,1\nS05,incongruent,28,969.3,1\nS05,congruent,29,866.3,1\nS05,incongruent,29,812.8,1\nS05,congruent,30,427.9,1\nS05,incongruent,30,787.3,1\nS05,congruent,31,638.0,1\nS05,incongruent,31,688.4,1\nS05,congruent,32,926.3,1\nS05,incongruent,32,629.3,1\nS05,congruent,33,672.0,1\nS05,incongruent,33,529.3,1\nS05,congruent,34,471.0,1\nS05,incongruent,34,825.6,1\nS05,congruent,35,1572.9,1\nS05,incongruent,35,614.8,1\nS05,congruent,36,548.6,1\nS05,incongruent,36,1410.2,1\nS05,congruent,37,500.3,0\nS05,incongruent,37,517.7,1\nS05,congruent,38,753.7,1\nS05,incongruent,38,634.9,1\nS05,congruent,39,758.4,1\nS05,incongruent,39,1124.8,1\nS05,congruent,40,509.0,1\nS05,incongruent,40,811.0,1\nS06,congruent,1,515.9,1\nS06,incongruent,1,339.7,1\nS06,congruent,2,417.0,1\nS06,incongruent,2,516.5,1\nS06,congruent,3,540.2,1\nS06,incongruent,3,883.4,1\nS06,congruent,4,408.6,1\nS06,incongruent,4,533.3,1\nS06,congruent,5,290.8,0\nS06,incongruent,5,520.0,1\nS06,congruent,6,330.8,1\nS06,incongruent,6,350.7,1\nS06,congruent,7,325.4,1\nS06,incongruent,7,608.5,1\nS06,congruent,8,442.1,1\nS06,incongruent,8,549.6,1\nS06,congruent,9,461.7,1\nS06,incongruent,9,385.6,1\nS06,congruent,10,862.3,1\nS06,incongruent,10,500.3,1\nS06,congruent,11,476.3,1\nS06,incongruent,11,580.4,1\nS06,congruent,12,478.9,1\nS06,incongruent,12,617.7,1\nS06,congruent,13,403.2,1\nS06,incongruent,13,746.0,1\nS06,congruent,14,460.3,1\nS06,incongruent,14,1119.0,1\nS06,congruent,15,537.9,1\nS06,incongruent,15,566.6,1\nS06,congruent,16,450.3,1\nS06,incongruent,16,659.8,1\nS06,congruent,17,476.5,1\nS06,incongruent,17,558.1,1\nS06,congruent,18,515.5,1\nS06,incongruent,18,609.3,1\nS06,congruent,19,548.6,1\nS06,incongruent,19,349.5,1\nS06,congruent,20,430.0,1\nS06,incongruent,20,570.3,1\nS06,congruent,21,532.3,1\nS06,incongruent,21,967.9,1\nS06,congruent,22,262.5,1\nS06,incongruent,22,378.4,1\nS06,congruent,23,896.5,1\nS06,incongruent,23,482.2,1\nS06,congruent,24,418.5,1\nS06,incongruent,24,955.5,1\nS06,congruent,25,513.8,1\nS06,incongruent,25,681.4,1\nS06,congruent,26,292.4,1\nS06,incongruent,26,487.8,1\nS06,congruent,27,562.9,1\nS06,incongruent,27,606.8,1\nS06,congruent,28,473.5,1\nS06,incongruent,28,726.6,1\nS06,congruent,29,453.5,1\nS06,incongruent,29,521.3,0\nS06,congruent,30,683.9,1\nS06,incongruent,30,709.4,1\nS06,congruent,31,553.7,1\nS06,incongruent,31,740.4,1\nS06,congruent,32,413.5,1\nS06,incongruent,32,402.0,0\nS06,congruent,33,462.9,1\nS06,incongruent,33,558.3,1\nS06,congruent,34,634.0,1\nS06,incongruent,34,860.0,1\nS06,congruent,35,262.7,1\nS06,incongruent,35,849.2,1\nS06,congruent,36,483.7,1\nS06,incongruent,36,554.1,1\nS06,congruent,37,506.5,1\nS06,incongruent,37,648.1,1\nS06,congruent,38,814.4,1\nS06,incongruent,38,437.0,1\nS06,congruent,39,666.1,1\nS06,incongruent,39,361.1,1\nS06,congruent,40,702.1,1\nS06,incongruent,40,435.4,1\nS07,congruent,1,562.3,1\nS07,incongruent,1,666.0,0\nS07,congruent,2,790.9,1\nS07,incongruent,2,579.5,1\nS07,congruent,3,685.7,1\nS07,incongruent,3,451.0,1\nS07,congruent,4,574.7,1\nS07,incongruent,4,407.7,1\nS07,congruent,5,761.7,1\nS07,incongruent,5,711.3,1\nS07,congruent,6,936.7,1\nS07,incongruent,6,815.8,1\nS07,congruent,7,694.8,1\nS07,incongruent,7,541.9,1\nS07,congruent,8,765.2,1\nS07,incongruent,8,690.9,1\nS07,congruent,9,532.4,1\nS07,incongruent,9,423.4,1\nS07,congruent,10,1021.6,1\nS07,incongruent,10,683.9,1\nS07,congruent,11,646.0,1\nS07,incongruent,11,702.2,0\nS07,congruent,12,718.1,1\nS07,incongruent,12,384.3,1\nS07,congruent,13,541.0,1\nS07,incongruent,13,562.4,1\nS07,congruent,14,488.1,1\nS07,incongruent,14,634.5,1\nS07,congruent,15,401.3,1\nS07,incongruent,15,926.2,1\nS07,congruent,16,479.0,1\nS07,incongruent,16,942.6,1\nS07,congruent,17,503.7,1\nS07,incongruent,17,958.1,1\nS07,congruent,18,718.1,1\nS07,incongruent,18,438.8,1\nS07,congruent,19,940.7,1\nS07,incongruent,19,324.0,1\nS07,congruent,20,639.2,1\nS07,incongruent,20,530.7,0\nS07,congruent,21,815.6,1\nS07,incongruent,21,733.8,0\nS07,congruent,22,782.6,1\nS07,incongruent,22,821.0,1\nS07,congruent,23,493.5,1\nS07,incongruent,23,796.9,1\nS07,congruent,24,662.8,1\nS07,incongruent,24,796.4,1\nS07,congruent,25,382.6,1\nS07,incongruent,25,695.8,1\nS07,congruent,26,419.7,1\nS07,incongruent,26,674.5,1\nS07,congruent,27,549.0,1\nS07,incongruent,27,446.4,1\nS07,congruent,28,787.0,1\nS07,incongruent,28,1325.4,1\nS07,congruent,29,817.7,1\nS07,incongruent,29,397.9,1\nS07,congruent,30,740.9,1\nS07,incongruent,30,955.7,1\nS07,congruent,31,659.7,1\nS07,incongruent,31,1053.1,1\nS07,congruent,32,379.8,1\nS07,incongruent,32,700.1,1\nS07,congruent,33,749.4,0\nS07,incongruent,33,875.6,1\nS07,congruent,34,486.3,0\nS07,incongruent,34,704.7,1\nS07,congruent,35,603.5,1\nS07,incongruent,35,875.6,1\nS07,congruent,36,1040.4,1\nS07,incongruent,36,801.5,1\nS07,congruent,37,477.7,1\nS07,incongruent,37,884.5,1\nS07,congruent,38,1095.0,1\nS07,incongruent,38,664.3,1\nS07,congruent,39,709.6,1\nS07,incongruent,39,936.7,1\nS07,congruent,40,692.8,1\nS07,incongruent,40,603.2,1\nS08,congruent,1,417.4,1\nS08,incongruent,1,653.4,1\nS08,congruent,2,447.0,1\nS08,incongruent,2,636.2,1\nS08,congruent,3,576.2,0\nS08,incongruent,3,433.9,1\nS08,congruent,4,402.8,1\nS08,incongruent,4,547.5,1\nS08,congruent,5,328.2,1\nS08,incongruent,5,734.1,1\nS08,congruent,6,966.9,1\nS08,incongruent,6,1158.7,1\nS08,congruent,7,678.0,0\nS08,incongruent,7,1149.1,1\nS08,congruent,8,724.8,1\nS08,incongruent,8,444.9,1\nS08,congruent,9,768.0,1\nS08,incongruent,9,538.0,1\nS08,congruent,10,731.5,1\nS08,incongruent,10,775.0,0\nS08,congruent,11,658.2,1\nS08,incongruent,11,342.5,1\nS08,congruent,12,584.8,1\nS08,incongruent,12,702.8,1\nS08,congruent,13,452.8,1\nS08,incongruent,13,504.6,1\nS08,congruent,14,371.1,1\nS08,incongruent,14,811.4,1\nS08,congruent,15,687.3,1\nS08,incongruent,15,708.0,1\nS08,congruent,16,731.5,1\nS08,incongruent,16,547.2,1\nS08,congruent,17,754.5,1\nS08,incongruent,17,595.2,1\nS08,congruent,18,898.6,1\nS08,incongruent,18,635.0,1\nS08,congruent,19,467.7,1\nS08,incongruent,19,470.2,1\nS08,congruent,20,546.0,1\nS08,incongruent,20,678.9,0\nS08,congruent,21,650.2,1\nS08,incongruent,21,413.8,1\nS08,congruent,22,595.3,1\nS08,incongruent,22,839.7,1\nS08,congruent,23,637.7,1\nS08,incongruent,23,824.8,1\nS08,congruent,24,994.0,1\nS08,incongruent,24,1033.3,1\nS08,congruent,25,370.5,0\nS08,incongruent,25,701.1,1\nS08,congruent,26,579.1,1\nS08,incongruent,26,674.2,1\nS08,congruent,27,495.0,1\nS08,incongruent,27,592.3,1\nS08,congruent,28,477.9,1\nS08,incongruent,28,584.0,1\nS08,congruent,29,541.9,1\nS08,incongruent,29,557.0,1\nS08,congruent,30,573.0,1\nS08,incongruent,30,663.4,1\nS08,congruent,31,613.8,1\nS08,incongruent,31,665.2,1\nS08,congruent,32,607.0,0\nS08,incongruent,32,844.9,1\nS08,congruent,33,553.8,1\nS08,incongruent,33,409.5,1\nS08,congruent,34,606.9,1\nS08,incongruent,34,637.7,1\nS08,congruent,35,690.9,1\nS08,incongruent,35,537.0,1\nS08,congruent,36,360.2,1\nS08,incongruent,36,574.8,1\nS08,congruent,37,500.7,1\nS08,incongruent,37,1097.2,1\nS08,congruent,38,508.7,1\nS08,incongruent,38,488.7,1\nS08,congruent,39,324.2,0\nS08,incongruent,39,598.6,1\nS08,congruent,40,588.5,1\nS08,incongruent,40,520.6,1\nS09,congruent,1,764.3,1\nS09,incongruent,1,458.8,1\nS09,congruent,2,724.1,1\nS09,incongruent,2,850.5,1\nS09,congruent,3,604.1,1\nS09,incongruent,3,424.5,1\nS09,congruent,4,750.4,1\nS09,incongruent,4,1089.3,1\nS09,congruent,5,671.6,1\nS09,incongruent,5,755.0,1\nS09,congruent,6,723.9,1\nS09,incongruent,6,440.3,1\nS09,congruent,7,693.5,0\nS09,incongruent,7,667.1,1\nS09,congruent,8,512.9,1\nS09,incongruent,8,732.1,0\nS09,congruent,9,713.6,1\nS09,incongruent,9,949.2,1\nS09,congruent,10,635.8,1\nS09,incongruent,10,581.3,1\nS09,congruent,11,575.7,1\nS09,incongruent,11,623.9,1\nS09,congruent,12,417.2,1\nS09,incongruent,12,339.7,1\nS09,congruent,13,611.3,1\nS09,incongruent,13,562.1,1\nS09,congruent,14,673.4,1\nS09,incongruent,14,813.8,1\nS09,congruent,15,863.3,1\nS09,incongruent,15,771.5,1\nS09,congruent,16,397.1,1\nS09,incongruent,16,532.3,1\nS09,congruent,17,551.9,1\nS09,incongruent,17,973.9,0\nS09,congruent,18,751.4,1\nS09,incongruent,18,1043.2,1\nS09,congruent,19,1022.7,1\nS09,incongruent,19,600.3,1\nS09,congruent,20,734.2,1\nS09,incongruent,20,461.0,1\nS09,congruent,21,546.3,1\nS09,incongruent,21,475.9,1\nS09,congruent,22,837.8,1\nS09,incongruent,22,651.6,1\nS09,congruent,23,581.7,1\nS09,incongruent,23,598.5,1\nS09,congruent,24,265.5,1\nS09,incongruent,24,841.0,1\nS09,congruent,25,502.1,1\nS09,incongruent,25,741.8,1\nS09,congruent,26,761.7,1\nS09,incongruent,26,537.5,1\nS09,congruent,27,637.1,1\nS09,incongruent,27,716.7,1\nS09,congruent,28,1181.7,0\nS09,incongruent,28,981.6,1\nS09,congruent,29,479.9,1\nS09,incongruent,29,648.0,1\nS09,congruent,30,590.0,1\nS09,incongruent,30,711.2,1\nS09,congruent,31,561.5,1\nS09,incongruent,31,643.1,1\nS09,congruent,32,901.6,1\nS09,incongruent,32,510.6,1\nS09,congruent,33,587.1,1\nS09,incongruent,33,789.9,1\nS09,congruent,34,840.8,1\nS09,incongruent,34,1015.9,1\nS09,congruent,35,846.8,1\nS09,incongruent,35,954.8,1\nS09,congruent,36,624.3,1\nS09,incongruent,36,1049.4,1\nS09,congruent,37,648.4,1\nS09,incongruent,37,1233.5,1\nS09,congruent,38,444.4,1\nS09,incongruent,38,924.1,0\nS09,congruent,39,985.3,0\nS09,incongruent,39,1040.3,1\nS09,congruent,40,553.1,1\nS09,incongruent,40,737.0,1\nS10,congruent,1,503.9,1\nS10,incongruent,1,633.4,1\nS10,congruent,2,279.6,1\nS10,incongruent,2,432.3,1\nS10,congruent,3,280.3,1\nS10,incongruent,3,641.8,1\nS10,congruent,4,413.1,1\nS10,incongruent,4,433.6,1\nS10,congruent,5,443.1,1\nS10,incongruent,5,898.5,1\nS10,congruent,6,511.8,1\nS10,incongruent,6,443.4,1\nS10,congruent,7,577.8,1\nS10,incongruent,7,757.1,1\nS10,congruent,8,461.0,1\nS10,incongruent,8,434.7,1\nS10,congruent,9,879.2,1\nS10,incongruent,9,643.7,1\nS10,congruent,10,641.9,1\nS10,incongruent,10,464.9,1\nS10,congruent,11,618.9,1\nS10,incongruent,11,434.6,0\nS10,congruent,12,788.4,1\nS10,incongruent,12,497.4,1\nS10,congruent,13,844.2,1\nS10,incongruent,13,706.7,1\nS10,congruent,14,427.4,1\nS10,incongruent,14,432.7,0\nS10,congruent,15,471.4,1\nS10,incongruent,15,443.5,1\nS10,congruent,16,475.8,1\nS10,incongruent,16,401.1,1\nS10,congruent,17,435.7,1\nS10,incongruent,17,688.7,1\nS10,congruent,18,471.5,1\nS10,incongruent,18,699.8,1\nS10,congruent,19,560.4,1\nS10,incongruent,19,523.2,1\nS10,congruent,20,434.9,1\nS10,incongruent,20,581.7,1\nS10,congruent,21,493.1,1\nS10,incongruent,21,456.2,1\nS10,congruent,22,261.8,1\nS10,incongruent,22,620.6,1\nS10,congruent,23,440.1,1\nS10,incongruent,23,727.2,1\nS10,congruent,24,497.3,1\nS10,incongruent,24,441.2,1\nS10,congruent,25,668.9,0\nS10,incongruent,25,607.4,1\nS10,congruent,26,359.4,1\nS10,incongruent,26,614.0,1\nS10,congruent,27,526.4,1\nS10,incongruent,27,643.2,1\nS10,congruent,28,721.3,1\nS10,incongruent,28,463.9,1\nS10,congruent,29,567.3,1\nS10,incongruent,29,590.5,1\nS10,congruent,30,264.3,1\nS10,incongruent,30,340.6,1\nS10,congruent,31,569.1,1\nS10,incongruent,31,485.4,1\nS10,congruent,32,863.8,1\nS10,incongruent,32,499.1,1\nS10,congruent,33,447.5,1\nS10,incongruent,33,480.2,1\nS10,congruent,34,412.6,1\nS10,incongruent,34,893.9,1\nS10,congruent,35,652.9,1\nS10,incongruent,35,567.3,1\nS10,congruent,36,341.4,1\nS10,incongruent,36,313.9,1\nS10,congruent,37,653.7,1\nS10,incongruent,37,533.7,1\nS10,congruent,38,527.6,1\nS10,incongruent,38,667.8,1\nS10,congruent,39,488.5,1\nS10,incongruent,39,837.7,1\nS10,congruent,40,531.4,1\nS10,incongruent,40,563.7,1\nS11,congruent,1,417.4,1\nS11,incongruent,1,946.9,1\nS11,congruent,2,618.0,1\nS11,incongruent,2,248.2,1\nS11,congruent,3,587.4,1\nS11,incongruent,3,1047.2,1\nS11,congruent,4,308.0,1\nS11,incongruent,4,847.2,1\nS11,congruent,5,465.5,1\nS11,incongruent,5,386.9,1\nS11,congruent,6,565.6,1\nS11,incongruent,6,506.5,1\nS11,congruent,7,565.8,1\nS11,incongruent,7,996.7,0\nS11,congruent,8,840.2,1\nS11,incongruent,8,739.9,1\nS11,congruent,9,491.5,1\nS11,incongruent,9,562.6,1\nS11,congruent,10,672.4,1\nS11,incongruent,10,705.3,1\nS11,congruent,11,820.4,1\nS11,incongruent,11,529.4,1\nS11,congruent,12,527.7,1\nS11,incongruent,12,635.7,1\nS11,congruent,13,364.3,1\nS11,incongruent,13,1071.0,1\nS11,congruent,14,1017.2,1\nS11,incongruent,14,443.5,1\nS11,congruent,15,531.6,1\nS11,incongruent,15,669.1,1\nS11,congruent,16,683.1,0\nS11,incongruent,16,611.4,1\nS11,congruent,17,788.7,1\nS11,incongruent,17,934.7,1\nS11,congruent,18,708.1,1\nS11,incongruent,18,432.0,1\nS11,congruent,19,716.6,1\nS11,incongruent,19,738.9,1\nS11,congruent,20,616.9,1\nS11,incongruent,20,539.1,1\nS11,congruent,21,731.7,1\nS11,incongruent,21,694.0,1\nS11,congruent,22,476.1,0\nS11,incongruent,22,648.3,1\nS11,congruent,23,919.0,1\nS11,incongruent,23,710.7,0\nS11,congruent,24,760.2,1\nS11,incongruent,24,536.9,1\nS11,congruent,25,429.1,1\nS11,incongruent,25,665.0,1\nS11,congruent,26,449.4,1\nS11,incongruent,26,688.6,1\nS11,congruent,27,620.8,1\nS11,incongruent,27,798.0,0\nS11,congruent,28,546.6,1\nS11,incongruent,28,766.5,1\nS11,congruent,29,793.4,1\nS11,incongruent,29,725.1,1\nS11,congruent,30,1193.0,1\nS11,incongruent,30,917.1,1\nS11,congruent,31,476.2,1\nS11,incongruent,31,533.4,1\nS11,congruent,32,1281.6,1\nS11,incongruent,32,358.2,1\nS11,congruent,33,1195.8,1\nS11,incongruent,33,572.4,1\nS11,congruent,34,457.6,1\nS11,incongruent,34,907.2,1\nS11,congruent,35,779.0,1\nS11,incongruent,35,822.3,1\nS11,congruent,36,812.6,1\nS11,incongruent,36,689.7,1\nS11,congruent,37,587.9,1\nS11,incongruent,37,766.3,1\nS11,congruent,38,610.4,1\nS11,incongruent,38,547.6,1\nS11,congruent,39,531.8,1\nS11,incongruent,39,548.8,1\nS11,congruent,40,503.9,1\nS11,incongruent,40,964.8,1\nS12,congruent,1,566.4,1\nS12,incongruent,1,835.7,1\nS12,congruent,2,457.2,1\nS12,incongruent,2,425.6,1\nS12,congruent,3,610.1,1\nS12,incongruent,3,838.9,1\nS12,congruent,4,622.7,1\nS12,incongruent,4,657.0,1\nS12,congruent,5,461.7,1\nS12,incongruent,5,442.8,1\nS12,congruent,6,713.5,1\nS12,incongruent,6,654.5,1\nS12,congruent,7,411.2,1\nS12,incongruent,7,936.6,0\nS12,congruent,8,371.5,1\nS12,incongruent,8,720.0,1\nS12,congruent,9,417.8,1\nS12,incongruent,9,581.7,1\nS12,congruent,10,723.4,1\nS12,incongruent,10,624.6,1\nS12,congruent,11,325.4,1\nS12,incongruent,11,544.1,1\nS12,congruent,12,460.4,1\nS12,incongruent,12,671.0,1\nS12,congruent,13,489.2,1\nS12,incongruent,13,404.5,1\nS12,congruent,14,611.7,1\nS12,incongruent,14,424.5,1\nS12,congruent,15,414.8,1\nS12,incongruent,15,416.4,1\nS12,congruent,16,410.2,1\nS12,incongruent,16,822.4,1\nS12,congruent,17,403.6,1\nS12,incongruent,17,693.6,1\nS12,congruent,18,612.6,1\nS12,incongruent,18,966.0,1\nS12,congruent,19,555.6,1\nS12,incongruent,19,687.3,1\nS12,congruent,20,657.3,1\nS12,incongruent,20,524.6,1\nS12,congruent,21,661.1,1\nS12,incongruent,21,592.0,1\nS12,congruent,22,806.2,1\nS12,incongruent,22,752.2,1\nS12,congruent,23,352.4,1\nS12,incongruent,23,1018.8,1\nS12,congruent,24,1538.7,1\nS12,incongruent,24,1179.1,1\nS12,congruent,25,1011.0,1\nS12,incongruent,25,838.1,1\nS12,congruent,26,746.5,1\nS12,incongruent,26,383.9,1\nS12,congruent,27,495.8,1\nS12,incongruent,27,362.9,1\nS12,congruent,28,393.9,0\nS12,incongruent,28,531.0,1\nS12,congruent,29,553.8,1\nS12,incongruent,29,737.0,1\nS12,congruent,30,557.5,1\nS12,incongruent,30,490.9,1\nS12,congruent,31,699.8,1\nS12,incongruent,31,652.4,1\nS12,congruent,32,417.2,1\nS12,incongruent,32,400.0,1\nS12,congruent,33,560.6,1\nS12,incongruent,33,449.9,0\nS12,congruent,34,705.7,1\nS12,incongruent,34,486.2,1\nS12,congruent,35,606.2,1\nS12,incongruent,35,303.7,0\nS12,congruent,36,505.9,1\nS12,incongruent,36,746.6,1\nS12,congruent,37,325.8,1\nS12,incongruent,37,583.5,0\nS12,congruent,38,452.7,1\nS12,incongruent,38,504.2,1\nS12,congruent,39,649.9,1\nS12,incongruent,39,710.4,1\nS12,congruent,40,565.8,1\nS12,incongruent,40,901.9,1\nS13,congruent,1,528.5,1\nS13,incongruent,1,769.2,1\nS13,congruent,2,567.4,1\nS13,incongruent,2,552.1,0\nS13,congruent,3,614.5,1\nS13,incongruent,3,512.2,1\nS13,congruent,4,471.0,1\nS13,incongruent,4,583.5,1\nS13,congruent,5,568.6,1\nS13,incongruent,5,842.9,1\nS13,congruent,6,551.0,1\nS13,incongruent,6,500.7,1\nS13,congruent,7,713.6,1\nS13,incongruent,7,584.7,1\nS13,congruent,8,732.1,1\nS13,incongruent,8,771.2,1\nS13,congruent,9,960.0,1\nS13,incongruent,9,627.3,1\nS13,congruent,10,762.3,1\nS13,incongruent,10,454.0,1\nS13,congruent,11,659.8,1\nS13,incongruent,11,448.1,1\nS13,congruent,12,706.1,1\nS13,incongruent,12,678.6,1\nS13,congruent,13,519.8,1\nS13,incongruent,13,640.3,1\nS13,congruent,14,762.6,1\nS13,incongruent,14,447.2,1\nS13,congruent,15,749.6,1\nS13,incongruent,15,632.3,1\nS13,congruent,16,1129.3,1\nS13,incongruent,16,527.1,1\nS13,congruent,17,620.4,1\nS13,incongruent,17,635.9,1\nS13,congruent,18,589.8,1\nS13,incongruent,18,393.5,1\nS13,congruent,19,839.9,1\nS13,incongruent,19,391.5,1\nS13,congruent,20,511.1,1\nS13,incongruent,20,716.1,1\nS13,congruent,21,809.4,1\nS13,incongruent,21,545.7,0\nS13,congruent,22,307.4,1\nS13,incongruent,22,472.8,1\nS13,congruent,23,613.8,1\nS13,incongruent,23,490.3,1\nS13,congruent,24,604.7,1\nS13,incongruent,24,352.9,1\nS13,congruent,25,506.2,1\nS13,incongruent,25,532.5,1\nS13,congruent,26,610.7,1\nS13,incongruent,26,956.2,1\nS13,congruent,27,462.9,1\nS13,incongruent,27,437.3,0\nS13,congruent,28,705.2,1\nS13,incongruent,28,921.2,1\nS13,congruent,29,448.7,1\nS13,incongruent,29,560.6,1\nS13,congruent,30,847.9,1\nS13,incongruent,30,476.6,1\nS13,congruent,31,618.4,1\nS13,incongruent,31,892.8,1\nS13,congruent,32,822.5,1\nS13,incongruent,32,981.6,1\nS13,congruent,33,934.1,1\nS13,incongruent,33,541.0,1\nS13,congruent,34,623.6,1\nS13,incongruent,34,1077.6,1\nS13,congruent,35,713.2,1\nS13,incongruent,35,657.2,1\nS13,congruent,36,657.5,1\nS13,incongruent,36,883.3,1\nS13,congruent,37,412.7,1\nS13,incongruent,37,494.9,1\nS13,congruent,38,573.2,1\nS13,incongruent,38,357.6,1\nS13,congruent,39,746.3,1\nS13,incongruent,39,581.8,1\nS13,congruent,40,773.2,1\nS13,incongruent,40,689.7,1\nS14,congruent,1,509.5,1\nS14,incongruent,1,1055.8,1\nS14,congruent,2,529.2,1\nS14,incongruent,2,1273.9,1\nS14,congruent,3,465.1,1\nS14,incongruent,3,705.1,1\nS14,congruent,4,517.5,1\nS14,incongruent,4,581.0,1\nS14,congruent,5,686.4,1\nS14,incongruent,5,858.7,1\nS14,congruent,6,651.5,1\nS14,incongruent,6,704.4,1\nS14,congruent,7,644.4,0\nS14,incongruent,7,639.0,1\nS14,congruent,8,1112.1,1\nS14,incongruent,8,854.3,1\nS14,congruent,9,494.6,1\nS14,incongruent,9,944.5,1\nS14,congruent,10,951.1,1\nS14,incongruent,10,405.9,1\nS14,congruent,11,903.0,1\nS14,incongruent,11,578.1,0\nS14,congruent,12,997.2,1\nS14,incongruent,12,746.2,1\nS14,congruent,13,500.9,1\nS14,incongruent,13,709.9,1\nS14,congruent,14,993.9,1\nS14,incongruent,14,1214.1,1\nS14,congruent,15,863.4,1\nS14,incongruent,15,1054.0,1\nS14,congruent,16,675.6,1\nS14,incongruent,16,1071.3,1\nS14,congruent,17,515.4,1\nS14,incongruent,17,928.8,1\nS14,congruent,18,528.7,1\nS14,incongruent,18,835.0,1\nS14,congruent,19,580.0,1\nS14,incongruent,19,525.8,1\nS14,congruent,20,433.6,1\nS14,incongruent,20,1255.5,1\nS14,congruent,21,1238.8,1\nS14,incongruent,21,347.9,1\nS14,congruent,22,675.3,1\nS14,incongruent,22,853.3,1\nS14,congruent,23,721.4,1\nS14,incongruent,23,573.5,0\nS14,congruent,24,524.7,1\nS14,incongruent,24,1000.7,1\nS14,congruent,25,925.2,1\nS14,incongruent,25,958.7,1\nS14,congruent,26,546.6,1\nS14,incongruent,26,521.8,1\nS14,congruent,27,769.8,1\nS14,incongruent,27,559.6,1\nS14,congruent,28,560.0,1\nS14,incongruent,28,947.5,1\nS14,congruent,29,590.3,1\nS14,incongruent,29,651.4,1\nS14,congruent,30,784.9,1\nS14,incongruent,30,514.1,1\nS14,congruent,31,411.7,1\nS14,incongruent,31,475.0,1\nS14,congruent,32,728.6,1\nS14,incongruent,32,794.4,1\nS14,congruent,33,375.4,1\nS14,incongruent,33,462.0,1\nS14,congruent,34,711.6,1\nS14,incongruent,34,800.4,1\nS14,congruent,35,490.0,1\nS14,incongruent,35,895.8,1\nS14,congruent,36,849.1,1\nS14,incongruent,36,946.8,1\nS14,congruent,37,683.3,1\nS14,incongruent,37,507.0,1\nS14,congruent,38,788.8,1\nS14,incongruent,38,765.5,1\nS14,congruent,39,581.5,1\nS14,incongruent,39,497.0,1\nS14,congruent,40,762.9,1\nS14,incongruent,40,768.3,1\nS15,congruent,1,812.6,1\nS15,incongruent,1,767.0,0\nS15,congruent,2,451.8,1\nS15,incongruent,2,631.5,1\nS15,congruent,3,489.0,1\nS15,incongruent,3,195.0,1\nS15,congruent,4,624.8,1\nS15,incongruent,4,458.2,1\nS15,congruent,5,909.8,1\nS15,incongruent,5,388.4,1\nS15,congruent,6,577.8,1\nS15,incongruent,6,645.3,1\nS15,congruent,7,671.7,1\nS15,incongruent,7,1145.5,1\nS15,congruent,8,488.6,1\nS15,incongruent,8,769.7,1\nS15,congruent,9,470.4,1\nS15,incongruent,9,476.7,1\nS15,congruent,10,383.9,1\nS15,incongruent,10,465.2,1\nS15,congruent,11,680.9,1\nS15,incongruent,11,778.7,1\nS15,congruent,12,382.0,1\nS15,incongruent,12,435.7,0\nS15,congruent,13,795.8,1\nS15,incongruent,13,868.4,1\nS15,congruent,14,642.9,0\nS15,incongruent,14,678.5,1\nS15,congruent,15,605.1,1\nS15,incongruent,15,546.6,1\nS15,congruent,16,576.5,1\nS15,incongruent,16,443.3,1\nS15,congruent,17,511.2,1\nS15,incongruent,17,495.0,1\nS15,congruent,18,496.5,1\nS15,incongruent,18,857.5,1\nS15,congruent,19,635.3,1\nS15,incongruent,19,496.1,1\nS15,congruent,20,559.6,1\nS15,incongruent,20,401.5,1\nS15,congruent,21,595.2,1\nS15,incongruent,21,580.0,1\nS15,congruent,22,849.8,1\nS15,incongruent,22,366.2,1\nS15,congruent,23,620.5,1\nS15,incongruent,23,382.9,1\nS15,congruent,24,1141.5,1\nS15,incongruent,24,859.2,1\nS15,congruent,25,591.9,1\nS15,incongruent,25,732.7,1\nS15,congruent,26,485.5,1\nS15,incongruent,26,633.5,1\nS15,congruent,27,679.0,1\nS15,incongruent,27,592.6,1\nS15,congruent,28,1080.5,1\nS15,incongruent,28,788.6,1\nS15,congruent,29,742.1,1\nS15,incongruent,29,423.3,1\nS15,congruent,30,462.9,1\nS15,incongruent,30,542.6,1\nS15,congruent,31,590.0,1\nS15,incongruent,31,294.9,1\nS15,congruent,32,494.3,1\nS15,incongruent,32,488.9,0\nS15,congruent,33,569.4,1\nS15,incongruent,33,637.6,1\nS15,congruent,34,423.1,1\nS15,incongruent,34,533.3,1\nS15,congruent,35,486.4,1\nS15,incongruent,35,600.7,1\nS15,congruent,36,766.9,1\nS15,incongruent,36,451.9,1\nS15,congruent,37,674.4,1\nS15,incongruent,37,1049.9,1\nS15,congruent,38,409.7,1\nS15,incongruent,38,556.4,1\nS15,congruent,39,574.1,1\nS15,incongruent,39,747.6,1\nS15,congruent,40,486.7,1\nS15,incongruent,40,883.9,1\nS16,congruent,1,803.5,1\nS16,incongruent,1,329.0,1\nS16,congruent,2,887.9,1\nS16,incongruent,2,961.4,1\nS16,congruent,3,497.1,1\nS16,incongruent,3,360.9,1\nS16,congruent,4,1191.8,1\nS16,incongruent,4,475.8,1\nS16,congruent,5,724.5,1\nS16,incongruent,5,478.5,1\nS16,congruent,6,335.1,1\nS16,incongruent,6,513.9,1\nS16,congruent,7,1200.9,1\nS16,incongruent,7,559.1,1\nS16,congruent,8,339.6,1\nS16,incongruent,8,565.9,1\nS16,congruent,9,377.0,1\nS16,incongruent,9,531.4,1\nS16,congruent,10,541.0,1\nS16,incongruent,10,469.6,1\nS16,congruent,11,586.8,1\nS16,incongruent,11,553.3,1\nS16,congruent,12,508.9,1\nS16,incongruent,12,595.7,1\nS16,congruent,13,505.0,1\nS16,incongruent,13,666.3,1\nS16,congruent,14,698.6,1\nS16,incongruent,14,560.5,1\nS16,congruent,15,820.7,1\nS16,incongruent,15,850.1,1\nS16,congruent,16,451.1,1\nS16,incongruent,16,780.5,1\nS16,congruent,17,370.3,1\nS16,incongruent,17,554.8,1\nS16,congruent,18,892.5,1\nS16,incongruent,18,603.6,1\nS16,congruent,19,690.4,1\nS16,incongruent,19,613.6,1\nS16,congruent,20,621.5,1\nS16,incongruent,20,577.6,1\nS16,congruent,21,791.0,1\nS16,incongruent,21,714.7,1\nS16,congruent,22,653.7,1\nS16,incongruent,22,488.6,1\nS16,congruent,23,463.3,1\nS16,incongruent,23,867.3,1\nS16,congruent,24,423.3,1\nS16,incongruent,24,354.6,1\nS16,congruent,25,409.0,1\nS16,incongruent,25,768.0,1\nS16,congruent,26,691.6,1\nS16,incongruent,26,563.0,1\nS16,congruent,27,471.6,1\nS16,incongruent,27,713.2,1\nS16,congruent,28,525.1,1\nS16,incongruent,28,651.6,1\nS16,congruent,29,399.1,1\nS16,incongruent,29,500.8,1\nS16,congruent,30,635.8,1\nS16,incongruent,30,531.2,1\nS16,congruent,31,827.9,1\nS16,incongruent,31,716.0,0\nS16,congruent,32,392.4,0\nS16,incongruent,32,592.5,1\nS16,congruent,33,938.2,1\nS16,incongruent,33,910.8,1\nS16,congruent,34,404.4,1\nS16,incongruent,34,652.9,1\nS16,congruent,35,488.8,1\nS16,incongruent,35,639.6,1\nS16,congruent,36,419.6,1\nS16,incongruent,36,649.4,0\nS16,congruent,37,300.3,1\nS16,incongruent,37,459.0,1\nS16,congruent,38,483.9,1\nS16,incongruent,38,413.6,1\nS16,congruent,39,406.2,1\nS16,incongruent,39,453.1,1\nS16,congruent,40,712.6,1\nS16,incongruent,40,359.6,1\nS17,congruent,1,663.9,1\nS17,incongruent,1,376.3,1\nS17,congruent,2,651.1,1\nS17,incongruent,2,1029.6,1\nS17,congruent,3,482.6,1\nS17,incongruent,3,808.9,1\nS17,congruent,4,642.5,1\nS17,incongruent,4,603.9,1\nS17,congruent,5,504.2,1\nS17,incongruent,5,537.2,1\nS17,congruent,6,557.9,1\nS17,incongruent,6,752.3,1\nS17,congruent,7,470.5,1\nS17,incongruent,7,608.3,1\nS17,congruent,8,459.6,1\nS17,incongruent,8,906.0,1\nS17,congruent,9,827.4,1\nS17,incongruent,9,328.4,1\nS17,congruent,10,563.1,1\nS17,incongruent,10,1241.5,1\nS17,congruent,11,810.0,1\nS17,incongruent,11,675.2,1\nS17,congruent,12,631.0,1\nS17,incongruent,12,623.6,1\nS17,congruent,13,453.9,1\nS17,incongruent,13,601.0,1\nS17,congruent,14,508.5,1\nS17,incongruent,14,531.2,1\nS17,congruent,15,499.4,1\nS17,incongruent,15,462.6,1\nS17,congruent,16,544.6,1\nS17,incongruent,16,829.7,1\nS17,congruent,17,870.8,1\nS17,incongruent,17,591.3,1\nS17,congruent,18,570.3,1\nS17,incongruent,18,461.6,1\nS17,congruent,19,906.8,1\nS17,incongruent,19,1665.9,1\nS17,congruent,20,383.8,1\nS17,incongruent,20,1099.4,1\nS17,congruent,21,788.9,1\nS17,incongruent,21,704.9,1\nS17,congruent,22,807.2,1\nS17,incongruent,22,1233.5,1\nS17,congruent,23,465.3,0\nS17,incongruent,23,507.1,1\nS17,congruent,24,452.1,1\nS17,incongruent,24,832.0,1\nS17,congruent,25,441.9,1\nS17,incongruent,25,670.3,1\nS17,congruent,26,1333.7,1\nS17,incongruent,26,592.2,1\nS17,congruent,27,693.2,1\nS17,incongruent,27,740.1,1\nS17,congruent,28,617.5,1\nS17,incongruent,28,1030.4,1\nS17,congruent,29,477.7,1\nS17,incongruent,29,1516.0,1\nS17,congruent,30,519.6,1\nS17,incongruent,30,709.2,1\nS17,congruent,31,860.2,1\nS17,incongruent,31,888.5,1\nS17,congruent,32,868.6,1\nS17,incongruent,32,496.2,1\nS17,congruent,33,688.5,1\nS17,incongruent,33,727.2,0\nS17,congruent,34,865.9,0\nS17,incongruent,34,476.7,1\nS17,congruent,35,380.5,1\nS17,incongruent,35,654.3,1\nS17,congruent,36,1257.6,0\nS17,incongruent,36,701.7,1\nS17,congruent,37,389.4,1\nS17,incongruent,37,755.1,1\nS17,congruent,38,519.6,1\nS17,incongruent,38,852.5,1\nS17,congruent,39,709.4,1\nS17,incongruent,39,584.5,0\nS17,congruent,40,509.3,1\nS17,incongruent,40,672.2,1\nS18,congruent,1,630.6,1\nS18,incongruent,1,672.3,1\nS18,congruent,2,715.0,1\nS18,incongruent,2,793.3,1\nS18,congruent,3,1030.8,1\nS18,incongruent,3,1223.5,1\nS18,congruent,4,688.7,1\nS18,incongruent,4,1038.3,1\nS18,congruent,5,1062.3,1\nS18,incongruent,5,795.8,1\nS18,congruent,6,628.9,1\nS18,incongruent,6,834.7,1\nS18,congruent,7,905.4,1\nS18,incongruent,7,686.5,1\nS18,congruent,8,518.0,1\nS18,incongruent,8,1170.6,1\nS18,congruent,9,525.7,1\nS18,incongruent,9,1060.6,1\nS18,congruent,10,953.9,1\nS18,incongruent,10,912.4,1\nS18,congruent,11,545.2,1\nS18,incongruent,11,753.6,1\nS18,congruent,12,1401.5,1\nS18,incongruent,12,913.1,1\nS18,congruent,13,597.6,1\nS18,incongruent,13,980.0,1\nS18,congruent,14,427.3,1\nS18,incongruent,14,795.3,1\nS18,congruent,15,816.8,1\nS18,incongruent,15,738.0,0\nS18,congruent,16,781.0,1\nS18,incongruent,16,665.5,1\nS18,congruent,17,679.3,1\nS18,incongruent,17,589.2,1\nS18,congruent,18,773.9,1\nS18,incongruent,18,817.7,1\nS18,congruent,19,640.9,1\nS18,incongruent,19,984.3,1\nS18,congruent,20,1065.0,1\nS18,incongruent,20,1105.0,1\nS18,congruent,21,690.7,1\nS18,incongruent,21,1013.0,1\nS18,congruent,22,721.5,1\nS18,incongruent,22,1102.3,1\nS18,congruent,23,1081.8,1\nS18,incongruent,23,1030.1,1\nS18,congruent,24,584.2,1\nS18,incongruent,24,1014.2,1\nS18,congruent,25,544.6,1\nS18,incongruent,25,1090.9,0\nS18,congruent,26,790.0,1\nS18,incongruent,26,868.2,1\nS18,congruent,27,660.3,1\nS18,incongruent,27,547.8,1\nS18,congruent,28,426.2,1\nS18,incongruent,28,825.5,1\nS18,congruent,29,583.7,1\nS18,incongruent,29,960.2,1\nS18,congruent,30,694.8,1\nS18,incongruent,30,650.1,1\nS18,congruent,31,751.7,1\nS18,incongruent,31,774.6,1\nS18,congruent,32,950.8,1\nS18,incongruent,32,1229.5,1\nS18,congruent,33,660.7,1\nS18,incongruent,33,961.7,1\nS18,congruent,34,858.0,1\nS18,incongruent,34,1067.8,1\nS18,congruent,35,689.6,1\nS18,incongruent,35,1535.4,1\nS18,congruent,36,1006.1,1\nS18,incongruent,36,831.7,1\nS18,congruent,37,725.3,1\nS18,incongruent,37,475.1,1\nS18,congruent,38,965.6,1\nS18,incongruent,38,687.3,1\nS18,congruent,39,698.0,1\nS18,incongruent,39,1131.5,1\nS18,congruent,40,1178.1,1\nS18,incongruent,40,633.8,1\n",
+  "cells": [
+   {
+    "subject": "S01",
+    "condition": "congruent",
+    "med": 589.05,
+    "mean": 606.875,
+    "n": 40,
+    "acc": 1.0
+   },
+   {
+    "subject": "S01",
+    "condition": "incongruent",
+    "med": 576.9,
+    "mean": 609.8432432432433,
+    "n": 37,
+    "acc": 0.925
+   },
+   {
+    "subject": "S02",
+    "condition": "congruent",
+    "med": 548.35,
+    "mean": 619.6166666666667,
+    "n": 36,
+    "acc": 0.9
+   },
+   {
+    "subject": "S02",
+    "condition": "incongruent",
+    "med": 603.05,
+    "mean": 629.5972222222223,
+    "n": 36,
+    "acc": 0.9
+   },
+   {
+    "subject": "S03",
+    "condition": "congruent",
+    "med": 715.35,
+    "mean": 712.7349999999999,
+    "n": 40,
+    "acc": 1.0
+   },
+   {
+    "subject": "S03",
+    "condition": "incongruent",
+    "med": 663.75,
+    "mean": 721.1205882352942,
+    "n": 34,
+    "acc": 0.85
+   },
+   {
+    "subject": "S04",
+    "condition": "congruent",
+    "med": 484.65,
+    "mean": 515.857894736842,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S04",
+    "condition": "incongruent",
+    "med": 520.6,
+    "mean": 534.107894736842,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S05",
+    "condition": "congruent",
+    "med": 588.4,
+    "mean": 655.1205128205129,
+    "n": 39,
+    "acc": 0.975
+   },
+   {
+    "subject": "S05",
+    "condition": "incongruent",
+    "med": 730.6,
+    "mean": 764.8894736842107,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S06",
+    "condition": "congruent",
+    "med": 476.5,
+    "mean": 504.38205128205124,
+    "n": 39,
+    "acc": 0.975
+   },
+   {
+    "subject": "S06",
+    "condition": "incongruent",
+    "med": 568.45,
+    "mean": 605.3657894736841,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S07",
+    "condition": "congruent",
+    "med": 674.25,
+    "mean": 671.3447368421052,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S07",
+    "condition": "incongruent",
+    "med": 697.95,
+    "mean": 707.9333333333334,
+    "n": 36,
+    "acc": 0.9
+   },
+   {
+    "subject": "S08",
+    "condition": "congruent",
+    "med": 584.8,
+    "mean": 597.3342857142858,
+    "n": 35,
+    "acc": 0.875
+   },
+   {
+    "subject": "S08",
+    "condition": "incongruent",
+    "med": 616.8,
+    "mean": 654.486842105263,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S09",
+    "condition": "congruent",
+    "med": 635.8,
+    "mean": 646.1891891891892,
+    "n": 37,
+    "acc": 0.925
+   },
+   {
+    "subject": "S09",
+    "condition": "incongruent",
+    "med": 711.2,
+    "mean": 725.4621621621621,
+    "n": 37,
+    "acc": 0.925
+   },
+   {
+    "subject": "S10",
+    "condition": "congruent",
+    "med": 493.1,
+    "mean": 516.4051282051283,
+    "n": 39,
+    "acc": 0.975
+   },
+   {
+    "subject": "S10",
+    "condition": "incongruent",
+    "med": 565.5,
+    "mean": 570.342105263158,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S11",
+    "condition": "congruent",
+    "med": 613.65,
+    "mean": 665.8763157894738,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S11",
+    "condition": "incongruent",
+    "med": 669.1,
+    "mean": 674.2621621621621,
+    "n": 37,
+    "acc": 0.925
+   },
+   {
+    "subject": "S12",
+    "condition": "congruent",
+    "med": 557.5,
+    "mean": 577.1512820512821,
+    "n": 39,
+    "acc": 0.975
+   },
+   {
+    "subject": "S12",
+    "condition": "incongruent",
+    "med": 653.45,
+    "mean": 645.0777777777779,
+    "n": 36,
+    "acc": 0.9
+   },
+   {
+    "subject": "S13",
+    "condition": "congruent",
+    "med": 622.0,
+    "mean": 658.725,
+    "n": 40,
+    "acc": 1.0
+   },
+   {
+    "subject": "S13",
+    "condition": "incongruent",
+    "med": 583.5,
+    "mean": 623.6999999999999,
+    "n": 37,
+    "acc": 0.925
+   },
+   {
+    "subject": "S14",
+    "condition": "congruent",
+    "med": 675.3,
+    "mean": 682.7846153846152,
+    "n": 39,
+    "acc": 0.975
+   },
+   {
+    "subject": "S14",
+    "condition": "incongruent",
+    "med": 781.3499999999999,
+    "mean": 779.7473684210526,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S15",
+    "condition": "congruent",
+    "med": 577.8,
+    "mean": 611.4666666666668,
+    "n": 39,
+    "acc": 0.975
+   },
+   {
+    "subject": "S15",
+    "condition": "incongruent",
+    "med": 580.0,
+    "mean": 605.3756756756759,
+    "n": 37,
+    "acc": 0.925
+   },
+   {
+    "subject": "S16",
+    "condition": "congruent",
+    "med": 525.1,
+    "mean": 602.2974358974359,
+    "n": 39,
+    "acc": 0.975
+   },
+   {
+    "subject": "S16",
+    "condition": "incongruent",
+    "med": 561.75,
+    "mean": 585.1473684210525,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S17",
+    "condition": "congruent",
+    "med": 563.1,
+    "mean": 623.2216216216217,
+    "n": 37,
+    "acc": 0.925
+   },
+   {
+    "subject": "S17",
+    "condition": "incongruent",
+    "med": 688.45,
+    "mean": 757.0210526315789,
+    "n": 38,
+    "acc": 0.95
+   },
+   {
+    "subject": "S18",
+    "condition": "congruent",
+    "med": 706.5,
+    "mean": 766.2375,
+    "n": 40,
+    "acc": 1.0
+   },
+   {
+    "subject": "S18",
+    "condition": "incongruent",
+    "med": 890.3,
+    "mean": 898.1973684210526,
+    "n": 38,
+    "acc": 0.95
+   }
+  ],
+  "paired": {
+   "t": -3.931118721082016,
+   "p": 0.0010765229635438728,
+   "df": 17
+  },
+  "bycond": {
+   "congruent": {
+    "med": 590.6222222222223,
+    "acc": 0.9611111111111111
+   },
+   "incongruent": {
+    "med": 647.9277777777777,
+    "acc": 0.9291666666666666
+   }
+  },
+  "errors": 79
+ },
+ "table1": {
+  "csv": "id,arm,age,sex,crp_mg_l,bmi,smoking\n1,control,63,female,3.6,24.4,never\n2,treatment,68,female,0.7,28.3,current\n3,control,63,male,22.2,23.5,current\n4,treatment,73,male,3.1,24.6,former\n5,control,51,male,2.2,30.2,never\n6,treatment,60,male,9.1,26.9,current\n7,control,54,female,5.8,29.8,current\n8,treatment,57,male,8.3,31.7,never\n9,control,41,female,8.8,31.8,never\n10,treatment,65,female,1.6,28.0,never\n11,control,61,female,4.5,28.4,former\n12,treatment,64,female,3.8,23.5,current\n13,control,61,female,3.8,31.0,former\n14,treatment,59,female,2.8,25.7,current\n15,control,61,male,5.6,19.2,former\n16,treatment,45,male,2.1,25.0,former\n17,control,53,male,4.9,26.2,former\n18,treatment,60,male,8.8,33.0,former\n19,control,51,female,7.7,25.8,current\n20,treatment,65,female,9.2,29.1,former\n21,control,52,female,3.2,28.1,current\n22,treatment,55,female,4.8,28.6,never\n23,control,44,female,3.4,19.6,current\n24,treatment,62,male,3.2,30.4,never\n25,control,63,female,3.0,25.9,never\n26,treatment,62,male,5.2,29.2,current\n27,control,53,male,2.2,31.7,former\n28,treatment,56,female,6.4,27.5,current\n29,control,65,male,3.0,31.4,former\n30,treatment,61,female,4.2,26.6,never\n31,control,46,female,5.0,29.5,former\n32,treatment,55,female,27.9,21.2,former\n33,control,53,female,6.8,26.2,never\n34,treatment,53,female,1.2,26.3,former\n35,control,78,male,2.1,36.3,current\n36,treatment,57,male,17.5,28.1,current\n37,control,41,female,38.7,27.9,former\n38,treatment,71,female,3.5,28.2,current\n39,control,48,male,2.1,31.4,current\n40,treatment,62,female,1.2,30.7,former\n41,control,85,female,1.1,30.8,current\n42,treatment,47,female,1.4,25.3,current\n43,control,73,female,5.4,23.0,current\n44,treatment,55,male,4.6,22.9,former\n45,control,64,female,35.7,31.3,never\n46,treatment,54,female,2.0,28.4,former\n47,control,71,female,5.9,30.8,never\n48,treatment,61,male,4.5,26.5,former\n49,control,79,female,2.3,26.6,never\n50,treatment,63,female,1.6,25.2,current\n51,control,53,female,4.5,28.0,current\n52,treatment,65,female,5.4,24.4,current\n53,control,59,female,3.6,28.3,current\n54,treatment,63,male,2.9,29.1,current\n55,control,51,male,6.6,30.7,never\n56,treatment,64,male,7.5,27.3,former\n57,control,67,male,7.8,22.1,former\n58,treatment,74,female,5.7,30.0,former\n59,control,50,male,1.4,28.1,current\n60,treatment,55,male,8.1,19.1,never\n61,control,68,male,1.8,24.4,never\n62,treatment,53,male,3.3,32.5,former\n63,control,73,male,1.4,31.1,current\n64,treatment,54,female,1.5,24.9,current\n65,control,58,female,9.4,24.3,never\n66,treatment,49,male,3.3,22.8,current\n67,control,67,female,2.0,26.7,former\n68,treatment,64,male,2.8,26.8,former\n69,control,68,female,11.2,25.3,current\n70,treatment,63,female,2.4,29.0,never\n71,control,61,male,4.1,28.4,former\n72,treatment,68,female,8.1,22.1,never\n73,control,64,male,1.4,29.8,former\n74,treatment,54,male,3.9,26.4,never\n75,control,82,female,2.9,23.6,current\n76,treatment,73,male,8.5,32.2,never\n77,control,66,female,1.3,27.8,former\n78,treatment,58,female,5.9,25.9,former\n79,control,62,female,19.1,31.2,never\n80,treatment,56,female,1.1,34.6,former\n81,control,59,male,1.1,29.5,never\n82,treatment,59,male,2.9,31.6,never\n83,control,63,female,2.8,18.8,never\n84,treatment,72,female,2.3,28.5,former\n85,control,42,female,5.2,30.1,former\n86,treatment,57,male,90.9,25.0,former\n87,control,63,female,2.6,30.1,current\n88,treatment,64,female,7.1,33.6,never\n89,control,62,female,5.8,20.3,never\n90,treatment,66,male,5.7,28.5,current\n91,control,60,male,5.4,30.8,never\n92,treatment,73,female,2.6,29.7,former\n93,control,56,female,2.6,26.9,current\n94,treatment,64,male,1.3,33.1,never\n95,control,66,female,2.4,26.6,never\n96,treatment,48,male,4.0,35.9,current\n97,control,67,female,3.3,25.5,never\n98,treatment,61,male,2.6,21.0,former\n99,control,54,male,2.3,23.8,former\n100,treatment,56,female,5.5,29.4,former\n101,control,57,male,4.4,29.7,current\n102,treatment,47,male,11.0,31.7,current\n103,control,39,female,8.9,21.3,former\n104,treatment,67,male,4.0,29.2,never\n105,control,63,male,5.8,33.2,never\n106,treatment,61,female,8.5,23.0,former\n107,control,67,female,2.5,26.5,never\n108,treatment,54,male,6.5,27.9,former\n109,control,41,female,4.9,30.6,never\n110,treatment,64,female,2.1,24.6,current\n111,control,41,male,11.4,28.5,former\n112,treatment,56,male,13.3,23.4,former\n113,control,57,male,5.1,29.6,former\n114,treatment,75,male,6.5,24.7,former\n115,control,38,male,5.1,34.0,current\n116,treatment,56,male,3.3,19.4,current\n117,control,71,male,2.1,27.2,current\n118,treatment,71,female,10.2,27.5,former\n119,control,53,female,3.3,31.4,former\n120,treatment,74,male,1.4,28.2,current\n121,control,73,female,7.3,34.3,current\n122,treatment,48,male,22.1,28.6,never\n123,control,62,male,4.6,23.2,never\n124,treatment,49,male,3.9,26.3,current\n125,control,70,male,3.2,25.1,current\n126,treatment,70,male,1.1,25.5,current\n127,control,62,female,1.8,24.8,never\n128,treatment,50,female,4.0,29.0,never\n129,control,62,male,17.9,24.0,former\n130,treatment,63,female,5.6,20.4,current\n131,control,64,male,3.9,26.5,former\n132,treatment,69,female,1.9,29.5,former\n133,control,66,male,10.1,25.3,current\n134,treatment,69,female,6.3,25.8,current\n135,control,55,male,1.0,32.0,former\n136,treatment,62,male,3.6,29.1,former\n137,control,77,male,5.4,32.2,former\n138,treatment,62,female,5.9,31.5,former\n139,control,57,male,18.0,26.5,current\n140,treatment,64,male,1.6,31.9,former\n",
+  "levels": [
+   "control",
+   "treatment"
+  ],
+  "crp": [
+   [
+    4.25,
+    2.425,
+    5.875
+   ],
+   [
+    4.0,
+    2.45,
+    6.5
+   ],
+   [
+    4.0,
+    2.4,
+    6.5
+   ]
+  ],
+  "age": [
+   [
+    59.857142857142854,
+    10.495389897937612
+   ],
+   [
+    60.77142857142857,
+    7.4584286113025495
+   ],
+   [
+    60.31428571428572,
+    9.083216964345683
+   ]
+  ]
+ },
+ "community": {
+  "csv": "plot,habitat,Bombus terrestris,Bombus lapidarius,Apis mellifera,Osmia bicornis,Andrena flavipes,Lasioglossum calceatum\nplot1,orchard,5,3,12,0,1,5\nplot2,meadow,5,4,4,6,8,4\nplot3,orchard,4,8,15,0,7,4\nplot4,meadow,1,8,4,4,7,6\nplot5,orchard,8,2,12,1,7,9\nplot6,meadow,2,8,3,3,4,6\n",
+  "div": [
+   {
+    "site": "plot1",
+    "H": 1.3654390077214307,
+    "Si": 0.6982248520710059
+   },
+   {
+    "site": "plot2",
+    "H": 1.7543481385362363,
+    "Si": 0.8199791883454735
+   },
+   {
+    "site": "plot3",
+    "H": 1.480533231244329,
+    "Si": 0.7437673130193906
+   },
+   {
+    "site": "plot4",
+    "H": 1.664603545623711,
+    "Si": 0.7977777777777778
+   },
+   {
+    "site": "plot5",
+    "H": 1.5805591145545759,
+    "Si": 0.7744904667981591
+   },
+   {
+    "site": "plot6",
+    "H": 1.6846644346978232,
+    "Si": 0.7958579881656804
+   }
+  ]
+ },
+ "air": {
+  "csv": "date,pm25_ug_m3,temp_c\n2021-01-01,19.4,5.7\n2021-01-02,18.1,7.8\n2021-01-03,15.5,9.7\n2021-01-04,18.4,4.4\n2021-01-05,20.0,6.2\n2021-01-06,26.8,13.1\n2021-01-07,19.2,10.0\n2021-01-08,12.5,8.4\n2021-01-09,22.7,7.5\n2021-01-10,20.5,9.7\n2021-01-11,20.0,10.8\n2021-01-12,19.2,7.9\n2021-01-13,25.2,3.3\n2021-01-14,25.1,10.9\n2021-01-15,22.6,7.3\n2021-01-16,26.3,8.9\n2021-01-17,17.5,9.0\n2021-01-18,14.6,8.2\n2021-01-19,24.7,11.1\n2021-01-20,19.7,12.0\n2021-01-21,20.9,11.4\n2021-01-22,17.0,9.8\n2021-01-23,20.5,12.8\n2021-01-24,11.4,13.5\n2021-01-25,10.1,12.1\n2021-01-26,15.0,12.1\n2021-01-27,15.8,10.1\n2021-01-28,17.3,11.2\n2021-01-29,10.4,12.0\n2021-01-30,12.6,9.6\n2021-01-31,8.4,10.1\n2021-02-01,15.9,9.3\n2021-02-02,14.2,12.7\n2021-02-03,13.2,15.4\n2021-02-04,10.4,11.4\n2021-02-05,18.9,9.9\n2021-02-06,5.9,12.5\n2021-02-07,15.8,9.8\n2021-02-08,11.6,16.6\n2021-02-09,16.0,15.6\n2021-02-10,9.6,14.8\n2021-02-11,14.2,15.4\n2021-02-12,14.3,14.6\n2021-02-13,18.4,13.4\n2021-02-14,20.3,12.7\n2021-02-15,18.4,12.7\n2021-02-16,12.3,12.5\n2021-02-17,12.8,12.6\n2021-02-18,8.2,14.3\n2021-02-19,15.3,14.9\n2021-02-20,11.7,11.2\n2021-02-21,15.6,14.4\n2021-02-22,8.8,15.0\n2021-02-23,13.4,17.9\n2021-02-24,11.1,17.9\n2021-02-25,21.0,16.8\n2021-02-26,15.6,13.7\n2021-02-27,22.5,13.8\n2021-02-28,13.9,16.0\n2021-03-01,11.9,17.1\n2021-03-02,19.0,13.8\n2021-03-03,14.2,18.3\n2021-03-04,4.9,16.5\n2021-03-05,7.5,17.1\n2021-03-06,9.8,14.8\n2021-03-07,11.6,14.6\n2021-03-08,5.5,17.2\n2021-03-09,10.4,16.0\n2021-03-10,8.4,17.3\n2021-03-11,12.1,17.6\n2021-03-12,5.8,19.6\n2021-03-13,13.0,18.0\n2021-03-14,22.8,14.5\n2021-03-15,9.7,14.7\n2021-03-16,9.1,17.5\n2021-03-17,12.7,15.1\n2021-03-18,9.7,14.6\n2021-03-19,12.0,15.7\n2021-03-20,10.5,21.6\n2021-03-21,9.3,17.0\n2021-03-22,9.0,17.4\n2021-03-23,10.6,18.2\n2021-03-24,8.0,14.6\n2021-03-25,8.9,15.3\n2021-03-26,7.3,16.8\n2021-03-27,14.2,19.5\n2021-03-28,7.1,18.5\n2021-03-29,17.5,15.7\n2021-03-30,11.5,18.8\n2021-03-31,10.3,19.7\n2021-04-01,11.0,15.6\n2021-04-02,7.3,18.1\n2021-04-03,16.7,17.1\n2021-04-04,4.0,18.0\n2021-04-05,8.3,16.8\n2021-04-06,7.5,16.1\n2021-04-07,21.3,19.1\n2021-04-08,12.9,18.7\n2021-04-09,10.6,17.9\n2021-04-10,11.4,20.8\n2021-04-11,9.7,19.4\n2021-04-12,1,18.4\n2021-04-13,11.3,20.0\n2021-04-14,16.9,19.5\n2021-04-15,12.4,20.3\n2021-04-16,7.0,19.8\n2021-04-17,6.1,16.6\n2021-04-18,4.8,18.5\n2021-04-19,9.1,22.0\n2021-04-20,6.6,14.6\n2021-04-21,10.4,20.6\n2021-04-22,4.0,21.9\n2021-04-23,8.2,19.3\n2021-04-24,8.2,20.3\n2021-04-25,5.9,17.4\n2021-04-26,8.4,20.6\n2021-04-27,13.9,17.0\n2021-04-28,12.5,19.4\n2021-04-29,10.4,18.5\n2021-04-30,10.8,17.0\n2021-05-01,11.6,19.1\n2021-05-02,12.1,20.5\n2021-05-03,10.8,21.3\n2021-05-04,13.0,20.9\n2021-05-05,13.0,20.3\n2021-05-06,17.1,21.8\n2021-05-07,12.5,19.5\n2021-05-08,8.3,18.3\n2021-05-09,5.6,16.3\n2021-05-10,1.5,18.1\n2021-05-11,11.2,20.3\n2021-05-12,9.3,20.9\n2021-05-13,6.0,17.7\n2021-05-14,10.9,21.4\n2021-05-15,10.7,18.6\n2021-05-16,10.5,20.0\n2021-05-17,20.4,13.5\n2021-05-18,11.4,16.9\n2021-05-19,7.0,14.7\n2021-05-20,8.6,19.7\n2021-05-21,10.2,17.6\n2021-05-22,6.1,18.8\n2021-05-23,13.4,19.4\n2021-05-24,9.1,15.6\n2021-05-25,1,17.9\n2021-05-26,19.2,20.5\n2021-05-27,6.4,18.9\n2021-05-28,10.7,19.9\n2021-05-29,9.9,15.3\n2021-05-30,13.1,18.2\n2021-05-31,10.9,19.0\n2021-06-01,10.4,20.6\n2021-06-02,6.4,15.9\n2021-06-03,7.7,16.0\n2021-06-04,12.1,16.9\n2021-06-05,8.9,17.3\n2021-06-06,17.4,13.8\n2021-06-07,10.4,18.1\n2021-06-08,9.0,16.6\n2021-06-09,14.5,16.0\n2021-06-10,19.2,13.5\n2021-06-11,12.5,17.7\n2021-06-12,12.5,16.4\n2021-06-13,14.1,17.6\n2021-06-14,8.1,13.9\n2021-06-15,13.2,14.8\n2021-06-16,13.9,14.0\n2021-06-17,12.3,18.2\n2021-06-18,14.0,14.5\n2021-06-19,12.2,18.0\n2021-06-20,13.8,18.4\n2021-06-21,19.0,15.0\n2021-06-22,17.1,14.6\n2021-06-23,9.8,13.8\n2021-06-24,10.7,13.4\n2021-06-25,8.1,12.5\n2021-06-26,18.7,14.0\n2021-06-27,12.3,13.3\n2021-06-28,17.3,12.6\n2021-06-29,9.8,11.0\n2021-06-30,17.3,13.2\n2021-07-01,18.3,11.2\n2021-07-02,12.5,9.9\n2021-07-03,10.6,15.7\n2021-07-04,19.1,10.9\n2021-07-05,20.1,12.8\n2021-07-06,10.2,12.1\n2021-07-07,8.9,12.6\n2021-07-08,14.6,14.6\n2021-07-09,25.2,12.5\n2021-07-10,13.8,9.0\n2021-07-11,21.3,10.4\n2021-07-12,22.9,11.7\n2021-07-13,19.0,7.6\n2021-07-14,22.4,12.3\n2021-07-15,22.0,11.7\n2021-07-16,18.5,15.3\n2021-07-17,16.2,12.4\n2021-07-18,15.0,10.9\n2021-07-19,13.0,9.2\n2021-08-04,13.9,9.8\n2021-08-05,22.4,9.6\n2021-08-06,23.8,8.8\n2021-08-07,22.6,6.8\n2021-08-08,26.3,6.7\n2021-08-09,15.6,9.0\n2021-08-10,26.0,5.4\n2021-08-11,19.3,5.5\n2021-08-12,19.3,3.9\n2021-08-13,18.3,9.2\n2021-08-14,17.8,6.1\n2021-08-15,16.2,8.0\n2021-08-16,22.0,2.6\n2021-08-17,15.8,0.8\n2021-08-18,27.6,8.8\n2021-08-19,21.9,7.3\n2021-08-20,24.5,4.3\n2021-08-21,16.9,4.2\n2021-08-22,17.9,6.0\n2021-08-23,22.3,2.3\n2021-08-24,16.4,4.6\n2021-08-25,24.1,8.0\n2021-08-26,21.8,6.1\n2021-08-27,27.7,6.8\n2021-08-28,21.0,4.6\n2021-08-29,17.5,9.1\n2021-08-30,18.1,3.2\n2021-08-31,25.5,3.9\n2021-09-01,26.5,5.7\n2021-09-02,27.0,7.4\n2021-09-03,25.3,6.3\n2021-09-04,20.2,5.2\n2021-09-05,24.4,6.2\n2021-09-06,25.0,2.7\n2021-09-07,20.9,0.6\n2021-09-08,18.9,4.5\n2021-09-09,28.1,0.0\n2021-09-10,22.8,6.6\n2021-09-11,25.1,3.3\n2021-09-12,20.8,4.6\n2021-09-13,32.9,2.8\n2021-09-14,18.0,3.9\n2021-09-15,24.6,2.5\n2021-09-16,14.3,1.9\n2021-09-17,33.7,1.2\n2021-09-18,27.4,2.3\n2021-09-19,26.8,2.5\n2021-09-20,23.8,3.9\n2021-09-21,31.3,1.9\n2021-09-22,21.0,1.2\n2021-09-23,19.7,0.9\n2021-09-24,28.6,1.1\n2021-09-25,28.2,3.4\n2021-09-26,29.7,-0.1\n2021-09-27,23.7,2.3\n2021-09-28,24.8,2.5\n2021-09-29,26.4,3.6\n2021-09-30,22.7,-0.7\n2021-10-01,27.1,1.9\n2021-10-02,30.0,4.6\n2021-10-03,37.3,2.9\n2021-10-04,21.1,0.7\n2021-10-05,25.9,1.0\n2021-10-06,27.9,0.4\n2021-10-07,25.9,2.9\n2021-10-08,24.1,3.0\n2021-10-09,25.7,0.6\n2021-10-10,28.1,3.5\n2021-10-11,22.1,3.4\n2021-10-12,26.1,-0.2\n2021-10-13,23.9,-1.2\n2021-10-14,27.0,2.2\n2021-10-15,26.1,3.6\n2021-10-16,27.9,4.7\n2021-10-17,27.6,5.2\n2021-10-18,26.3,2.3\n2021-10-19,22.7,1.7\n2021-10-20,22.2,5.6\n2021-10-21,27.1,0.9\n2021-10-22,22.1,0.8\n2021-10-23,21.1,2.2\n2021-10-24,26.2,1.1\n2021-10-25,22.7,1.2\n2021-10-26,25.4,3.7\n2021-10-27,30.0,-1.0\n2021-10-28,24.7,1.9\n2021-10-29,23.0,4.0\n2021-10-30,27.6,2.2\n2021-10-31,29.9,1.0\n2021-11-01,23.1,5.2\n2021-11-02,32.7,2.5\n2021-11-03,28.4,4.6\n2021-11-04,22.9,2.1\n2021-11-05,30.1,-1.6\n2021-11-06,28.8,2.1\n2021-11-07,22.8,4.3\n2021-11-08,25.7,1.1\n2021-11-09,26.8,-2.6\n2021-11-10,27.9,4.1\n2021-11-11,31.1,5.1\n2021-11-12,21.0,0.2\n2021-11-13,22.9,-1.6\n2021-11-14,29.4,-0.2\n2021-11-15,24.7,-0.3\n2021-11-16,26.7,3.2\n2021-11-17,27.7,5.8\n2021-11-18,32.8,2.3\n2021-11-19,14.8,-0.9\n2021-11-20,21.5,2.2\n2021-11-21,20.7,2.9\n2021-11-22,20.7,2.6\n2021-11-23,25.8,2.8\n2021-11-24,30.7,3.3\n2021-11-25,28.1,0.6\n2021-11-26,31.3,-2.7\n2021-11-27,28.8,3.4\n2021-11-28,21.4,1.3\n2021-11-29,29.8,0.6\n2021-11-30,25.0,4.6\n2021-12-01,30.2,2.3\n2021-12-02,20.7,3.1\n2021-12-03,22.6,1.9\n2021-12-04,24.0,1.6\n2021-12-05,28.6,2.5\n2021-12-06,24.3,2.1\n2021-12-07,25.1,4.6\n2021-12-08,20.2,3.7\n2021-12-09,20.0,3.4\n2021-12-10,19.2,1.0\n2021-12-11,22.2,7.2\n2021-12-12,24.5,4.3\n2021-12-13,18.3,6.7\n2021-12-14,24.9,4.3\n2021-12-15,27.1,3.0\n2021-12-16,25.5,3.5\n2021-12-17,26.8,5.1\n2021-12-18,17.0,5.1\n2021-12-19,19.2,5.1\n2021-12-20,18.0,-0.1\n2021-12-21,16.1,5.0\n2021-12-22,25.8,6.9\n2021-12-23,20.5,5.9\n2021-12-24,21.4,1.6\n2021-12-25,15.7,3.4\n2021-12-26,21.5,6.2\n2021-12-27,27.0,6.4\n2021-12-28,20.3,7.0\n2021-12-29,21.1,6.8\n2021-12-30,20.6,8.4\n2021-12-31,16.5,8.6\n2022-01-01,17.9,1.4\n2022-01-02,16.4,5.7\n2022-01-03,20.5,3.5\n2022-01-04,22.2,8.4\n2022-01-05,22.0,6.9\n2022-01-06,19.7,11.3\n2022-01-07,22.7,8.3\n2022-01-08,14.3,10.0\n2022-01-09,15.6,3.9\n2022-01-10,25.1,9.4\n2022-01-11,23.4,7.7\n2022-01-12,25.2,6.9\n2022-01-13,15.2,9.2\n2022-01-14,19.4,12.2\n2022-01-15,18.8,10.2\n2022-01-16,22.1,14.1\n2022-01-17,18.3,8.1\n2022-01-18,22.8,11.2\n2022-01-19,16.0,9.0\n2022-01-20,19.3,7.2\n2022-01-21,15.7,11.8\n2022-01-22,14.0,7.3\n2022-01-23,17.6,7.4\n2022-01-24,16.3,6.4\n2022-01-25,16.9,10.2\n2022-01-26,21.0,11.0\n2022-01-27,18.5,10.6\n2022-01-28,15.5,10.2\n2022-01-29,16.9,15.2\n2022-01-30,12.0,11.8\n2022-01-31,16.4,13.8\n2022-02-01,17.6,13.7\n2022-02-02,14.3,9.5\n2022-02-03,14.9,10.6\n2022-02-04,7.8,12.5\n2022-02-07,20.8,10.2\n2022-02-08,15.7,12.8\n2022-02-09,10.6,16.9\n2022-02-10,12.1,13.1\n2022-02-11,16.6,12.3\n2022-02-12,12.6,11.9\n2022-02-13,11.3,10.4\n2022-02-14,16.4,13.9\n2022-02-15,15.5,14.1\n2022-02-16,20.7,12.3\n2022-02-17,19.5,13.9\n2022-02-18,20.4,17.8\n2022-02-19,10.1,14.4\n2022-02-20,17.0,13.6\n2022-02-21,20.9,13.2\n2022-02-22,15.6,17.6\n2022-02-23,9.1,15.4\n2022-02-24,14.6,16.1\n2022-02-25,15.4,17.7\n2022-02-26,18.1,17.9\n2022-02-27,16.0,15.5\n2022-02-28,20.8,17.6\n2022-03-01,22.0,15.9\n2022-03-02,13.6,17.8\n2022-03-03,21.3,18.0\n2022-03-04,19.0,16.4\n2022-03-05,16.8,20.2\n2022-03-06,13.4,16.9\n2022-03-07,12.8,15.3\n2022-03-08,15.7,17.2\n2022-03-09,17.0,17.3\n2022-03-10,17.6,13.7\n2022-03-11,6.3,15.7\n2022-03-12,10.1,15.3\n2022-03-13,13.3,17.8\n2022-03-14,15.1,14.7\n2022-03-15,10.3,18.4\n2022-03-16,8.9,17.3\n2022-03-17,13.7,18.6\n2022-03-18,13.8,21.3\n2022-03-19,14.1,16.2\n2022-03-20,3.2,16.7\n2022-03-21,12.3,15.9\n2022-03-22,8.7,20.6\n2022-03-23,11.4,19.6\n2022-03-24,12.3,17.8\n2022-03-25,4.7,18.5\n2022-03-26,8.4,18.2\n2022-03-27,11.1,19.3\n2022-03-28,15.2,17.8\n2022-03-29,13.6,15.9\n2022-03-30,9.6,17.7\n2022-03-31,15.2,16.3\n2022-04-01,11.1,19.3\n2022-04-02,12.9,18.1\n2022-04-03,5.3,19.3\n2022-04-04,7.2,18.3\n2022-04-05,10.8,18.7\n2022-04-06,22.3,17.6\n2022-04-07,13.1,19.1\n2022-04-08,15.3,18.9\n2022-04-09,5.7,20.6\n2022-04-10,15.8,19.4\n2022-04-11,10.0,20.7\n2022-04-12,10.2,19.6\n2022-04-13,14.0,21.2\n2022-04-14,3.6,20.7\n2022-04-15,5.9,19.0\n2022-04-16,7.0,20.1\n2022-04-17,8.7,19.1\n2022-04-18,13.2,18.6\n2022-04-19,6.7,20.2\n2022-04-20,5.5,19.9\n2022-04-21,6.4,19.7\n2022-04-22,11.6,19.5\n2022-04-23,16.4,21.1\n2022-04-24,5.3,17.3\n2022-04-25,10.9,18.8\n2022-04-26,9.7,20.9\n2022-04-27,10.7,18.9\n2022-04-28,6.2,19.1\n2022-04-29,12.4,18.2\n2022-04-30,12.0,20.7\n2022-05-01,8.3,19.0\n2022-05-02,3.6,21.6\n2022-05-03,6.7,20.2\n2022-05-04,3.4,19.3\n2022-05-05,13.8,13.9\n2022-05-06,7.4,19.5\n2022-05-07,10.0,22.2\n2022-05-08,2.4,18.3\n2022-05-09,13.5,19.8\n2022-05-10,13.1,19.6\n2022-05-11,11.7,19.0\n2022-05-12,12.0,16.8\n2022-05-13,11.3,18.6\n2022-05-14,12.0,19.1\n2022-05-15,10.8,21.5\n2022-05-16,3.3,19.8\n2022-05-17,5.7,21.0\n2022-05-18,12.2,18.0\n2022-05-19,11.3,18.3\n2022-05-20,8.7,17.7\n2022-05-21,12.0,14.3\n2022-05-22,10.6,17.7\n2022-05-23,10.2,16.7\n2022-05-24,10.0,20.8\n2022-05-25,5.1,18.3\n2022-05-26,11.4,15.6\n2022-05-27,6.8,17.4\n2022-05-28,5.5,18.0\n2022-05-29,13.6,14.1\n2022-05-30,12.1,15.4\n2022-05-31,5.9,16.3\n2022-06-01,15.3,16.4\n2022-06-02,10.5,19.9\n2022-06-03,11.5,14.8\n2022-06-04,12.8,19.3\n2022-06-05,9.3,17.5\n2022-06-06,16.0,14.6\n2022-06-07,12.8,15.7\n2022-06-08,11.3,16.3\n2022-06-09,10.1,15.4\n2022-06-10,12.3,14.2\n2022-06-11,12.7,19.2\n2022-06-12,12.9,17.1\n2022-06-13,11.2,15.1\n2022-06-14,10.0,15.8\n2022-06-15,10.5,14.2\n2022-06-16,14.4,19.3\n2022-06-17,16.8,17.9\n2022-06-18,12.8,15.7\n2022-06-19,15.6,12.9\n2022-06-20,10.5,14.7\n2022-06-21,17.1,15.4\n2022-06-22,15.0,15.5\n2022-06-23,17.9,11.5\n2022-06-24,18.3,8.8\n2022-06-25,9.8,14.1\n2022-06-26,17.7,14.4\n2022-06-27,19.7,16.1\n2022-06-28,17.5,13.6\n2022-06-29,17.3,10.2\n2022-06-30,19.2,15.7\n2022-07-01,13.0,13.6\n2022-07-02,18.8,15.6\n2022-07-03,13.6,11.4\n2022-07-04,15.5,13.4\n2022-07-05,25.0,15.5\n2022-07-06,19.7,12.3\n2022-07-07,13.2,6.6\n2022-07-08,16.6,13.8\n2022-07-09,13.2,9.9\n2022-07-11,15.2,12.9\n2022-07-12,17.3,11.1\n2022-07-13,13.5,12.5\n2022-07-14,14.9,10.0\n2022-07-15,16.8,13.6\n2022-07-16,18.0,12.7\n2022-07-17,14.2,13.7\n2022-07-18,12.4,9.8\n2022-07-19,16.2,11.5\n2022-07-20,27.4,6.9\n2022-07-21,17.3,8.8\n2022-07-22,22.0,8.1\n2022-07-23,23.0,6.4\n2022-07-24,21.1,12.0\n2022-07-25,17.5,7.2\n2022-07-26,16.1,5.7\n2022-07-27,13.3,12.9\n2022-07-28,24.5,6.8\n2022-07-29,13.7,13.3\n2022-07-30,18.7,13.0\n2022-07-31,24.0,12.3\n2022-08-01,16.8,5.2\n2022-08-02,16.3,7.2\n2022-08-03,22.8,5.8\n2022-08-04,23.4,6.8\n2022-08-05,24.1,7.2\n2022-08-06,13.3,6.6\n2022-08-07,22.0,9.4\n2022-08-08,21.2,5.7\n2022-08-09,23.8,7.4\n2022-08-10,25.1,8.3\n2022-08-11,22.4,9.3\n2022-08-12,21.7,6.8\n2022-08-13,29.8,8.5\n2022-08-14,20.5,4.3\n2022-08-15,20.6,2.8\n2022-08-16,17.7,2.7\n2022-08-17,25.6,8.1\n2022-08-18,19.3,7.7\n2022-08-19,29.8,3.2\n2022-08-20,18.1,5.0\n2022-08-21,28.0,5.6\n2022-08-22,19.4,6.4\n2022-08-23,31.6,5.7\n2022-08-24,18.9,3.7\n2022-08-25,25.5,4.5\n2022-08-26,23.0,6.6\n2022-08-27,21.5,6.0\n2022-08-28,23.3,6.5\n2022-08-29,22.8,4.2\n2022-08-30,22.7,1.2\n2022-08-31,27.1,5.9\n2022-09-01,20.0,1.5\n2022-09-02,20.7,3.5\n2022-09-03,26.6,2.0\n2022-09-04,21.9,7.6\n2022-09-05,31.9,4.9\n2022-09-06,20.9,-0.3\n2022-09-07,29.3,3.6\n2022-09-08,25.8,2.9\n2022-09-09,27.8,5.7\n2022-09-10,24.8,3.5\n2022-09-11,27.7,0.0\n2022-09-12,25.9,5.8\n2022-09-13,22.4,-0.0\n2022-09-14,29.5,5.2\n2022-09-15,29.3,1.5\n2022-09-16,27.2,5.1\n2022-09-17,18.5,-1.4\n2022-09-18,22.8,3.2\n2022-09-19,25.4,1.7\n2022-09-20,18.6,2.1\n2022-09-21,16.9,1.2\n2022-09-22,24.0,0.3\n2022-09-23,26.4,0.1\n2022-09-24,25.7,1.6\n2022-09-25,15.5,1.7\n2022-09-26,28.8,-2.2\n2022-09-27,19.2,-0.5\n2022-09-28,21.9,-0.8\n2022-09-29,21.5,0.7\n2022-09-30,22.4,4.1\n2022-10-01,24.6,0.3\n2022-10-02,27.3,0.7\n2022-10-03,21.7,4.3\n2022-10-04,21.3,0.7\n2022-10-05,32.4,-0.1\n2022-10-06,29.5,3.7\n2022-10-07,27.7,-0.1\n2022-10-08,28.8,1.2\n2022-10-09,29.6,-1.2\n2022-10-10,23.4,-2.3\n2022-10-11,22.7,-0.3\n2022-10-12,19.6,3.4\n2022-10-13,23.6,1.8\n2022-10-14,20.8,1.0\n2022-10-15,21.3,5.2\n2022-10-16,29.7,-1.0\n2022-10-17,25.1,1.3\n2022-10-18,21.5,-0.2\n2022-10-19,29.1,0.9\n2022-10-20,21.4,3.1\n2022-10-21,25.9,2.5\n2022-10-22,26.2,0.9\n2022-10-23,27.1,1.8\n2022-10-24,31.2,1.0\n2022-10-25,23.2,0.5\n2022-10-26,33.2,-3.2\n2022-10-27,25.5,-0.2\n2022-10-28,32.0,2.9\n2022-10-29,32.8,0.7\n2022-10-30,28.5,0.6\n2022-10-31,30.8,6.3\n2022-11-01,22.0,4.0\n2022-11-02,31.1,5.0\n2022-11-03,29.2,2.8\n2022-11-04,31.2,3.8\n2022-11-05,26.5,0.7\n2022-11-06,26.1,1.7\n2022-11-07,25.5,5.4\n2022-11-08,19.7,-0.3\n2022-11-09,25.9,-1.1\n2022-11-10,26.0,5.0\n2022-11-11,25.6,0.8\n2022-11-12,22.2,0.0\n2022-11-13,26.0,1.5\n2022-11-14,26.9,5.8\n2022-11-15,22.3,0.2\n2022-11-16,34.7,4.9\n2022-11-17,20.6,2.2\n2022-11-18,26.2,1.2\n2022-11-19,23.6,-1.8\n2022-11-20,22.2,1.5\n2022-11-21,26.0,2.3\n2022-11-22,22.6,3.9\n2022-11-23,22.6,6.5\n2022-11-24,31.0,4.5\n2022-11-25,22.8,-0.3\n2022-11-26,22.0,1.1\n2022-11-27,27.7,-0.0\n2022-11-28,32.6,2.4\n2022-11-29,31.9,4.3\n2022-11-30,20.0,2.9\n2022-12-01,23.3,5.4\n2022-12-02,17.2,8.4\n2022-12-03,15.7,1.7\n2022-12-04,29.5,1.6\n2022-12-05,24.9,5.1\n2022-12-06,19.5,-0.7\n2022-12-07,26.5,2.5\n2022-12-08,21.8,2.1\n2022-12-09,23.4,3.9\n2022-12-10,22.4,3.3\n2022-12-11,27.5,8.0\n2022-12-12,17.7,8.9\n2022-12-13,28.8,4.6\n2022-12-14,23.6,6.4\n2022-12-15,23.0,4.1\n2022-12-16,17.4,2.9\n2022-12-17,18.9,4.0\n2022-12-18,22.6,3.6\n2022-12-19,24.0,3.3\n2022-12-20,19.3,6.1\n2022-12-21,25.7,10.0\n2022-12-22,22.8,8.7\n2022-12-23,24.2,3.1\n2022-12-24,15.5,4.4\n2022-12-25,18.0,7.7\n2022-12-26,19.7,5.8\n2022-12-27,19.2,6.5\n2022-12-28,19.4,5.9\n2022-12-29,22.4,5.9\n2022-12-30,19.7,11.6\n2022-12-31,16.6,6.1\n",
+  "runs": 4,
+  "labels": [
+   "PM2.5 (µg/m³)",
+   "temp (°C)"
+  ]
+ }
+}

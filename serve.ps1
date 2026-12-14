@@ -7,6 +7,8 @@
 #  - api/files, api/history?file=..., api/rename, api/move, api/delete for the editor's file menu
 #  - api/storage: the figures folder (figures, archive\, trash\, history\, assets\, exports\), this folder by default, or any other folder such as
 #    one synced by Dropbox, OneDrive, Google Drive, iCloud Drive or Box; the program itself stays here. -data <folder> sets it for this run only
+#  - the record of placements of Home's parts (item 42): GET and POST assets/tabs__links.json are answered from this user's settings folder
+#    (%LOCALAPPDATA%\SiliCoDraw\placements\<the figures folder's key>.json), never from the figures folder (see Get-LinksFile, Move-LinksOnce)
 #  - api/quit (POST): stops the server (File > Quit SiliCoDraw in the editor)
 #  - writes (every POST) are accepted only from the editor's own page (Origin = this server's exact address and port) or from a
 #    tool that sends no Origin (curl, scripts, the tests); never from another site or another port of this computer
@@ -70,10 +72,10 @@ $fileRe = '^((exports|assets)/[\w.\-]+\.(png|svg|jpg|jpeg|gif|webp|mp4|m4v|webm|
 # copies and kept versions. Exact names only, of this case (-cmatch): the same rule as serve.py's TAB_RE and tab_file (see there)
 # a folder never named like a file of these types (lab/Foo.json/x.json beside lab/Foo.json; review B10, 2026-11-27): serve.py _TSEG
 $tSeg = '(?![A-Za-z0-9.\-]*\.(?:json|txt|png|jpg|jpeg|gif|webp|svg|pdf|csv|kept)/)[A-Za-z0-9](?:[A-Za-z0-9.\-]*[A-Za-z0-9\-])?'; $tName = '[A-Za-z0-9][A-Za-z0-9.\-]*'
-$tabRe = "^(?!.*\.\.)(?:lab/(?:$tSeg/){0,2}$tName\.(?:json|txt|png|jpg|jpeg|gif|webp)|lab/trash/$tSeg/$tName\.(?:svg|pdf|csv|kept)|tables/$tName\.json|documents/(?:$tSeg/)?$tName\.json|data/$tName\.(?:analysis\.json|test\.json|test-[0-9]{1,6}\.json|import-[0-9]{1,6}\.kept))\z"
+$tabRe = "^(?!.*\.\.)(?:lab/(?:$tSeg/){0,2}$tName\.(?:json|txt|png|jpg|jpeg|gif|webp)|lab/trash/$tSeg/$tName\.(?:svg|pdf|csv|kept)|tables/$tName\.json|documents/(?:$tSeg/)?$tName\.json|data/$tName\.(?:analysis\.json|labels\.json|test\.json|test-[0-9]{1,6}\.json|import-[0-9]{1,6}\.kept))\z"
 $tabFlatRe = '^assets/tabs__[A-Za-z0-9][A-Za-z0-9_.\-]*\.(?:json|png|svg|jpg|jpeg|gif|webp|pdf)\z'   # where the store kept them before
 $tabIndex = 'assets/tabs__index.json'   # the store's own list: listed and deleted never
-$tabLinks = 'assets/tabs__links.json'   # the record of placements (the Home tabs' trust rule): written by the loader only, listed and deleted never (serve.py TAB_LINKS)
+$tabLinks = 'assets/tabs__links.json'   # the record of placements (the Home tabs' trust rule): written by the loader only, listed and deleted never (serve.py TAB_LINKS); since item 42 this address is answered from the settings folder (see Get-LinksFile), never from the figures folder
 $tabMax = 64MB   # bytes (serve.py TAB_MAX)
 $winDeviceRe = '^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|\z)'
 function Test-TabFile($rel) {   # 'tab', 'flat' or '' (serve.py tab_file)
@@ -82,6 +84,14 @@ function Test-TabFile($rel) {   # 'tab', 'flat' or '' (serve.py tab_file)
   if ($rel -cmatch $tabFlatRe -and $rel -ne $tabIndex -and $rel -ne $tabLinks) { return 'flat' }   # (-ne ignores case: on a disk that ignores case, assets/tabs__INDEX.json is the index; the same for the record of placements)
   ''
 }
+# (bug round 11) a part of the path that Windows keeps for a device: con, prn, aux, nul, com0-9, lpt0-9, also with a type (nul.json) and with a superscript
+# digit (COM plus a superscript one: NFKC makes it 1). A NEW file of that name is refused (400) on every system; files already there are still read, listed and moved (serve.py win_device)
+function Test-WinDevice([string]$rel) { [bool]@($rel.Split('/') | Where-Object { $_.Normalize([Text.NormalizationForm]::FormKC) -match $winDeviceRe }).Count }
+$winDeviceMsg = 'Windows keeps this name for a device (con, prn, aux, nul, com1 to com9, lpt1 to lpt9): choose another name.'
+# (bug round 11) a name as a disk that ignores letter case or Unicode form may take it: NFKC (the Kelvin sign is K), then upper and lower case (the long s is S,
+# the dotless i is I; -cmatch for the test of a letter outside ASCII: -match ignores case, and the Kelvin sign then counts as k); used to refuse a look-alike of the record of placements (serve.py name_fold)
+function Get-NameFold([string]$s) { $s.Normalize([Text.NormalizationForm]::FormKC).Replace([string][char]0x131, 'i').ToUpperInvariant().ToLowerInvariant() }   # (.NET's invariant case leaves the dotless i as it is; Python's upper() makes it I)
+function Send-Why($ctx, [int]$code, [string]$why) { $ctx.Response.StatusCode = $code; $wb = [Text.Encoding]::UTF8.GetBytes($why); $ctx.Response.ContentType = 'text/plain; charset=utf-8'; $ctx.Response.ContentLength64 = $wb.Length; $ctx.Response.OutputStream.Write($wb, 0, $wb.Length) }
 # (review B7, 2026-11-27) whether an upload's announced length lets it be read: 0 = yes; 411 none (also a chunked upload, which sends none), 400 no plain
 # number, 413 over $max (serve.py _length / _length_bad). The header itself is read: HttpListenerRequest.ContentLength64 says 0 for no header (and for one that is
 # no number), the same as for "Content-Length: 0", and -1 only for a chunked upload
@@ -189,6 +199,44 @@ function Get-ServerId($create) {
     return $v
   } catch { return (Get-ServerId $false) }   # (another server made it just now)
 }
+# (item 42, D42) the record of placements (the Home tabs' trust rule) is the user's side, so it is kept beside this user's server id
+# (%LOCALAPPDATA%\SiliCoDraw\placements\), one file per figures folder, never in the figures folder: a folder taken over from someone else (copied by hand, a
+# shared drive) brings no placements that count as this user's. The editor still reads and writes assets/tabs__links.json; this server answers that address
+# from here. The same in serve.py (folder_key, links_file, links_move_once)
+$linksMoved = 'moved-from-folder'   # the mark that the one-time move was made (or found nothing to move): never again for this user
+# the figures folder's key: sha256 of its real path (Get-RealPath), on Windows in lower case with backslashes (serve.py folder_key)
+function Get-FolderKey($folder) {
+  $p = "$folder"; try { $p = Get-RealPath $folder } catch {}
+  if ([IO.Path]::DirectorySeparatorChar -eq '\') { $p = $p.Replace('/', '\').ToLowerInvariant() }
+  if ($p.Length -gt 1 -and ($p.EndsWith('\') -or $p.EndsWith('/')) -and $p -notmatch '^[A-Za-z]:\\\z') { $p = $p.TrimEnd('\', '/') }
+  $h = [Security.Cryptography.SHA256]::Create()
+  try { ([BitConverter]::ToString($h.ComputeHash([Text.Encoding]::UTF8.GetBytes($p))) -replace '-', '').ToLower() } finally { $h.Dispose() }
+}
+function Get-LinksDir { $p = Get-IdFile; if ($p) { Join-Path (Split-Path $p -Parent) 'placements' } else { '' } }
+$linksKeyOf = $null; $linksKey = ''
+function Get-LinksFile($folder) {   # where this figures folder's record is kept ('' when nowhere: no settings folder). The key is worked out again when the folder changes
+  $d = Get-LinksDir; if (-not $d) { return '' }
+  if ($script:linksKeyOf -ne $folder) { $script:linksKey = Get-FolderKey $folder; $script:linksKeyOf = $folder }
+  Join-Path $d ($script:linksKey + '.json')
+}
+function Write-Links($full, $bytes) { New-Item -ItemType Directory -Force (Split-Path $full -Parent) -ErrorAction Stop | Out-Null; Write-Atomic $full $bytes }
+# the one-time move: the record an earlier SiliCoDraw kept inside the figures folder (assets\tabs__links.json) goes to the settings folder, once per user, and
+# only from the folder this server was started with from its own setting (the chosen folder, else the program folder; never a -data folder, which the tests
+# use). A folder chosen or copied in later never brings its own record in. Nothing in the settings folder is replaced. Returns what it did (serve.py links_move_once)
+function Move-LinksOnce($folder) {
+  $d = Get-LinksDir
+  if (-not $d -or (Test-Path -LiteralPath (Join-Path $d $linksMoved)) -or (Test-DataGone)) { return '' }
+  $src = Join-Path (Join-Path $folder 'assets') 'tabs__links.json'; $said = ''
+  try {
+    $dst = Get-LinksFile $folder
+    if ((Test-Path -LiteralPath $src -PathType Leaf) -and -not (Test-Linked $folder $tabLinks) -and -not (Test-Path -LiteralPath $dst)) {
+      Write-Links $dst ([IO.File]::ReadAllBytes($src)); [IO.File]::Delete($src); $said = 'moved'   # (moved: a copy of the folder made later carries no record)
+    }
+    New-Item -ItemType Directory -Force $d -ErrorAction Stop | Out-Null
+    Write-Atomic (Join-Path $d $linksMoved) ([Text.Encoding]::UTF8.GetBytes("$((Get-Date).ToString('s'))`n$folder`n"))
+  } catch { return "not moved ($($_.Exception.Message))" }   # (tried again at the next start)
+  $said
+}
 # what a SiliCoDraw server answers to api/storage?nonce=...: bound to the question (nonce), to the address it was asked at (127.0.0.1 or ::1: a program on [::1]
 # that passes the question on to the real server gets an answer that fails) and to its port. The same as serve.py (proof)
 function Get-Proof($key, $nonce, $addr, $p) {
@@ -273,7 +321,7 @@ $quit = $false   # set by POST api/quit: the loop ends after that answer
 try { $l.TimeoutManager.MinSendBytesPerSecond = 10000 } catch {}
 # and a request that stops sending (its headers or its body) for 30 s is dropped, as serve.py's timeout (it held up every other request; security round 3)
 try { $l.TimeoutManager.HeaderWait = [TimeSpan]::FromSeconds(30); $l.TimeoutManager.EntityBody = [TimeSpan]::FromSeconds(30) } catch {}
-$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.css'='text/css'; '.json'='application/json; charset=utf-8'; '.svg'='image/svg+xml; charset=utf-8'; '.png'='image/png'; '.jpg'='image/jpeg'; '.jpeg'='image/jpeg'; '.gif'='image/gif'; '.webp'='image/webp'; '.md'='text/markdown; charset=utf-8'; '.txt'='text/plain; charset=utf-8'; '.pptx'='application/vnd.openxmlformats-officedocument.presentationml.presentation'; '.pdf'='application/pdf'; '.tif'='image/tiff'; '.tiff'='image/tiff'; '.mp4'='video/mp4'; '.m4v'='video/mp4'; '.webm'='video/webm'; '.csv'='text/csv; charset=utf-8'; '.ics'='text/calendar; charset=utf-8'; '.cif'='text/plain; charset=utf-8'; '.pdb'='text/plain; charset=utf-8'; '.bcif'='application/octet-stream'; '.ico'='image/x-icon'; '.icns'='image/icns' }
+$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.css'='text/css'; '.json'='application/json; charset=utf-8'; '.svg'='image/svg+xml; charset=utf-8'; '.png'='image/png'; '.jpg'='image/jpeg'; '.jpeg'='image/jpeg'; '.gif'='image/gif'; '.webp'='image/webp'; '.md'='text/markdown; charset=utf-8'; '.txt'='text/plain; charset=utf-8'; '.pptx'='application/vnd.openxmlformats-officedocument.presentationml.presentation'; '.pdf'='application/pdf'; '.tif'='image/tiff'; '.tiff'='image/tiff'; '.mp4'='video/mp4'; '.m4v'='video/mp4'; '.webm'='video/webm'; '.csv'='text/csv; charset=utf-8'; '.ics'='text/calendar; charset=utf-8'; '.cif'='text/plain; charset=utf-8'; '.pdb'='text/plain; charset=utf-8'; '.bcif'='application/octet-stream'; '.ico'='image/x-icon'; '.icns'='image/icns'; '.ttf'='font/ttf' }
 # a figure's version is a hash of its content, sent as ETag with the figure (the same as serve.py). A save carries it back (If-Match, or ?base= from a
 # page that is closing) and is refused with 409 and the file as it is now when the file changed since (another window or a tool wrote it): the editor merges instead of overwriting
 $sha = [Security.Cryptography.SHA256]::Create()
@@ -574,6 +622,13 @@ function Remove-TabEmpty($rel) {
     try { [IO.Directory]::Delete((Join-Path $data $sub.Replace('/', '\'))) } catch { return }
   }
 }
+# (item 109) the figures in folder $dir, sorted by name as serve.py sorts (Sort-Ordinal): the files whose name $nameRe takes, so every name api/files lists
+# opens (a Dropbox conflict copy, "fig (Ann's conflicted copy 2026-12-10).json", was listed and answered 404). $ok = $false: the other .json files there,
+# no name starting with a dot (macOS's ._fig.json), which Home names in a note (api/files?scope=unopenable). $nameRe itself is not widened. serve.py figure_names
+function Get-FigureFiles($dir, $ok = $true) {
+  if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return @() }
+  @(Get-ChildItem -LiteralPath $dir -Filter *.json -File | Where-Object { (($_.Name -match $nameRe) -eq $ok) -and -not $_.Name.StartsWith('.') -and $_.Name -match '\.json\z' } | Sort-Ordinal Name)
+}
 function Get-Entries($files) {
   @($files | Where-Object { $_ } | ForEach-Object { [ordered]@{ name = $_.Name; size = $_.Length; modified = $_.LastWriteTime.ToString('yyyy-MM-dd HH:mm') } })
 }
@@ -589,6 +644,11 @@ function Write-RequestLog($req) {
   try { [IO.File]::AppendAllText($reqLog, (ConvertTo-Json $rec -Compress) + "`n", (New-Object Text.UTF8Encoding $false)) } catch {}
 }
 if (-not (Test-DataGone)) { [void](Clear-StaleTmp $data) }   # (see Clear-StaleTmp; here, once every function it uses is defined)
+if (-not $dataFixed) {   # (item 42) the record of placements leaves the figures folder, once (see Move-LinksOnce)
+  $mv = Move-LinksOnce $data
+  if ($mv -eq 'moved') { Write-Host "The record of where the Home tabs placed things in your figures moved from the figures folder to $(Get-LinksDir)" }
+  elseif ($mv) { Write-Host "The record of where the Home tabs placed things in your figures stays in the figures folder for now, $mv; it is tried again at the next start" }
+}
 while ($l.IsListening) {
   $ctx = $l.GetContext()
   try {
@@ -627,6 +687,7 @@ while ($l.IsListening) {
     # name: UPDATE~1, HISTOR~1 passed Test-Withheld and the figures folder's checks), a : (a stream, assets::$INDEX_ALLOCATION), a control character, a first part
     # with a letter outside ASCII before a / (no folder of the program or of the figures has one, and NTFS may read a look-alike as assets) (security round 3)
     if ($path.Contains('\') -or $path -match '[\x00-\x1f]' -or ($path.Contains('/') -and $path.Split('/')[0] -match '[^\x00-\x7f]') -or @($path.Split('/') | Where-Object { $_ -eq '' -or $_ -eq '.' -or $_ -eq '..' -or $_ -match '[. ]$' -or $_.Contains('~') -or $_.Contains(':') }).Count) { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }
+    if ($path -cmatch '[^\x00-\x7f]' -and (Get-NameFold $path) -ceq $tabLinks) { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }   # (bug round 11) a look-alike of the record of placements (assets/tabs__link + a long s + .json): a disk that folds case by Unicode rules may take it for the figures folder's old record (serve.py bad_path)
     if ($molRel) { $path = 'lib/' + $molRel }   # (item 14) the files of lib/ (see Get-MolRel)
     $scopeQ = Get-Q $req 'scope'
     if (Test-TabSemi $req.RawUrl $path $scopeQ) { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }   # (review B8, see Test-TabSemi)
@@ -657,7 +718,27 @@ while ($l.IsListening) {
     }
     if ($isData -and (Test-DataGone)) { $ctx.Response.StatusCode = 503; $ctx.Response.Close(); continue }   # (after the origin check, as in serve.py)
 
-    if ($path -eq 'api/files' -and (Get-Q $req 'scope') -eq 'data') {
+    if ($path -eq $tabLinks) {
+      # (item 42) the record of placements (-eq: any letter case): this user's, in the settings folder (see Get-LinksFile), never the figures folder's own file. As serve.py
+      if ($req.HttpMethod -eq 'POST') {
+        if ($bv = Get-BodyVerdict $req.Headers['Content-Length'] $tabMax) { $ctx.Response.StatusCode = $bv }   # (as Home's files)
+        elseif ($req.ContentLength64 -eq 0) { $ctx.Response.StatusCode = 400 }   # an empty body would wipe the record
+        else {
+          $ms = New-Object IO.MemoryStream; $req.InputStream.CopyTo($ms); $lf = Get-LinksFile $data
+          if ($ms.Length -lt $req.ContentLength64) { $ctx.Response.StatusCode = 400 }   # the upload broke off: the record stays as it was
+          elseif (-not $lf) { $ctx.Response.StatusCode = 503 }   # no settings folder for this user here
+          else { Write-Links $lf $ms.ToArray(); $ctx.Response.StatusCode = 204 }
+        }
+      } else {
+        $lf = Get-LinksFile $data; $lb = $null
+        if ($lf -and (Test-Path -LiteralPath $lf -PathType Leaf)) { try { $lb = [IO.File]::ReadAllBytes($lf) } catch {} }
+        if ($null -eq $lb) { $ctx.Response.StatusCode = 404 }   # none yet (a folder never placed into on this computer): as a file that is not there
+        else {
+          $ctx.Response.ContentType = $types['.json']; $ctx.Response.Headers.Add('Cache-Control', 'no-store'); $ctx.Response.Headers.Add('Content-Security-Policy', $userCsp)
+          $ctx.Response.ContentLength64 = $lb.Length; if ($req.HttpMethod -ne 'HEAD') { $ctx.Response.OutputStream.Write($lb, 0, $lb.Length) }
+        }
+      }
+    } elseif ($path -eq 'api/files' -and (Get-Q $req 'scope') -eq 'data') {
       # the data sets (item 17): data\*.csv, never listed through a link that leads elsewhere
       $dir = Join-Path $data 'data'
       $list = if ((Test-Path -LiteralPath $dir -PathType Container) -and -not (Test-Linked $data 'data/x.csv')) { @(Get-ChildItem -LiteralPath $dir -Filter *.csv -File | Where-Object { $_.Name -match $dataSetRe } | Sort-Ordinal Name) } else { @() }   # (by name as serve.py sorts: Sort-Ordinal)
@@ -666,12 +747,14 @@ while ($l.IsListening) {
       # (item 36) Home's files (see Test-TabFile), each named by its path: lab/notebook/2026/2026-11-27.json (serve.py)
       $tw = Get-TabWalk $null
       Send-Json $ctx @(foreach ($e in $tw) { [ordered]@{ name = $e[0]; size = $e[1].Length; modified = $e[1].LastWriteTime.ToString('yyyy-MM-dd HH:mm') } })
+    } elseif ($path -eq 'api/files' -and (Get-Q $req 'scope') -eq 'unopenable') {
+      # (item 109) the .json files of the figures folder, archive\ and trash\ that no list shows (see Get-FigureFiles), each with where it is: '', archive or trash
+      Send-Json $ctx @(foreach ($sc in @('', 'archive', 'trash')) { foreach ($e in (Get-Entries (Get-FigureFiles $(if ($sc) { Join-Path $data $sc } else { $data }) $false))) { $e['where'] = $sc; $e } })
     } elseif ($path -eq 'api/files') {
-      # ?scope=active (root, default) | archive | trash | examples | data (above)
+      # ?scope=active (root, default) | archive | trash | examples | data (above) | unopenable (above)
       $scope = (Get-Q $req 'scope')
       $dir = if ($scope -eq 'examples') { Join-Path $root 'examples' } elseif ($scope -eq 'archive' -or $scope -eq 'trash') { Join-Path $data $scope } else { $data }
-      $list = if (Test-Path -LiteralPath $dir) { Get-ChildItem -LiteralPath $dir -Filter *.json -File | Sort-Ordinal Name } else { @() }   # (by name as serve.py sorts: Sort-Ordinal)
-      Send-Json $ctx (Get-Entries $list)
+      Send-Json $ctx (Get-Entries (Get-FigureFiles $dir))   # (by name as serve.py sorts: Sort-Ordinal, in Get-FigureFiles)
     } elseif ($path -eq 'api/storage' -and $req.HttpMethod -ne 'POST') {
       $opts = @(); if ($null -eq (Get-Q $req 'brief')) { $opts = @(Get-CloudFolders) }   # brief: no looking around the computer's drives (this server answers one request at a time, and a dead network drive can take long)
       $ans = [ordered]@{ dir = $data; isDefault = ($data -eq $root.TrimEnd('\')); missing = $(if (Test-DataGone) { $data } else { '' }); canChange = (-not $dataFixed); program = $root; options = $opts; mol = "mol-$molKey"; tabFiles = 1 }   # mol: the 3D frame's folder (see Get-MolKey); tabFiles: Home's files at their own paths ($tabRe; the version of that rule)
@@ -751,7 +834,8 @@ while ($l.IsListening) {
     } elseif ($req.HttpMethod -eq 'POST' -and $path -eq 'api/rename') {
       $from = (Get-Q $req 'from'); $to = (Get-Q $req 'to')
       $src = Join-Path $data $from; $dst = Join-Path $data $to
-      if ($from -match $nameRe -and $to -match $nameRe -and (Test-LinkedAny @($from, $to, (Get-HistoryRel $from), (Get-HistoryRel $to)))) { $ctx.Response.StatusCode = 403 }
+      if ($to -match $nameRe -and (Test-WinDevice $to)) { Send-Why $ctx 400 $winDeviceMsg }   # (bug round 11, see Test-WinDevice)
+      elseif ($from -match $nameRe -and $to -match $nameRe -and (Test-LinkedAny @($from, $to, (Get-HistoryRel $from), (Get-HistoryRel $to)))) { $ctx.Response.StatusCode = 403 }
       elseif ($from -match $nameRe -and $to -match $nameRe -and (Test-Path -LiteralPath $src -PathType Leaf) -and -not (Test-Path -LiteralPath $dst)) {   # (Leaf: as api/move)
         Move-Item -LiteralPath $src -Destination $dst
         $hs = Get-HistoryDir $from; $hd = Get-HistoryDir $to
@@ -762,6 +846,9 @@ while ($l.IsListening) {
       # (2026-11-20) a write never goes through a symbolic link or junction, as a read never does (the GET rule below): with assets\ a junction, a
       # GET answered 404, the editor took the picture for missing and its POST overwrote the user's own picture of that name where the link leads
       $ctx.Response.StatusCode = 403
+    } elseif ($req.HttpMethod -eq 'POST' -and ($path -match $nameRe -or $path -match $fileRe) -and (Test-WinDevice $path) -and -not (Test-Path -LiteralPath (Join-Path $data $path) -PathType Leaf)) {
+      # (bug round 11) a new file named as a Windows device (see Test-WinDevice); one already there is still saved (serve.py the same)
+      Send-Why $ctx 400 $winDeviceMsg
     } elseif ($req.HttpMethod -eq 'POST' -and ($path -match $nameRe -or $path -match $fileRe) -and ($bv = Get-BodyVerdict $req.Headers['Content-Length'] $maxBody)) {
       # an upload without a length (none, or chunked: 411), with one that is no number (400) or over $maxBody (413) is refused before it is read (security round 3,
       # review B7; serve.py _length_bad)
@@ -793,11 +880,13 @@ while ($l.IsListening) {
       if (Test-Path -LiteralPath $full) {
         $hdir = Get-HistoryDir $path
         New-Item -ItemType Directory -Force $hdir | Out-Null
-        $last = Get-ChildItem -LiteralPath $hdir -Filter *.json -File | Where-Object { $_.Name -notlike '*-closed-window.json' } | Sort-Object CreationTime -Descending | Select-Object -First 1   # a closed window's kept change is no snapshot: it must not hold back the next one
-        if (-not $last -or ((Get-Date) - $last.CreationTime).TotalMinutes -ge 5) {
+        # (round corrupt) ?keep=unreadable|repaired: the editor saves over a text it could not read, or whose read repaired values: that text is kept always (as serve.py)
+        $why = Get-Q $req 'keep'; if ($why -cne 'unreadable' -and $why -cne 'repaired') { $why = '' }
+        $last = Get-ChildItem -LiteralPath $hdir -Filter *.json -File | Where-Object { $_.Name -notmatch '-(closed-window|unreadable|repaired)\.json$' } | Sort-Object CreationTime -Descending | Select-Object -First 1   # a closed window's kept change, or a kept text, is no snapshot: it must not hold back the next one
+        if ($why -or -not $last -or ((Get-Date) - $last.CreationTime).TotalMinutes -ge 5) {
           # a new file swapped in (Write-Atomic: never through a link at that name; security round 3), with the version's own time, as Copy-Item gave it. A failure
           # stops the save: without its copy in the history a figure is not overwritten
-          $was = (Get-Item -LiteralPath $full).LastWriteTime; $snap = Join-Path $hdir ($was.ToString('yyyy-MM-dd_HH-mm-ss') + '.json')
+          $was = (Get-Item -LiteralPath $full).LastWriteTime; $snap = Join-Path $hdir ($was.ToString('yyyy-MM-dd_HH-mm-ss') + $(if ($why) { '-' + $why } else { '' }) + '.json')
           Write-Atomic $snap ([IO.File]::ReadAllBytes($full)); [IO.File]::SetLastWriteTime($snap, $was)
           Get-ChildItem -LiteralPath $hdir -Filter *.json -File | Sort-Object LastWriteTime -Descending | Select-Object -Skip 60 | Remove-Item
         }

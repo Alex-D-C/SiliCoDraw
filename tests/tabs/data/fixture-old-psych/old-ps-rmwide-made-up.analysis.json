@@ -1,0 +1,555 @@
+{
+ "format": 1,
+ "id": "b9f42280d5e98b10acfcfda322486371",
+ "name": "old-ps-rmwide-made-up.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old-ps-rmwide-made-up.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "0e7e993005432ee14d5110bc8e15aded896698ab086dad1e3b38c9687cc76a6a",
+    "bytes": 331,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "1ad7a242cc167b240a68c47f6e91e31438cbdb3fdd4b813b1d061449dc077c19"
+   },
+   "rows": 18,
+   "cols": 4,
+   "kept": "data/old-ps-rmwide-made-up.import-1.kept"
+  }
+ ],
+ "state": {
+  "joinCase": true,
+  "group": "condition",
+  "value": "value",
+  "subject": "subject",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "compare": "all",
+   "correct": "holm",
+   "test": "rmanova"
+  },
+  "shape": "paired",
+  "wcols": [
+   "low_load",
+   "medium_load",
+   "high_load"
+  ],
+  "pid": "participant",
+  "roles": {
+   "op": "roles",
+   "unit": "subject",
+   "group": "condition",
+   "time": "",
+   "value": "value",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "",
+   "by": "user",
+   "asked": [],
+   "summary": null,
+   "props": []
+  },
+  "plots": [
+   {
+    "id": "p1",
+    "name": "",
+    "kind": "paired",
+    "err": "sd",
+    "points": "units",
+    "lines": "units",
+    "test": true,
+    "xlabel": "",
+    "ylabel": "",
+    "legend": "",
+    "x": "",
+    "y": "",
+    "made": "",
+    "base": "3e0f142517ba",
+    "old": ""
+   }
+  ]
+ },
+ "committed": {
+  "group": "condition",
+  "value": "value",
+  "subject": "subject"
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-10T10:28Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old-ps-rmwide-made-up.csv (18 rows, 4 columns) opened in the workspace. Fingerprints, SHA-256: stored file 0e7e993005432ee14d5110bc8e15aded896698ab086dad1e3b38c9687cc76a6a; values 1ad7a242cc167b240a68c47f6e91e31438cbdb3fdd4b813b1d061449dc077c19. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "1ad7a242cc167b240a68c47f6e91e31438cbdb3fdd4b813b1d061449dc077c19"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "f8c51e712c0c7d1ac768a71275b78f548edb9c4f21a2a773a8d6ef64a994ce09"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-10T10:28Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “condition”, values from “value”, subject “subject”",
+   "inputs": {
+    "values": "1ad7a242cc167b240a68c47f6e91e31438cbdb3fdd4b813b1d061449dc077c19"
+   },
+   "setup": {
+    "group": "condition",
+    "value": "value",
+    "subject": "subject"
+   },
+   "prev": "f8c51e712c0c7d1ac768a71275b78f548edb9c4f21a2a773a8d6ef64a994ce09",
+   "hash": "aa96d0fc4fd1e7502380ed47f8bf385581771c21cb2a520f3799d90fac85b251"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-10T10:28Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "roles",
+   "body": "reading of the table (as you set it): 18 participants, each measured under 3 conditions (low_load, medium_load, high_load); 54 rows. Unit: subject; group: condition; time: none; value: value; before any test result was shown",
+   "inputs": {
+    "values": "1ad7a242cc167b240a68c47f6e91e31438cbdb3fdd4b813b1d061449dc077c19"
+   },
+   "roles": {
+    "op": "roles",
+    "unit": "subject",
+    "group": "condition",
+    "time": "",
+    "value": "value",
+    "value2": "",
+    "dose": "",
+    "event": "",
+    "ttime": "",
+    "censFlip": false,
+    "cluster": "",
+    "count": "",
+    "batch": "",
+    "batches": [],
+    "covariates": [],
+    "rowno": [],
+    "ignore": [],
+    "calendar": [],
+    "textdates": [],
+    "onePer": "",
+    "by": "user",
+    "asked": [],
+    "summary": null,
+    "props": []
+   },
+   "shownBefore": 0,
+   "flagged": false,
+   "prev": "aa96d0fc4fd1e7502380ed47f8bf385581771c21cb2a520f3799d90fac85b251",
+   "hash": "79feb07ab67a3271839fa0a992597090a8afdd66db7dfb715c0e1b637421caec"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-10T10:28Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "test",
+   "body": "Repeated-measures ANOVA + paired t tests for the pairs, comparisons: all pairs, correction: Holm; exclusions in force: rule not decided yet, 0 by hand (lost per group: low_load 0, medium_load 0, high_load 0)",
+   "inputs": {
+    "values": "1ad7a242cc167b240a68c47f6e91e31438cbdb3fdd4b813b1d061449dc077c19"
+   },
+   "key": "a6b83d5526759813ca09a41a51c59bbde2668d99d1d6e37f49cf617344f69a76",
+   "setup": {
+    "group": "condition",
+    "value": "value",
+    "subject": "subject"
+   },
+   "test": {
+    "compare": "all",
+    "correct": "holm",
+    "test": "rmanova"
+   },
+   "rule": null,
+   "hand": [],
+   "result": {
+    "all": {
+     "name": "Repeated-measures ANOVA + paired t tests for the pairs",
+     "overall": {
+      "stat": 25.15837368788639,
+      "statName": "F",
+      "df": [
+       1.2677080724227243,
+       21.551037231186314
+      ],
+      "p": 0.000019470438746885663,
+      "es": {
+       "name": "partial η²",
+       "v": 0.5967586386074302
+      }
+     },
+     "rows": [
+      {
+       "cmp": "low_load vs medium_load",
+       "n": [
+        18,
+        18
+       ],
+       "stat": -5.350682733695172,
+       "p": 0.00005296832509094729,
+       "padj": 0.00010593665018189458,
+       "why": "",
+       "diff": -31.61111111111111,
+       "ci": [
+        -44.07561666567304,
+        -19.14660555654918
+       ],
+       "es": {
+        "name": "Cohen’s d_z",
+        "v": -1.26116801499121
+       }
+      },
+      {
+       "cmp": "low_load vs high_load",
+       "n": [
+        18,
+        18
+       ],
+       "stat": -5.794452256486966,
+       "p": 0.000021559979297246056,
+       "padj": 0.00006467993789173817,
+       "why": "",
+       "diff": -83.38888888888889,
+       "ci": [
+        -113.75158220455607,
+        -53.0261955732217
+       ],
+       "es": {
+        "name": "Cohen’s d_z",
+        "v": -1.3657654946078752
+       }
+      },
+      {
+       "cmp": "medium_load vs high_load",
+       "n": [
+        18,
+        18
+       ],
+       "stat": -3.852121946422498,
+       "p": 0.0012777812168326362,
+       "padj": 0.0012777812168326362,
+       "why": "",
+       "diff": -51.77777777777778,
+       "ci": [
+        -80.13657940984994,
+        -23.418976145705617
+       ],
+       "es": {
+        "name": "Cohen’s d_z",
+        "v": -0.907953850090957
+       }
+      }
+     ],
+     "warn": [
+      "Mauchly’s test suggests the spreads of the differences between conditions are not equal (sphericity does not hold, p = 0.0010): the corrected p values are the ones to read."
+     ],
+     "methods": "The values of the 18 participants measured under all 3 conditions (each one’s mean per condition) were compared by one-way repeated-measures ANOVA with the Greenhouse–Geisser correction of the degrees of freedom (ε = 0.6339; Huynh–Feldt ε = 0.6617; Mauchly’s test W = 0.4223, χ²(2) = 13.79, p = 0.0010); the 3 pairwise comparisons used the paired t test (two-sided), with p values adjusted with Holm’s method. Effect sizes: partial η² and generalized η² (Olejnik and Algina 2003) for the conditions; Cohen’s d_z (the mean difference over the SD of the differences) with its exact 95% confidence interval for each pair. n = 18 participants."
+    },
+    "kept": {
+     "name": "Repeated-measures ANOVA + paired t tests for the pairs",
+     "overall": {
+      "stat": 25.15837368788639,
+      "statName": "F",
+      "df": [
+       1.2677080724227243,
+       21.551037231186314
+      ],
+      "p": 0.000019470438746885663,
+      "es": {
+       "name": "partial η²",
+       "v": 0.5967586386074302
+      }
+     },
+     "rows": [
+      {
+       "cmp": "low_load vs medium_load",
+       "n": [
+        18,
+        18
+       ],
+       "stat": -5.350682733695172,
+       "p": 0.00005296832509094729,
+       "padj": 0.00010593665018189458,
+       "why": "",
+       "diff": -31.61111111111111,
+       "ci": [
+        -44.07561666567304,
+        -19.14660555654918
+       ],
+       "es": {
+        "name": "Cohen’s d_z",
+        "v": -1.26116801499121
+       }
+      },
+      {
+       "cmp": "low_load vs high_load",
+       "n": [
+        18,
+        18
+       ],
+       "stat": -5.794452256486966,
+       "p": 0.000021559979297246056,
+       "padj": 0.00006467993789173817,
+       "why": "",
+       "diff": -83.38888888888889,
+       "ci": [
+        -113.75158220455607,
+        -53.0261955732217
+       ],
+       "es": {
+        "name": "Cohen’s d_z",
+        "v": -1.3657654946078752
+       }
+      },
+      {
+       "cmp": "medium_load vs high_load",
+       "n": [
+        18,
+        18
+       ],
+       "stat": -3.852121946422498,
+       "p": 0.0012777812168326362,
+       "padj": 0.0012777812168326362,
+       "why": "",
+       "diff": -51.77777777777778,
+       "ci": [
+        -80.13657940984994,
+        -23.418976145705617
+       ],
+       "es": {
+        "name": "Cohen’s d_z",
+        "v": -0.907953850090957
+       }
+      }
+     ],
+     "warn": [
+      "Mauchly’s test suggests the spreads of the differences between conditions are not equal (sphericity does not hold, p = 0.0010): the corrected p values are the ones to read."
+     ],
+     "methods": "The values of the 18 participants measured under all 3 conditions (each one’s mean per condition) were compared by one-way repeated-measures ANOVA with the Greenhouse–Geisser correction of the degrees of freedom (ε = 0.6339; Huynh–Feldt ε = 0.6617; Mauchly’s test W = 0.4223, χ²(2) = 13.79, p = 0.0010); the 3 pairwise comparisons used the paired t test (two-sided), with p values adjusted with Holm’s method. Effect sizes: partial η² and generalized η² (Olejnik and Algina 2003) for the conditions; Cohen’s d_z (the mean difference over the SD of the differences) with its exact 95% confidence interval for each pair. n = 18 participants."
+    }
+   },
+   "prev": "79feb07ab67a3271839fa0a992597090a8afdd66db7dfb715c0e1b637421caec",
+   "hash": "7ab7164ff1f037e64ac71c9186448952497e2f9b0ecab6669cccaa2f35061e7e"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-10T10:28Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a paired plot of value by condition (plot “Paired”) put into figure old-psych with 54 rows, test No test; it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "1ad7a242cc167b240a68c47f6e91e31438cbdb3fdd4b813b1d061449dc077c19"
+   },
+   "element": "oku6l9su3wq",
+   "key": "a6b83d5526759813ca09a41a51c59bbde2668d99d1d6e37f49cf617344f69a76",
+   "plot": "p1",
+   "prev": "7ab7164ff1f037e64ac71c9186448952497e2f9b0ecab6669cccaa2f35061e7e",
+   "hash": "4dd3c5019949fd6e70e072833f7980e6c6abdd5322e30b66ec82889b3a86d544"
+  }
+ ],
+ "head": "4dd3c5019949fd6e70e072833f7980e6c6abdd5322e30b66ec82889b3a86d544",
+ "shown": {
+  "a6b83d5526759813ca09a41a51c59bbde2668d99d1d6e37f49cf617344f69a76": 4
+ },
+ "used": [
+  {
+   "element": "oku6l9su3wq",
+   "figure": "old-psych.json",
+   "key": "a6b83d5526759813ca09a41a51c59bbde2668d99d1d6e37f49cf617344f69a76"
+  }
+ ],
+ "testCopies": [],
+ "rev": 5,
+ "undo": [
+  {
+   "kind": "setup",
+   "label": "test: rmanova",
+   "before": {
+    "joinCase": true,
+    "group": "condition",
+    "value": "value",
+    "subject": "subject",
+    "rule": null,
+    "hand": [],
+    "test": {
+     "test": "",
+     "compare": "all",
+     "correct": "holm"
+    },
+    "shape": "paired",
+    "wcols": [
+     "low_load",
+     "medium_load",
+     "high_load"
+    ],
+    "pid": "participant",
+    "roles": {
+     "op": "roles",
+     "unit": "subject",
+     "group": "condition",
+     "time": "",
+     "value": "value",
+     "value2": "",
+     "dose": "",
+     "event": "",
+     "ttime": "",
+     "censFlip": false,
+     "cluster": "",
+     "count": "",
+     "batch": "",
+     "batches": [],
+     "covariates": [],
+     "rowno": [],
+     "ignore": [],
+     "calendar": [],
+     "textdates": [],
+     "onePer": "",
+     "by": "user",
+     "asked": [],
+     "summary": null,
+     "props": []
+    },
+    "plots": [
+     {
+      "id": "p1",
+      "name": "",
+      "kind": "paired",
+      "err": "sd",
+      "points": "units",
+      "lines": "units",
+      "test": true,
+      "xlabel": "",
+      "ylabel": "",
+      "legend": "",
+      "x": "",
+      "y": "",
+      "made": "",
+      "base": "3e0f142517ba",
+      "old": ""
+     }
+    ]
+   },
+   "after": {
+    "joinCase": true,
+    "group": "condition",
+    "value": "value",
+    "subject": "subject",
+    "rule": null,
+    "hand": [],
+    "test": {
+     "compare": "all",
+     "correct": "holm",
+     "test": "rmanova"
+    },
+    "shape": "paired",
+    "wcols": [
+     "low_load",
+     "medium_load",
+     "high_load"
+    ],
+    "pid": "participant",
+    "roles": {
+     "op": "roles",
+     "unit": "subject",
+     "group": "condition",
+     "time": "",
+     "value": "value",
+     "value2": "",
+     "dose": "",
+     "event": "",
+     "ttime": "",
+     "censFlip": false,
+     "cluster": "",
+     "count": "",
+     "batch": "",
+     "batches": [],
+     "covariates": [],
+     "rowno": [],
+     "ignore": [],
+     "calendar": [],
+     "textdates": [],
+     "onePer": "",
+     "by": "user",
+     "asked": [],
+     "summary": null,
+     "props": []
+    },
+    "plots": [
+     {
+      "id": "p1",
+      "name": "",
+      "kind": "paired",
+      "err": "sd",
+      "points": "units",
+      "lines": "units",
+      "test": true,
+      "xlabel": "",
+      "ylabel": "",
+      "legend": "",
+      "x": "",
+      "y": "",
+      "made": "",
+      "base": "3e0f142517ba",
+      "old": ""
+     }
+    ]
+   },
+   "logged": true
+  }
+ ],
+ "redo": [],
+ "plotsFrom": 1,
+ "plotSeq": 1,
+ "rolesLogged": "{\"by\":\"user\",\"covariates\":[],\"group\":\"condition\",\"time\":\"\",\"unit\":\"subject\",\"value\":\"value\"}",
+ "placed": [
+  {
+   "plot": "p1",
+   "def": "p1",
+   "sig": "3e0f142517ba",
+   "pts": "units",
+   "ln": "units",
+   "element": "oku6l9su3wq",
+   "figure": "old-psych.json",
+   "kind": "paired",
+   "test": true,
+   "at": "2026-12-10T10:28Z",
+   "held": null,
+   "mode": "units",
+   "keep": false,
+   "nl": "subjects"
+  }
+ ]
+}

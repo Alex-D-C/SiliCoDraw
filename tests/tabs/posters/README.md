@@ -12,6 +12,10 @@ A poster is a figure file of poster size with the `poster` field; it is edited i
 | `check-figures.js` | Figures placed live in a poster (item 83, first version: they follow their file and are not edited in place): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up figures (25 steps, below; 15 before the follow-up of 2026-12-05). |
 | `check-boxes.js` | Adding, removing, moving and duplicating the boxes of a poster in smart layout (item 63): a step file for the same runner (Chromium, 1366 × 768, then dark), on a fresh, empty figures folder; it writes its own made-up files (21 steps, below). |
 | `check-flow.js` | A box's own text and the things placed in it as one flow (item 71), and a box's header typed in place (item 72): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder; it writes its own made-up files and needs the Data workspace tab (26 steps, below). |
+| `check-bugpp.js` | Bug round bugpp (2026-12-09): a step file for the same runner (Chromium, 1366 × 768), on a fresh, empty figures folder (6 steps, below); each step failed on the program before the round (round fuposter, 2026-12-10, changed the sheet-shape step: see below). |
+| `check-pptximport.js` | Posters → From a PowerPoint template… (item 99, first version): a step file for the same runner (Chromium, 1366 × 768, then dark and 390 × 800), on a fresh, empty figures folder (18 steps, below). Every template it imports is made up: written in the page by the importer's own writer (`pure.madeUp` and `pure.madeSpec` in `lib/silicodraw/tab-posters-pptx.js`) from a short description, never a real template. |
+| `check-templates.js` | Posters → my poster templates (item 108, first version): a step file for the same runner (Chromium, 1366 × 900, then dark and 390 × 800), on a fresh, empty figures folder; it writes its own made-up poster and templates (14 steps, below). |
+| `check-builder.js` | Posters → the poster template builder (item 108, phase 2): a step file for the same runner (Chromium, 1366 × 900, then dark, 1024 × 800 and 390 × 800), on a fresh, empty figures folder; it makes its own made-up poster and templates (29 steps, below). |
 | `make-flow-fixture.js`, `flow-overlap-poster.json` | A made-up smart poster with plots placed in its boxes, as the editor saved it before item 71 (its Take-home sentence drawn over a plot); the step file made it with that editor (it is generated, never written by hand) and `check-flow.js` opens it. |
 | `check-posters.js` | A step file for the checks' runner (`shot.js`; Chromium through Playwright, 1366 × 768, then 390 × 800 and dark): it clicks and types through the tab and the editor as a person would, on a fresh, empty figures folder (26 steps, below). |
 
@@ -21,6 +25,17 @@ shape, a field that reads back clean, section boxes on the page and apart, and t
 `poster-field-cases.json` (through `api.testRef`), also through the editor's read of a whole crafted file; a figure without the field is
 unchanged; the wall lists a figure with the field and not one without it; the My things part loads and builds its search box and one
 group per kind whose tab is here.
+From a PowerPoint template… (item 99), on templates the PowerPoint part writes itself (made up): a three-column A1 template gives the
+template's page, its title and six headers in order, one section per header in its column with the header's colors and font, the logo, title
+band and footer kept in place, frames for the picture placeholder and the chart, and an exact Manual layout; columns of 300 and 200 mm are
+evened (and the report says so); a header across both columns gives no smart layout; a template of two slides offers both; files that are no
+usable template (no zip, an old .ppt, a Word file, a slide with a DOCTYPE) are refused with a plain sentence; fonts map to the nearest of the
+editor's own.
+My poster templates (item 108), on made-up posters: a 3-column poster cut to a template keeps every section box (no items, a prompt in place of its
+text), the title band and the prompts, and leaves out its words, a figure placed in a section and the QR code; the template file reads back as the
+same template, and a poster started from it is an ordinary smart poster with the typed title and a clean field; files that are no template (not
+JSON, a figure, a newer format, no poster, over 8 MB) are refused with a plain sentence, a crafted name becomes plain text of 80 characters at most,
+and a picture from the network and a comment are cut, the cut named.
 
 What `check-posters.js` proves, in order: the empty wall says what a poster is and offers New poster; New poster A0 portrait with the
 3-column template writes a file with a valid field (no report row), the A0 portrait print size, the typed title and 8 sections in 3 columns;
@@ -114,7 +129,7 @@ a selected box move it one place each (one step each) and Alt+→ takes it to th
 its text and what it holds (the plot placed again as the same linked plot), as a new
 section right after it, one Ctrl+Z takes it away; Duplicate in the right-click menu does the same; Backspace while typing in a box deletes a letter, never
 the box; the icon dropped from My things in the gap between two boxes shows the drop line there and gets a new box at that place, one step; a click in My
-things puts the thing into the section with the most room (measured from the drawing); in manual layout there is no "+", grip, "x" or "+ Add box…" and
+things puts the thing into the section with the most room (measured from the drawing; of that column, the last section that is no take-home message, references, contact or acknowledgments, since polish round 3); in manual layout there is no "+", grip, "x" or "+ Add box…" and
 Delete is the editor's own, and back in smart layout every element and section is still there; an older poster file whose section has `sum` (the name
 before item 63) opens with it read as `autoSum` and is saved with `autoSum` only; the buttons are drawn in the theme at 1366 × 768, light and dark, and the
 page itself does not scroll; no uncaught error. The drags from My things are the browser's drag events dispatched in the page, as in `check-things.js`;
@@ -140,6 +155,34 @@ box still types its text, a double-click on its text too, a double-click on a pl
 element) is typed in place as before; no uncaught error. "Lies over" compares the drawn text and header with each thing's bounds, in page units, with a
 tolerance of 1 px. Screenshots `flow-*.png` go to the run's folder.
 
+What `check-bugpp.js` proves, in order (each poster made with New poster): the A0 landscape template's QR code, which lies in the middle of
+Contact, is read into Contact (pinned to its nearest corner), so a long Introduction that moves the sections takes the code along inside Contact
+and over no other box; on the A0 landscape template (smart layout), print size A0 portrait and then "Give the page the sheet's shape" grow the
+page while the title band, title, authors and logos stay at the top (no empty band above the title: round fuposter, 2026-12-10), the sections
+start where they did and are laid out again on the new page, the credit line moves down with the bottom edge, and one Ctrl+Z gives the page
+back; the same in Manual layout still centers everything on the new page (the head moves down with it); on the A0 portrait template, print size A1 portrait (the same shape, printed smaller) keeps the
+first sections right under the head (they started about 240 px lower); a plain A0 portrait poster of 5 columns gets one header size for every
+box that fits the column, 24 pt or more, and its Poster check names no header; a plain A1 portrait poster of 5 columns gets 24 pt headers, and
+"Results (continued)", still wider than its box at 24 pt, is named by the Poster check ("…is wider than its box and runs out of it…") with Show it.
+Screenshots `bugpp-*.png` go to the run's folder.
+
+What `check-pptximport.js` proves, in order (every template made up): the empty Posters wall offers From a PowerPoint template… beside New
+poster; choosing a template (A1, three columns of headers in colored boxes, a title band, a logo on the master, a picture placeholder, a chart,
+a footer band, a note on top and a text off the page) shows the form with the file, smart layout chosen and a report of what becomes what; the
+form fits 1366 × 768 dark and 390 × 800 light and dark with no sideways scroll; Create poster opens the poster in smart layout, its file has
+the template's page (A1, 594 mm), three columns and six sections with column breaks, and its field passes the strict reader; each section box
+sits in its column of the grid (margin 20 mm, gap 17 mm) with its header strip in the template's header color; the title (Georgia, white, in
+the title band), the logo (a PNG stored in assets/) and the footer band stay where the template has them, and the note and the text off the
+page are left out; the picture placeholder and the chart are dashed frames inside Results; a taken file name is refused with nothing written;
+Manual keeps every part at the template's exact place and size (within 0.1 px) in its nearest font; a .pptx dragged over the Posters wall
+shows the frame's words and, dropped, opens the form with that file; a .pptx dropped on another part of Home says where to drop it and opens
+nothing; a layout with a header across both columns offers smart layout as not possible, with the reason, and makes a manual poster; a template
+with columns of 300 and 200 mm makes a smart poster that keeps those widths (each box as wide as its column, the Poster panel saying so), Make
+them even gives two even columns and Ctrl+Z the template's widths again (round fuposter); a .potx
+of two slides offers both by their first words and reads the second again when it is chosen; Cancel and Esc go back to the wall; a text file
+named .pptx gets a plain sentence and nothing is written; the wall lists the posters made; no uncaught error. Screenshots `pptx-*.png` go to
+the run's folder.
+
 ## Run (with the runner's sandbox, a fresh figures folder)
 
 ```sh
@@ -149,6 +192,46 @@ rm -rf <scratch>/things; NOTAB=1 W=1366 H=768 PORT=8942 node shot.js things test
 rm -rf <scratch>/figures; NOTAB=1 W=1366 H=768 PORT=8946 node shot.js figures tests/tabs/posters/check-figures.js   # "script": {"pass": true, "passed": 25, "of": 25}
 rm -rf <scratch>/boxes; NOTAB=1 W=1366 H=768 PORT=8943 node shot.js boxes tests/tabs/posters/check-boxes.js       # "script": {"pass": true, "passed": 21, "of": 21}
 rm -rf <scratch>/flow; NOTAB=1 W=1366 H=768 PORT=8945 node shot.js flow tests/tabs/posters/check-flow.js           # "script": {"pass": true, "passed": 25, "of": 25}
+rm -rf <scratch>/bugpp; NOTAB=1 W=1366 H=768 PORT=8947 node shot.js bugpp tests/tabs/posters/check-bugpp.js         # "script": {"pass": true, "passed": 6, "of": 6}
+rm -rf <scratch>/pptx; NOTAB=1 W=1366 H=768 PORT=8944 node shot.js pptx tests/tabs/posters/check-pptximport.js     # "script": {"pass": true, "passed": 18, "of": 18}
 node tests/tabs/posters/fill-reference.js figure-editor.html 3000                                                   # {"cases": 3000, "differ": 0}
 tabs-check.html?tab=posters in Chromium and in Firefox                                                            # 17 steps (exit 0 = passed)
 ```
+
+What `check-templates.js` proves (item 108), in order: a made-up A1 portrait 2-column smart poster with a long Introduction, a logo in the head, a
+meeting line in the foot and a picture in Results is saved; the Posters wall's New cards are New poster, From a PowerPoint template… and From my
+template…, and a poster card's menu has Save layout as a template…; the save form says what goes in (size, columns, smart layout, the section
+boxes, the prompts, the logo, the meeting line kept as it is) and what is left out (the picture, the section texts) before anything is written,
+and suggests the poster's title as the template's name (polish7); Save template (named "made-up-cells layout") writes `lab/poster-layouts/made-up-cells-layout.json` (format 1, its name, no name of the poster it came from, a clean 2-column poster
+whose sections have no items, prompts in place of the texts, the logo as data, none of the content); opening its card gives New poster from it,
+and Create poster opens an ordinary smart poster laid out at first open with the typed title, the logo and the prompts; Rename changes the shown
+name and the file name together; Duplicate makes "(copy)", Move to trash (asked first) removes it and the trash list puts it back; Export file…
+downloads `poster-template-<name>.json` with the same template; Import a template file… brings it back under a free name ("(2)"); a crafted
+template (a script in a section text, a placed figure in the head, a picture from the network, a plot in a section, a section with items, a
+comment) comes in as layout only, the cut named, none of it in the saved file; files that are no template are refused with a plain sentence and
+nothing is written; Esc on New poster from a template goes back to the templates, Esc there to the Posters wall; the templates wall and the
+start form in dark and at 390 × 800, and the Posters wall, the save form and the import form at 390 × 800, without sideways scrolling.
+
+What `check-builder.js` proves (item 108, phase 2), in order. Part A, the editor's smart layout and Poster check on a figure that is not open
+(`posterLayout`, `pstDetached`, `posterCheck(again, sc)` in figure-editor.html): on a made-up 3-column A1 poster, the editor's reading (`pstRead`) and
+solver (`pstSolve`, dry) give exactly the same sections, items, pins, heights and tops on a detached copy as on the open poster; a template made from it
+(sections without items) laid out on a detached copy puts every box in the same column, width and left edge, each column starting at the same top; with
+made-up content, a copy whose boxes were moved about is laid out back to the open poster's boxes (within 0.5 px) and the copy passed in is not changed;
+the open figure, its undo and redo stacks, its saved state, its drawing and its own Poster check are the same before and after, and no detached page is
+left in the document; the check on a copy finds made-up faults put into the copy only (a header wider than its box, text under 24 pt, low contrast, an
+element off the page) with no buttons on its rows; the detached page is drawn from the copy's own poster field (a header font set only in the copy); the open figure and a figure that is no poster are refused. A7 (four steps): a made-up poster Y unlike the open figure X in page size and
+orientation, columns, gap, margin, head and foot bands, fonts, sizes, page color, section colors, palette, number of sections and a picture logo is
+laid out and checked on a detached copy with X a poster, an ordinary figure (dark page) and a deck; X stays byte for byte the same (figure, undo and
+redo, saved state, selection, zoom, file, drawing), a detached run that throws midway loses nothing of X's unsaved edit, the detached result is the
+same whatever is open, and Y opened for real has the same boxes (0.5 px), the same markup for every element and the same findings. A8: icon captions that sit on a dark section box only after the layout moved it get the same (light) ink on
+the copy as on the poster opened for real. Part B, the builder: New template… opens it
+with Page, Columns, Sections, Bands, Type and color as labeled controls, a live preview with a text alternative listing the columns and sections, and the
+Poster check; 2 columns relays the preview, Undo, Redo, Ctrl+Z and Ctrl+Y; + Add section, Alt+Up, Move up and Remove; a taller head, two logos and a foot
+band; a header strip color and a header size too large for the columns (the check names the cut-off “Take-home message” header, Save stays available); Save names and writes
+`lab/poster-layouts/made-up-two-columns.json` (format 1, 2 columns, the builder's order, its colors, logos and foot band); Edit layout… on its card,
+leaving with a change asks (Cancel stays, Leave without saving changes nothing); every other way out asks too (another Home section, Back to the
+figure, Go to; the browser's Back and a reload through the browser's own question); nothing runs under a Home that did not close (Page settings and
+`fig.home(false, then)`: Stay runs nothing, Leave runs it after closing, nothing unsaved runs it at once; a replaced question is asked again); Save as new… keeps the original; Esc on an unchanged builder goes back; a
+poster started from the saved template is laid out at first open exactly as the builder's preview showed it; dark at 1366 × 900 and 1024 × 800 without
+sideways scrolling; on a phone (390 × 800) the builder is view only with one plain line. C1: the Save layout as a template… form shows the Poster check of
+the template.

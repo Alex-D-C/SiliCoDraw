@@ -31,7 +31,7 @@
  },
  "limits": {
   "csv": "group,viability\ncontrol,59.5%\ncontrol,51.2%\ncontrol,46.7%\ncontrol,69.8%\ncontrol,42.7%\ncontrol,59.0%\ncontrol,68.1%\ncontrol,65.3%\ncontrol,57.1%\ncontrol,<5\ndrug,60.6%\ndrug,42.9%\ndrug,43.8%\ndrug,45.4%\ndrug,49.8%\ndrug,45.6%\ndrug,51.9%\ndrug,47.8%\ndrug,43.9%\ndrug,<5\n",
-  "tidy": "group,viability\ncontrol,59.5\ncontrol,51.2\ncontrol,46.7\ncontrol,69.8\ncontrol,42.7\ncontrol,59\ncontrol,68.1\ncontrol,65.3\ncontrol,57.1\ncontrol,\ndrug,60.6\ndrug,42.9\ndrug,43.8\ndrug,45.4\ndrug,49.8\ndrug,45.6\ndrug,51.9\ndrug,47.8\ndrug,43.9\ndrug,\n",
+  "tidy": "group,viability (%)\ncontrol,59.5\ncontrol,51.2\ncontrol,46.7\ncontrol,69.8\ncontrol,42.7\ncontrol,59\ncontrol,68.1\ncontrol,65.3\ncontrol,57.1\ncontrol,\ndrug,60.6\ndrug,42.9\ndrug,43.8\ndrug,45.4\ndrug,49.8\ndrug,45.6\ndrug,51.9\ndrug,47.8\ndrug,43.9\ndrug,\n",
   "welch": {
    "t": 2.674078773192023,
    "p": 0.019075094161410625

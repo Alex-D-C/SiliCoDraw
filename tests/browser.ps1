@@ -118,6 +118,7 @@ function Test-RequestLog([string]$log, [string]$webJs, [string]$folder, [string]
 $logFail = $false
 function Get-Progress { try { ([IO.File]::ReadAllText($progFile, [Text.Encoding]::UTF8) | ConvertFrom-Json).state } catch { '' } }
 $prof = Join-Path ([IO.Path]::GetTempPath()) "silicodraw-browser-$id"
+$srvLa = Join-Path ([IO.Path]::GetTempPath()) "silicodraw-appdata-$id"   # (item 42) the test server's settings folder
 $url = "http://localhost:$Port/${runPath}?report=$id&figure=$figName"   # braces: ? is a valid character in a PowerShell variable name
 if ($Editor) { $url += '&editor=' + [Uri]::EscapeDataString($Editor) }
 if ($Only) { $url += '&only=' + [Uri]::EscapeDataString($Only) }
@@ -129,7 +130,11 @@ $fail = 1; $srv = $null; $br = $null; $res = $null
 try {
   $env:SILICODRAW_NO_CONFIRM = '1'   # a folder change from the test page needs no one to confirm it (serve.ps1, Confirm-Folder)
   foreach ($d in @('assets', 'exports')) { New-Item -ItemType Directory -Force (Join-Path $data $d) | Out-Null }   # an empty figures folder, as a new installation has
-  $srv = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$Root\serve.ps1`"", '-port', $Port, '-data', "`"$data`"", '-test', '-requestLog', "`"$reqLog`"" -PassThru -WindowStyle Hidden   # -test: SILICODRAW_NO_CONFIRM counts only then
+  # (item 42) a settings folder of the server's own: it keeps the records of placements there (never in the real %LOCALAPPDATA%\SiliCoDraw); removed at the end
+  $la0 = $env:LOCALAPPDATA; $env:LOCALAPPDATA = $srvLa; New-Item -ItemType Directory -Force $srvLa | Out-Null
+  try {
+    $srv = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$Root\serve.ps1`"", '-port', $Port, '-data', "`"$data`"", '-test', '-requestLog', "`"$reqLog`"" -PassThru -WindowStyle Hidden   # -test: SILICODRAW_NO_CONFIRM counts only then
+  } finally { $env:LOCALAPPDATA = $la0 }
   $up = $false
   for ($i = 0; $i -lt 80 -and -not $up; $i++) { Start-Sleep -Milliseconds 250; try { $up = (Invoke-WebRequest "http://localhost:$Port/api/files" -UseBasicParsing -TimeoutSec 5).StatusCode -eq 200 } catch {} }
   if (-not $up) { throw "the server did not start on port $Port" }
@@ -176,7 +181,7 @@ finally {
   try { Get-CimInstance Win32_Process -Filter "Name='msedge.exe' OR Name='chrome.exe' OR Name='firefox.exe'" | Where-Object { $_.CommandLine -like "*$id*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } } catch {}   # only ours: the profile path carries the run id
   if ($srv -and -not $srv.HasExited) { Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue }
   # the run's figures folder with everything the tests wrote (also after a timeout or a browser crash), and the browser profile
-  foreach ($dir in @($data, $prof)) { for ($i = 0; $i -lt 10 -and (Test-Path -LiteralPath $dir); $i++) { Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue; if (Test-Path -LiteralPath $dir) { Start-Sleep -Milliseconds 500 } } }
+  foreach ($dir in @($data, $prof, $srvLa)) { for ($i = 0; $i -lt 10 -and (Test-Path -LiteralPath $dir); $i++) { Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue; if (Test-Path -LiteralPath $dir) { Start-Sleep -Milliseconds 500 } } }
 }
 if ($res) {
   foreach ($t in $res.tests) {

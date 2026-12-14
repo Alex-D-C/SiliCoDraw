@@ -103,7 +103,9 @@ module.exports = async (page, ctx, { shot }) => {
       ok('I-2: the Save card says a recolored copy keeps its own colors', /A copy you recolored keeps its own colors/.test(await said.textContent()), await said.textContent()); }
     // I-5: the words a user reads hold no internal notes or outdated claims
     { const ny = await page.locator('[data-tab=iconstudio] .sdt-ny, .sdt-ny').first().textContent().catch(() => ''), lab = await ev(() => [...document.querySelectorAll('.ics .ics-lab')].map(n => n.textContent).join(' | '));
-      ok('I-5/I-6: no internal words in the notice or the previews (design, final studio, a date, "no true cut-out")', ny && !/design|final studio|2026|cut-out/.test(ny) && !/design \d/.test(lab), { ny, lab }); }
+      // (2026-12-08) Icon studio is marked tested (the owner: no "(experimental)" there), so it has no notice: an absent notice passes; a notice, if any, must hold no internal words
+      const tested = await ev(() => !!((window.SiliCoDrawTabs && SiliCoDrawTabs.tabs ? SiliCoDrawTabs.tabs() : []).find(t => t.key === 'iconstudio') || {}).tested).catch(() => false);
+      ok('I-5/I-6: no internal words in the notice or the previews (design, final studio, a date, "no true cut-out")', (ny ? !/design|final studio|2026|cut-out/.test(ny) : tested) && !/design \d/.test(lab), { ny, lab, tested }); }
     // I-4: the checks agree: with a part outside the box the size check is not "fine"; the line check says plainly that it is fine
     { await page.click('button:has-text("New blank")'); await wait(400); await artIntoView();
       await tool('rect'); { const a = await toScreen(-40, -40), b = await toScreen(56, 40); await page.mouse.move(a[0], a[1]); await page.mouse.down(); await page.mouse.move(b[0], b[1], { steps: 6 }); await page.mouse.up(); } await wait(900);

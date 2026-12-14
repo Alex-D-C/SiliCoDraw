@@ -65,3 +65,7 @@ __pycache__/
 !tests/tabs/data/
 !tests/tabs/**/*.json
 !tests/tabs/**/archive/
+
+# (2026-12-10) PowerPoint files under dev/ stay out of git: test templates there are not ours to share
+/dev/**/*.pptx
+/dev/**/*.potx

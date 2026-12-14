@@ -15,6 +15,8 @@ What it does:
   * api/files, api/history?file=..., api/rename, api/move, api/delete   for the editor's File menu
   * the files of Home's parts (item 36): POST lab/..., tables/..., documents/... and data/<name>.analysis.json and the like (TAB_RE),
     api/files?scope=tabs (their list), api/delete?scope=tabs&file=<path> (one of them, for good)
+  * the record of placements of Home's parts (item 42): GET and POST assets/tabs__links.json are answered from this user's settings folder
+    (beside the server id: placements/<the figures folder's key>.json), never from the figures folder (see links_file, links_move_once)
   * api/storage: the figures folder (figures, archive/, trash/, history/, assets/, exports/), this folder by default, or any other
     folder such as one synced by Dropbox, OneDrive, Google Drive, iCloud Drive or Box; the program itself stays here
   * api/quit (POST): stops the server (File -> Quit SiliCoDraw in the editor)
@@ -33,7 +35,7 @@ if sys.version_info < (3, 7):
 # on Windows 3.8: before it, a junction could not be told from a folder (no st_reparse_tag), so writes could go through one (security round 2)
 if sys.platform == 'win32' and sys.version_info < (3, 8):
     sys.exit('On Windows this server needs Python 3.8 or newer (this is %d.%d); Start SiliCoDraw.bat needs no Python at all.' % sys.version_info[:2])
-import argparse, errno, glob, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, socket, stat, subprocess, tempfile, threading, time, urllib.parse, urllib.request, webbrowser
+import argparse, errno, glob, hashlib, hmac, ipaddress, json, os, re, secrets, shutil, socket, stat, subprocess, tempfile, threading, time, unicodedata, urllib.parse, urllib.request, webbrowser
 from datetime import datetime
 import socketserver
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -59,15 +61,32 @@ _TNAME = r'[A-Za-z0-9][A-Za-z0-9.\-]*'                    # a file's name before
 TAB_RE = re.compile(r'^(?!.*\.\.)(?:lab/(?:%s/){0,2}%s\.(?:json|txt|png|jpg|jpeg|gif|webp)'
                     r'|lab/trash/%s/%s\.(?:svg|pdf|csv|kept)'   # (the lab trash also keeps a removed picture, data set or kept version)
                     r'|tables/%s\.json|documents/(?:%s/)?%s\.json'
-                    r'|data/%s\.(?:analysis\.json|test\.json|test-[0-9]{1,6}\.json|import-[0-9]{1,6}\.kept))\Z'
+                    r'|data/%s\.(?:analysis\.json|labels\.json|test\.json|test-[0-9]{1,6}\.json|import-[0-9]{1,6}\.kept))\Z'
                     % (_TSEG, _TNAME, _TSEG, _TNAME, _TNAME, _TSEG, _TNAME, _TNAME))
 TAB_FLAT_RE = re.compile(r'^assets/tabs__[A-Za-z0-9][A-Za-z0-9_.\-]*\.(?:json|png|svg|jpg|jpeg|gif|webp|pdf)\Z')   # where the store kept them before
 TAB_INDEX = 'assets/tabs__index.json'   # the store's own list: listed and deleted never
-TAB_LINKS = 'assets/tabs__links.json'   # the record of placements (the Home tabs' trust rule): written by the loader only, listed and deleted never (serve.ps1 $tabLinks)
+TAB_LINKS = 'assets/tabs__links.json'   # the record of placements (the Home tabs' trust rule): written by the loader only, listed and deleted never (serve.ps1 $tabLinks); since item 42 this address is answered from the settings folder (see links_file), never from the figures folder
 TAB_DIRS = ('lab', 'tables', 'documents')
 TAB_LOCK = threading.Lock()   # (review B11) a write of Home's files and a delete that prunes folders, one at a time
 TAB_MAX = 64 * 1024 ** 2   # bytes: a bigger file of these is refused (413) before it is read (a notebook picture is at most 25 MB)
 WIN_DEVICE_RE = re.compile(r'^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|\Z)', re.I)
+
+
+def win_device(rel):
+    """(Bug round 11) A part of rel that Windows keeps for a device: con, prn, aux, nul, com0-9, lpt0-9, also with a type (nul.json, con.png) and
+    with a superscript digit (COM¹: NFKC makes it 1). Writing there fails on Windows or reaches the device, so a NEW file of that name is refused
+    on every system (a folder made on Linux stays usable on Windows). Files already there are still read, listed and moved (never locked out).
+    The same rule as serve.ps1's Test-WinDevice."""
+    return isinstance(rel, str) and any(WIN_DEVICE_RE.match(unicodedata.normalize('NFKC', s)) for s in rel.split('/'))
+
+
+WIN_DEVICE_MSG = 'Windows keeps this name for a device (con, prn, aux, nul, com1 to com9, lpt1 to lpt9): choose another name.'
+
+
+def name_fold(s):
+    """(Bug round 11) A name as a disk that ignores letter case or Unicode form may take it: NFKC (the Kelvin sign is K), then upper and lower
+    case (the long s is S, the dotless i is I). Used to refuse a look-alike of the record of placements. serve.ps1's Get-NameFold."""
+    return unicodedata.normalize('NFKC', s).upper().lower()
 
 
 def tab_file(rel):
@@ -193,7 +212,8 @@ TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 
          '.csv': 'text/csv; charset=utf-8',   # data sets (item 17), served from data/ under the rules of the user's files
          '.ics': 'text/calendar; charset=utf-8',   # a schedule's calendar file (item 29), exports/ only
          '.cif': 'text/plain; charset=utf-8', '.pdb': 'text/plain; charset=utf-8', '.bcif': 'application/octet-stream',   # 3D structure files (item 14), assets/ only: data the frame reads, never a page
-         '.ico': 'image/x-icon', '.icns': 'image/icns'}   # the app icons in brand/
+         '.ico': 'image/x-icon', '.icns': 'image/icns',   # the app icons in brand/
+         '.ttf': 'font/ttf'}   # (item 106) the fonts a vector PDF embeds (lib/fonts/), read by the editor's fetch
 SNAPSHOT_EVERY = 300   # seconds
 ANY_HOST = False       # True when started with --host other than 127.0.0.1 (reachable from the network on purpose)
 PORT = 8770            # this server's port: a write's Origin must name it (see Handler._origin_ok)
@@ -230,7 +250,8 @@ def bad_path(path):
     with a letter outside ASCII before a / (no folder of the program or of the figures has one, and a disk that ignores case may read "aſſets" as
     assets: security round 3). 404, as serve.ps1."""
     return ('\\' in path or any(ord(c) < 32 for c in path) or ('/' in path and any(ord(c) > 127 for c in path.split('/', 1)[0]))
-            or any(s in ('', '.', '..') or s[-1] in '. ' or '~' in s or ':' in s for s in path.split('/')))
+            or any(s in ('', '.', '..') or s[-1] in '. ' or '~' in s or ':' in s for s in path.split('/'))
+            or (not path.isascii() and name_fold(path) == TAB_LINKS))   # (bug round 11) a look-alike of the record of placements (assets/tabs__linkſ.json): a disk that folds case by Unicode rules may take it for the figures folder's old record
 
 
 def below(full, folder, st):
@@ -359,6 +380,71 @@ def server_id(create):
         return server_id(False)
     except OSError:
         return ''
+
+
+# (item 42, D42) the record of placements (the Home tabs' trust rule) is the user's side, so it is kept beside this user's server id
+# (%LOCALAPPDATA%\SiliCoDraw\placements\ on Windows, ~/.config/SiliCoDraw/placements/ elsewhere), one file per figures folder, never in the figures folder:
+# a folder taken over from someone else (copied by hand, a shared drive) brings no placements that count as this user's. The editor still reads and
+# writes it at assets/tabs__links.json; this server answers that address from here. The same in serve.ps1 (Get-FolderKey, Get-LinksFile, Move-LinksOnce)
+LINKS_LOCK = threading.Lock()   # a read, a write or the one-time move of the record, one at a time
+LINKS_MOVED = 'moved-from-folder'   # the mark that the one-time move was made (or found nothing to move): never again for this user
+
+
+def folder_key(folder):
+    """The figures folder's key in the settings folder: sha256 of its real path, on Windows in lower case with backslashes (as serve.ps1
+    Get-FolderKey). A folder renamed or moved outside SiliCoDraw is another folder: its placements ask once before following the user's files again."""
+    p = os.path.realpath(folder)
+    if os.name == 'nt':
+        p = p.replace('/', '\\').lower()
+    if len(p) > 1 and p[-1] in '\\/' and not re.fullmatch(r'[A-Za-z]:\\', p):
+        p = p.rstrip('\\/')
+    return hashlib.sha256(p.encode('utf-8')).hexdigest()
+
+
+def links_dir():
+    """This user's folder of records of placements, '' when there is no settings folder (no home, no LOCALAPPDATA)."""
+    p = id_file()
+    return os.path.join(os.path.dirname(p), 'placements') if p else ''
+
+
+def links_file(folder):
+    """Where the record of placements of this figures folder is kept ('' when nowhere: see links_dir)."""
+    d = links_dir()
+    return os.path.join(d, folder_key(folder) + '.json') if d else ''
+
+
+def links_write(full, body):
+    """A record written whole (write_atomic), its folder made for this user only, the file readable by this user only (as the server id)."""
+    os.makedirs(os.path.dirname(full), mode=0o700, exist_ok=True)
+    write_atomic(full, body)
+    if os.name != 'nt':
+        os.chmod(full, 0o600)
+
+
+def links_move_once(folder):
+    """(item 42) The one-time move: the record an earlier SiliCoDraw kept inside the figures folder (assets/tabs__links.json) goes to the settings folder,
+    once per user, and only from the folder this server was started with from its own setting (the chosen folder, else the program folder; never a
+    --data folder, which the tests use). A folder chosen or copied in later never brings its own record in: after that first start the mark is there.
+    Nothing in the settings folder is replaced (a folder's record left beside one that is there already stays in the folder, unread). Returns what it did."""
+    d = links_dir()
+    if not d or os.path.exists(os.path.join(d, LINKS_MOVED)) or data_gone():
+        return ''
+    src = os.path.join(folder, *TAB_LINKS.split('/'))
+    dst = links_file(folder)
+    said = ''
+    with LINKS_LOCK:
+        try:
+            if os.path.isfile(src) and not linked(folder, TAB_LINKS) and not os.path.exists(dst):
+                with open(src, 'rb') as f:
+                    body = f.read()
+                links_write(dst, body)
+                os.remove(src)   # (moved: a copy of the folder made later carries no record)
+                said = 'moved'
+            os.makedirs(d, mode=0o700, exist_ok=True)
+            write_atomic(os.path.join(d, LINKS_MOVED), ('%s\n%s\n' % (datetime.now().isoformat(timespec='seconds'), os.path.realpath(folder))).encode('utf-8'))
+        except OSError as e:   # tried again at the next start
+            return 'not moved (%s)' % e
+    return said
 
 
 def proof(key, nonce, addr, port):
@@ -743,6 +829,19 @@ def entries(paths):
     return out
 
 
+def figure_names(d, ok=True):
+    """(Item 109) The figures in folder d, as paths sorted by name: the files whose name NAME_RE takes, so every name api/files lists opens (a
+    Dropbox conflict copy, "fig (Ann's conflicted copy 2026-12-10).json", was listed and answered 404). ok=False: the other .json files there,
+    neither a folder nor a name starting with a dot (macOS's ._fig.json), which Home names in a note (api/files?scope=unopenable). NAME_RE
+    itself is not widened (it keeps out path tricks, a stem ending in a dot, a line break). The same rule as serve.ps1's Get-FigureFiles."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(glob.escape(d), '*.json'))):
+        n = os.path.basename(p)
+        if bool(NAME_RE.match(n)) == ok and not n.startswith('.') and n.lower().endswith('.json') and os.path.isfile(p):
+            out.append(p)
+    return out
+
+
 def mtime(p):
     try:
         return os.path.getmtime(p)
@@ -1038,17 +1137,22 @@ def remove_leftovers(plan):
     return done
 
 
-def snapshot(full, name):
-    """Before a figure file is overwritten, keep a copy (at most one per 5 minutes, newest 60)."""
+KEEP_WHY = ('unreadable', 'repaired')   # (round corrupt) a save's ?keep=: the editor writes over a text it could not read, or one whose read repaired values
+
+
+def snapshot(full, name, why=''):
+    """Before a figure file is overwritten, keep a copy (at most one per 5 minutes, newest 60). why (one of KEEP_WHY): the editor is saving over
+    a text it could not read, or whose read repaired values; that text is kept always, as <stamp>-<why>.json, whenever the last snapshot was
+    (round corrupt, 2026-12-09: a figure file broken by hand or by a sync was written over and lost when a snapshot had been made in the 5 minutes before)."""
     hdir = history_dir(name)
     os.makedirs(hdir, exist_ok=True)
     snaps = sorted(glob.glob(os.path.join(glob.escape(hdir), '*.json')), key=os.path.getmtime, reverse=True)
-    regular = [s for s in snaps if not s.endswith('-closed-window.json')]   # a closed window's kept change is no snapshot: it must not hold back the next one
-    if regular and time.time() - os.path.getmtime(regular[0]) < SNAPSHOT_EVERY:
+    regular = [s for s in snaps if not re.search(r'-(closed-window|unreadable|repaired)\.json$', s)]   # a closed window's kept change, or a kept text, is no snapshot: it must not hold back the next one
+    if why not in KEEP_WHY and regular and time.time() - os.path.getmtime(regular[0]) < SNAPSHOT_EVERY:
         return
     stamp = datetime.fromtimestamp(os.path.getmtime(full)).strftime('%Y-%m-%d_%H-%M-%S')
     with open(full, 'rb') as f:   # a new file (its own mtime = now), swapped in: never written where a link at that name leads
-        write_atomic(os.path.join(hdir, stamp + '.json'), f.read())
+        write_atomic(os.path.join(hdir, stamp + ('-' + why if why in KEEP_WHY else '') + '.json'), f.read())
     for old in snaps[KEEP_SNAPSHOTS - 1:]:
         os.remove(old)
 
@@ -1275,7 +1379,9 @@ class Handler(BaseHTTPRequestHandler):
             path = 'lib/' + molx
         if data_gone() and is_data_request(path, q):
             return self._send(503, 'The figures folder cannot be reached.'.encode('utf-8'))
-        if path == 'api/files':   # ?scope=active (root, default) | archive | trash | examples | data (the data sets, data/*.csv)
+        if path.lower() == TAB_LINKS:   # (item 42) the record of placements: this user's, from the settings folder (see links_file), never the folder's own file
+            return self._links_get()
+        if path == 'api/files':   # ?scope=active (root, default) | archive | trash | examples | data (the data sets, data/*.csv) | unopenable (item 109)
             scope = q.get('scope', [''])[0]
             if scope == 'data':
                 d = os.path.join(DATA, 'data')
@@ -1284,8 +1390,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(entries(p for p in sorted(glob.glob(os.path.join(glob.escape(d), '*.csv'))) if DATA_SET_RE.match(os.path.basename(p)) and os.path.isfile(p)))
             if scope == 'tabs':   # (item 36) Home's files (see tab_file), each named by its path: lab/notebook/2026/2026-11-27.json
                 return self._json([dict(e, name=r) for r, p in tab_walk() for e in entries([p])])
+            if scope == 'unopenable':   # (item 109) the .json files of the figures folder, archive/ and trash/ that no list shows, see figure_names
+                return self._json([dict(e, where=sc) for sc in ('', 'archive', 'trash') for e in entries(figure_names(os.path.join(DATA, sc) if sc else DATA, False))])
             d = os.path.join(ROOT, 'examples') if scope == 'examples' else os.path.join(DATA, scope) if scope in ('archive', 'trash') else DATA
-            return self._json(entries(sorted(glob.glob(os.path.join(glob.escape(d), '*.json')))))
+            return self._json(entries(figure_names(d)))
         if path == 'api/storage':
             ans = storage_answer(q, self._local())
             nonce = q.get('nonce', [''])[0]
@@ -1355,6 +1463,44 @@ class Handler(BaseHTTPRequestHandler):
         # a figure not in a chosen folder: the editor does not put this browser's copy there by itself
         self._send(404, b'not found', headers={'X-SiliCoDraw-Chosen': '1'} if NAME_RE.match(path) and DATA != ROOT else None)
 
+    # --- the record of placements (item 42; serve.ps1 the same) ---
+    def _links_get(self):
+        full = links_file(DATA)
+        body = None
+        if full:
+            with LINKS_LOCK:
+                try:
+                    with open(full, 'rb') as f:
+                        body = f.read()
+                except OSError:   # none yet (a folder never placed into on this computer): as a file that is not there
+                    body = None
+        if body is None:
+            return self._send(404, b'not found')
+        return self._send(200, body, TYPES['.json'], user_file_headers(full))
+
+    def _links_post(self):
+        n = self._length()
+        if n is None:
+            return self._send(411, b'a Content-Length is needed')
+        if n < 0:
+            return self._send(400, b'bad Content-Length')
+        if n > TAB_MAX:
+            return self._send(413, b'too large')
+        if n == 0:   # (as Home's files) an empty body would wipe the record
+            return self._send(400, b'an empty body: nothing written')
+        body = self._body()
+        if len(body) < n:   # the upload broke off: the record stays as it was
+            return self._send(400, b'incomplete upload')
+        full = links_file(DATA)
+        if not full:
+            return self._send(503, 'SiliCoDraw has no settings folder for this user here (no home folder), so the record of placements cannot be kept.'.encode('utf-8'))
+        with LINKS_LOCK:
+            try:
+                links_write(full, body)
+            except OSError as e:
+                return self._send(500, ('The record of placements was not written: %s' % e).encode('utf-8'))
+        return self._send(204)
+
     # --- POST: save figure, rename, exports / assets ---
     def _post(self):
         global DATA
@@ -1375,6 +1521,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if data_gone() and is_data_request(path, q):
             return self._send(503, 'The figures folder cannot be reached.'.encode('utf-8'))
+        if path.lower() == TAB_LINKS:   # (item 42) the record of placements: into the settings folder (see links_file), never into the figures folder
+            return self._links_post()
         if path == 'api/move':   # between active (root), archive/ and trash/
             name, frm, to = q.get('file', [''])[0], q.get('from', [''])[0], q.get('to', [''])[0]
             d_from = os.path.join(DATA, frm) if frm in ('archive', 'trash') else DATA
@@ -1430,6 +1578,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(409, b'cannot delete')
         if path == 'api/rename':
             src_name, dst_name = q.get('from', [''])[0], q.get('to', [''])[0]
+            if NAME_RE.match(dst_name) and win_device(dst_name):   # (bug round 11, see win_device)
+                return self._send(400, WIN_DEVICE_MSG.encode('utf-8'))
             src, dst = os.path.join(DATA, src_name), os.path.join(DATA, dst_name)
             if NAME_RE.match(src_name) and NAME_RE.match(dst_name) and linked_any(src_name, dst_name, history_rel(src_name), history_rel(dst_name)):
                 return self._send(403, b'forbidden: not through a link')
@@ -1477,6 +1627,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({'dir': DATA, 'isDefault': DATA == ROOT, 'copied': copied, 'differ': differ, 'skipped': skipped})
         if (NAME_RE.match(path) or FILE_RE.match(path)) and (linked(DATA, path) or NAME_RE.match(path) and linked(DATA, history_rel(path))):   # (see linked: as serve.ps1)
             return self._send(403, b'forbidden: not through a link')
+        if (NAME_RE.match(path) or FILE_RE.match(path)) and win_device(path) and not os.path.isfile(os.path.join(DATA, *path.split('/'))):   # (bug round 11) a new file named as a Windows device (see win_device); one already there is still saved
+            return self._send(400, WIN_DEVICE_MSG.encode('utf-8'))
         if (NAME_RE.match(path) or FILE_RE.match(path)) and self._length_bad():   # (see _length_bad)
             return
         if NAME_RE.match(path):
@@ -1498,7 +1650,7 @@ class Handler(BaseHTTPRequestHandler):
                         cur = None
                 if cur is None:
                     if os.path.isfile(full):
-                        snapshot(full, path)
+                        snapshot(full, path, q.get('keep', [''])[0])
                     write_atomic(full, body)
             if cur is not None:
                 if not self.headers.get('If-Match'):   # sent by a page that was closing (?base=): it cannot merge any more, so its last change is kept in the version history
@@ -1646,6 +1798,11 @@ def main():
     MOL_KEY = mol_key(SERVER_ID)   # (item 14; see MOL_KEY)
     if not data_gone():
         clean_stale_tmp()   # (see clean_stale_tmp)
+    if not DATA_FIXED:   # (item 42) the record of placements leaves the figures folder, once (see links_move_once)
+        moved = links_move_once(DATA)
+        if moved:
+            print(('The record of where the Home tabs placed things in your figures moved from the figures folder to %s' % links_dir()) if moved == 'moved'
+                  else 'The record of where the Home tabs placed things in your figures stays in the figures folder for now, %s; it is tried again at the next start' % moved, flush=True)
     if ANY_HOST:   # (README, "Privacy and network")
         print(f'WARNING: --host {a.host} makes SiliCoDraw reachable from other devices on your network. There is no password: any device there can\n'
               '  read your figures, and the editor opened on such a device can change and delete them. Use it only on a network you trust, and stop it when you are done.', flush=True)

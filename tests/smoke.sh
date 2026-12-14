@@ -84,6 +84,12 @@ code=$(curl -s -o /dev/null -w '%{http_code}' -H "If-None-Match: $TAG" "http://l
 [ -n "$TAG" ] && [ "$code" = 304 ] && ok "unchanged figure: 304" || bad "unchanged figure with If-None-Match (HTTP $code)"
 curl -s -o /dev/null -X POST --data "$FIG" "http://localhost:$PORT/$NM.json"
 ls "$DATA/history/$NM/"*.json >/dev/null 2>&1 && ok "history snapshot" || bad "no history snapshot"
+# (round corrupt) a save that says it goes over a text the editor could not read (?keep=unreadable): that text is kept, though the last snapshot is seconds old; another word keeps nothing extra
+printf '{"version":4,"objects":[{"id":"cut' >"$DATA/$NM.json"
+curl -s -o /dev/null -X POST --data "$FIG" "http://localhost:$PORT/$NM.json?keep=unreadable"
+curl -s -o /dev/null -X POST --data "$FIG" "http://localhost:$PORT/$NM.json?keep=whatever"
+K1=$(ls "$DATA/history/$NM/" | grep -c -- '-unreadable\.json$'); K2=$(ls "$DATA/history/$NM/" | grep -c -- 'whatever')
+[ "$K1" = 1 ] && [ "$K2" = 0 ] && grep -q '"id":"cut$' "$DATA/history/$NM/"*-unreadable.json && ok "a text that could not be read is kept in the history before a save goes over it" || bad "keep=unreadable: $K1 kept, $K2 other"
 curl -fs "http://localhost:$PORT/api/files" | grep -q "$NM.json" && ok "file list" || bad "file list"
 code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Origin: https://evil.example' --data "$FIG" "http://localhost:$PORT/$NM-evil.json")
 [ "$code" = 403 ] && ok "refuses writes from other websites" || bad "accepted a cross-site write (HTTP $code)"
@@ -454,7 +460,7 @@ EOF
 )
 [ "$X" = 'ok 34' ] && ok "lib: the 34 MathJax TeX extensions match MJ_EXT in the editor (SHA-384)" || bad "lib: MathJax extensions and MJ_EXT: $X"
 # items 11/12, phase 5: every script in lib/ is a file the editor pins by its SHA-384 (LIB_QR, LIB_PPTX, MJ_LOCAL / MJ_SRI, MJ_EXT, LIB_ANIM for the GIF export's worker,
-# GIF_LIB once its library is there), offline; and every file a pin names is there
+# GIF_LIB once its library is there), offline; and every file a pin names is there. (item 106) The fonts the PDF export embeds (lib/fonts/, PDF_EMB) too
 X=$("$PY" - "$ROOT" <<'EOF'
 import base64, hashlib, os, re, sys
 root = sys.argv[1]; h = open(os.path.join(root, 'figure-editor.html'), encoding='utf-8').read()
@@ -464,14 +470,14 @@ e = re.search(r"const MJ_EXT=\{([^}]*)\}", h).group(1); pins.update({'lib/mathja
 bad, n = [], 0
 for d, _, fs in os.walk(os.path.join(root, 'lib')):
     for f in fs:
-        if not f.endswith('.js'): continue
+        if not f.endswith(('.js', '.ttf')): continue
         rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/'); n += 1
         if pins.get(rel) != 'sha384-' + base64.b64encode(hashlib.sha384(open(os.path.join(d, f), 'rb').read()).digest()).decode(): bad.append(rel + (' (hash)' if rel in pins else ' (not pinned)'))
 bad += [p + ' (no file)' for p in pins if not os.path.isfile(os.path.join(root, p))]
 print('ok %d' % n if 'lib/silicodraw/anim-worker.js' in pins and not bad else 'bad %d pins: %s' % (len(pins), ', '.join(bad[:8])))
 EOF
 )
-case "$X" in 'ok '*) ok "lib: every script in lib/ is pinned by its SHA-384 in the editor, the GIF export's worker included (${X#ok } files)";; *) bad "lib: pins: $X";; esac
+case "$X" in 'ok '*) ok "lib: every script and font in lib/ is pinned by its SHA-384 in the editor, the GIF export's worker included (${X#ok } files)";; *) bad "lib: pins: $X";; esac
 # 
 # S1: an encoded slash or dot, a backslash, a short name, a stream, a trailing dot: the path decided the folder and the headers
 r=''; for p in '.%2fassets/e.svg' 'x/..%2fassets/e.svg' 'x/%2e%2e/assets/e.svg' 'assets%5Ce.svg' 'ASSETS~1/e.svg' 'assets::$INDEX_ALLOCATION/e.svg' 'assets/e.svg.' 'assets/e.svg%20' 'assets//e.svg'; do r="$r $(raw $P4 "GET /$p HTTP/1.0\r\nHost: localhost:$P4\r\n\r\n")"; done
@@ -616,16 +622,16 @@ kill "$SRV" 2>/dev/null; wait "$SRV" 2>/dev/null; SRV=''
 P10=$(free_port); B10="http://localhost:$P10"; D10="$TMP/data-tabfiles"; mkdir -p "$D10/assets" "$D10/data"
 "$PY" "$ROOT/serve.py" --no-browser --port $P10 --data "$D10" >"$TMP/server10.log" 2>&1 & SRV=$!
 wait_up "$B10" || { bad "Home's files: the server did not start"; cat "$TMP/server10.log"; }
-r=''; for p in lab/notebook/2026/2026-11-27.json lab/registry.json lab/pictures/ab12cd34-picture.jpg lab/trash/20261127T101010-ab12cd/data--x.csv tables/t1.json documents/journals/custom.json data/set.analysis.json data/set.test-2.json data/set.import-1.kept; do r="$r $(post --data "{\"p\":\"$p\"}" "$B10/$p")"; done
+r=''; for p in lab/notebook/2026/2026-11-27.json lab/registry.json lab/pictures/ab12cd34-picture.jpg lab/trash/20261127T101010-ab12cd/data--x.csv tables/t1.json documents/journals/custom.json data/set.analysis.json data/set.test-2.json data/set.import-1.kept data/set.labels.json; do r="$r $(post --data "{\"p\":\"$p\"}" "$B10/$p")"; done
 c=$(post --data 'BEGIN:VCALENDAR' "$B10/exports/sched.ics"); CT=$(curl -fsI "$B10/exports/sched.ics" | tr -d '\r' | grep -i '^content-type:')
-[ "$r" = ' 204 204 204 204 204 204 204 204 204' ] && [ "$(cat "$D10/lab/notebook/2026/2026-11-27.json")" = '{"p":"lab/notebook/2026/2026-11-27.json"}' ] && [ "$(cat "$D10/data/set.import-1.kept")" = '{"p":"data/set.import-1.kept"}' ] \
+[ "$r" = ' 204 204 204 204 204 204 204 204 204 204' ] && [ "$(cat "$D10/lab/notebook/2026/2026-11-27.json")" = '{"p":"lab/notebook/2026/2026-11-27.json"}' ] && [ "$(cat "$D10/data/set.import-1.kept")" = '{"p":"data/set.import-1.kept"}' ] \
   && [ "$c" = 204 ] && printf '%s' "$CT" | grep -qi 'text/calendar' && ok "Home's files: lab/ (4 parts deep), tables/, documents/, data/ extras and exports/*.ics are written at their own paths, folders made" || bad "Home's files: writes:$r ics $c $CT"
 H=$(curl -s -D - "$B10/lab/registry.json" | tr -d '\r')
 printf '%s\n' "$H" | grep -q '^{"p":"lab/registry.json"}$' && printf '%s\n' "$H" | grep -qi '^content-security-policy: sandbox;' && printf '%s\n' "$H" | grep -qi '^x-content-type-options: nosniff' && printf '%s\n' "$H" | grep -qi '^content-type: application/json' \
   && ok "Home's files: read back, served sandboxed with nosniff like every file of the figures folder" || bad "Home's files: read back: $H"
 printf x > "$D10/assets/tabs__lab__old.json"; printf '{}' > "$D10/assets/tabs__index.json"; printf '{"v":1,"links":[]}' > "$D10/assets/tabs__links.json"; printf x > "$D10/lab/registry.json.ab12cd34.tmp"; printf x > "$D10/data/set.csv"; printf x > "$D10/lab/.hidden.json"
 L=$(curl -s "$B10/api/files?scope=tabs" | "$PY" -c 'import json, sys; print(" ".join(e["name"] for e in json.load(sys.stdin)))')
-[ "$L" = 'assets/tabs__lab__old.json data/set.analysis.json data/set.import-1.kept data/set.test-2.json documents/journals/custom.json lab/notebook/2026/2026-11-27.json lab/pictures/ab12cd34-picture.jpg lab/registry.json lab/trash/20261127T101010-ab12cd/data--x.csv tables/t1.json' ] \
+[ "$L" = 'assets/tabs__lab__old.json data/set.analysis.json data/set.import-1.kept data/set.labels.json data/set.test-2.json documents/journals/custom.json lab/notebook/2026/2026-11-27.json lab/pictures/ab12cd34-picture.jpg lab/registry.json lab/trash/20261127T101010-ab12cd/data--x.csv tables/t1.json' ] \
   && ok "Home's files: listed by path, sorted (the old flat ones too; not the store's index, the record of placements, a temporary file, a data set or a hidden file)" || bad "Home's files: list: $L"
 curl -s "$B10/api/files?scope=data" | grep -q '"set.csv"' && ! curl -s "$B10/api/files?scope=data" | grep -q 'analysis' && ok "Home's files: the data sets' list still shows data sets only" || bad "Home's files: the data sets' list: $(curl -s "$B10/api/files?scope=data")"
 r="$(post "$B10/api/delete?scope=tabs&file=lab/trash/20261127T101010-ab12cd/data--x.csv") $(post "$B10/api/delete?scope=tabs&file=lab/trash/20261127T101010-ab12cd/data--x.csv") $(post "$B10/api/delete?scope=tabs&file=assets/tabs__lab__old.json")"
@@ -776,6 +782,108 @@ ANS=$(curl -s -X POST "$B10/api/delete?file=$NM-d.json&with=leftovers")
 [ "$ANS" = '{"assets": 1, "exports": 0, "bytes": 1, "doubt": []}' ] && [ -f "$D10/assets/$NM-docpic.png" ] && [ ! -e "$D10/assets/$NM-own.png" ] && ok "Home's files: Delete for good keeps a picture a document names" || bad "Home's files: leftovers with a document: $ANS"
 curl -s "$B10/api/storage?brief=1" | grep -q '"tabFiles": 1' && ok "Home's files: api/storage says the server takes them (tabFiles)" || bad "Home's files: no tabFiles in api/storage"
 kill "$SRV" 2>/dev/null; wait "$SRV" 2>/dev/null; SRV=''
+
+# (item 42) the record of placements (the Home tabs' trust rule, assets/tabs__links.json to the editor) is kept in this user's settings folder, one file
+# per figures folder (placements/<sha256 of the folder's real path>.json beside the server id), never in the figures folder: a folder copied from someone
+# else brings no placements that count as this user's. The one-time move takes an earlier record out of the folder a server starts with from its own
+# setting, once per user; never from a --data folder or from a folder chosen later. serve.ps1 the same: with pwsh on Linux below, on Windows smoke.ps1
+REC='{"v":1,"links":[{"t":"Ab12Cd34Ef56Gh78","tab":"tables","src":"tables/t.json","file":"f.json","el":"e1","at":""}]}'
+FOREIGN='{"v":1,"links":[{"t":"Zz99Yy88Xx77Ww66","tab":"tables","src":"tables/t.json","file":"f.json","el":"e1","at":""}]}'
+lkey() { "$PY" -c 'import hashlib, os, sys; print(hashlib.sha256(os.path.realpath(sys.argv[1]).encode("utf-8")).hexdigest())' "$1"; }
+perm() { stat -c %a "$1" 2>/dev/null || stat -f %Lp "$1"; }
+up42() { i=0; until curl -fs --max-time 5 "$1/api/storage?brief=1" >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 120 ] && return 1; sleep 0.5; done; }
+stop42() { kill "$SRV" 2>/dev/null; wait "$SRV" 2>/dev/null; SRV=''; }
+H42="$TMP/home42"; D42="$TMP/figs42"; mkdir -p "$H42/.config" "$D42/assets"; P42=$(free_port); B42="http://localhost:$P42"; PL42="$H42/.config/SiliCoDraw/placements"
+XDG_CONFIG_HOME="$H42/.config" HOME="$H42" "$PY" "$ROOT/serve.py" --no-browser --port $P42 --data "$D42" >"$TMP/server42.log" 2>&1 & SRV=$!
+up42 "$B42" || { bad "record of placements: the server did not start"; cat "$TMP/server42.log"; }
+LF="$PL42/$(lkey "$D42").json"
+r="$(get "$B42/assets/tabs__links.json") $(post --data "$REC" "$B42/assets/tabs__links.json") $(post --data '' "$B42/assets/tabs__links.json") $(post -H 'Origin: https://evil.example' --data x "$B42/assets/tabs__links.json")"
+g1=$(curl -s "$B42/assets/tabs__links.json"); g2=$(curl -s "$B42/assets/TABS__Links.json"); H=$(curl -s -D - -o /dev/null "$B42/assets/tabs__links.json" | tr -d '\r')
+[ "$r" = '404 204 400 403' ] && [ "$g1" = "$REC" ] && [ "$g2" = "$REC" ] && [ "$(cat "$LF" 2>/dev/null)" = "$REC" ] && [ "$(perm "$LF")" = 600 ] && [ "$(perm "$PL42")" = 700 ] && [ -z "$(ls -A "$D42/assets")" ] \
+  && printf '%s\n' "$H" | grep -qi '^content-security-policy: sandbox;' && printf '%s\n' "$H" | grep -qi '^content-type: application/json' && [ ! -e "$PL42/moved-from-folder" ] \
+  && ok "record of placements: kept in the settings folder (placements/<folder key>.json, this user only), never in the figures folder; read back at its old address in any case" || bad "record of placements: where it lives: $r / $g1 / $(ls -la "$PL42" "$D42/assets" 2>&1 | tr '\n' ' ')"
+# (bug round 11) a look-alike of its address (a long s, a dotless i, the Kelvin sign), which a disk that folds case by Unicode rules may take for the
+# folder's old record, is refused both ways (404) and nothing is written
+r="$(get "$B42/assets/tabs__link%C5%BF.json") $(post --data "$FOREIGN" "$B42/assets/tabs__link%C5%BF.json") $(post --data "$FOREIGN" "$B42/assets/tabs__l%C4%B1nks.json") $(post --data "$FOREIGN" "$B42/assets/tabs__lin%E2%84%AAs.json")"
+[ "$r" = '404 404 404 404' ] && [ -z "$(ls -A "$D42/assets")" ] && [ "$(cat "$LF" 2>/dev/null)" = "$REC" ] \
+  && ok "record of placements: Unicode look-alikes of its address are refused, read and write (bug round 11)" || bad "record of placements: look-alikes: $r / $(ls -A "$D42/assets" | tr '\n' ' ')"
+# (bug round 11) names Windows keeps for devices (con, prn, aux, nul, com1-9, lpt1-9, with a type, any case, a superscript digit): a new figure, picture,
+# export or data set of that name is refused with a reason (400), and a rename to one; a figure already there of that name is still saved, and names that
+# only start like one are fine
+printf '{}' > "$D42/lpt1.json"
+r="$(post --data '{"a":1}' "$B42/con.json") $(post --data '{"a":1}' "$B42/Nul.v2.json") $(post --data '{"a":1}' "$B42/COM%C2%B9.json") $(post --data x "$B42/assets/aux.png") $(post --data x "$B42/exports/prn.pdf") $(post --data 'a,b' "$B42/data/lpt9.csv")"
+r="$r $(post --data '{"a":2}' "$B42/lpt1.json") $(post --data '{"a":1}' "$B42/concert.json") $(post "$B42/api/rename?from=concert.json&to=con.json") $(post "$B42/api/rename?from=concert.json&to=console.json")"
+why=$(curl -s -X POST --data '{"a":1}' "$B42/aux.json")
+[ "$r" = '400 400 400 400 400 400 204 204 400 204' ] && [ "$(cat "$D42/lpt1.json")" = '{"a":2}' ] && [ -f "$D42/console.json" ] && [ ! -e "$D42/con.json" ] && [ ! -e "$D42/assets/aux.png" ] && printf '%s' "$why" | grep -q 'Windows keeps this name for a device' \
+  && ok "names Windows keeps for devices: a new figure, picture, export or data set and a rename to one refused with a reason; one already there still saved (bug round 11)" || bad "Windows device names: $r / $why"
+rm -f "$D42/lpt1.json" "$D42/console.json"; rm -rf "$D42/history" "$D42/exports" "$D42/data"
+# a copy of that folder (as given to someone else, or taken over from them) and a folder that brings a record of its own: neither counts as this user's
+stop42; cp -R "$D42" "$TMP/copy42"; mkdir -p "$TMP/theirs42/assets"; printf '%s' "$FOREIGN" > "$TMP/theirs42/assets/tabs__links.json"
+XDG_CONFIG_HOME="$H42/.config" HOME="$H42" "$PY" "$ROOT/serve.py" --no-browser --port $P42 --data "$TMP/theirs42" >"$TMP/server42.log" 2>&1 & SRV=$!
+up42 "$B42"; r="$(get "$B42/assets/tabs__links.json")"; stop42
+XDG_CONFIG_HOME="$H42/.config" HOME="$H42" "$PY" "$ROOT/serve.py" --no-browser --port $P42 --data "$TMP/copy42" >"$TMP/server42.log" 2>&1 & SRV=$!
+up42 "$B42"; r="$r $(get "$B42/assets/tabs__links.json") $(post --data "$FOREIGN" "$B42/assets/tabs__links.json")"; stop42
+[ "$r" = '404 404 204' ] && [ "$(cat "$TMP/theirs42/assets/tabs__links.json")" = "$FOREIGN" ] && [ "$(cat "$LF")" = "$REC" ] && [ "$(cat "$PL42/$(lkey "$TMP/copy42").json")" = "$FOREIGN" ] && [ ! -e "$PL42/moved-from-folder" ] && [ ! -e "$TMP/copy42/assets/tabs__links.json" ] \
+  && ok "record of placements: a copied folder brings no placements, a folder's own record is never read or moved (--data), each folder has its own" || bad "record of placements: copied folder: $r"
+# the one-time move: a program folder whose chosen figures folder holds an earlier record; a fresh home (no move made yet)
+A42="$TMP/app42"; M42="$TMP/mine42"; T42="$TMP/taken42"; H43="$TMP/home43"; mkdir -p "$A42" "$M42/assets" "$T42/assets" "$H43/.config"; cp "$ROOT/serve.py" "$A42/"
+printf '%s' "$REC" > "$M42/assets/tabs__links.json"; printf '%s' "$FOREIGN" > "$T42/assets/tabs__links.json"; printf '%s' "$M42" > "$A42/.silicodraw-folder"; PL43="$H43/.config/SiliCoDraw/placements"
+XDG_CONFIG_HOME="$H43/.config" HOME="$H43" "$PY" "$A42/serve.py" --no-browser --port $P42 >"$TMP/server43.log" 2>&1 & SRV=$!
+up42 "$B42"; g1=$(curl -s "$B42/assets/tabs__links.json")
+[ "$g1" = "$REC" ] && [ ! -e "$M42/assets/tabs__links.json" ] && [ "$(cat "$PL43/$(lkey "$M42").json" 2>/dev/null)" = "$REC" ] && [ -f "$PL43/moved-from-folder" ] && grep -q 'record of where the Home tabs placed things.*moved' "$TMP/server43.log" \
+  && ok "record of placements: the one-time move takes an earlier record out of the chosen figures folder into the settings folder, and says so" || bad "record of placements: one-time move: $g1 / $(ls -A "$M42/assets" "$PL43" 2>&1 | tr '\n' ' ') / $(cat "$TMP/server43.log")"
+ENC42=$("$PY" -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$T42")
+r="$(post "$B42/api/storage?dir=$ENC42") $(get "$B42/assets/tabs__links.json")"; stop42
+XDG_CONFIG_HOME="$H43/.config" HOME="$H43" "$PY" "$A42/serve.py" --no-browser --port $P42 >"$TMP/server43.log" 2>&1 & SRV=$!
+up42 "$B42"; r="$r $(get "$B42/assets/tabs__links.json")"; stop42
+[ "$r" = '200 404 404' ] && [ "$(cat "$T42/assets/tabs__links.json")" = "$FOREIGN" ] && [ ! -e "$PL43/$(lkey "$T42").json" ] && [ "$(cat "$A42/.silicodraw-folder")" = "$(cd "$T42" && pwd -P)" ] \
+  && ok "record of placements: a folder chosen later keeps its own record out, also when the server starts with it (the move is made once per user)" || bad "record of placements: later folder: $r / $(ls -A "$PL43" | tr '\n' ' ')"
+# serve.ps1 (pwsh on Linux answers these routes; its files are 404 here, so only the record's routes and the start are checked): the same place, the same key,
+# the same one-time move. LOCALAPPDATA is the settings folder serve.ps1 reads first
+if command -v pwsh >/dev/null 2>&1 && [ -f "$ROOT/serve.ps1" ] && [ "$(uname -s)" = Linux ]; then
+  L44="$TMP/la44"; D44="$TMP/figs44"; mkdir -p "$L44" "$D44/assets"; printf '%s' "$FOREIGN" > "$D44/assets/tabs__links.json"
+  HOME="$H42" LOCALAPPDATA="$L44" pwsh -NoProfile -File "$ROOT/serve.ps1" -port $P42 -data "$D44" >"$TMP/server44.log" 2>&1 & SRV=$!
+  if up42 "$B42"; then
+    r="$(get "$B42/assets/tabs__links.json") $(post --data "$REC" "$B42/assets/tabs__links.json") $(post -H 'Content-Length: 0' "$B42/assets/tabs__links.json")"; g1=$(curl -s "$B42/assets/TABS__links.json")
+    r44="$(get "$B42/assets/tabs__link%C5%BF.json") $(post --data "$FOREIGN" "$B42/assets/tabs__l%C4%B1nks.json") $(post --data "$FOREIGN" "$B42/assets/tabs__lin%E2%84%AAs.json") $(post --data '{"a":1}' "$B42/con.json") $(post --data '{"a":1}' "$B42/COM%C2%B9.json") $(post --data x "$B42/assets/aux.png")"
+    printf '{}' > "$D44/lpt1.json"; r44="$r44 $(post --data '{"a":2}' "$B42/lpt1.json") $(post --data '{"a":1}' "$B42/concert.json") $(post --data '' "$B42/api/rename?from=concert.json&to=nul.json")"; why=$(curl -s -X POST --data '{"a":1}' "$B42/aux.json"); stop42
+    [ "$r44" = '404 404 404 400 404 400 204 204 400' ] && [ "$(cat "$D44/lpt1.json")" = '{"a":2}' ] && [ ! -e "$D44/con.json" ] && [ "$(ls -A "$D44/assets")" = tabs__links.json ] && printf '%s' "$why" | grep -q 'Windows keeps this name for a device' \
+      && ok "serve.ps1: look-alikes of the record of placements refused; Windows device names refused for new files and renames, one already there still saved (bug round 11; COM + a superscript one is no figure name there at all: .NET's \\w has no superscripts, 404)" || bad "serve.ps1: look-alikes and device names: $r44 / $why"
+    [ "$r" = '404 204 400' ] && [ "$g1" = "$REC" ] && [ "$(cat "$L44/SiliCoDraw/placements/$(lkey "$D44").json" 2>/dev/null)" = "$REC" ] && [ "$(cat "$D44/assets/tabs__links.json")" = "$FOREIGN" ] && [ ! -e "$L44/SiliCoDraw/placements/moved-from-folder" ] \
+      && ok "record of placements: serve.ps1 keeps it in the settings folder under the same key as serve.py; a folder's own record is not read or moved (-data)" || bad "record of placements: serve.ps1: $r / $g1 / $(ls -A "$L44/SiliCoDraw/placements" 2>&1 | tr '\n' ' ')"
+    A44="$TMP/app44"; M44="$TMP/mine44"; L45="$TMP/la45"; mkdir -p "$A44" "$M44/assets" "$L45"; cp "$ROOT/serve.ps1" "$A44/"; printf '%s' "$REC" > "$M44/assets/tabs__links.json"; printf '%s' "$M44" > "$A44/.silicodraw-folder"
+    HOME="$H42" LOCALAPPDATA="$L45" pwsh -NoProfile -File "$A44/serve.ps1" -port $P42 >"$TMP/server45.log" 2>&1 & SRV=$!
+    up42 "$B42"; g1=$(curl -s "$B42/assets/tabs__links.json"); stop42
+    printf '%s' "$FOREIGN" > "$T42/assets/tabs__links.json"; printf '%s' "$T42" > "$A44/.silicodraw-folder"
+    HOME="$H42" LOCALAPPDATA="$L45" pwsh -NoProfile -File "$A44/serve.ps1" -port $P42 >"$TMP/server46.log" 2>&1 & SRV=$!
+    up42 "$B42"; r="$(get "$B42/assets/tabs__links.json")"; stop42
+    [ "$g1" = "$REC" ] && [ ! -e "$M44/assets/tabs__links.json" ] && [ "$(cat "$L45/SiliCoDraw/placements/$(lkey "$M44").json" 2>/dev/null)" = "$REC" ] && grep -q 'record of where the Home tabs placed things.*moved' "$TMP/server45.log" \
+      && [ "$r" = 404 ] && [ "$(cat "$T42/assets/tabs__links.json")" = "$FOREIGN" ] && ok "record of placements: serve.ps1's one-time move, once per user (a folder chosen later keeps its record out)" || bad "record of placements: serve.ps1's move: $g1 / $r / $(cat "$TMP/server45.log")"
+  else bad "record of placements: serve.ps1 did not start under pwsh"; cat "$TMP/server44.log"; stop42; fi
+else echo "  skip  record of placements: serve.ps1's routes (pwsh on Linux only; on Windows smoke.ps1 checks them)"; fi
+# (item 109) every name api/files lists opens: a figure file whose name the servers' name rule refuses (a Dropbox conflict copy "fig (Ann's conflicted copy
+# 2026-12-10).json", "fig (1).json", "fig copy.json") was listed and answered 404. Only api/files?scope=unopenable lists it, with where it is ('', archive, trash),
+# and Home names it in a note; the rule itself is not widened (the Dropbox name still answers 404). OneDrive's and Syncthing's conflict names are figure names
+# and open. No folder named x.json, no name starting with a dot (macOS's ._fig.json) in either list. serve.ps1 the same (pwsh on Linux answers the lists)
+D109="$TMP/figs109"; H109="$TMP/home109"; mkdir -p "$D109/archive" "$D109/trash" "$D109/dir.json" "$H109/.config"; P109=$(free_port); B109="http://localhost:$P109"
+for n in fig.json "fig (Ann's conflicted copy 2026-12-10).json" fig-DESKTOP-AB12CD.json fig.sync-conflict-20261210-123456-ABCDEFG.json "fig (1).json" "fig copy.json" ._fig.json archive/ok.json "archive/a (Ann's conflicted copy 2026-12-10).json" trash/t.json; do
+  printf '{"version":4,"objects":[]}' > "$D109/$n"; done
+lists109() { for q in '' '?scope=archive' '?scope=trash' '?scope=unopenable'; do curl -s --max-time 10 "$1/api/files$q" | tr -d '\r\n'; echo; done | "$PY" -c 'import json, sys
+print(" | ".join(",".join(e["name"] + ("@" + e["where"] if "where" in e else "") for e in json.loads(l)) for l in sys.stdin))' 2>&1; }
+X109="fig-DESKTOP-AB12CD.json,fig.json,fig.sync-conflict-20261210-123456-ABCDEFG.json | ok.json | t.json | fig (1).json@,fig (Ann's conflicted copy 2026-12-10).json@,fig copy.json@,a (Ann's conflicted copy 2026-12-10).json@archive"
+XDG_CONFIG_HOME="$H109/.config" HOME="$H109" "$PY" "$ROOT/serve.py" --no-browser --port $P109 --data "$D109" >"$TMP/server109.log" 2>&1 & SRV=$!
+if wait_up "$B109"; then
+  r109=$(lists109 "$B109")
+  o109=''; for n in $(curl -s "$B109/api/files" | "$PY" -c 'import json, sys, urllib.parse; print(" ".join(urllib.parse.quote(e["name"], safe="") for e in json.load(sys.stdin)))'); do o109="$o109 $(get "$B109/$n")"; done
+  o109="$o109 / $(get "$B109/$(enc "fig (Ann's conflicted copy 2026-12-10).json")")"; stop42
+  [ "$r109" = "$X109" ] && [ "$o109" = ' 200 200 200 / 404' ] && ok "a sync program's conflict copy: every name api/files lists opens; a name the rule refuses (Dropbox's) is listed only by scope=unopenable, for Home's note; OneDrive's and Syncthing's open (item 109)" || bad "conflict copies (item 109): $r109 / opens:$o109"
+  if command -v pwsh >/dev/null 2>&1 && [ -f "$ROOT/serve.ps1" ] && [ "$(uname -s)" = Linux ]; then
+    mkdir -p "$TMP/la109"; HOME="$H109" LOCALAPPDATA="$TMP/la109" pwsh -NoProfile -File "$ROOT/serve.ps1" -port $P109 -data "$D109" >"$TMP/server109ps.log" 2>&1 & SRV=$!
+    if up42 "$B109"; then s109=$(lists109 "$B109"); stop42
+      [ "$s109" = "$X109" ] && ok "a sync program's conflict copy: serve.ps1 lists the same as serve.py, in api/files and in scope=unopenable (item 109)" || bad "conflict copies (item 109): serve.ps1 lists $s109"
+    else bad "conflict copies (item 109): serve.ps1 did not start under pwsh"; cat "$TMP/server109ps.log"; stop42; fi
+  else echo "  skip  conflict copies (item 109): serve.ps1's lists (pwsh on Linux only; on Windows smoke.ps1 checks them)"; fi
+else bad "conflict copies (item 109): the server did not start"; cat "$TMP/server109.log"; stop42; fi
 
 # 4. installer (into a temporary home) and the updater's dry run
 if [ "${SILICODRAW_TEST_ONLINE:-1}" != 0 ] || [ -n "${SILICODRAW_TEST_ZIP:-}" ]; then

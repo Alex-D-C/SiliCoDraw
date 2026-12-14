@@ -1,0 +1,191 @@
+{
+ "format": 1,
+ "id": "634a5cc4692946fec38c2d409e016a37",
+ "name": "old-wt-made-up.csv",
+ "made": "day build 2026-11-27",
+ "versions": [
+  {
+   "v": 1,
+   "file": "data/old-wt-made-up.csv",
+   "made": "import",
+   "original": null,
+   "stored": {
+    "sha256": "2a768edff6e7f03649be28b83eb9fc091f2e4b50843da0e46bdbe679093d8f6a",
+    "bytes": 2225,
+    "of": "the stored bytes"
+   },
+   "values": {
+    "sha256": "b1cda8084c626671ee578451ddd29338a18670a3e8c07ff0b4cafc1a2323b5f4"
+   },
+   "rows": 120,
+   "cols": 4,
+   "kept": "data/old-wt-made-up.import-1.kept"
+  }
+ ],
+ "state": {
+  "joinCase": true,
+  "group": "region",
+  "value": "answer",
+  "subject": "",
+  "rule": null,
+  "hand": [],
+  "test": {
+   "test": "",
+   "compare": "all",
+   "correct": "holm"
+  },
+  "roles": {
+   "op": "roles",
+   "unit": "",
+   "group": "region",
+   "time": "",
+   "value": "answer",
+   "value2": "",
+   "dose": "",
+   "event": "",
+   "ttime": "",
+   "censFlip": false,
+   "cluster": "",
+   "count": "",
+   "batch": "",
+   "batches": [],
+   "covariates": [],
+   "rowno": [
+    "id"
+   ],
+   "ignore": [],
+   "calendar": [],
+   "textdates": [],
+   "onePer": "",
+   "by": "reading",
+   "asked": [
+    {
+     "role": "group",
+     "col": "region",
+     "alt": "answer",
+     "q": "Is region or answer the group?"
+    }
+   ],
+   "summary": null,
+   "props": []
+  },
+  "plots": [
+   {
+    "id": "p1",
+    "name": "",
+    "kind": "stack",
+    "err": "sd",
+    "points": "units",
+    "lines": "units",
+    "test": true,
+    "xlabel": "",
+    "ylabel": "",
+    "legend": "",
+    "x": "",
+    "y": "",
+    "made": "",
+    "base": "3d9c6496fcc3",
+    "old": ""
+   }
+  ],
+  "xt": {
+   "row": "region",
+   "col": "answer",
+   "count": "",
+   "wcols": [],
+   "event": ""
+  }
+ },
+ "committed": {
+  "group": "region",
+  "value": "answer",
+  "subject": ""
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-11T22:45Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "import",
+   "body": "data set old-wt-made-up.csv (120 rows, 4 columns) opened in the workspace. Fingerprints, SHA-256: stored file 2a768edff6e7f03649be28b83eb9fc091f2e4b50843da0e46bdbe679093d8f6a; values b1cda8084c626671ee578451ddd29338a18670a3e8c07ff0b4cafc1a2323b5f4. The file as it was first dropped was not kept by Home → Data, so it has no fingerprint here.",
+   "inputs": {
+    "values": "b1cda8084c626671ee578451ddd29338a18670a3e8c07ff0b4cafc1a2323b5f4"
+   },
+   "version": 1,
+   "prev": null,
+   "hash": "0e43d37d0f8111788004f6cd77c9ce07a63f6ed3fffbd273d20c711ae92f310a"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-11T22:45Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "groups",
+   "body": "groups from “region”, values from “answer”",
+   "inputs": {
+    "values": "b1cda8084c626671ee578451ddd29338a18670a3e8c07ff0b4cafc1a2323b5f4"
+   },
+   "setup": {
+    "group": "region",
+    "value": "answer",
+    "subject": ""
+   },
+   "prev": "0e43d37d0f8111788004f6cd77c9ce07a63f6ed3fffbd273d20c711ae92f310a",
+   "hash": "de0d2681bc8bc0ba282a78a6bed60dea71bfc88eb66c75614c025516bfa63565"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-11T22:45Z",
+   "v": "day build 2026-11-27",
+   "stats": "STATS (item 17)",
+   "via": "ui",
+   "kind": "used",
+   "body": "a stacked bar plot of counts by region (plot “Counts”) put into figure old-weight (counts: region × answer, each row counted once); it follows this analysis while the workspace can reach it",
+   "inputs": {
+    "values": "b1cda8084c626671ee578451ddd29338a18670a3e8c07ff0b4cafc1a2323b5f4"
+   },
+   "element": "oas802ntj88",
+   "key": null,
+   "plot": "p1",
+   "prev": "de0d2681bc8bc0ba282a78a6bed60dea71bfc88eb66c75614c025516bfa63565",
+   "hash": "fcbb5e1a1a2de46a8a97c7f8675d00eae77ad76bfae5f8a49901ebf613c2de97"
+  }
+ ],
+ "head": "fcbb5e1a1a2de46a8a97c7f8675d00eae77ad76bfae5f8a49901ebf613c2de97",
+ "shown": {},
+ "used": [
+  {
+   "element": "oas802ntj88",
+   "figure": "old-weight.json",
+   "key": null
+  }
+ ],
+ "testCopies": [],
+ "rev": 3,
+ "undo": [],
+ "redo": [],
+ "plotsFrom": 1,
+ "plotSeq": 1,
+ "placed": [
+  {
+   "plot": "p1",
+   "def": "p1",
+   "sig": "3d9c6496fcc3",
+   "pts": "units",
+   "ln": "units",
+   "element": "oas802ntj88",
+   "figure": "old-weight.json",
+   "kind": "stack",
+   "test": false,
+   "at": "2026-12-11T22:45Z",
+   "held": null,
+   "mode": "units",
+   "keep": false,
+   "nl": "",
+   "uw": 1
+  }
+ ]
+}

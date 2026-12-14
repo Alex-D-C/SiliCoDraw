@@ -38,6 +38,9 @@ The tab is `lib/silicodraw/tab-references.js` (the loader's key is `references`)
   (found, unknown, a service that is down stops the rest), pasted identifiers, CSL JSON read back, duplicates, merge and its undo, preprint
   pairs, Not the same, and Delete for good against a second window. It writes nothing to the store and shows no toast while it runs
   (a write left a trash copy in the folder on every run), and puts the figure, the library in memory and the undo list back.
+  Bug round bugdoc (2026-12-09) added four (48 in the check page, in Chromium and Firefox): a RIS file saved as UTF-16 or Windows-1252 read
+  with its accents; a DOI keeps a closing parenthesis that belongs to it; a BibTeX paper takes its proceedings' title, year and publisher
+  through `crossref` (never their DOI); EndNote XML with only the type number, or a date without a year element.
 
 Run (from the run's folder `N`; each run starts its own server in a sandbox with no network):
 
