@@ -324,7 +324,7 @@
       for (const w in still) eq((fig.findIcon(w, 1, B0)[0] || {}).kind, still[w], 'the first icon found for "' + w + '"');
     });
     test('icons: round 12 (lab instruments, animal ID, model organisms, money and households, trend to target, aging-lab gaps; six analytical icons redrawn): in their groups, plain markup inside the box, names of their own, found by their words', () => {
-      eq(Object.keys(ICONS).filter(k => !ICONS[k].user).length, 2612, 'built-in icons (1,772 after round 10, 22 new in round 12, 29 new in round iconssoc, 74 new in round iconschem, 61 new in round icontech, 62 new in round iconearth, 56 new in round iconbio, 1 key of its own for the weather Rain cloud in round iconjoin, 57 new in round iconlab, 58 new in round iconfig, 53 new in round iconmed, 56 new in round iconhum, 62 new in round iconagri, 62 new in round iconeng, 60 new in round iconcity, 59 new in round iconcare, 68 new in round iconbiz)');
+      eq(Object.keys(ICONS).filter(k => !ICONS[k].user).length, 2615, 'built-in icons (1,772 after round 10, 22 new in round 12, 29 new in round iconssoc, 74 new in round iconschem, 61 new in round icontech, 62 new in round iconearth, 56 new in round iconbio, 1 key of its own for the weather Rain cloud in round iconjoin, 57 new in round iconlab, 58 new in round iconfig, 53 new in round iconmed, 56 new in round iconhum, 62 new in round iconagri, 62 new in round iconeng, 60 new in round iconcity, 59 new in round iconcare, 68 new in round iconbiz, 3 new in round deck120)');
       const NEW = { stereotax: 'Lab & equipment', cryostat: 'Lab & equipment', platewasher: 'Lab & equipment', waterpurifier: 'Lab & equipment', cellcounter: 'Lab & equipment', colonycounter: 'Lab & equipment', eartag: 'Lab & equipment', compoundlibrary: 'Lab & equipment',
         wormplate: 'Techniques & assays', gfpworm: 'Techniques & assays', wormsync: 'Techniques & assays', mitostress: 'Techniques & assays', cellsegment: 'Techniques & assays', viability: 'Techniques & assays',
         ferret: 'Organisms', goat: 'Organisms', squid: 'Organisms', ciona: 'Organisms', benthamiana: 'Organisms', moneybag: 'Society & economics', household: 'Society & economics', trendtarget: 'Statistics & data',
@@ -6346,11 +6346,22 @@
           for (let i = 0; i < 5; i++) { const q0 = K.q; await Promise.race([q0, sleep(30000)]); await frame(); await frame(); if (K.q === q0) break; }
           let gv = null; for (const t0 = Date.now(); Date.now() - t0 < 6000;) { const r = await molAsk('getView', {}, [], 10000, K.H); gv = r && r.view; if (gv && molViewNear(gv, v0)) break; await sleep(100); }
           ok(gv && molViewNear(gv, v0), 'the live frame did not follow the undo: ' + J(gv)); }
-        // a click selects the structure (Shift adds), the wheel scrolls the canvas, Ctrl + wheel zooms it
-        { const K = Kof('k1'), say = d => W.dispatchEvent(msgFrom(d, K.H.el.contentWindow));
+        // a click selects the structure, the wheel scrolls the canvas, Ctrl + wheel zooms it
+        // (livesel, changed: with Live 3D on a live structure is the live view, so Shift+click picks a stretch there (it no longer adds the element to the
+        // selection) and its element is the one selected; the plain wheel scrolls the canvas over a structure not in use, as before, and zooms the structure in use
+        // (one undo step); Ctrl + wheel and Shift + wheel stay the canvas's)
+        { const K = Kof('k1'), say = d => W.dispatchEvent(msgFrom(d, K.H.el.contentWindow)), room = () => { if (hist.length > 200) hist.length = 0; };
           sel = new Set(['t1']); render(); say({ op: 'picked', text: '', at: null, none: true }); eq([...sel], ['k1'], 'a click on the live structure did not select it');
-          await sleep(500); sel = new Set(['t1']); render(); say({ op: 'picked', text: 'A:ALA1 CA', at: { c: 'A', a: 1, n: 'ALA', shift: true } }); eq([...sel].sort(), ['k1', 't1'], 'Shift+click did not add it');
-          setZoom(2); await settle(); st.scrollTop = 0; const y0 = st.scrollTop; say({ op: 'wheel', dx: 0, dy: 120, dm: 0, ctrl: false, shift: false, x: 20, y: 20 }); eq(st.scrollTop - y0, 120, 'the wheel over a live structure did not scroll the canvas');
+          await sleep(500); sel = new Set(['t1']); render(); say({ op: 'picked', text: 'A:ALA1 CA', at: { c: 'A', a: 1, n: 'ALA', shift: true } }); eq([...sel], ['k1'], 'Shift+click on a live structure: its element is not the one selected');
+          ok(MOLF.live && MOLF.live.K === K, 'Shift+click did not make it the structure in use');
+          setZoom(2); await settle(); ok(st.scrollWidth > st.clientWidth + 100 && st.scrollHeight > st.clientHeight + 150, 'the canvas does not overflow its window at 200 %: ' + J([st.scrollWidth, st.clientWidth, st.scrollHeight, st.clientHeight]));
+          sel = new Set(['t1']); render(); buildPanel(); ok(await waitFor(() => !MOLF.live, 5000), 'the view stayed when another element was selected');
+          st.scrollTop = 0; const y0 = st.scrollTop, dn = get('k1').view.d; say({ op: 'wheel', dx: 0, dy: 120, dm: 0, ctrl: false, shift: false, x: 20, y: 20 }); eq(st.scrollTop - y0, 120, 'the wheel over a live structure not in use did not scroll the canvas');
+          st.scrollLeft = 0; const x0 = st.scrollLeft; say({ op: 'wheel', dx: 0, dy: 60, dm: 0, ctrl: false, shift: true, x: 20, y: 20 }); eq(st.scrollLeft - x0, 60, 'Shift + wheel over a live structure did not scroll the canvas sideways');
+          await sleep(600); eq(get('k1').view.d, dn, 'the wheel zoomed a structure not in use');
+          sel = new Set(['k1']); render(); buildPanel(); ok(await waitFor(() => MOLF.live && MOLF.live.K === K, 8000), 'selected, it is not the structure in use');
+          room(); const y1 = st.scrollTop, d0 = get('k1').view.d, h0 = hist.length; say({ op: 'wheel', dx: 0, dy: 120, dm: 0, ctrl: false, shift: false, x: 20, y: 20 }); eq(st.scrollTop, y1, 'the wheel over the structure in use scrolled the canvas');
+          ok(await waitFor(() => get('k1').view.d > d0 * 1.1, 6000), 'the wheel over the structure in use did not zoom it: ' + d0 + ' → ' + get('k1').view.d); await sleep(600); eq(hist.length - h0, 1, 'the zoom is not one undo step'); await fig.structuresReady(); await settle();
           const zz = zoom; say({ op: 'wheel', dx: 0, dy: -100, dm: 0, ctrl: true, shift: false, x: 20, y: 20 }); ok(zoom > zz * 1.2, 'Ctrl + wheel over a live structure did not zoom the canvas: ' + zz + ' → ' + zoom);
           setZoom(z0); fit(true); await settle(); }
         // nothing runs while nothing changes
@@ -6375,6 +6386,171 @@
         eq(localStorage.getItem(MOLK_KEY), ls0, 'refused, yet remembered');
       } finally { MOLF.gl = gl; MOLF.why = why; try { molKeepSet(false, { say: false, save: false }); if (ls0 == null) localStorage.removeItem(MOLK_KEY); else localStorage.setItem(MOLK_KEY, ls0); } catch (e) {} sel.clear(); blank(); await settle(); }
     }, 60000);
+    test('structures (livesel) with 3D: with Live 3D on a live structure IS the live view, with no double-click: a click names the atom and picks a part (Ctrl+click adds, Shift+click the stretch, a double-click its chain, nothing empties), a drag or a click makes it the one in use and selects it, the wheel zooms the one in use (one undo step) and scrolls the canvas over the others; no picture shows the pick in magenta; its bar (Color…, Label, Reset view, Save view…, Animate this…; no Done), its panel, Pick on the structure and Set from the structure… act on it; its element still moves, nudges, copies and deletes; Esc or a click elsewhere ends it and the frame stays live; a paused one becomes live and in use when clicked; double-click, Enter and Turn in 3D open no second view', async () => {
+      if (!WEB && !(FILE_SYNC && serverOk)) throw new Skip('no server to store the file');
+      needRaster('the stills under the live structures');
+      let ls0 = null; try { ls0 = localStorage.getItem(MOLK_KEY); localStorage.removeItem(MOLK_KEY); } catch (e) {}
+      const failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { failed.push(k + ': ' + e.message); } }, st = D.querySelector('#stage'), held = [...MOL_HELD], at0 = W.askText, cs0 = W.copySel;
+      const kd = (key, o) => st.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...(o || {}) }));
+      try {
+        blank(); const o0 = await molIns(new TextEncoder().encode(molPdb()), 'zz-livesel.pdb'); ok(o0, 'not taken');
+        if (!(await molFrame())) throw new Skip('no 3D here (' + molWhy() + ')');
+        fig.update(o0.id, { quality: 'fast', w: 240, h: 180 }); await fig.structuresReady(); await settle();
+        const base = JSON.parse(J(get(o0.id))), mk = (id, x, y) => ({ ...base, id, x, y, views: [] });
+        // a presentation (Animate this… and the 3D steps are offered there): two structures, a text
+        fig.set({ version: 4, w: 1600, h: 900, bg: '#ffffff', palette: [], slides: [{ id: 's1', objects: [mk('k1', 400, 350), mk('k2', 1100, 350), { id: 't1', type: 'text', x: 900, y: 750, text: 'a note', size: 30 }] }] });
+        await fig.structuresReady(); await settle(); fit(true); await settle(); sel.clear(); render(); buildPanel();
+        molKeepSet(true, { save: false, say: false }); MOL_HELD.clear();
+        const Kof = id => MOLK.F.get(id), shown = id => !!(Kof(id) && Kof(id).shown), say = (id, d) => W.dispatchEvent(msgFrom(d, Kof(id).H.el.contentWindow));
+        const inUse = id => !!(MOLF.live && MOLF.live.K && MOLF.live.K === Kof(id) && MOLF.live.id === id), bar = () => D.querySelector('#molBar');
+        const mainShown = () => !!(MOLF.el && parseFloat(MOLF.el.style.left || '0') > -1000 && MOLF.el.getAttribute('aria-hidden') !== 'true');
+        const use = async (id, what) => { ok(await waitFor(() => inUse(id) && bar(), 8000), (what || id) + ' is not the structure in use: ' + J({ live: MOLF.live && [MOLF.live.id, !!MOLF.live.K, MOLF.live.mode], sel: [...sel] })); };
+        ok(await waitFor(() => shown('k1') && shown('k2'), 40000), 'the structures did not go live');
+        const fresh = async id => { sel = new Set(['t1']); render(); buildPanel(); ok(await waitFor(() => !MOLF.live, 5000), 'a view stayed open'); await sleep(500); };
+        const pick5 = async () => { await fresh('k1'); say('k1', { op: 'picked', text: 'A:ALA5 CA', at: { c: 'A', a: 5, n: 'ALA', shift: false } }); await use('k1'); };
+        const z0 = zoom, room = () => { if (hist.length > 200) hist.length = 0; };   // the history holds 300 steps at most: the steps are counted below that
+        const settleK = async K => { for (let i = 0; i < 5; i++) { const q0 = K.q; await Promise.race([q0, sleep(30000)]); await frame(); await frame(); if (K.q === q0) break; } await sleep(450); for (let i = 0; i < 5; i++) { const q0 = K.q; await Promise.race([q0, sleep(30000)]); await frame(); if (K.q === q0) break; } };
+        const magenta = async u => { if (!u) return 0; const img = new Image(); img.src = u; await imgReady(img); const c = D.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d'); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128 && d[i] > 120 && d[i + 2] > 120 && d[i + 1] < 0.4 * Math.min(d[i], d[i + 2])) n++; return n; };   // pixels in the pick's magenta (#ff00ff, lit and shaded)
+        await part('a click: the structure in use, its element selected, the atom named and the part picked, with no double-click and no second viewer', async () => {
+          await fresh('k1'); say('k1', { op: 'picked', text: 'A:ALA5 CA', at: { c: 'A', a: 5, n: 'ALA', shift: false } });
+          eq([...sel], ['k1'], 'the element is not selected'); await use('k1', 'after one click');
+          eq(MOLF.live.sel, ['A:5'], 'the part'); ok(/A:ALA5 CA/.test(bar().querySelector('.molpick').textContent), 'the atom is not named on the bar: ' + bar().textContent);
+          ok(!mainShown() && shown('k1'), 'a second viewer took its place'); eq(MOL_RSEL.get('k1'), ['A:5'], 'kept for the panel');
+          ok(await waitFor(() => /"hl"/.test(Kof('k1').H.lookKey || '') && /"c":"A","a":5/.test(Kof('k1').H.lookKey), 5000), 'the part is not shown in magenta on the structure: ' + short(Kof('k1').H.lookKey || '', 200));
+          const b = bar().getBoundingClientRect(), g = linkNode('k1').getBoundingClientRect(); ok(b.top >= g.bottom - 2 || b.bottom <= g.top + 2, 'the bar is not beside the structure: ' + J([b.top, b.bottom, g.top, g.bottom]));
+          ok(!bar().querySelector('[data-a="done"]'), 'the bar has a Done (it means nothing while Live 3D is on)'); });
+        await part('Ctrl+click adds a part, Shift+click the stretch, a double-click its chain, a click on nothing empties', async () => {
+          const pk = (a, o) => say('k1', { op: 'picked', text: 'A:ALA' + a + ' CA', at: { c: 'A', a, n: 'ALA', shift: false, ...(o || {}) } });
+          await use('k1'); await sleep(500); pk(5); pk(9, { add: true }); eq(MOLF.live.sel, ['A:5', 'A:9'], 'Ctrl+click');
+          await sleep(500); pk(2); pk(6, { shift: true }); eq(MOLF.live.sel, ['A:2-6'], 'Shift+click');
+          await sleep(500); pk(3); pk(3); eq(MOLF.live.sel, ['A'], 'a double-click');
+          say('k1', { op: 'picked', text: '', at: null, none: true }); eq(MOLF.live.sel, [], 'a click on nothing'); eq([...sel], ['k1'], 'a click on nothing deselected the element'); });
+        await part('a drag on another live structure makes it the one in use (the first one ends, its magenta goes)', async () => {
+          await fresh('k1'); say('k1', { op: 'picked', text: 'A:ALA5 CA', at: { c: 'A', a: 5, n: 'ALA', shift: false } }); await use('k1'); await sleep(30);
+          MOLK.upT = -1e9; say('k2', { op: 'moved', down: true }); eq([...sel], ['k2'], 'a drag did not select it'); await use('k2', 'after a drag');
+          ok(await waitFor(() => !/"hl"/.test(Kof('k1').H.lookKey || '') && Kof('k1').H.lookKey, 5000), 'the first structure keeps the magenta of its old selection'); ok(shown('k1'), 'the first one is not live any more'); });
+        await part('the wheel zooms the structure in use (one undo step, no scroll); over one not in use the wheel scrolls the canvas and zooms nothing', async () => {
+          await fresh('k1'); setZoom(2); await settle(); ok(st.scrollHeight > st.clientHeight + 150, 'the canvas does not overflow at 200 %'); st.scrollTop = 0; const dn = get('k1').view.d;
+          ok(await waitFor(() => shown('k1'), 20000), 'not live at 200 %'); say('k1', { op: 'wheel', dx: 0, dy: 120, dm: 0, ctrl: false, shift: false, x: 20, y: 20 }); eq(st.scrollTop, 120, 'the wheel over a structure not in use did not scroll the canvas');
+          await sleep(600); eq(get('k1').view.d, dn, 'the wheel zoomed a structure not in use'); ok(!MOLF.live, 'the wheel made it the one in use'); setZoom(z0); fit(true); await settle(); await fig.structuresReady();
+          await pick5(); room(); const d0 = get('k1').view.d, h0 = hist.length, y0 = st.scrollTop;
+          say('k1', { op: 'wheel', dx: 0, dy: 100, dm: 0, ctrl: false, shift: false, x: 20, y: 20 }); say('k1', { op: 'wheel', dx: 0, dy: 100, dm: 0, ctrl: false, shift: false, x: 20, y: 20 });
+          ok(await waitFor(() => get('k1').view.d > d0 * 1.2, 6000), 'the wheel did not zoom it: ' + d0 + ' → ' + get('k1').view.d); eq(st.scrollTop, y0, 'the canvas scrolled');
+          await sleep(600); eq(hist.length - h0, 1, 'not one undo step'); undo(); await settle(); ok(Math.abs(get('k1').view.d - d0) < 1e-6, 'undo did not take the zoom back'); redo(); await settle();
+          const zz = zoom; say('k1', { op: 'wheel', dx: 0, dy: -100, dm: 0, ctrl: true, shift: false, x: 20, y: 20 }); ok(zoom > zz * 1.2, 'Ctrl + wheel did not zoom the canvas'); fit(true); await settle(); await fig.structuresReady(); });
+        await part('no picture that leaves the frame shows the pick in magenta: the quick picture after a zoom (the slide thumbnail shows it), the poster, a PNG export at once', async () => {
+          await fresh('k1'); const K = Kof('k1'), pk = a => say('k1', { op: 'picked', text: 'A:ALA' + a + ' CA', at: { c: 'A', a, n: 'ALA', shift: false } });
+          pk(3); await use('k1'); pk(3); eq(MOLF.live.sel, ['A'], 'a double-click: its chain'); ok(await waitFor(() => /"hl"/.test(K.H.lookKey || ''), 8000), 'the chain is not in magenta on the structure');
+          await settleK(K); const [W0, H0] = molPosterPx(get('k1')), c0 = await magenta(molPng(await molAsk('render', { w: W0, h: H0, quality: 'fast', bg: '', transparent: true }, [], 60000, K.H), W0, H0));
+          ok(c0 > 50, 'the check itself: the frame shows no magenta (' + c0 + ' px)');
+          // the quick picture is caught as it is kept (the poster, made soon after, takes its place): the canvas and the slide thumbnail show it until then
+          let tu = null; MPOST_TMP.set = function (k, v) { if (k === 'k1') tu = v && v.u; return Map.prototype.set.call(this, k, v); };
+          try { const d0 = get('k1').view.d; say('k1', { op: 'wheel', dx: 0, dy: 150, dm: 0, ctrl: false, shift: false, x: 20, y: 20 });
+            ok(await waitFor(() => get('k1').view.d > d0 * 1.1, 6000), 'the wheel did not zoom it'); await settleK(K); } finally { delete MPOST_TMP.set; }
+          if (tu) eq(await magenta(tu), 0, 'the quick picture has magenta');
+          { const { bytes } = await makePng(800, 96, {}); eq(await magenta(URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))), 0, 'the PNG exported at once has magenta'); }
+          await fig.structuresReady(); const o = get('k1'); ok(o.poster && o.pkey === molKeyOf(o), 'no poster of the new view'); eq(await magenta(MPOST.get(molKeyOf(o)) || o.poster), 0, 'the poster has magenta');
+          ok(inUse('k1') && /"hl"/.test(K.H.lookKey || ''), 'the structure in use lost its magenta'); });
+        await part('Color… on its bar: the dialog with the parts, one region, one undo step, drawn on the structure', async () => {
+          await pick5(); const r0 = get('k1').regions || ''; bar().querySelector('[data-a="color"]').click(); await sleep(30); eq($('#mrSel') && $('#mrSel').value, 'A:5', 'the dialog\'s parts');
+          [...$('#modalBox').querySelectorAll('.mrsw')].find(b => b.dataset.c === '#2563eb').click(); $('#mrOk').click(); await settle();
+          ok(/\| A:5 \| #2563eb/.test(get('k1').regions || ''), 'no region: ' + get('k1').regions); ok(inUse('k1'), 'Color… ended the view');
+          ok(await waitFor(() => /"regions":\[\{"sel":\{"k":"res","c":"A","a":5\}/.test(Kof('k1').H.lookKey || ''), 8000), 'the region is not drawn on the structure: ' + short(Kof('k1').H.lookKey || '', 200));
+          undo(); await settle(); eq(get('k1').regions || '', r0, 'one undo step'); });
+        await part('Label on its bar: a label line, one undo step', async () => {
+          await pick5(); const l0 = get('k1').labels || ''; bar().querySelector('[data-a="label"]').click(); await settle(); ok(/A:5/.test(get('k1').labels || ''), 'no label: ' + get('k1').labels); undo(); await settle(); eq(get('k1').labels || '', l0, 'one undo step'); });
+        await part('Reset view on its bar: the whole molecule, one undo step', async () => {
+          await pick5(); const K = Kof('k1'); for (let i = 0; i < 5; i++) { const q0 = K.q; await Promise.race([q0, sleep(30000)]); await frame(); await frame(); if (K.q === q0) break; } const v0 = JSON.parse(J(get('k1').view)), turned = molTurn(v0, 'y', 50); ok((await molAsk('setView', { view: turned }, [], 10000, K.H)).ok, 'no view taken'); say('k1', { op: 'turned' });
+          ok(await waitFor(() => molViewNear(get('k1').view, turned), 6000), 'the turn was not kept'); room(); const h0 = hist.length;
+          bar().querySelector('[data-a="reset"]').click(); ok(await waitFor(() => !molViewNear(get('k1').view, turned), 6000), 'Reset view did not reach the element'); await sleep(500);
+          eq(hist.length - h0, 1, 'Reset view is not one undo step'); await fig.structuresReady();
+          // (the frame's Reset view refits along the direction the camera has, so it stays turned: put the first view back, else the editor's own frame keeps that direction for the tests after this one through the picking below)
+          fig.update('k1', { view: v0 }); await settle(); await fig.structuresReady(); });
+        await part('Save view… on its bar: the view saved by name', async () => {
+          await pick5(); W.askText = async () => 'pocket'; bar().querySelector('[data-a="save"]').click(); ok(await waitFor(() => (get('k1').views || []).some(v => v.name === 'pocket'), 6000), 'no saved view: ' + J(get('k1').views)); W.askText = at0; });
+        await part('Animate this… on its bar: a step for the part', async () => {
+          await pick5(); const an = bar().querySelector('[data-a="anim"]'); ok(an && !an.disabled, 'no Animate this…'); an.click(); await sleep(50);
+          const it = [...$('#ctxMenu').querySelectorAll('button')].find(b => /Zoom to A:5/.test(b.textContent)); ok(it, 'its menu: ' + $('#ctxMenu').textContent); it.click(); await settle();
+          ok(slideAnims().some(a => a.on === 'k1' && a.kind === 'mol' && a.fx === 'zoom' && a.sel === 'A:5'), 'no Zoom step: ' + J(slideAnims())); });
+        await part('the panel: no Turn in 3D or Done, its Selection shows the parts picked, a part typed there shows on the structure', async () => {
+          await pick5(); buildPanel(); const P = D.querySelector('#props'); ok(![...P.querySelectorAll('button')].some(b => /^(Turn in 3D|Done)$/.test(b.textContent.trim())), 'the panel offers Turn in 3D or Done');
+          const box = P.querySelector('.molregpick .molregsel'); ok(box && /A:5/.test(box.value), 'the panel\'s Selection: ' + (box && box.value)); box.value = 'B:2-6'; box.dispatchEvent(new Event('change'));
+          eq(MOLF.live && MOLF.live.sel, ['B:2-6'], 'a part typed in the panel'); ok(await waitFor(() => /"c":"B","a":2,"b":6/.test(Kof('k1').H.lookKey || ''), 5000), 'it is not shown on the structure'); });
+        await part('the Animations sidebar: Pick on the structure fills the step, then the structure is its view again; Set from the structure… saves the view for a Go to view step', async () => {
+          await pick5(); const [id] = fig.animate('k1', { kind: 'mol', fx: 'highlight', sel: 'A:1' }); animSel = new Set([id]); animAct = id; if (!animPane()) animPane(true); animBarDraw(); await settle();
+          const pb = D.querySelector('#animbar [data-m="pick"]'); ok(pb, 'no Pick on the structure in the sidebar'); pb.click(); ok(await waitFor(() => MOLF.live && MOLF.live.mode && MOLF.live.mode.pick === id && MOLF.live.bar && MOLF.live.ready, 8000), 'not picking');
+          molLivePick('A:ALA7 CA', { c: 'A', a: 7, n: 'ALA', shift: false }); await sleep(100); eq(slideAnims().find(a => a.id === id).sel, 'A:7', 'the step\'s part'); await molLiveOff(false);
+          await use('k1', 'after picking'); ok(!mainShown(), 'the view over it stayed');
+          await fig.saveView('k1', 'start'); const [vid] = fig.animate('k1', { kind: 'mol', fx: 'view', view: 'start' }); ok(vid, 'no Go to view step'); animSel = new Set([vid]); animAct = vid; animBarDraw(); await settle();
+          const ub = D.querySelector('#animbar [data-m="useview"]'); ok(ub, 'no Set from the structure…'); ub.click(); ok(await waitFor(() => MOLF.live && MOLF.live.mode && MOLF.live.mode.view === vid && MOLF.live.bar && MOLF.live.ready, 8000), 'not setting the view');
+          W.askText = async () => 'from the side'; bar().querySelector('[data-a="use"]').click(); ok(await waitFor(() => (slideAnims().find(a => a.id === vid) || {}).view === 'from the side', 6000), 'the step does not go to the view'); W.askText = at0;
+          await use('k1', 'after Use this view'); animPane(false); });
+        await part('the element: its bar follows a move, the arrows nudge it, Ctrl+C copies it, Delete deletes it and ends the view', async () => {
+          await pick5(); const x0 = MOLF.live.x; fig.update('k1', { x: get('k1').x + 60 }); ok(await waitFor(() => inUse('k1') && MOLF.live.x > x0 + 10, 5000), 'the bar did not follow the move');
+          st.focus(); const gx = get('k1').x; kd('ArrowRight'); ok(get('k1').x > gx, 'ArrowRight did not nudge it');
+          let cp = 0; W.copySel = () => { cp++; }; kd('c', { ctrlKey: true }); W.copySel = cs0; eq(cp, 1, 'Ctrl+C did not copy it');
+          kd('Delete'); ok(!get('k1'), 'Delete did not delete it'); ok(await waitFor(() => !MOLF.live && !bar(), 5000), 'the view stayed'); undo(); await settle(); ok(get('k1'), 'undo'); });
+        await part('Delete, Backspace and the arrows typed in a field (the panel\'s Selection) stay in the field: they do not reach the element', async () => {
+          await pick5(); buildPanel(); const f = D.querySelector('#props .molregpick .molregsel'); ok(f, 'no Selection field'); f.focus(); const x0 = get('k1').x;
+          for (const key of ['Delete', 'Backspace', 'ArrowRight', 'ArrowDown']) f.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+          await sleep(200); ok(get('k1'), 'Delete in the field deleted the element'); eq(get('k1').x, x0, 'an arrow in the field moved it'); ok(inUse('k1'), 'the view ended'); });
+        await part('Esc and a click on the page end the view; the frame stays live and shows no magenta', async () => {
+          await pick5(); st.focus(); kd('Escape'); ok(await waitFor(() => !MOLF.live && !bar(), 5000), 'Esc did not end it'); ok(shown('k1'), 'not live after Esc');
+          ok(await waitFor(() => !/"hl"/.test(Kof('k1').H.lookKey || ''), 5000), 'the magenta stays');
+          await pick5(); sel.clear(); render(); buildPanel(); ok(await waitFor(() => !MOLF.live && !bar(), 5000), 'a click on the page did not end it'); ok(shown('k1'), 'not live after'); });
+        await part('double-click, Enter and Turn in 3D open no second view: they make it the structure in use', async () => {
+          await fresh('k1'); await molLiveOn(get('k1')); await use('k1', 'after Turn in 3D'); ok(!mainShown(), 'Turn in 3D opened the view over it');
+          await fresh('k1'); sel = new Set(['k1']); render(); st.focus(); kd('Enter'); await use('k1', 'after Enter'); ok(!mainShown(), 'Enter opened the view over it'); });
+        await part('Turn in 3D while Pick on the structure is open over it: that view ends and the structure is the one in use', async () => {
+          await pick5(); const [id] = fig.animate('k1', { kind: 'mol', fx: 'highlight', sel: 'A:1' }); molLiveOn(get('k1'), { pick: id });
+          try { ok(await waitFor(() => MOLF.live && MOLF.live.mode && MOLF.live.mode.pick === id && MOLF.live.ready, 8000), 'not picking'); sel = new Set(['k1']); render(); molLiveOn(get('k1'));
+            await use('k1', 'after Turn in 3D over the picking view'); ok(!mainShown(), 'the view over it stayed'); } finally { fig.removeAnim(id); } });
+        await part('a quiet change to the structure in use (its view written back) draws its panel again', async () => {
+          await pick5(); let n = 0; const bp0 = W.buildPanel; W.buildPanel = function () { n++; return bp0.apply(this, arguments); };
+          try { const done = await new Promise(res => molQuiet(get('k1'), { view: JSON.parse(J(get('k1').view)) }, 0, res)); ok(done, 'not written'); ok(n > 0, 'the panel was not drawn again'); } finally { W.buildPanel = bp0; }
+          ok(inUse('k1'), 'the view ended'); });
+        await part('a rotated element: a click makes it the one in use, the part is picked, the bar lies beside it, Label works', async () => {
+          await fresh('k1'); fig.update('k1', { r: 30 }); await settle(); ok(await waitFor(() => shown('k1'), 20000), 'not live when rotated'); await pick5(); eq(MOLF.live.sel, ['A:5'], 'the part');
+          const b = bar().getBoundingClientRect(), g = linkNode('k1').getBoundingClientRect(); ok(b.top >= g.bottom - 2 || b.bottom <= g.top + 2, 'the bar lies over it: ' + J([b.top, b.bottom, g.top, g.bottom]));
+          room(); const h0 = hist.length; bar().querySelector('[data-a="label"]').click(); await settle(); ok(/A:5/.test(get('k1').labels || ''), 'no label'); eq(hist.length - h0, 1, 'not one undo step'); undo(); await settle();
+          await fresh('k1'); fig.update('k1', { r: 0 }); await settle(); ok(await waitFor(() => shown('k1'), 20000), 'not live again'); });
+        await part('a structure inside a group: a click makes it the one in use; Color… acts on it alone', async () => {
+          await fresh('k1'); get('k1').group = 'g1'; get('t1').group = 'g1'; commit(); render(); await settle();
+          try { await pick5(); ok(inUse('k1'), 'not in use'); bar().querySelector('[data-a="color"]').click(); await sleep(30);
+            [...$('#modalBox').querySelectorAll('.mrsw')].find(b => b.dataset.c === '#2563eb').click(); $('#mrOk').click(); await settle();
+            ok(/\| A:5 \| #2563eb/.test(get('k1').regions || ''), 'no region: ' + get('k1').regions); ok(!get('t1').regions, 'the text got it'); undo(); await settle(); }
+          finally { await fresh('k1'); delete get('k1').group; delete get('t1').group; commit(); render(); await settle(); } });
+        await part('a PNG export and the presenter view while a structure is in use: no bar or magenta in the export; the show ends the view; afterwards it is live again', async () => {
+          await pick5(); await settleK(Kof('k1')); const { bytes } = await makePng(800, 96, {}); eq(await magenta(URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))), 0, 'the export has magenta');
+          ok(!MOLF.live || inUse('k1'), 'after the export the tools belong to another structure'); await fig.present({ fullscreen: false });
+          try { ok(await waitFor(() => SHOW && SHOW.ready, 8000), 'the show did not start'); ok(await waitFor(() => !bar() && !MOLF.live, 6000), 'the bar or the view stays during the show'); }
+          finally { fig.present(false); await settle(); } ok(await waitFor(() => shown('k1'), 20000), 'not live after the show'); ok(!bar() || inUse('k1'), 'a bar without its structure'); });
+        await part('Live 3D off is unchanged: a double-click opens the view over it with Done; Done, Esc and Enter leave it and keep the element selected; the turns of one opening are one undo step', async () => {
+          await fresh('k1'); molKeepSet(false, { save: false, say: false });
+          try { ok(await waitFor(() => !shown('k1') && !shown('k2'), 8000), 'still live');
+            const open = async () => { sel = new Set(['k1']); render(); buildPanel(); molLiveOn(get('k1')); ok(await waitFor(() => MOLF.live && !MOLF.live.K && MOLF.live.ready && bar(), 30000), 'the view did not open'); ok(mainShown(), 'not laid over it'); };
+            await open(); ok(bar().querySelector('[data-a="done"]'), 'no Done'); room(); const h0 = hist.length, v0 = JSON.parse(J(get('k1').view));
+            for (const deg of [30, 60]) ok((await molAsk('setView', { view: molTurn(v0, 'y', deg) }, [], 10000)).ok, 'no turn');
+            bar().querySelector('[data-a="done"]').click(); ok(await waitFor(() => !MOLF.live, 8000), 'Done did not leave it'); eq([...sel], ['k1'], 'Done: the element is not selected');
+            ok(molViewNear(get('k1').view, molTurn(v0, 'y', 60)), 'Done did not keep the view'); eq(hist.length - h0, 1, 'two turns in one opening are not one undo step'); undo(); await settle();
+            for (const key of ['Escape', 'Enter']) { await open(); kd(key); ok(await waitFor(() => !MOLF.live, 8000), key + ' did not leave it'); eq([...sel], ['k1'], key + ': the element is not selected'); } }
+          finally { molKeepSet(true, { save: false, say: false }); } ok(await waitFor(() => shown('k1') && shown('k2'), 40000), 'not live again: ' + J({ F: [...MOLK.F.values()].map(K => [K.id, K.ready, K.shown]), live: MOLF.live && MOLF.live.id, sel: [...sel], aside: molKeepAside(), on: MOLK.on })); });
+        await part('the structure in use hidden, locked, deleted, cut and pasted onto another slide: the bar goes, the tools never act on another structure', async () => {
+          const gone = async what => { ok(await waitFor(() => !bar() && (!MOLF.live || MOLF.live.id !== 'k1'), 6000), what + ': the bar stayed'); ok(!MOLF.live || sel.has(MOLF.live.id) && get(MOLF.live.id), what + ': the tools belong to a structure not selected: ' + (MOLF.live && MOLF.live.id)); };
+          await pick5(); fig.update('k1', { hidden: true }); await settle(); await gone('hidden'); fig.update('k1', { hidden: false }); await settle(); ok(await waitFor(() => shown('k1'), 20000), 'not live again');
+          await pick5(); fig.update('k1', { locked: true }); await settle(); await gone('locked'); fig.update('k1', { locked: false }); await settle(); ok(await waitFor(() => shown('k1'), 20000), 'not live again');
+          await pick5(); fig.remove('k1'); await settle(); await gone('deleted'); undo(); await settle(); ok(get('k1'), 'undo'); ok(await waitFor(() => shown('k1'), 20000), 'not live again');
+          await pick5(); const o = JSON.parse(J(get('k1'))); fig.addSlide(); await settle(); await gone('another slide shown'); fig.slide(1); await settle();
+          await pick5(); fig.remove('k1'); fig.slide(2); await settle(); pasteObjs([o]); await settle(); await gone('cut and pasted onto another slide');
+          const L = MOLF.live; ok(!L || get(L.id) && sel.has(L.id), 'the tools belong to a structure not on this slide'); });
+        await part('a paused structure (over the cap of 3) shows its still with “Live 3D paused”; a click makes it live and in use', async () => {
+          sel.clear(); render(); fig.set({ version: 4, w: 1600, h: 900, bg: '#ffffff', palette: [], slides: [{ id: 's1', objects: [mk('k1', 400, 300), mk('k2', 1100, 300), mk('k3', 400, 700), mk('k4', 1200, 700)] }] }); await settle(); await fig.structuresReady(); fit(true); await settle();
+          ok(await waitFor(() => [...MOLK.F.values()].filter(K => K.shown).length === 3, 40000), 'not 3 live'); const out = ['k1', 'k2', 'k3', 'k4'].find(id => !Kof(id));
+          ok(out && MOLK.tags.has(out), 'no paused structure'); MOLK.tags.get(out).el.click(); await use(out, 'the paused one after a click'); ok(shown(out), 'not live');
+          ok(await waitFor(() => [...MOLK.F.values()].filter(K => K.shown).length === 3 && MOLK.tags.size === 1, 20000), 'not 3 live and one paused: ' + J({ live: [...MOLK.F.values()].filter(K => K.shown).map(K => K.id), tags: [...MOLK.tags.keys()] })); ok(!MOLK.tags.has(out) && inUse(out), 'the structure in use was paused (the selected one stays live)'); });
+      } finally { W.askText = at0; W.copySel = cs0; held.forEach(k => MOL_HELD.add(k)); try { if (MOLF.live) await molLiveOff(false); } catch (e) {} try { animPane(false); } catch (e) {} try { molKeepSet(false, { say: false, save: false }); } catch (e) {} try { if (ls0 == null) localStorage.removeItem(MOLK_KEY); else localStorage.setItem(MOLK_KEY, ls0); } catch (e) {} MOL_RSEL.clear(); sel.clear(); blank(); await settle(); }
+      ok(!failed.length, failed.join(' | '));
+    }, 300000);
     test('structures (item 74): Show part / Hide part in order (a later step over an earlier one; a small part shown is drawn as sticks), Highlight part and End highlight (states, keys, the look sent, the reader, fig.animate, names, checks, PowerPoint), the default part per file, a click in the live view in selection words', async () => {
       const failed = [], part = async (k, fn) => { try { await fn(); } catch (e) { failed.push(k + ': ' + e.message); } };
       try {
@@ -14883,8 +15059,8 @@
       const names = [...t.matchAll(/\/Subtype\/Type0\/BaseFont\/([A-Z]{6})\+(\S+?)\/Encoding\/Identity-H\/DescendantFonts\[(\d+) 0 R\]\/ToUnicode (\d+) 0 R/g)].map(m => ({ tag: m[1], name: m[2], cid: +m[3], tu: +m[4] }));
       eq(names.map(n => n.name).sort(), ['LiberationMono', 'LiberationSans', 'LiberationSerif', 'LiberationSerif-Bold', 'LiberationSerif-Italic'], 'the embedded faces');
       ok(/\/BaseFont\/Times-Roman\/Encoding\/WinAnsiEncoding/.test(t) && !/\/BaseFont\/Helvetica\b/.test(t), 'Georgia stays the standard Times; nothing else in Helvetica');
-      ok([...r.notes.fonts.keys()].join() === 'Georgia' && /Georgia is set as Times/.test(pdfSay(r)) && !r.notes.embFail, 'the note names Georgia only: ' + pdfSay(r));
-      eq([...r.notes.emb].sort(), names.map(n => n.name).sort(), 'notes.emb');
+      ok(Object.keys(r.notes.fonts).join() === 'Georgia' && /Georgia is set as Times/.test(pdfSay(r)) && !r.notes.embFail, 'the note names Georgia only: ' + pdfSay(r));
+      eq(r.notes.emb, names.map(n => n.name).sort(), 'notes.emb');
       // the Sans subset: read back with the editor's own reader, every glyph written has its outline (é and Å are composite glyphs), glyphs not used are empty
       const sans = names.find(n => n.name === 'LiberationSans'), cidT = t.slice(t.indexOf('\n' + sans.cid + ' 0 obj')), fd = +/\/FontDescriptor (\d+) 0 R/.exec(cidT)[1], fdT = t.slice(t.indexOf('\n' + fd + ' 0 obj')), ffN = +/\/FontFile2 (\d+) 0 R/.exec(fdT)[1];
       ok(/\/CIDFontType2\/BaseFont\/[A-Z]{6}\+LiberationSans\/CIDSystemInfo<<\/Registry\(Adobe\)\/Ordering\(Identity\)\/Supplement 0>>/.test(cidT) && /\/CIDToGIDMap\/Identity/.test(cidT.slice(0, 2000)), 'the CID font');
@@ -14966,7 +15142,7 @@
         if (!rasterSkip('the PDF pictures of CJK characters')) {
           const lat = async r => new TextDecoder('latin1').decode(new Uint8Array(await r.blob.arrayBuffer()));
           let r = await makePdf({ mm: 120, dpi: 300 }), s = await lat(r);
-          ok(r.notes.chars.has('今') && r.notes.dpiC >= 600 && !r.notes.lostC && /\/Subtype\/Image/.test(s) && /\+LiberationSans\//.test(s), 'the PDF: Latin as text, the Chinese as pictures: ' + J({ dpi: r.notes.dpiC, lost: r.notes.lostC }));
+          ok(r.notes.chars.includes('今') && r.notes.dpiC >= 600 && !r.notes.lostC && /\/Subtype\/Image/.test(s) && /\+LiberationSans\//.test(s), 'the PDF: Latin as text, the Chinese as pictures: ' + J({ dpi: r.notes.dpiC, lost: r.notes.lostC }));
           ok(/Characters the PDF fonts lack \(.*今.*\) are placed as 600 dpi pictures/.test(pdfSay(r)), 'the note: ' + pdfSay(r));
           // a poster's long text: the picture is made smaller to stay within 6000 px, and the note gives the resolution it got
           blank(3000, 4000); fig.add('text', { x: 100, y: 200, text: (zh + ' ').repeat(12), boxW: 2600, anchor: 'start', size: 60 }); await settle();
@@ -16788,6 +16964,28 @@
       }
       blank();
     });
+    test('data plots (round plotstyle): the side panel starts with Colors (a swatch per group, a Palette select), then Data, Statistics and Look; a swatch opens the color field, Escape closes it; palettes write colors lines, Default clears them, “every plot” sets seriesPal; no field is new', async () => {
+      blank(1000, 700); const G = 'group\tvalue\nControl\t5\nControl\t6\nControl\t5.5\nTreatment A\t7\nTreatment A\t7.5\nTreatment A\t8\nTreatment B\t6\nTreatment B\t6.5\nTreatment B\t7';
+      const id = fig.add('dplot', { kind: 'dot', table: G, colX: 'group', colY: 'value', colors: 'Treatment A: #d55e00', x: 400, y: 300, w: 200, h: 140 }); fig.select([id]); await settle();
+      const P = () => D.querySelector('#props'), sw = () => [...P().querySelectorAll('.dpcolors[data-dp-where="panel"] .dpsw')], swc = b => getComputedStyle(b).getPropertyValue('--c').trim().toLowerCase();
+      eq([...P().querySelectorAll('details.dpsec')].map(d => d.dataset.dpSec), ['colors', 'data', 'stats', 'look'], 'Colors, Data, Statistics, Look in that order');
+      ok(P().querySelector('details.dpsec[data-dp-sec="colors"] .dpcolors'), 'the swatches are in Colors'); eq(sw().map(b => b.getAttribute('aria-label')), ['Control', 'Treatment A', 'Treatment B'], 'a swatch per group in plot order, named by the group');
+      eq(swc(sw()[1]), '#d55e00', 'Treatment A in its own color'); ok(sw().every(b => b.tagName === 'BUTTON' && b.type === 'button'), 'swatches are buttons');
+      const lookRows = [...P().querySelectorAll('details.dpsec[data-dp-sec="look"] .row')], last = lookRows[lookRows.length - 1]; eq(last.querySelector('[data-k]').dataset.k, 'colors', 'the typed colors are the last row of Look'); ok(/^colors as text/.test(last.querySelector('span').textContent), '…as “colors as text”');
+      eq([...P().querySelectorAll('details.dpsec[data-dp-sec="look"] h4')].map(h => h.textContent), ['Points, lines and error bars', 'Axes', 'Text', 'Legend and order', 'Size'], 'Look under its fixed headings');
+      sw()[0].click(); await frame(); const pop = D.getElementById('dpcpop'); ok(pop && pop.getAttribute('role') === 'dialog' && pop.getAttribute('aria-label') === 'Color of Control', 'the color field opens in a dialog named after the group');
+      ok(pop.contains(D.activeElement) && D.activeElement.type === 'color', 'the focus is on its color field');
+      pop.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); await frame(); ok(!D.getElementById('dpcpop'), 'Escape closes it'); ok(sel.has(id), 'and the plot stays selected'); eq(D.activeElement && D.activeElement.dataset.dpSw, '0', 'the focus is back on the swatch');
+      sw()[0].click(); await frame(); const b = [...D.querySelectorAll('#dpcpop .fsw button')].find(x => !['#d55e00'].includes(x.title.toLowerCase())), h = b.title.toLowerCase(); b.click(); await settle();
+      eq(get(id).colors, 'Treatment A: #d55e00\nControl: ' + h, 'a palette color in the dialog: a colors line for that group, the other line kept'); ok(!D.getElementById('dpcpop'), 'the dialog closes'); eq(swc(sw()[0]), h, 'the swatch shows it');
+      const pal = v => { const s = P().querySelector('.dpcolors select[aria-label="Palette"]'); s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); };
+      pal('okabe'); await settle(); eq(get(id).colors, 'Treatment A: #e69f00\nControl: #0072b2\nTreatment B: #009e73', 'Okabe–Ito: one line per group, in plot order');
+      pal('-default'); await settle(); eq([get(id).colors, get(id).color], ['', DEF.dplot.color], 'Default: no colors of its own, the first color back');
+      pal('tolhc'); await settle(); pal('-file'); await settle(); eq(fig.get().seriesPal, ['#004488', '#ddaa33', '#bb5566'], '“Use for every plot in this file”: the file’s series colors');
+      const one = fig.add('dplot', { kind: 'dot', table: 'group\tvalue\nControl\t5\nControl\t6\nControl\t5.5', colX: 'group', colY: 'value', x: 750, y: 300, w: 120, h: 120 }); fig.select([one]); await settle();
+      eq(sw().length, 1, 'one group: one swatch'); sw()[0].click(); await frame(); const b1 = [...D.querySelectorAll('#dpcpop .fsw button')][0], h1 = b1.title.toLowerCase(); b1.click(); await settle(); eq([get(one).color, get(one).colors || ''], [h1, ''], 'one group: its first color is set, no line');
+      ok(!SCHEMA.dplot.some(s => /^(look|palette|swatch)/i.test(s[0])), 'no new field'); blank();
+    });
     test('data plots (survroc): the hazard ratio of a survival plot is a Cox model with Efron’s ties: Gehan’s 6-MP data give the printed values (coef 1.572, SE 0.412, LR 16.35); none for a group without deaths', async () => {
       // Freireich et al. (1963) remission times, as in Gehan (1965), public since 1963: the textbook and R documentation values of coxph(Surv(time, cens) ~ treat)
       const mp = '6 6 6 7 10 13 16 22 23'.split(' ').map(t => [t, 1]).concat('6 9 10 11 17 19 20 25 32 32 34 35'.split(' ').map(t => [t, 0])), pl = '1 1 2 2 3 4 4 5 5 8 8 8 8 11 11 12 12 15 17 22 23'.split(' ').map(t => [t, 1]);
@@ -16925,6 +17123,132 @@
         const ex1 = await svgString({}); ok(n(ex1, open) >= 2, 'the open figure\'s SVG export: its label chip takes its own page ' + open);
         eq(ex1, ex0, 'the open figure\'s SVG export, the same before and after the thumbnail'); eq(J(fileForm(scene)), file0, 'the open figure\'s saved form, the same'); eq(document.querySelector('#content').innerHTML, dom0, 'the open figure\'s drawing, the same');
       }
+    });
+
+    // round deck120 (2026-12-15): what a scripted deck build ran into (queue item 120)
+    test('deck120: a chip has a font of its own (drawn, measured, in the panel and in PowerPoint as a text with the same font); a chip without one reads, draws and exports as before', async () => {
+      blank(); const a = fig.add('chip', { x: 200, y: 100, text: 'Sample A wide', font: 'Courier New, Courier, monospace' }), b = fig.add('chip', { x: 200, y: 200, text: 'Sample A wide' }); await settle();
+      const fam = id => document.querySelector('[data-id="' + id + '"] text').getAttribute('font-family');
+      ok(/Courier/.test(fam(a)) && fam(b) === FONT, 'the drawn font: ' + fam(a) + ' / ' + fam(b));
+      eq(get(a).font, 'Courier New, Courier, monospace', 'the field is kept'); ok(!('font' in get(b)), 'a chip without a font gets none written');
+      ok(Math.abs(bbox(a).w - bbox(b).w) > 4, 'the pill is measured in its own font: ' + Math.round(bbox(a).w) + ' vs ' + Math.round(bbox(b).w));
+      // an old file's chip reads with nothing to report and no font added
+      { const R = readFig(J({ version: 4, w: 400, h: 300, bg: '#ffffff', objects: [{ id: 'c9', type: 'chip', x: 50, y: 50, s: 1, r: 0, text: 'Drug A', size: 16, fill: '#4f6bb8', color: '#ffffff' }] }), 'keep'); eq(R.report.count, 0, 'an old chip: nothing to report'); ok(!('font' in R.scene.objects[0]), 'an old chip: no font added'); }
+      eq(FIELDS.chip.get('font') && FIELDS.chip.get('font').kind, 'font', 'chip.font is read as a font');
+      sel = new Set([a]); buildPanel(); const f = document.querySelector('#props [data-k="font"]'); ok(f && f.tagName === 'SELECT', 'the panel has a font list for a chip'); sel = new Set(); buildPanel();
+      // PowerPoint: the chip's run has the typeface a text with the same font gets; a chip without one, what a text without one gets
+      const t1 = fig.add('text', { x: 500, y: 100, text: 'Same font', font: 'Courier New, Courier, monospace' }), t2 = fig.add('text', { x: 500, y: 200, text: 'No font' }); delete get(t2).font; await settle();
+      let pp = null; try { pp = await exportPptx(); } catch (e) { if (!OFFLINE.test(e.message)) throw e; }
+      if (pp) { const z = await JSZip.loadAsync(pp.blob), doc = new DOMParser().parseFromString(await z.file('ppt/slides/slide1.xml').async('string'), 'application/xml'), A = 'http://schemas.openxmlformats.org/drawingml/2006/main';
+        const faces = w => [...doc.getElementsByTagNameNS(A, 'r')].filter(r => (r.getElementsByTagNameNS(A, 't')[0] || {}).textContent === w).map(r => { const l = r.getElementsByTagNameNS(A, 'latin')[0]; return l ? l.getAttribute('typeface') : null; });
+        const ft = faces('Same font'), fn = faces('No font'), fc = faces('Sample A wide');
+        eq(ft, ['Courier New'], 'the text with that font'); eq(fn.length, 1, 'the text without a font');
+        eq(fc.slice().sort(), [ft[0], fn[0]].sort(), 'the chip with a font gets the text\'s typeface, the chip without one the font-less text\'s: ' + J(fc)); }
+      else throw new Skip('PowerPoint export not available here');
+    });
+    test('deck120: fig.check names a color mark that is not one ({##hex|…}, drawn as typed); a real one is measured as drawn, and rows quote the drawn words', async () => {
+      blank(); const bad = fig.add('text', { x: 300, y: 100, size: 28, text: '{##4f74b0|Primary} · {#5fae8b|Second}', anchor: 'start' }), good = fig.add('text', { x: 300, y: 200, size: 28, text: '{#4f74b0|Primary} · {#5fae8b|Second}', anchor: 'start' }), plain = fig.add('text', { x: 300, y: 300, size: 28, text: 'Primary · Second', anchor: 'start' }); await settle();
+      const rows = fig.check(), mine = rows.filter(r => /as typed: a color mark/.test(r.msg));
+      eq(mine.map(r => r.id), [bad], 'one row, for the broken mark: ' + J(mine)); ok(/“\{##4f74b0\|”/.test(mine[0].msg), 'it shows the broken mark: ' + mine[0].msg);
+      ok(Math.abs(bbox(good).w - bbox(plain).w) < 1, 'a real color mark is measured as the words drawn: ' + bbox(good).w + ' vs ' + bbox(plain).w);
+      // a row about a text quotes the words drawn, never the marks
+      fig.update(plain, { text: '**Bold** and {#4f74b0|blue}', x: 300, y: 200 }); await settle(); const ov = fig.check().find(r => /^overlaps /.test(r.msg) && r.id === plain || /^overlaps /.test(r.msg) && r.id === good);
+      ok(ov && !/[*{}|#]/.test(ov.msg.replace(/\(\w+\)$/, '')), 'the overlap row quotes plain words: ' + (ov && ov.msg));
+    });
+    test('deck120: fig.check sees text partly over text (more than 3 px both ways), text running past the rectangle or box it sits on, and near-collisions only with {tight: true}', async () => {
+      blank(); const h = fig.add('text', { x: 80, y: 300, size: 40, weight: '700', text: 'Limits', anchor: 'start' }); await settle();
+      const H = bbox(h), l = fig.add('text', { x: Math.round(H.x + H.w - 8), y: 300, size: 40, text: 'the next line of the slide', anchor: 'start' }); await settle();
+      const ov = () => fig.check().filter(r => /^overlaps /.test(r.msg));
+      eq(ov().length, 1, 'the heading\'s end over the next line (8 px): one row: ' + J(ov()));
+      fig.update(l, { x: Math.round(H.x + H.w + 4) }); await settle(); eq(ov().length, 0, '4 px apart: no row');
+      fig.update(l, { x: H.x + H.w }); await settle(); eq(ov().length, 0, 'boxes that touch: no row ' + J([bbox(h), bbox(l)]));
+      // text on a rectangle: its anchor inside, the rectangle drawn first
+      blank(); const r = fig.add('shape', { kind: 'rect', x: 300, y: 300, w: 300, h: 120 }), t = fig.add('text', { x: 180, y: 280, size: 40, text: 'Three lines\nof text in\nthe card', anchor: 'start' }); await settle();
+      const past = () => fig.check().filter(x => /past the edge of the (rectangle|box) it sits on/.test(x.msg));
+      eq(past().map(x => x.id), [t], 'a three-line block runs out of its rectangle: one row: ' + J(past())); ok(/runs \d+ px past the edge of the rectangle it sits on \(/.test(past()[0].msg) && past()[0].msg.includes(r), past()[0].msg);
+      fig.update(t, { text: 'One line', size: 24 }); await settle(); eq(past().length, 0, 'inside it: no row');
+      fig.update(t, { text: 'Three lines\nof text in\nthe card', size: 40 }); scene.objects.push(scene.objects.splice(scene.objects.findIndex(o => o.id === r), 1)[0]); render(); await settle(); eq(past().length, 0, 'the rectangle drawn over the text: not "sits on"');
+      blank(); const bx = fig.add('box', { x: 300, y: 300, w: 200, h: 100 }), t2 = fig.add('text', { x: 220, y: 300, size: 28, text: 'A label much wider than its box', anchor: 'start' }), t3 = fig.add('text', { x: 700, y: 300, size: 28, text: 'A caption beside it', anchor: 'start' }); await settle();
+      eq(past().map(x => x.id), [t2], 'a box: the text on it, not the caption beside it: ' + J(past())); ok(/the box it sits on/.test(past()[0].msg), past()[0].msg);
+      // near-collisions: an option only
+      blank(); const p = fig.add('text', { x: 100, y: 100, size: 20, text: 'Left words', anchor: 'start' }); await settle(); const P = bbox(p), q = fig.add('text', { x: Math.round(P.x + P.w + 6), y: 100, size: 20, text: 'Right words', anchor: 'start' }), far = fig.add('text', { x: 100, y: 400, size: 20, text: 'Far away', anchor: 'start' }), card = fig.add('box', { x: 600, y: 400, w: 240, h: 120 }), inCard = fig.add('text', { x: 520, y: 400, size: 20, text: 'In the card', anchor: 'start' }); await settle();
+      const tight = o => fig.check(o).filter(x => /\(fig\.check\(\{tight: true\}\)/.test(x.msg));
+      eq(tight().length, 0, 'not by default'); eq(tight({ tight: true }).map(x => [x.id, x.level]), [[p, 'info']], '{tight: true}: the pair 6 px apart only (not the far one, not the text nested in its card): ' + J(tight({ tight: true })));
+      ok(/only [3-8] px from “Right words”/.test(tight({ tight: true })[0].msg), 'about 6 px (the browsers\' text boxes differ by a few px): ' + tight({ tight: true })[0].msg);
+      eq(fig.check([q], { tight: true }).filter(x => /tight/.test(x.msg)).length, 1, 'with ids: the rows of those ids');
+    });
+    test('deck120 v2: text over text at its limits (3 px across; up and down a quarter of the smaller text), a title over its subtitle, a turned text, a hidden one', async () => {
+      const ov = () => fig.check().filter(r => /^overlaps /.test(r.msg));
+      // move b until the measured overlap is the wanted one (the browsers place text a little differently, so the step is measured, not assumed)
+      const across = async (a, b, want) => { for (let i = 0; i < 3; i++) { const A = bbox(a), B = bbox(b), iw = A.x + A.w - B.x; fig.update(b, { x: get(b).x + (iw - want) }); await settle(); } const A = bbox(a), B = bbox(b); return A.x + A.w - B.x; };
+      const down = async (a, b, want) => { for (let i = 0; i < 3; i++) { const A = bbox(a), B = bbox(b), ih = A.y + A.h - B.y; fig.update(b, { y: get(b).y + (ih - want) }); await settle(); } const A = bbox(a), B = bbox(b); return A.y + A.h - B.y; };
+      blank(); const a = fig.add('text', { x: 100, y: 300, size: 40, text: 'Left words', anchor: 'start' }); await settle(); const b = fig.add('text', { x: Math.round(bbox(a).x + bbox(a).w), y: 300, size: 40, text: 'right words', anchor: 'start' }); await settle();
+      { const g = await across(a, b, 2.5); ok(Math.abs(g - 2.5) < .6, 'placed at 2.5 px: ' + g); eq(ov().length, 0, '2.5 px across, same line: no row'); }
+      { const g = await across(a, b, 4); ok(Math.abs(g - 4) < .6, 'placed at 4 px: ' + g); eq(ov().length, 1, '4 px across, same line: one row'); }
+      // up and down: c starts well inside a's width, below it; the limit is a quarter of the smaller height (both 40 px here)
+      blank(); const a2 = fig.add('text', { x: 100, y: 300, size: 40, text: 'Upper words', anchor: 'start' }), c = fig.add('text', { x: 140, y: 380, size: 40, text: 'lower words', anchor: 'start' }); await settle();
+      const q = Math.min(bbox(a2).h, bbox(c).h) / 4;
+      { const g = await down(a2, c, q - 2); ok(Math.abs(g - (q - 2)) < .6, 'placed: ' + g + ' for ' + (q - 2)); eq(ov().length, 0, 'a quarter less 2 px up and down (' + g.toFixed(1) + ' of ' + q.toFixed(1) + '): no row'); }
+      { const g = await down(a2, c, q + 2); ok(Math.abs(g - (q + 2)) < .6, 'placed: ' + g); eq(ov().length, 1, 'a quarter and 2 px (' + g.toFixed(1) + '): one row'); }
+      // the case that set the limit: a title over its subtitle whose boxes (ascent to descent) overlap 5 px
+      blank(); const ti = fig.add('text', { x: 100, y: 200, size: 40, weight: '700', text: 'A title of the slide', anchor: 'start' }), su = fig.add('text', { x: 100, y: 260, size: 24, text: 'and its subtitle below it', anchor: 'start' }); await settle();
+      { const g = await down(ti, su, 5); ok(Math.abs(g - 5) < .6, 'placed at 5 px: ' + g); eq(ov().length, 0, 'title over subtitle, boxes 5 px into each other: no row ' + J(ov())); }
+      // a turned text (a y-axis title) across a line of text: its turned box counts; a hidden text over text: no row from it
+      blank(); const h1 = fig.add('text', { x: 100, y: 300, size: 30, text: 'A line of words in the way', anchor: 'start' }), tu = fig.add('text', { x: 200, y: 290, size: 30, text: 'Turned words', anchor: 'middle', r: 90 }); await settle();
+      eq(ov().length, 1, 'a turned text across a line: one row ' + J(ov())); fig.update(tu, { hidden: true }); await settle(); eq(ov().length, 0, 'the same text hidden: no row');
+      // the sits-on row: a turned text is not checked, nor a hidden rectangle
+      blank(); const rr = fig.add('shape', { kind: 'rect', x: 300, y: 300, w: 200, h: 100 }), tw = fig.add('text', { x: 300, y: 300, size: 30, text: 'Words much wider than the card', anchor: 'middle' }); await settle();
+      const past = () => fig.check().filter(x => /past the edge of the (rectangle|box) it sits on/.test(x.msg));
+      eq(past().length, 1, 'upright on the card: one row'); fig.update(tw, { r: 30 }); await settle(); eq(past().length, 0, 'turned: not checked');
+      fig.update(tw, { r: 0 }); fig.update(rr, { hidden: true }); await settle(); eq(past().length, 0, 'the card hidden: no row');
+    });
+    test('deck120 v2: a text does not "sit on" a thin bar, an unfilled frame or an invisible hit area; a filled shape of the same size does', async () => {
+      const past = () => fig.check().filter(x => /past the edge of the (rectangle|box) it sits on/.test(x.msg));
+      // a 3 px accent bar under a title, the title's anchor on it
+      blank(); const bar = fig.add('shape', { kind: 'rect', x: 300, y: 300, w: 400, h: 3, fill: '#6f86c8', stroke: 'none', sw: 0 }), ttl = fig.add('text', { x: 120, y: 301, size: 40, weight: '700', text: 'A title over an accent bar', anchor: 'start' }); await settle();
+      eq(past().length, 0, 'a 3 px accent bar: no row ' + J(past()));
+      fig.update(bar, { h: 60 }); await settle(); eq(past().map(x => x.id), [ttl], 'the same bar 60 px high: it holds a line, so the row is back');
+      // a frame with only a stroke, and a hit area with neither fill nor stroke
+      blank(); const fr = fig.add('shape', { kind: 'rect', x: 300, y: 300, w: 200, h: 80, fill: 'none', stroke: '#1f2328', sw: 2 }), tf = fig.add('text', { x: 300, y: 300, size: 30, text: 'Words much wider than the frame', anchor: 'middle' }); await settle();
+      eq(past().length, 0, 'an unfilled frame: no row ' + J(past()));
+      fig.update(fr, { stroke: 'none', sw: 0 }); await settle(); eq(past().length, 0, 'an invisible hit area: no row');
+      fig.update(fr, { fill: '#cfe3f5' }); await settle(); eq(past().map(x => x.id), [tf], 'the same shape filled: one row');
+      fig.update(fr, { op: 0 }); await settle(); eq(past().length, 0, 'filled but at opacity 0: no row');
+      const bx = fig.add('box', { x: 600, y: 600, w: 160, h: 80, fill: 'none' }), tb = fig.add('text', { x: 600, y: 600, size: 30, text: 'Words much wider than this box', anchor: 'middle' }); await settle();
+      ok(!past().some(x => x.id === tb), 'a section box with no fill: no row ' + J(past()));
+    });
+    test('deck120: survival — the editor writes legend: false and draws the line names when series is set (as before); seriesKey: false hides the names', async () => {
+      blank(); const v = fig.add('survival', { x: 300, y: 300, series: 'Group A:#4f6bb8\nGroup B:#e3955a' }); await settle();
+      eq(get(v).legend, false, 'what the editor writes for legend'); ok(!('seriesKey' in get(v)), 'no seriesKey written');
+      const names = () => [...document.querySelectorAll('[data-id="' + v + '"] text')].map(e => e.textContent).filter(x => /^Group /.test(x));
+      eq(names(), ['Group A', 'Group B'], 'the names are drawn (legend: false, as every file of the editor has it)');
+      fig.update(v, { seriesKey: false }); await settle(); eq(names(), [], 'seriesKey: false: no names'); eq(get(v).seriesKey, false, 'kept');
+      sel = new Set([v]); buildPanel(); const c = document.querySelector('#props [data-k="seriesKey"]'); ok(c && c.checked === false, 'the panel shows it off');
+      fig.update(v, { seriesKey: true }); await settle(); eq(names(), ['Group A', 'Group B'], 'seriesKey: true: the names');
+      delete get(v).seriesKey; buildPanel(); ok(document.querySelector('#props [data-k="seriesKey"]').checked, 'blank: the panel shows it on'); sel = new Set(); buildPanel();
+      eq(FIELDS.survival.get('seriesKey') && FIELDS.survival.get('seriesKey').kind, 'bool', 'seriesKey is read as a yes/no');
+    });
+    test('deck120: icons for handing something over (paper plane, handing over a document, outbox tray): in their group, found by send, deliver, share, report and hand over, house rules', async () => {
+      const NEW = ['sendplane', 'handover', 'outbox'], B0 = { packs: false };
+      for (const k of NEW) { const ic = ICONS[k]; ok(ic && !ic.user, k + ' is built in'); ok(ICON_GROUPS.some(g => g[0] === 'Society & economics' && g[1].includes(k)), k + ' is in Society & economics');
+        ok(Object.keys(ICONS).filter(q => q !== k && !ICONS[q].user && ICONS[q].n.toLowerCase() === ic.n.toLowerCase()).length === 0, k + ': a name of its own');
+        ok(ic.d('#e8eef9', '#ff0000', '#444444') !== ic.d('#e8eef9', '#00ff00', '#444444'), k + ': the accent color changes it');
+        const s = iconBody(ic, ic.c[0], ic.c[1]); ok(![...s.matchAll(/<([a-zA-Z]+)/g)].some(m => !/^(path|circle|ellipse|rect|g)$/.test(m[1])) && !/href|url\(|\son[a-z]+=|\bid=/i.test(s), k + ': plain markup');
+        ok(!/#(d64545|e11d48|ff0000|dc2626|c0392b)/i.test(s), k + ': no red (no red cross or crescent)');
+        const host = D.createElementNS('http://www.w3.org/2000/svg', 'svg'); host.setAttribute('style', 'position:absolute;left:-9999px;top:0;width:200px;height:200px'); D.body.appendChild(host); const g = D.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = s; host.appendChild(g); const b = g.getBBox(); host.remove();
+        ok(b.x >= -58 && b.y >= -58 && b.x + b.width <= 58 && b.y + b.height <= 58 && Math.max(b.width, b.height) >= 60, k + ': drawn bounds ' + [b.x, b.y, b.width, b.height].map(Math.round).join(' ')); }
+      const F = w => fig.findIcon(w, 8, B0).map(x => x.kind);
+      for (const w of ['send', 'deliver', 'share', 'report', 'hand over']) ok(F(w).some(k => NEW.includes(k)), '"' + w + '" finds one of them: ' + F(w).join(', '));
+      eq(F('send')[0], 'sendplane', 'the first icon found for "send"');
+    });
+    test('deck120: makePdf returns its notes as plain data: the embedded faces (notes.emb) and the families set in a standard font (notes.fonts) survive JSON, and match the PDF', async () => {
+      blank(); fig.add('text', { x: 200, y: 100, text: 'Arial words', font: 'Arial, Helvetica, sans-serif', size: 24 }); fig.add('text', { x: 200, y: 200, text: 'Georgia words', font: 'Georgia, serif', size: 24 }); await settle();
+      const r = await makePdf({ mm: 100, dpi: 150 }), u8 = new Uint8Array(await r.blob.arrayBuffer()); let t = ''; for (let i = 0; i < u8.length; i += 32768) t += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+      const inPdf = [...t.matchAll(/\/Subtype\/Type0\/BaseFont\/[A-Z]{6}\+(\S+?)\/Encoding/g)].map(m => m[1]).sort(), N = JSON.parse(J(r.notes));
+      ok(inPdf.length >= 1, 'the PDF embeds a face: ' + inPdf.join(', '));
+      eq(N.emb, inPdf, 'notes.emb, through JSON, names the faces the PDF embeds');
+      eq(Object.keys(N.fonts), ['Georgia'], 'notes.fonts, through JSON: Georgia, set in a standard font'); ok(/^Times/.test(N.fonts.Georgia), 'as Times: ' + N.fonts.Georgia);
+      ok(Array.isArray(N.chars), 'notes.chars is a list');
     });
 
     test('save → reload: the saved file holds exactly the figure', async () => {

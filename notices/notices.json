@@ -344,6 +344,13 @@
    "since": "next"
   },
   {
+   "id": "n-livesel",
+   "title": "Live 3D is the 3D view",
+   "text": "With Live 3D on, click a structure to color, label, pick, zoom and animate it right away: no double-click.",
+   "picture": "notices/mol-regions.svg",
+   "since": "next"
+  },
+  {
    "id": "n-pptx-poster",
    "title": "Posters from PowerPoint templates",
    "text": "New poster → *From a PowerPoint template…* turns a one-slide template into a smart poster.",
@@ -409,6 +416,29 @@
    "title": "Data for many fields",
    "text": "PCA, ROC, QC charts, omics, ecology, psychology, surveys, economics, lab assays and Stata files. Experimental, not peer-reviewed.",
    "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "next"
+  },
+  {
+   "id": "n-chip-font",
+   "title": "Chip fonts and new checks",
+   "text": "Chips take a font of their own, and the figure check finds text running into text or out of its box.",
+   "since": "next"
+  },
+  {
+   "id": "n-data-fields2",
+   "title": "Data reads more kinds of tables",
+   "text": "Rates and prices are not stacked; check-all questions and replicate columns are read. Experimental, not peer-reviewed.",
+   "picture": "notices/data.svg",
+   "action": "home:data",
+   "tab": "workspace",
+   "since": "next"
+  },
+  {
+   "id": "n-plot-colors",
+   "title": "Plot colors where you look",
+   "text": "Each group of a plot has a color swatch, with ready palettes, in the side panel and in Data.",
    "action": "home:data",
    "tab": "workspace",
    "since": "next"

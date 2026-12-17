@@ -1,0 +1,21 @@
+{
+ "_note": "drawDplot of fixture-plotstyle-old.json by the program of before round plotstyle (2026-12-15, the private tree as merged that morning), made by make-ref-plotstyle.js; length:hash per data plot",
+ "chromium": {
+  "old-dot": "3180:2340771222",
+  "old-bar": "3581:4290207592",
+  "old-box": "3589:466699816",
+  "old-line": "3585:3934510001",
+  "old-scatter": "3122:1581401414",
+  "old-stack": "2702:353085275",
+  "old-heat": "19924:4227406168"
+ },
+ "firefox": {
+  "old-dot": "3180:2340771222",
+  "old-bar": "3581:4290207592",
+  "old-box": "3589:466699816",
+  "old-line": "3585:3934510001",
+  "old-scatter": "3122:1581401414",
+  "old-stack": "2702:353085275",
+  "old-heat": "19924:4227406168"
+ }
+}

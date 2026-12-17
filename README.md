@@ -14,6 +14,30 @@ one click; for those that ask to be credited, SiliCoDraw writes the credit line 
 
 ![The SiliCoDraw editor: the Add panel with the icon library on the left, a figure in the middle and the properties of the selected element on the right](docs/editor.jpg)
 
+## See it in action
+
+Short recordings of the program as it is, played a little faster than real time; where the program waited (a file opening, a show starting, 3D drawn on a computer without a graphics card), the loop plays the wait faster or skips it. The files are made up, except the protein in the first two loops: human deoxyhemoglobin from the Protein Data Bank, entry 4HHB (Fermi, Perutz, Shaanan and Fourme, J. Mol. Biol. 175, 159, 1984, [doi:10.1016/0022-2836(84)90472-8](https://doi.org/10.1016/0022-2836(84)90472-8)). With reduced motion turned on in your system, you see the last frame instead.
+
+**A talk with live 3D.** The slide's steps in the Animations sidebar, then the show: the structure loads live and turns, the next click zooms to a heme group, and the clicks after it bring in a label and a plot.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-slides.png"><img src="docs/demo-slides.webp" width="960" alt="The editor with a slide of human deoxyhemoglobin (PDB 4HHB) and its steps in the Animations sidebar; Present, From the beginning starts the show: the structure, colored by chain with its heme groups as spheres and one helix of chain A in cyan, loads as live 3D and turns; the next click zooms to the heme group of chain A, the next draws an arrow and the label Heme group, chain A, and the last brings in a bar chart of made-up numbers"></picture>
+
+**3D with Live 3D on.** One click turns Live 3D on; a click and a Shift+click pick part of a helix, Label labels it and Color… colors it; a drag turns the structure and the wheel zooms it, with no double-click.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-live3d.png"><img src="docs/demo-live3d.webp" width="960" alt="Human deoxyhemoglobin (PDB 4HHB) in a figure: a click selects it and the Turn on button of its hint turns Live 3D on; a click and a Shift+click pick residues 61 to 73 of chain B, which show in magenta; Label adds the label B:61–73, Color… names the region Helix in chain B and makes it blue; then a drag turns the structure and the mouse wheel zooms in"></picture>
+
+**From a table to a plot (Data tab, experimental).** Paste a table, see the plot and its statistics, pick a palette and put the plot into the figure. Then exclude a typo by hand, with a reason: the figure follows by itself and keeps the point visible, drawn hollow.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-data.png"><img src="docs/demo-data.webp" width="960" alt="Home, then the Data tab: a made-up table of leaf area under low, medium and high light is pasted and kept as a data set, and the tab shows a dot plot with means and SD; Paul Tol bright is picked under Colors and Put in places the plot in the figure; Open its data set, All options…, and row 18 (31.5 under high light) is excluded by hand with the reason typo; back in the figure that point stays visible, drawn hollow, high light shows n = 5, and a note says the plot was updated"></picture>
+
+**A poster with a smart layout (Posters tab, experimental).** A new poster from the editor's A0 template, then a plot and a figure dragged in from My things: each lands in a box and the layout fits the page again.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-poster.png"><img src="docs/demo-poster.webp" width="960" alt="Home, Posters, New poster: the form is set to A0 landscape with four columns and a smart layout, and a title and two authors are typed in; Create poster opens the poster from the editor's template with My things beside it; the dot plot of a made-up leaf-area data set is dragged into Results (continued) and a made-up study-design figure into Methods, the columns fit again, and the loop ends on the whole poster"></picture>
+
+**A figure from the icon library.** Search, drag three icons in, line them up, connect them with arrows that follow them, and label them.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-icons.png"><img src="docs/demo-icons.webp" width="960" alt="The editor: plant is typed into the icon search, three icons (a plant, a growth chamber, a plant cell) are dragged onto the page, selected, lined up with Middle and connected with Connect, then labeled Seedlings, Treatment A and Imaging"></picture>
+
 ## What you can make
 
 <table>
@@ -671,11 +695,16 @@ What else the Data workspace does (experimental):
   a meta-analysis); psychology (repeated-measures and mixed ANOVA, effect-size intervals, rater agreement (ICC), item
   analysis, subscales with reverse-scored items); survival (Cox hazard ratios, event words such as died or censored, days
   counted from dates, and a count table of deaths and censored per day); surveys (Likert diverging bars, weights, export
-  headers of two or three rows, check-all-that-apply questions, scale scores); economics (index and year-on-year views, wide
+  headers of two or three rows, check-all-that-apply questions also written "Question - Option", items marked (R), codes such as
+  98 and 99 set apart on a named rating, weighted counts with their margins, scale scores); economics (index and year-on-year views, wide
   statistics-office tables saved as long ones, real terms, CAGR, panel data with fixed effects and
   difference-in-differences); lab assays (enzyme kinetics, a weighted fit with error bars, qPCR ΔΔCt, flow cytometry gates,
-  unknowns read off a standard curve); counts (phi, residuals, Cochran's rule, a mosaic plot, ordered categories with a
+  unknowns read off a standard curve, replicates in columns such as rep1, rep2, also in two
+  or more groups, saved as a long copy); counts (phi, residuals, Cochran's rule, a mosaic plot, ordered categories with a
   trend test); and climate and seasons (dates in many formats, base periods, anomalies, seasons, trend tests).
+  A stacked area is suggested only for parts that add up: not for rates, percents, prices or levels, columns in different
+  units, or a column blank at some times; the list of plots not suggested says why, and one picked by hand is drawn with that
+  reason beside it. A Total row that is the sum of the other rows is said, and left out with one click.
 - **Reading files**: a Stata `.dta` file opens with its value labels, which are kept beside the CSV as
   `data/<name>.labels.json`; an SPSS `.sav` file gets a plain message. A "What was read" report says what the reader did with
   European numbers, mixed encodings, every sheet of a workbook, merged headers, an unclosed quote or a cut-off `.zip`.
